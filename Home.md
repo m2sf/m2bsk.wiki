@@ -23,7 +23,7 @@ For a graphical representation of the grammar, see section [Syntax Diagrams](htt
 
 ### License ###
 
-The M2BSK compiler is licensed under the GNU Lesser General Public License (LGPL) both v.2.1 and v.3.
+M2BSK is licensed under the GNU Lesser General Public License (LGPL) both v.2.1 and v.3.
 
 ### Prerequisites ###
 
