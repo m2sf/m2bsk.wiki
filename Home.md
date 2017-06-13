@@ -31,7 +31,7 @@ The M2BSK compiler is written in the Modula-2 dialect described in the third and
 
 ### OS support ###
 
-The M2BSK compiler will run on any operating system with target support by the host-compiler.
+M2BSK will run on any operating system with target support by the host-compiler.
 
 ### Collaboration ###
 
