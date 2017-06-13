@@ -3,7 +3,7 @@ Welcome to the Wiki of the M2BSK Modula-2 Bootstrap Kernel Project
 
 ### Objective ###
 
-The objective of this project is to develop a bootstrap compiler for revised Modula-2 language described in "Modula-2 Revision 2010" (Kowarsch and Sutcliffe, 2010-2015).
+The objective of this project is to develop a bootstrap compiler for the revised Modula-2 language described in "Modula-2 Revision 2010" (Kowarsch and Sutcliffe, 2010-2015).
 
 ### Purpose ###
 
