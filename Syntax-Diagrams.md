@@ -282,8 +282,14 @@
 #### designatorTail ####
 ![Designator Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/designatorTail.png)
 
-#### exprOrSlice ####
-![Expression List Or Slice](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/exprOrSlice.png)
+#### deref ####
+![Dereference](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/deref.png)
+
+#### fieldSelector ####
+![Field Selector](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/fieldSelector.png)
+
+#### subscriptOrSlice ####
+![Subscript Or Slice](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/subscriptOrSlice.png)
 
 #### expressionList ####
 ![Expression List](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/expressionList.png)
