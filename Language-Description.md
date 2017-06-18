@@ -243,7 +243,10 @@ Functions `COUNT` and `LENGTH`
 
 Functions `MIN` and `MAX`
 
-Functions `TMIN`, `TMAX` and `TSIZE`
+
+#### Built-in Macros ####
+
+Macros `TMIN`, `TMAX` and `TSIZE`
 
 
 
