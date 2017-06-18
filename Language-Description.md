@@ -181,6 +181,8 @@ Boolean Type `BOOLEAN`
 
 Smallest Addressable Unit Type `OCTET`
 
+Character Types `CHAR` and `UNICHAR`
+
 Unsigned Whole Number Types `CARDINAL` and `LONGCARD`
 
 Signed Whole Number Types `INTEGER` and `LONGINT`
