@@ -17,12 +17,6 @@
 #### Operators ####
 `=` `#` `>` `>=` `<` `<=` `+` `-` `&` `\` `*` `/` `::`
 
-#### Whitespace ####
-`ASCII(0x20)`
-
-#### Control Codes ####
-`ASCII-TAB` `ASCII-CR` `ASCII-LF`
-
 #### Pragma Delimiters ####
 `<*` `*>`
 
@@ -94,6 +88,20 @@ A single quoted literal may contain double quotes but not single quotes. A doubl
 Backslash escape sequences may be used to insert newline and tabulator control codes into a quoted literal. Escape sequence `\n` inserts newline and `\t` inserts tabulator. A verbatim backslash must be escaped as `\\`.
 
     EscSeq := '\' ( 'n' | 't' | '\' ) ;
+
+### Non-Semantic Entities ###
+
+#### Whitespace ####
+
+Whitespace `ASCII(0x20)` terminates a symbol, except within quoted literals, pragmas and comments.
+
+#### Tabulator ####
+
+Tabulator `ASCII(0x09)` terminates a symbol, except within comments. It may not occur within quoted literals.
+
+#### Newline ####
+
+`ASCII-CR`, `ASCII-LF` and `ASCII-CR`+`ASCII-LF` are interpreted as a single newline. Newline terminates a symbol, except within pragmas and block comments. It may not occur within quoted literals.
 
 +++
   
