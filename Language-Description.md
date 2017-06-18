@@ -129,9 +129,9 @@ The revised Modula-2 language defines 15 language defined pragmas but the Bootst
 ##### FFI Pragma #####
 The FFI pragma follows the module header and establishes the calling convention of the specified foreign API and language for the module.
 
-    FFIPragma := '<*' FFI '=' '"' ForeignAPISpecifier '*>' ;
+    FFIPragma := '<*' FFI '=' ForeignAPISpecifier '*>' ;
     
-    ForeignAPISpecifier := '"C"' | '"CLR"' | 'JVM' ;
+    ForeignAPISpecifier := '"C"' | '"CLR"' | '"JVM"' ;
 
 ##### FFI Pragma #####
 The FFIdent pragma follows a constant, type, variable or function definition or declaration and maps the identifier to a foreign API identifier given in the pragma.
