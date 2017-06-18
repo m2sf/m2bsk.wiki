@@ -75,6 +75,7 @@ Whole number values may be given in decimal, radix-2 or radix-16 notation. C-sty
     
     Base16Digit := Digit | 'A' .. 'F' ;
 
+#### Character Codes ####
 Character code values are always given in radix-16 notation with prefix `0u`.
 
     CharacterCode := '0u' Base16Digit+ ( DigitSeparator Base16Digit+ )* ;
