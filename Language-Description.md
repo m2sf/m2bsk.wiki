@@ -85,9 +85,11 @@ Quoted literals denote text. They are delimited by single quotes `'` or double q
 
     QuotedLiteral := SingleQuotedLiteral | DoubleQuotedLiteral ;
     
-    SingleQuotedLiteral := "`" AnyPrintableExceptSingleQuote* "`" ;
+    SingleQuotedLiteral := "`" ( AnyPrintableExceptSingleQuote | EscSeq )* "`" ;
     
-    DoubleQuotedLiteral := `"` AnyPrintableExceptDoubleQuote* `"` ;
+    DoubleQuotedLiteral := `"` ( AnyPrintableExceptDoubleQuote | EscSeq )* `"` ;
+    
+    EscSeq := '\' ( 'n' | 't' | '\' ) ;
 
 +++
   
