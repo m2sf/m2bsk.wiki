@@ -30,4 +30,17 @@
 `!` `(*` `*)`
 
 #### Identifiers ####
-Identifiers denote predefined or user defined names for syntactic entities. A standard Modula-2 identifier starts with a letter and may be followed by letters and digits. A foreign identifier may also contain leading, non-trailing, non-consecutive `$` characters and non-leading, non-trailing, non-consecutive `_` characters. The use of foreign identifiers is enabled by pragma or compiler option.
+Identifiers denote predefined or user defined names for syntactic entities. A standard Modula-2 identifier starts with a letter and may be followed by letters and digits.
+
+    StdIdent := Letter ( Letter | Digit )* ;
+
+A foreign identifier may also contain leading, non-trailing, non-consecutive `$` characters and non-leading, non-trailing, non-consecutive `_` characters. The use of foreign identifiers is enabled by pragma or compiler option.
+
+    ForeignIdent :=
+      '$' ( Letter | Digit ) ForeignIdentTail* | StdIdent ForeignIdentTail+ ;
+    
+    ForeignIdentTail :=
+      ( '$' | '_' ) ( Letter | Digit )+ ;
+
++++
+  
