@@ -34,7 +34,7 @@ Identifiers denote predefined or user defined names for syntactic entities. A st
 
     StdIdent := Letter ( Letter | Digit )* ;
 
-A foreign identifier may also contain leading, non-trailing, non-consecutive `$` characters and non-leading, non-trailing, non-consecutive `_` characters. The use of foreign identifiers is enabled by pragma or compiler option.
+A foreign identifier may also contain leading, non-trailing, non-consecutive `$` characters and non-leading, non-trailing, non-consecutive `_` characters. Foreign identifiers are used in connection with foreign library APIs. Their use is enabled by pragma or compiler option.
 
     ForeignIdent :=
       '$' ( Letter | Digit ) ForeignIdentTail* | StdIdent ForeignIdentTail+ ;
