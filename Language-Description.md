@@ -114,7 +114,7 @@ Line comments start with a `!` and are terminated by newline.
 #### Block Comments ####
 Block comments are delimited by block comment delimiters `(*` and `*)`. Block comments may span multiple lines and may be nested up to a maximum of ten levels including the outermost comment.
 
-    BlockComment := '(*' ( BlockComment | AnyPrintable )* '*)' ;
+    BlockComment := '(*' ( BlockComment | AnyPrintable | Tabulator | Newline )* '*)' ;
 
 ### Pragmas ###
 Pragmas are directives to the language processor to control or influence the compilation process. They are delimited by pragma delimiters `<*` and `*>`. Pragmas may span multiple lines and may not be nested.
