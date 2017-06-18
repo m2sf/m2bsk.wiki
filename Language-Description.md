@@ -1,35 +1,35 @@
-### Lexical Entities ###
+## Lexical Entities ##
 
-#### Reserved Words ####
+### Reserved Words ###
 `ALIAS`, `AND`, `ARGLIST`, `ARRAY`, `BARE`, `BEGIN`, `CASE`, `CONST`, `DEFINITION`, `DIV`, `DO`,
 `ELSE`, `ELSIF`, `END`, `EXIT`, `FOR`, `IF`, `IMPLEMENTATION`, `IMPORT`, `IN`, `LOOP`, `MOD`,
 `MODULE`, `NEW`, `NOT`, `OF`, `OPAQUE`, `OR`, `POINTER`, `PROCEDURE`, `RECORD`, `RELEASE`,
 `REPEAT`, `RETURN`, `SET`, `THEN`, `TO`, `TYPE`, `UNTIL`, `VAR`, `WHILE`;
 
-#### Special Symbols ####
+### Special Symbols ###
 
-##### Delimiters #####
+#### Delimiters ####
 `(` `)` `[` `]` `{` `}` `'` `"`
 
-##### Punctuation #####
+#### Punctuation ####
 `.` `,` `:` `;` `|` `^` `..` `:=` `++` `--` `+` `*` `.*` 
 
-##### Operators #####
+#### Operators ####
 `=` `#` `>` `>=` `<` `<=` `+` `-` `&` `\` `*` `/` `::`
 
-##### Whitespace #####
+#### Whitespace ####
 `ASCII(0x20)`
 
-##### Control Codes #####
+#### Control Codes ####
 `ASCII-TAB` `ASCII-CR` `ASCII-LF`
 
-##### Pragma Delimiters #####
+#### Pragma Delimiters ####
 `<*` `*>`
 
-##### Comment Delimiters #####
+#### Comment Delimiters ####
 `!` `(*` `*)`
 
-#### Identifiers ####
+### Identifiers ###
 Identifiers denote predefined or user defined names for syntactic entities. A standard Modula-2 identifier starts with a letter and may be followed by letters and digits.
 
     StdIdent := Letter ( Letter | Digit )* ;
@@ -41,6 +41,14 @@ A foreign identifier may also contain leading, non-trailing, non-consecutive `$`
     
     ForeignIdentTail :=
       ( '$' | '_' ) ( Letter | Digit )+ ;
+
+### Numeric Literals ###
+Numeric literals denote numeric values, either real number values, whole number values or character code values. Real number values are always given in decimal notation. Whole number values may be given in decimal, radix-2 or radix-16 notation. Character code values are always given in radix-16 notation.
+
+C-style prefixes are used to indicate the radix of non-decimal numeric literals. This is in contrast to earlier Modula-2 dialects which used suffix notation.
+
+### Quoted Literals ###
+
 
 +++
   
