@@ -109,7 +109,7 @@ Comments are non-semantic symbols ignored by the language processor. They may oc
 #### Line Comments ####
 Line comments start with a `!` and are terminated by newline.
 
-    LineComment := '!' AnyPrintableExceptNewline* Newline ;
+    LineComment := '!' ( AnyPrintable | Tabulator )* Newline ;
 
 #### Block Comments ####
 Block comments are delimited by block comment delimiters `(*` and `*)`. Block comments may span multiple lines and may be nested up to a maximum of ten levels including the outermost comment.
