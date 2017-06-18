@@ -85,7 +85,7 @@ Quoted literals denote text. They are delimited by single quotes `'` or double q
 
     QuotedLiteral := SingleQuotedLiteral | DoubleQuotedLiteral ;
 
-A single quoted literal may contain double quotes but not single quotes. A double quoted literal may contain single quotes but not double quotes. A quoted literal may contain whitespace but not any control codes.
+A single quoted literal may contain double quotes but not single quotes. A double quoted literal may contain single quotes but not double quotes. A quoted literal may contain whitespace but not any control codes. It may not span multiple lines.
 
     SingleQuotedLiteral := "'" ( AnyPrintableExceptSingleQuote | EscSeq )* "'" ;
     
