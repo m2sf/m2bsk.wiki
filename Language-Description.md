@@ -117,6 +117,15 @@ Block comments are delimited by block comment delimiters `(*` and `*)`. Block co
     BlockComment := '(*' ( BlockComment | AnyPrintable )* '*)' ;
 
 ### Pragmas ###
+Pragmas are directives to the language processor to control or influence the compilation process. They are delimited by pragma delimiters `<*` and `*>`. Pragmas may span multiple lines and may not be nested.
+
+    Pragma := '<*' PragmaBody '*>' ;
+
+There are language defined pragmas and implementation defined pragmas.
+
+#### Language Defined Pragmas ####
+
+#### Implementation Defined Pragmas ####
 
 +++
   
