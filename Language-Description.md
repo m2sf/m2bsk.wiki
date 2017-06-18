@@ -43,9 +43,41 @@ A foreign identifier may also contain leading, non-trailing, non-consecutive `$`
       ( '$' | '_' ) ( Letter | Digit )+ ;
 
 ### Numeric Literals ###
-Numeric literals denote numeric values, either real number values, whole number values or character code values. Real number values are always given in decimal notation. Whole number values may be given in decimal, radix-2 or radix-16 notation. Character code values are always given in radix-16 notation.
+Numeric literals denote numeric values, either real number values, whole number values or character code values.
 
-C-style prefixes are used to indicate the radix of non-decimal numeric literals. Prefix `0b` indicates a whole number literal in radix-2, prefix `0x` indicates a whole number literal in radix-16 and prefix `0u` indicates a character code literal.
+#### Real Numbers ####
+Real number values are always given in decimal notation, start with an integral part, followed by an optional fractional part, followed by an optional exponent part.
+
+    RealNumber := integralPart fractionalPart? exponentialPart? ;
+    
+    integralPart := '0' | ( '1' .. '9' ) DigitSequence ;
+    
+    fractionalPart := '.' DigitSequence ;
+    
+    exponent := 'e' ( '+' | '-' )? DigitSequence ;
+    
+    DigitSequence := DecimalNumber ;
+
+#### Whole Numbers ####
+Whole number values may be given in decimal, radix-2 or radix-16 notation. C-style prefixes are used to indicate the radix of non-decimal literals. Prefix `0b` indicates radix-2 and prefix `0x` indicates radix-16. Digits may be grouped using `'` as a digit separator. A digit separator must always be preceded and followed by a digit.
+
+    WholeNumber := DecimalNumber | Base2Number | Base16Number ;
+    
+    DecimalNumber := Digit+ ( DigitSeparator Digit+ )* ;
+    
+    Base2Number := '0b' Base2Digit+ ( DigitSeparator Base2Digit+ )* ;
+    
+    Base16Number := '0x' Base16Digit+ ( DigitSeparator Base16Digit+ )* ;
+    
+    Digit := '0' .. '9' ;
+
+    Base2Digit := '0' | '1' ;
+    
+    Base16Digit := Digit | 'A' .. 'F' ;
+
+Character code values are always given in radix-16 notation with prefix `0u`.
+
+   CharacterCode := '0u' Base16Digit+ ( DigitSeparator Base16Digit+ )* ;
 
 ### Quoted Literals ###
 
