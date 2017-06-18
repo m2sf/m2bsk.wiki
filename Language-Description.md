@@ -21,9 +21,7 @@
 `ASCII(0x20)`
 
 ##### Control Codes #####
-Tabulator: `ASCII-TAB`
-
-Newline: `ASCII-CR` or `ASCII-LF` or `ASCII-CR`+`ASCII-LF`
+`ASCII-TAB` `ASCII-CR` `ASCII-LF`
 
 ##### Pragma Delimiters #####
 `<*` `*>`
