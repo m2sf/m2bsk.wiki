@@ -165,6 +165,7 @@ All imports are qualified. That is, an imported identifier is referenced in the 
 
 
 ### Predefined Identifiers ###
+Predefined identifiers are language defined and built-in. They are pervasive, that is, they are visible in every scope without import. Pervasive identifiers are always referenced unqualified and they may not be redefined.
 
 #### Predefined Constants ####
 
