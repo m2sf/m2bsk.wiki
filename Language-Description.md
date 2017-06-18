@@ -150,6 +150,27 @@ Implementation defined pragmas are specific to a language processor and should t
     
     ctMsgMode := INFO | WARN | ERROR | FATAL ;
     
+## Syntactic Entities ##
 
-+++
+### Compilation Units ###
+Modula-2 programs and libraries consist of one or more compilation units called modules. A program consists of exactly one program module and any number of library modules. A library module consists of a definition part, called a `DEFINITION` `MODULE`, and an optional implementation part, called an `IMPLEMENTATION` `MODULE`. The definition part defines the client interface of the library. The implementation part implements the library according to the interface.
+
+### Identifier Visibility ###
+There are two kinds of identifiers, predefined and user defined. Predefined identifiers are defined in the language and are visible in every scope. User defined identifiers are defined within compilation units and are visible only within the scope in which they are defined.
+
+### Import and Export ###
+Identifiers defined within a definition module are automatically exported for use by client modules. By contrast, program and implementation modules do not export any identifiers. An `IMPORT` directive may be used within any kind of module to import identifiers from definition modules. A definition module does not re-export imported identifiers.
+
+All imports are qualified. That is, an imported identifier is referenced in the importing module by a qualified identifier. A qualified identifier consists of the module identifier, followed by a period, followed by the actual identifier. Qualification prevents name conflicts between identical identifiers in different libraries. However, for convenience and readability, an `ALIAS` declaration may be used to declare an unqualified alias for a qualified identifier within the local scope in which the declaration is made. 
+
+
+ 
+
+### Predefined Identifiers ###
+
+#### Predefined Constants ####
+
+##### 
+
+
   
