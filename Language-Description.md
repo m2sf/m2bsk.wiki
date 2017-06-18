@@ -17,11 +17,11 @@
 #### Operators ####
 `=` `#` `>` `>=` `<` `<=` `+` `-` `&` `\` `*` `/` `::`
 
-#### Pragma Delimiters ####
-`<*` `*>`
-
 #### Comment Delimiters ####
 `!` `(*` `*)`
+
+#### Pragma Delimiters ####
+`<*` `*>`
 
 ### Identifiers ###
 Identifiers denote predefined or user defined names for syntactic entities. A standard Modula-2 identifier starts with a letter and may be followed by letters and digits.
@@ -112,10 +112,11 @@ Line comments start with a `!` and are terminated by newline.
     LineComment := '!' AnyPrintableExceptNewline* Newline ;
 
 #### Block Comments ####
-Block comments are delimited by block comment delimiters `(*` and `*)`. Block comments may span multiple lines and may be nested up to a maximum of 10 levels including the outermost comment.
+Block comments are delimited by block comment delimiters `(*` and `*)`. Block comments may span multiple lines and may be nested up to a maximum of ten levels including the outermost comment.
 
     BlockComment := '(*' ( BlockComment | AnyPrintable )* '*)' ;
 
+### Pragmas ###
 
 +++
   
