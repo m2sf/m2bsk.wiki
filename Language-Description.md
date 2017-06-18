@@ -171,9 +171,9 @@ All imports are qualified. That is, an imported identifier is referenced in the 
 IMPORT Flintstones, Rubbles;
 ...
 person := Flintstones.Fred;
-person^.spouse := Flintstones.Wilma;
-person^.friend := Rubbles.Barney;
-person^.friend^.spouse := Rubbles.Betty;
+person.spouse := Flintstones.Wilma;
+person.friend := Rubbles.Barney;
+person.friend.spouse := Rubbles.Betty;
 ```
 
 However, for convenience and readability, an `ALIAS` declaration may be used within program and implementation modules to declare an unqualified alias for a qualified identifier within the local scope in which the declaration is made. 
