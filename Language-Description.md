@@ -97,7 +97,7 @@ Whitespace `ASCII(0x20)` terminates a symbol, except within quoted literals, pra
 
 #### Tabulator ####
 
-Tabulator `ASCII(0x09)` terminates a symbol, except within comments. It may not occur within quoted literals.
+Tabulator `ASCII(0x09)` terminates a symbol, except within pragmas and comments. It may not occur within quoted literals.
 
 #### Newline ####
 
