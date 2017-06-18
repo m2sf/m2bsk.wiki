@@ -126,6 +126,15 @@ There are language defined pragmas and implementation defined pragmas.
 #### Language Defined Pragmas ####
 
 #### Implementation Defined Pragmas ####
+Implementation defined pragmas are specific to a language processor and should therefore be ignored by other language processors. An implementation defined pragma may be preceded with an implementation specific prefix in order to distinguish it from other implementation defined pragmas for other processors that may use the same pragma symbol. When a processor does not understand an implementation defined pragma it will emit an informational, warning, error or fatal error message depending on the pragma's message mode suffix.
+
+    ImplDefinedPragmaBody :=
+      ( ImplPrefix '.' )? PragmaSymbol ( '=' constExpression )? '|' ctMsgMode ;
+    
+    ImplPrefix, PragmaSymbol := StdIdent ;
+    
+    ctMsgMode := INFO | WARN | ERROR | FATAL ;
+    
 
 +++
   
