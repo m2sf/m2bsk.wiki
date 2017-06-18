@@ -22,24 +22,16 @@ Space = `ASCII(0x20)`
 
 Tab = `ASCII(0x09)`
 
-Whitespace is ignored but delimits symbols, except within quoted literals.
-
 ##### Control Codes #####
 Newline = `ASCII-CR` or `ASCII-LF` or `ASCII-CR`+`ASCII-LF`
-
-Control codes are ignored but delimit symbols. They are not permitted within quoted literals and pragmas.
 
 ##### Pragma Delimiters #####
 `<*` `*>`
 
-Pragmas may not be nested.
-
 ##### Comment Delimiters #####
 Line comment = `!`
 
-Line comments are terminated by Newline.
-
 Block comment = `(*` `*)`
 
-Block comments may be nested.
-
+#### Identifiers ####
+Identifiers denote predefined or user defined names for syntactic entities. A standard Modula-2 identifier starts with a letter and may be followed by letters and digits. A foreign identifier may contain leading, non-trailing, non-consecutive `$` characters and non-leading, non-trailing, non-consecutive `_` characters. The use of foreign identifiers is enabled by pragma or compiler option.
