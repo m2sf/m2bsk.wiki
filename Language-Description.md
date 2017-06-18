@@ -133,7 +133,7 @@ The FFI pragma follows the module header and establishes the calling convention 
     
     ForeignAPISpecifier := '"C"' | '"CLR"' | '"JVM"' ;
 
-##### FFI Pragma #####
+##### FFIdent Pragma #####
 The FFIdent pragma follows a constant, type, variable or function definition or declaration and maps the identifier to a foreign API identifier given in the pragma.
 
     FFIdentPramga := '<*' FFIdent '=' ForeignIdentifier '*>' ;
