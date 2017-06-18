@@ -17,9 +17,16 @@
 ##### Operators #####
 `=` `#` `>` `>=` `<` `<=` `+` `-` `&` `\` `*` `/` `::`
 
+##### Comment Delimiters #####
+Line comment = `!`
+
+Block comment = `(*` `*)`
+
 ##### Whitespace #####
 Space = `ASCII(0x20)`
+
 Tab = `ASCII(0x09)`
 
 ##### Control Characters #####
 Newline = `ASCII-CR` or `ASCII-LF` or `ASCII-CR`+`ASCII-LF`
+
