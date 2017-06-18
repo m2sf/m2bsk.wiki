@@ -81,14 +81,18 @@ Character code values are always given in radix-16 notation with prefix `0u`.
     CharacterCode := '0u' Base16Digit+ ( DigitSeparator Base16Digit+ )* ;
 
 ### Quoted Literals ###
-Quoted literals denote text. They are delimited by single quotes `'` or double quotes `"`. A single quoted literal may contain double quotes but not single quotes. A double quoted literal may contain single quotes but not double quotes. A quoted literal may contain whitespace but not any control codes. Backslash escape sequences may be used to insert newline and tabulator control codes into a quoted literal. Escape sequence `\n` inserts newline and `\t` inserts tabulator. A backslash must be escaped as `\\`.
+Quoted literals denote text. They are delimited by single quotes `'` or double quotes `"`.
 
     QuotedLiteral := SingleQuotedLiteral | DoubleQuotedLiteral ;
-    
+
+A single quoted literal may contain double quotes but not single quotes. A double quoted literal may contain single quotes but not double quotes. A quoted literal may contain whitespace but not any control codes.
+
     SingleQuotedLiteral := "`" ( AnyPrintableExceptSingleQuote | EscSeq )* "`" ;
     
     DoubleQuotedLiteral := `"` ( AnyPrintableExceptDoubleQuote | EscSeq )* `"` ;
-    
+
+Backslash escape sequences may be used to insert newline and tabulator control codes into a quoted literal. Escape sequence `\n` inserts newline and `\t` inserts tabulator. A backslash must be escaped as `\\`.
+
     EscSeq := '\' ( 'n' | 't' | '\' ) ;
 
 +++
