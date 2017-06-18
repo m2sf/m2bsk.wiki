@@ -168,10 +168,12 @@ IMPORT FooLib, BarLib, BazLib;
 All imports are qualified. That is, an imported identifier is referenced in the importing module by a qualified identifier. A qualified identifier consists of the module identifier, followed by a period, followed by the actual identifier. Qualification prevents name conflicts between identical identifiers in different libraries.
 
 ```modula-2
-IMPORT Flintstones;
+IMPORT Flintstones, Rubbles;
 ...
 person := Flintstones.Fred;
 person^.spouse := Flintstones.Wilma;
+person^.friend := Rubbles.Barney;
+person^.friend^.spouse := Rubbles.Betty;
 ```
 
 However, for convenience and readability, an `ALIAS` declaration may be used within program and implementation modules to declare an unqualified alias for a qualified identifier within the local scope in which the declaration is made. 
