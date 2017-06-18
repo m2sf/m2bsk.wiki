@@ -104,7 +104,7 @@ Tabulator `ASCII(0x09)` terminates a symbol, except within pragmas and comments.
 `ASCII-CR`, `ASCII-LF` and `ASCII-CR` immediately followed by `ASCII-LF` are interpreted as a single newline. Newline terminates a symbol, except within pragmas and block comments. It may not occur within quoted literals. Newline increments the line counter and resets the column counter for use in informational, warning and error messages.
 
 ### Comments ###
-Comments are non-semantic symbols ignored by the language processor. They are used for documentation and annotation. There are line comments and block comments.
+Comments are non-semantic symbols ignored by the language processor. They may occur anywhere before or after semantic symbols and are used for documentation and annotation. There are line comments and block comments.
 
 #### Line Comments ####
 Line comments start with a `!` and are terminated by newline.
