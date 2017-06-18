@@ -45,7 +45,7 @@ A foreign identifier may also contain leading, non-trailing, non-consecutive `$`
 ### Numeric Literals ###
 Numeric literals denote numeric values, either real number values, whole number values or character code values. Real number values are always given in decimal notation. Whole number values may be given in decimal, radix-2 or radix-16 notation. Character code values are always given in radix-16 notation.
 
-C-style prefixes are used to indicate the radix of non-decimal numeric literals. Prefix `0b` indicates a radix-2 literal, prefix `0x` indicates a radix-16 whole number literal and prefix `0u` indicates a character code literal.
+C-style prefixes are used to indicate the radix of non-decimal numeric literals. Prefix `0b` indicates a whole number literal in radix-2, prefix `0x` indicates a whole number literal in radix-16 and prefix `0u` indicates a character code literal.
 
 ### Quoted Literals ###
 
