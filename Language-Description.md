@@ -176,7 +176,7 @@ person.friend := Rubbles.Barney;
 person.friend.spouse := Rubbles.Betty;
 ```
 
-However, for convenience and readability, an `ALIAS` declaration may be used within program and implementation modules to declare an unqualified alias for a qualified identifier within the local scope in which the declaration is made. 
+However, for convenience and readability, an `ALIAS` declaration may be used within program and implementation modules to declare an unqualified alias for a qualified identifier within the local scope in which the declaration is made. This facility replaces unqualified import in earlier versions of Modula-2.
 
 ```modula-2
 PROCEDURE Local;
@@ -188,7 +188,7 @@ END Local;
 ```
 
 ### Predefined Identifiers ###
-Predefined identifiers are language defined and built-in. They are pervasive, that is, they are visible in every scope without import. Pervasive identifiers do not have qualified names and are always referenced unqualified. They may not be redefined.
+Predefined identifiers are language defined and built-in. They are pervasive, that is, they are visible in every scope without import. Pervasive identifiers do not have qualified names and are always referenced unqualified. Unlike earlier versions of Modula-2, pervasive identifiers are now reserved and may not be redefined.
 
 #### Predefined Constants ####
 
