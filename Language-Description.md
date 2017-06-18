@@ -178,6 +178,14 @@ person^.friend^.spouse := Rubbles.Betty;
 
 However, for convenience and readability, an `ALIAS` declaration may be used within program and implementation modules to declare an unqualified alias for a qualified identifier within the local scope in which the declaration is made. 
 
+```modula-2
+PROCEDURE Local;
+ALIAS Fred = Flintstones.Fred;
+BEGIN
+  ...
+  person := Fred; (* unqualified alias *)
+END Local;
+```
 
 ### Predefined Identifiers ###
 Predefined identifiers are language defined and built-in. They are pervasive, that is, they are visible in every scope without import. Pervasive identifiers are always referenced unqualified and they may not be redefined.
