@@ -44,7 +44,7 @@ Real number values are always given in decimal notation, start with an integral 
 
     RealNumber := integralPart fractionalPart? exponentialPart? ;
     
-    integralPart := '0' | ( '1' .. '9' ) DigitSequence ;
+    integralPart := '0' | ( '1' .. '9' ) ( DigitSeparator? DigitSequence )? ;
     
     fractionalPart := '.' DigitSequence ;
     
