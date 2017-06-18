@@ -127,7 +127,7 @@ There are language defined pragmas and implementation defined pragmas.
 The revised Modula-2 language defines 15 language defined pragmas but the Bootstrap Kernel subset only includes the two pragmas for foreign function interfacing.
 
 ##### FFI Pragma #####
-The FFI pragma follows the module header and establishes the calling convention of the specified foreign API and language for the module.
+The FFI pragma follows the module header and establishes the calling convention of the specified foreign API, language and its execution environment for the module.
 
     FFIPragma := '<*' FFI '=' ForeignAPISpecifier '*>' ;
     
