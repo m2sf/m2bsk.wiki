@@ -101,7 +101,7 @@ Tabulator `ASCII(0x09)` terminates a symbol, except within pragmas and comments.
 
 #### Newline ####
 
-`ASCII-CR`, `ASCII-LF` and `ASCII-CR` immediately followed by `ASCII-LF` are interpreted as a single newline. Newline terminates a symbol, except within pragmas and block comments. It may not occur within quoted literals. Newline increments the line counter and resets the column counter for use in info, warning and error messages.
+`ASCII-CR`, `ASCII-LF` and `ASCII-CR` immediately followed by `ASCII-LF` are interpreted as a single newline. Newline terminates a symbol, except within pragmas and block comments. It may not occur within quoted literals. Newline increments the line counter and resets the column counter for use in informational, warning and error messages.
 
 +++
   
