@@ -91,7 +91,7 @@ A single quoted literal may contain double quotes but not single quotes. A doubl
     
     DoubleQuotedLiteral := `"` ( AnyPrintableExceptDoubleQuote | EscSeq )* `"` ;
 
-Backslash escape sequences may be used to insert newline and tabulator control codes into a quoted literal. Escape sequence `\n` inserts newline and `\t` inserts tabulator. A backslash must be escaped as `\\`.
+Backslash escape sequences may be used to insert newline and tabulator control codes into a quoted literal. Escape sequence `\n` inserts newline and `\t` inserts tabulator. A verbatim backslash must be escaped as `\\`.
 
     EscSeq := '\' ( 'n' | 't' | '\' ) ;
 
