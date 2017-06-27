@@ -521,6 +521,27 @@ The specification heading of a function or procedure whose semantics are suffici
 PROCEDURE matchDigitSeq ( s : SourceT ) : CHAR;
 ```
 
+### Code Annotation ###
+
+Code annotations are used to clarify what may not be self-evident and to make it easier for a human reader to navigate the source code. There are several frequently encountered scenarios where we use code annotations.
+
+#### Opaque Type Definitions ####
+
+In classic Modula-2 an opaque type definition is not self-evident. An annotation comment `(* OPAQUE *)` should always be added to state that the type definition defines an opaque type.
+
+```modula-2
+TYPE String; (* OPAQUE *)
+```
+
+#### Formal VAR Parameters Not Intended To Be Mutable ####
+
+In classic Modula-2, a parameter can only be passed by reference using the prefix `VAR` which permits the procedure or functions to which the parameter is passed to modify the original. When passing larger data structures such as arrays to a function or procedure, we may want to pass by reference but we may not wish the passed in value to be modified. In the absence of a formal `CONST` parameter in classic Modula-2, we add an annotation `(* CONST *)` after `VAR` in the formal parameter list, both in the definition and implementation module in order to remind the reader or maintainer of the code that the function or procedure should not write to this parameter.
+
+```modula-2
+PROCEDURE WriteString ( VAR (* CONST *) str : ARRAY OF CHAR );
+```
+
+
 ## Facilities To Avoid ##
 
 ### Control Codes ###
