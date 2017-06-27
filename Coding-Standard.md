@@ -278,7 +278,10 @@ The use of language extensions is strictly prohibited.
 
 The use of ISO Modula-2 specific syntax is strictly prohibited, except for the `CAST` function. However, use of casting should be avoided and any module that uses casting must be provided in two versions, one for PIM Modula-2 with PIM casting syntax, and one for ISO Modula-2 using ISO's `CAST` function.
 
-The filenames for the ISO version of such a library are to be suffixed with `.iso.def` and `.iso.mod`.
+The filenames for the ISO version of such a library are to be suffixed as follows:
+
+* for definition modules with `.iso.def`
+* for implementation modules with `.iso.mod`.
 
 ### ISO Modula-2 Specific Libraries ###
 
