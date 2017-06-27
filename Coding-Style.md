@@ -144,7 +144,7 @@ PROCEDURE matchesArraySlice
 
 ### IF Statement Formatting ###
 
-An `IF` statement should always be hard-wrapped after `THEN` and before `ELSIF`, `ELSE` and `END`.
+An `IF` statement should always be hard-wrapped after `THEN` and before `ELSIF`, `ELSE` and `END`. Further, there should always be a comment `(* IF *)` following the `END` and ideally there should be a brief comment following an `ELSE`.
 
 ```modula-2
   IF matchToken(Token.Module) THEN
@@ -154,4 +154,3 @@ An `IF` statement should always be hard-wrapped after `THEN` and before `ELSIF`,
   END; (* IF *)
 ```
 
-There should always be a comment `(* IF *)` following the `END` of an `IF` statement and ideally there should be a short comment following an `ELSE`.
