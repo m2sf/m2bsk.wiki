@@ -168,3 +168,13 @@ An `CASE` statement should always be hard-wrapped after `OF` and before each cas
     HALT
   END; (* CASE *)
 ```
+
+### LOOP Statement Formatting ###
+
+An `LOOP` statement should always be hard-wrapped after `LOOP` and before `END`. Further, there should always be a comment `(* LOOP *)` following the `END`.
+
+```modula-2
+  LOOP
+    ...
+  END; (* LOOP *)
+```
