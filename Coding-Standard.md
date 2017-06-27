@@ -265,7 +265,7 @@ PIM is ambiguous about the semantics of the unary minus operator. It is not spec
 As a result of this ambiguity, we strictly forbid the use of the unary minus before a multi-term expression. A multi-term expression following unary minus must always be enclosed in parentheses .
 
 ```modula-2
-single := - value; (* unary minus before single-term expression *)
+single := - term; (* unary minus before single-term expression *)
 
 multiple := - (term1 - term2); (* unary minus before multi-term expression *)
 ```
@@ -283,13 +283,11 @@ The filenames for the ISO version of such a library are to be suffixed as follow
 * for definition modules with `.iso.def`
 * for implementation modules with `.iso.mod`
 
-### ISO Modula-2 Specific Libraries ###
+### Libraries Not Part of M2BSK ###
 
-The use of ISO Modula-2 specific libraries is strictly prohibited.
+Any use of libraries other than the `Storage` module that ships with PIM and ISO Modula-2 compilers is strictly prohibited. Only the libraries that are part of the M2BSK project may be used.
 
-### Third Party Libraries ###
-
-The use of third party libraries is strictly prohibited.
+Furthermore, shim libraries `Terminal` and `FileSystem` should not be used directly by contributed code. Libraries `Console` and `SimpleFileIO` should be used instead.
 
 ## Formatting ##
 
