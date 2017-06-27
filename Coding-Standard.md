@@ -547,7 +547,7 @@ The longer a statement sequence, the more mental load is required by a human rea
 
 To reduce mental load for the human reader, we make generous use of short annotation comments that provide a brief synopsis for a group of statements that follow the comment and logically belong together.
 
-```modula2
+```modula-2
 PROCEDURE pointerType ( VAR astNode : AstT ) : SymbolT;
 
 VAR
