@@ -23,7 +23,7 @@ For a graphical representation of the grammar, see section [Syntax Diagrams](htt
 
 ### Targets ###
 
-The M2BSK compiler will generate classic Modula-2 sources that can be compiled with any Modula-2 compiler that can compile M2BSK. An LLVM backend will be added later to generate [LLVM IR](http://llvm.org/docs/LangRef.html).
+The M2BSK compiler will generate classic Modula-2 sources that can be compiled with any Modula-2 compiler that meets the prerequisites for compiling M2BSK itself. An LLVM backend will be added later to generate [LLVM IR](http://llvm.org/docs/LangRef.html).
 
 ### License ###
 
