@@ -292,11 +292,6 @@ multiple1 := - (term1 - term2); (* unary minus applied to entire multi-term expr
 multiple2 := (- term1) - term2); (* unary minus applied to first term of multi-term expression *)
 ```
 
-### Type Conversion Functions ###
-
-The use of type conversion functions is strictly limited to `CHR()`, `ORD()` and `VAL()`.
-
-
 ### Procedures CAP, INC and DEC ###
 
 The use of procedures `CAP`, `INC` and `DEC` is not permitted.
@@ -321,9 +316,17 @@ The filenames for the versions of such a library are to be suffixed as follows:
 Arithmetic on values of type `ADDRESS` is strictly prohibited.
 
 
+### Garden-Variety Type Conversion Functions ###
+
+The use of type conversion functions is strictly limited to `CHR()`, `ORD()` and `VAL()`.
+
+Seriously, in classic Modula-2 `TRUNC()`is a safe type transfer from `REAL` to `INTEGER` and `FLOAT()` is the opposite safe type transfer from `INTEGER` to `REAL`, but `INTEGER()` and `REAL()` are unsafe type transfers.
+
+**WTF, WTF, WTF ???**
+
 ### Unsafe Type Transfer, aka Casting ###
 
-Modula-2 distinguishes between type conversion and type casting. The term *conversion* is used for safe type transfers provided by built-in functions `CHR()`, `ORD()` and `VAL()` where the compiler guarantees the correctness of the result. The term *casting* is used for unsafe type transfers where the compiler does not guarantee the correctness of the result. Ideally, the latter operation is to be avoided.
+Modula-2 distinguishes between *type conversion* and *type casting*. The term *conversion* is used for safe type transfers provided by built-in functions `CHR()`, `ORD()` and `VAL()` where the compiler guarantees the correctness of the result. The term *casting* is used for unsafe type transfers where the compiler does not guarantee the correctness of the result. Ideally, the latter operation is to be avoided.
 
 Nevertheless, a module that does use casting must be provided in two versions, one for PIM Modula-2 with PIM casting syntax, and one for ISO Modula-2 using ISO's `CAST()` function.
 
