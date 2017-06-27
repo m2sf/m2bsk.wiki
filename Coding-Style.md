@@ -154,3 +154,17 @@ An `IF` statement should always be hard-wrapped after `THEN` and before `ELSIF`,
   END; (* IF *)
 ```
 
+### CASE Statement Formatting ###
+
+An `CASE` statement should always be hard-wrapped after `OF` and before each case label, `ELSE` and `END`. Further, there should always be a comment `(* CASE *)` following the `END` and ideally there should be a brief comment following an `ELSE`.
+
+```modula-2
+  CASE token OF
+    Token.DEFINITION :
+      ...
+  | Token.IMPLEMENTATION :
+      ...
+  ELSE (* we should never get here *)
+    HALT
+  END; (* CASE *)
+```
