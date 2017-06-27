@@ -207,6 +207,26 @@ The only control code permitted in source text is *newline*.
 
 **!!! Please set your editor to insert SPACEs for TABs !!!**
 
+### Octal Literals ###
+
+The use of octal literals is strictly prohibited.
+
+The built-in `CHR()` function should be used instead, ideally with a comment that gives the value in 0u base-16 notation.
+
+```modula-2
+CONST DEL = CHR(127); (* 0u7F *)
+```
+
+### Base-16 Literals ###
+
+The use of base-16 literals should be avoided.
+
+Use decimal equivalents with a comment that gives the value in 0x base-16 notation instead.
+
+```modula-2
+CONST MaxWeight = 64*1024; (* 0xFFFF *)
+```
+
 ### Local Modules ###
 
 The use of local modules is strictly prohibited.
