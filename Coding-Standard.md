@@ -587,6 +587,14 @@ BEGIN
   RETURN newlineValue
 END newline;
 ```
+
+### FOR Loop Control Variable Access Outside Loop Body ###
+
+PIM does not specify neither whether it is permissible to access a `FOR` loop control variable outside of the `FOR` loop's body, whether it is permissible to write to the variable within the body, nor what the value of the variable ought to be when the body has terminated. ISO Modula-2 clarified this by forbidding write access within the loop body and by not relying on the value after the body has terminated.
+
+We follow the ISO semantics. Thus, a `FOR` loop control variable must not be written to within the loop body and its value must not be read after the loop has terminated.
+
+
 ### Semicolon as Statement Terminator ###
 
 Within definition and declaration sections, all dialects of Modula-2 treat semicolon `;` as a terminator. However, within statement sequences and statements, the semicolon is considered a separator, not a terminator. Depending on the dialect, some compilers treat semicolon as an empty statement. Nevertheless, we strictly use the semicolon within statement sequences and statements as a separator only, never as a terminator.
