@@ -282,12 +282,14 @@ END PrintSwitch; (* ';' at end of declaration *)
 
 PIM is ambiguous about the semantics of the unary minus operator. It is not specified whether a unary minus before a multi-term expression applies to the first term or to the entire expression. When we asked Wirth, he stated that he thought it should be obvious from the grammar that the latter is intended. However, the implementors of the ACK Modula-2 compiler took a strictly mathematical interpretation and apply the unary minus only to the first term.
 
-As a result of this ambiguity, we strictly forbid the use of the unary minus before a multi-term expression. A multi-term expression following unary minus must always be enclosed in parentheses .
+As a result of this ambiguity, we strictly forbid the use of the unary minus before a multi-term expression. Instead, parentheses must be used to avoid any ambiguity.
 
 ```modula-2
 single := - term; (* unary minus before single-term expression *)
 
-multiple := - (term1 - term2); (* unary minus before multi-term expression *)
+multiple1 := - (term1 - term2); (* unary minus applied to entire multi-term expression *)
+
+multiple2 := (- term1) - term2); (* unary minus applied to first term of multi-term expression *)
 ```
 
 ### Type Conversion Functions ###
@@ -321,14 +323,14 @@ Arithmetic on values of type `ADDRESS` is strictly prohibited.
 
 ### Unsafe Type Transfer, aka Casting ###
 
-Modula-2 distinguishes between type conversion and type casting. The term conversion is used for safe type transfers provided by built-in functions `CHR()`, `ORD()` and `VAL()` where the compiler guarantees the correctness of the result. The term casting is used only for unsafe type transfers where the compiler does not guarantee the correctness of the result. Ideally, the latter operation is to be avoided.
+Modula-2 distinguishes between type conversion and type casting. The term *conversion* is used for safe type transfers provided by built-in functions `CHR()`, `ORD()` and `VAL()` where the compiler guarantees the correctness of the result. The term *casting* is used for unsafe type transfers where the compiler does not guarantee the correctness of the result. Ideally, the latter operation is to be avoided.
 
 Nevertheless, a module that does use casting must be provided in two versions, one for PIM Modula-2 with PIM casting syntax, and one for ISO Modula-2 using ISO's `CAST()` function.
 
 The filenames for the ISO version of such a library are to be suffixed as follows:
 
-* for definition modules with `.iso.def`
-* for implementation modules with `.iso.mod`
+* definition modules with `.iso.def`
+* implementation modules with `.iso.mod`
 
 
 ### Language Extensions ###
