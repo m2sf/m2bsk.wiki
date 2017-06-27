@@ -295,7 +295,7 @@ single := - term; (* unary minus before single-term expression *)
 
 multiple1 := - (term1 - term2); (* unary minus applied to entire multi-term expression *)
 
-multiple2 := (- term1) - term2); (* unary minus applied to first term of multi-term expression *)
+multiple2 := (- term1) - term2; (* unary minus applied to first term of multi-term expression *)
 ```
 
 ### Procedures CAP, INC and DEC ###
