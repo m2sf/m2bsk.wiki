@@ -550,7 +550,7 @@ Except in simple modules with few and simple operations whose purpose and semant
 PROCEDURE WriteStr ( s : StringT );
 ```
 
-The specification heading of a function or procedure whose semantics is sufficiently complex to increase the chance for programmer error should list the pre-, post- and error conditions for the function or procedure.
+The specification heading of a function or procedure whose semantics are sufficiently complex to increase the chance for programmer error should list the pre-, post- and error conditions for the function or procedure.
 
 ```modula-2
 (* ---------------------------------------------------------------------------
@@ -569,7 +569,7 @@ The specification heading of a function or procedure whose semantics is sufficie
  *
  * post-conditions:
  *  (1) lookahead of source is the character immediately following the last
- *      digitof the literal whose first digit was the lookahead of source
+ *      digit of the literal whose first digit was the lookahead of source
  *      upon entry into the procedure.
  *
  * error-conditions:
