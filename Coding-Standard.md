@@ -316,7 +316,7 @@ The filenames for the versions of such a library are to be suffixed as follows:
 Arithmetic on values of type `ADDRESS` is strictly prohibited.
 
 
-### Garden-Variety Type Conversion Functions ###
+### Ill-Named Type Conversion Functions ###
 
 The use of type conversion functions is strictly limited to `CHR()`, `ORD()` and `VAL()`.
 
