@@ -231,6 +231,12 @@ CONST MaxWeight = 64*1024; (* 0xFFFF *)
 
 The use of local modules is strictly prohibited.
 
+
+### EXPORT lists ###
+
+The use of `EXPORT` is strictly prohibited. It is only permissible in definition modules in the long outdated PIM2 dialect which we do not and will not support and in local modules which we do not permit.
+
+
 ### Public Global Variables ###
 
 Wirth's "Programming in Modula-2" recommends that public global variables should only be exported for read-only access or they should be omitted altogether. Unfortunately though, no Modula-2 compiler to date has ever followed this recommendation. Wirth did not even follow it in his own compilers.
