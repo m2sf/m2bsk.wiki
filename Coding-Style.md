@@ -120,7 +120,23 @@ value := arrayA[indexA] + arrayB[indexB];
 ch := string^.intern^[index];
 ```
 
-#### Function/Procedure Header Spacing ####
+### Use of Semicolons ###
+
+Within definition and declaration sections, all dialects of Modula-2 treat semicolon `;` as a terminator. However, within statement sequences and statements, the semicolon is considered a separator, not a terminator. Depending on the dialect, some compilers treat semicolon as an empty statement. Nevertheless, we strictly use the semicolon within statement sequences and statements as a separator only, never as a terminator.
+
+```modula-2
+PROCEDURE PrintSwitch( switch : BOOLEAN ); (* ';' at end of declaration *)
+
+BEGIN
+  IF switch = TRUE THEN
+    WriteString("on") (* no ';' at the end of a statement sequence *)
+  ELSE
+    WriteString("off") (* no ';' at the end of a statement sequence *)
+  END (* IF *)
+END PrintSwitch; (* ';' at end of declaration *)
+```
+
+### Function/Procedure Header Formatting ###
 
 ```modula-2
 PROCEDURE Subtract ( VAR minuend : INTEGER; subtrahend : INTEGER ) : INTEGER;
