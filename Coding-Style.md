@@ -198,3 +198,14 @@ An `REPEAT` statement should always be hard-wrapped after `REPEAT` and before `U
     ...
   UNTIL ch = ASCII.NUL;
 ```
+
+### FOR Statement Formatting ###
+
+An `FOR` statement should always be hard-wrapped after `DO` and before `END`. Further, there should always be a comment `(* FOR *)` following the `END`.
+
+```modula-2
+  FOR index := start TO end DO
+    ...
+  END; (* FOR *)
+```
+
