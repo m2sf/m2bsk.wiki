@@ -35,7 +35,7 @@ The following libraries from Wirth's "Programming in Modula-2" are required.
 * Terminal
 * FileSystem
 
-These libraries should be part of any PIM Modula-2 compiler's library. For use with ISO Modula-2 compilers, shim libraries are provided in the M2BSK code base to adapt these PIM libraries to ISO Modula-2 libraries.
+These libraries should be part of any PIM Modula-2 compiler's library. For use with ISO Modula-2 compilers, M2BSK provides shim libraries to adapt these PIM libraries to ISO Modula-2 libraries.
 
 **There are no dependencies on any third party libraries.**
 
