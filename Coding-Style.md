@@ -188,3 +188,13 @@ An `WHILE` statement should always be hard-wrapped after `DO` and before `END`. 
     ...
   END; (* WHILE *)
 ```
+
+### REPEAT Statement Formatting ###
+
+An `REPEAT` statement should always be hard-wrapped after `REPEAT` and before `UNTIL`.
+
+```modula-2
+  REPEAT
+    ...
+  UNTIL ch = ASCII.NUL;
+```
