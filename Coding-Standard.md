@@ -511,4 +511,28 @@ An `FOR` statement should always be hard-wrapped after `DO` and before `END`. Fu
 
 ## Commenting ##
 
-**TO DO**
+We distinguish three kinds of comments:
+
+* module and section headlines
+* specification headings
+* code annotation
+
+### Module and Section Headlines ###
+
+Each module should have a headline comment following the module header.
+
+```modula-2
+DEFINITION MODULE Pathname;
+
+(* Pathname Parser Interface *)
+```
+
+Ideally, definition and declaration sections should have headline comments.
+
+```modula-2
+
+(* Operations *)
+
+PROCEDURE Write ( ch : CHAR );
+```
+
