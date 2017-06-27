@@ -21,6 +21,10 @@ https://github.com/m2sf/m2bsk/blob/master/m2bsk-grammar.gll
 
 For a graphical representation of the grammar, see section [Syntax Diagrams](https://github.com/m2sf/m2bsk/wiki/Syntax-Diagrams).
 
+### Targets ###
+
+The M2BSK compiler will generate classic Modula-2 sources that can be compiled with any Modula-2 compiler that can compile M2BSK. An LLVM backend will be added later to generate [LLVM IR](http://llvm.org/docs/LangRef.html).
+
 ### License ###
 
 M2BSK is licensed under the GNU Lesser General Public License (LGPL) both v.2.1 and v.3.
