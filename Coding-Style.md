@@ -128,7 +128,7 @@ Within definition and declaration sections, all dialects of Modula-2 treat semic
 PROCEDURE PrintSwitch( switch : BOOLEAN ); (* ';' at end of declaration *)
 
 BEGIN
-  WriteString("switch is ");
+  WriteString("switch is "); (* ';' within a statement sequence *)
   IF switch = TRUE THEN
     WriteString("on") (* no ';' at the end of a statement sequence *)
   ELSE
