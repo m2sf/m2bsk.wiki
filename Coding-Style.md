@@ -1,3 +1,54 @@
+### Naming Convention ###
+
+#### Module Identifiers ####
+
+Module identifiers always start with a capital letter.
+
+```modula-2
+DEFINITION MODULE Foobar;
+```
+
+Module identifiers are generally in Pascal case,
+
+```modula-2
+DEFINITION MODULE FileSystem;
+```
+
+... but in some cases they may be all-uppercase if they coincide with common acronyms.
+
+```modula-2
+DEFINITION MODULE ASCII;
+```
+
+The identifier of a module that follows the module-as-a-type paradigm should be a singular noun, describing the type that the module provides.
+
+```modula-2
+DEFINITION MODULE String;
+
+(* interned string library *)
+
+TYPE String; (* OPAQUE *)
+```
+
+The identifier of a module that follows the module-as-a-manager paradigm should generally also be a singular noun, describing the management service the module provides.
+
+```modula-2
+DEFINITION MODULE Console;
+
+(* console I/O *)
+
+PROCEDURE Write ( ch : CHAR );
+```
+
+However, in some cases it may be preferable for a module that follows the module-as-a-manager paradigm to use an identifier that is a plural noun, if that better describes its service.
+
+```modula-2
+DEFINITION MODULE CompilerOptions;
+
+(* compiler option management *)
+```
+
+
 ### Control Codes ###
 
 The only control code permitted in source text is *newline*.
