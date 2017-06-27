@@ -314,6 +314,22 @@ The filenames for the versions of such a library are to be suffixed as follows:
 * the 32-bit version with `.32bit.def` and `.32bit.mod`
 * the 64-bit version with `.64bit.def` and `.64bit.mod`
 
+### ADDRESS Arithmetic ###
+
+Arithmetic on values of type `ADDRESS` is strictly prohibited.
+
+
+### Unsafe Type Transfer, aka Casting ###
+
+Modula-2 distinguishes between type conversion and type casting. The term conversion is used for safe type transfers provided by built-in functions `CHR()`, `ORD()` and `VAL()` where the compiler guarantees the correctness of the result. The term casting is used only for unsafe type transfers where the compiler does not guarantee the correctness of the result. Ideally, the latter operation is to be avoided.
+
+Nevertheless, a module that does use casting must be provided in two versions, one for PIM Modula-2 with PIM casting syntax, and one for ISO Modula-2 using ISO's `CAST()` function.
+
+The filenames for the ISO version of such a library are to be suffixed as follows:
+
+* for definition modules with `.iso.def`
+* for implementation modules with `.iso.mod`
+
 
 ### Language Extensions ###
 
@@ -322,18 +338,15 @@ The use of language extensions is strictly prohibited.
 
 ### ISO Modula-2 Specific Syntax ###
 
-The use of ISO Modula-2 specific syntax is strictly prohibited, except for the `CAST` function. However, use of casting should be avoided and any module that uses casting must be provided in two versions, one for PIM Modula-2 with PIM casting syntax, and one for ISO Modula-2 using ISO's `CAST` function.
+With the exception of the aforementioned `CAST()` function and its usage rules, the use of any other ISO Modula-2 specific syntax is strictly prohibited.
 
-The filenames for the ISO version of such a library are to be suffixed as follows:
-
-* for definition modules with `.iso.def`
-* for implementation modules with `.iso.mod`
 
 ### Libraries Not Part of M2BSK ###
 
 Any use of libraries other than the `Storage` module that ships with PIM and ISO Modula-2 compilers is strictly prohibited. Only the libraries that are part of the M2BSK project may be used.
 
 Furthermore, shim libraries `Terminal` and `FileSystem` should not be used directly by contributed code. Libraries `Console` and `SimpleFileIO` should be used instead.
+
 
 ## Formatting ##
 
