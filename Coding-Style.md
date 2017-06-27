@@ -48,7 +48,7 @@ DEFINITION MODULE CompilerOptions;
 (* compiler option management *)
 ```
 
-### Type Identifiers ###
+#### Type Identifiers ####
 
 Module identifiers always start with a capital letter.
 
