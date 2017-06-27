@@ -316,13 +316,13 @@ The filenames for the versions of such a library are to be suffixed as follows:
 Arithmetic on values of type `ADDRESS` is strictly prohibited.
 
 
-### Ill-Named Type Conversion Functions ###
+### Improperly Named Type Conversion Functions ###
 
 The use of type conversion functions is strictly limited to `CHR()`, `ORD()` and `VAL()`.
 
 Seriously, in classic Modula-2 `TRUNC()`is a safe type transfer from `REAL` to `INTEGER` and `FLOAT()` is the opposite safe type transfer from `INTEGER` to `REAL`, but `INTEGER()` and `REAL()` are unsafe type transfers.
 
-**WTF, WTF, WTF ???**
+In other words, the dangerous operations that should be avoided have the most intuitive names, while the safe operations that should be used preferably have the awkwardly named unintuitive names. This is one of the worst design flaws in the history of computer science !!!
 
 ### Unsafe Type Transfer, aka Casting ###
 
