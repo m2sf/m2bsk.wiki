@@ -14,7 +14,7 @@ Multi-word module identifiers are generally in Pascal case.
 DEFINITION MODULE FileSystem;
 ```
 
-In some cases a module identifier that coincides with a common acronym may be all-uppercase.
+In some cases a module identifier that coincides with a common acronym may be all-uppercase. However, as a general rule of thumb, the definition and declaration of all-uppercase identifiers should preferably be avoided.
 
 ```modula-2
 DEFINITION MODULE ASCII;
@@ -46,6 +46,43 @@ However, in some cases it may be preferable for a module that follows the module
 DEFINITION MODULE CompilerOptions;
 
 (* compiler option management *)
+```
+
+### Type Identifiers ###
+
+Module identifiers always start with a capital letter.
+
+```modula-2
+TYPE Key = CARDINAL;
+```
+
+Multi-word type identifiers are generally in Pascal case.
+
+```modula-2
+Type BufferDescriptor = RECORD
+  size : CARDINAL;
+  buffer : ARRAY BufferSize OF CHAR
+END; (* BufferDescriptor *) 
+```
+
+In some cases a type identifier that coincides with a common acronym may be all-uppercase. However, as a general rule of thumb, the definition and declaration of all-uppercase identifiers should preferably be avoided.
+
+```modula-2
+TYPE AST; (* Abstract Syntax Tree *)
+```
+
+The identifier of the primary type provided by a module that follows the module-as-a-type paradigm should match the module identifier verbatim.
+
+For unqualified use, the module should also provide an alias type whose identifier is derived from the module identifier appending capital letter T.
+
+```modula-2
+DEFINITION MODULE String;
+
+(* interned string library *)
+
+TYPE String; (* OPAQUE *)
+
+TYPE StringT = String; (* for unqualified use *)
 ```
 
 
