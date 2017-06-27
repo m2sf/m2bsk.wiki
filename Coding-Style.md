@@ -179,7 +179,7 @@ PROCEDURE CopySlice
     startIndex, endIndex : CARDINAL );
 ```
 
-The use of single-letter parameter identifiers should generally be avoided, but is permissible in math functions where n and m denote unsigned integers, i and j denote signed integers and r denotes a real number.
+The use of single-letter formal parameter identifiers should generally be avoided, but is permissible in math functions where n and m denote unsigned integers, i and j denote signed integers and r denotes a real number.
 
 ```modula-2
 PROCEDURE log2 ( n : CARDINAL ) : CARDINAL;
