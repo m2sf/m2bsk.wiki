@@ -130,7 +130,7 @@ PROCEDURE PrintSwitch( switch : BOOLEAN ); (* ';' at end of declaration *)
 BEGIN
   WriteString("switch is "); (* ';' within statement sequence *)
   IF switch = TRUE THEN
-    WriteString("on") (* no ';' at end statement sequence *)
+    WriteString("on") (* no ';' at end of statement sequence *)
   ELSE
     WriteString("off") (* no ';' at end of statement sequence *)
   END; (* IF *)
