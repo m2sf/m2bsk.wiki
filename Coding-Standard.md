@@ -549,3 +549,32 @@ Except in simple modules with few and simple operations whose purpose and semant
 
 PROCEDURE WriteStr ( s : StringT );
 ```
+
+The specification heading of a function or procedure whose semantics is sufficiently complex to increase the chance for programmer error should list the pre-, post- and error conditions for the function or procedure.
+
+```modula-2
+(* ---------------------------------------------------------------------------
+ * procedure matchDigitSeq(source)
+ *  matches the input in source to a base-2 digit sequence
+ * ---------------------------------------------------------------------------
+ * EBNF
+ *
+ * matchDigitSeq :=
+ *   Digit+ ( DigitSep Digit+ )*
+ *   ;
+ *
+ * pre-conditions:
+ *  (1) source is the current input source and it must not be NIL.
+ *  (2) lookahead of source is a base-2 digit.
+ *
+ * post-conditions:
+ *  (1) lookahead of source is the character immediately following the last
+ *      digitof the literal whose first digit was the lookahead of source
+ *      upon entry into the procedure.
+ *
+ * error-conditions:
+ *  (1) illegal character encountered
+ *       TO DO
+ * ------------------------------------------------------------------------ *)
+PROCEDURE matchDigitSeq ( s : SourceT ) : CHAR;
+```
