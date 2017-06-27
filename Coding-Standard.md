@@ -294,6 +294,7 @@ multiple := - (term1 - term2); (* unary minus before multi-term expression *)
 
 The use of type conversion functions is strictly limited to `CHR()`, `ORD()` and `VAL()`.
 
+
 ### Procedures CAP, INC and DEC ###
 
 The use of procedures `CAP`, `INC` and `DEC` is not permitted.
@@ -302,9 +303,22 @@ The use of procedures `CAP`, `INC` and `DEC` is not permitted.
 * use `value := value + 1` instead of `INC`
 * use `value := value - 1` instead of `DEC`
 
+
+### Code Requiring a Specific Type Size ###
+
+Ideally, code that requires a specific size for any given type should be avoided. However, when a module relies on a specific size for any given type, the module must be provided in three versions, one for the type being 16-bit wide, one for the type being 32-bit wide and one for the type being 64-bit wide. 
+
+The filenames for the versions of such a library are to be suffixed as follows:
+
+* the 16-bit version with `.16bit.def` and `.16bit.mod`
+* the 32-bit version with `.32bit.def` and `.32bit.mod`
+* the 64-bit version with `.64bit.def` and `.64bit.mod`
+
+
 ### Language Extensions ###
 
 The use of language extensions is strictly prohibited.
+
 
 ### ISO Modula-2 Specific Syntax ###
 
