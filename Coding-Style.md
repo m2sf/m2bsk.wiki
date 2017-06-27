@@ -76,12 +76,12 @@ END WriteLn;
 A single empty line is also used between the last local declaration section and body of a function or procedure declaration.
 
 ```modula-2
-PROCEDURE WriteChar ( char : CHAR );
+PROCEDURE InitTable;
+
+VAR
+  index : CARDINAL;
 
 BEGIN
-  IF char > ASCII.US THEN
-    Terminal.Write(char)
-  END (* IF *)
-END WriteChar;
+  ...
 ```
 
