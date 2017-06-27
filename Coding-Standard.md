@@ -515,7 +515,7 @@ We distinguish three kinds of comments:
 
 * module and section headlines
 * specification headings
-* code annotation
+* code annotations
 
 ### Module and Section Headlines ###
 
@@ -536,3 +536,16 @@ Ideally, definition and declaration sections should have headline comments.
 PROCEDURE Write ( ch : CHAR );
 ```
 
+### Specification Headings ###
+
+Except in simple modules with few and simple operations whose purpose and semantics are self-evident, each function and procedure should be preceded by a specification comment. A specification comment should have a leading and trailing line composed of '-', it should have a heading with the name of the function or procedure followed by its parameter list without formal types, followed by another separator line composed of '-', followed by a description of the operation the function or procedure provides.
+
+```modula-2
+(* ---------------------------------------------------------------------------
+ * procedure WriteStr(s)
+ * ---------------------------------------------------------------------------
+ * Prints the given string to the console.
+ * ------------------------------------------------------------------------ *)
+
+PROCEDURE WriteStr ( s : StringT );
+```
