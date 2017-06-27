@@ -48,6 +48,36 @@ DEFINITION MODULE CompilerOptions;
 (* compiler option management *)
 ```
 
+#### Constant Identifiers ####
+
+Constant identifiers always start with a capital letter.
+
+```modula-2
+CONST Separator = '/';
+```
+
+Multi-word constant identifiers are generally in Pascal case.
+
+```modula-2
+CONST BufferSize = 4096;
+```
+
+```modula-2
+CONST BufferSize = 4096;
+```
+
+In some cases a constant identifier that coincides with a common acronym may be all-uppercase. However, as a general rule of thumb, the definition and declaration of all-uppercase identifiers should preferably be avoided.
+
+```modula-2
+CONST NUL = CHR(0); (* ASCII NUL *)
+```
+
+The enumerated values of enumeration types are constants and follow the naming convention for constants.
+
+```modula-2
+TYPE Status = ( Success, Failure );
+```
+
 #### Type Identifiers ####
 
 Type identifiers always start with a capital letter.
