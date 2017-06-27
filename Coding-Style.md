@@ -14,7 +14,7 @@ Multi-word module identifiers are generally in Pascal case.
 DEFINITION MODULE FileSystem;
 ```
 
-In some cases a module identifier may be all-uppercase if it coincides with a common acronym.
+In some cases a module identifier that coincides with a common acronym may be all-uppercase.
 
 ```modula-2
 DEFINITION MODULE ASCII;
