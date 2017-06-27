@@ -225,7 +225,24 @@ BEGIN
   RETURN newlineValue
 END newline;
 ```
+### Semicolon as Statement Terminator ###
 
+Within definition and declaration sections, all dialects of Modula-2 treat semicolon `;` as a terminator. However, within statement sequences and statements, the semicolon is considered a separator, not a terminator. Depending on the dialect, some compilers treat semicolon as an empty statement. Nevertheless, we strictly use the semicolon within statement sequences and statements as a separator only, never as a terminator.
+
+```modula-2
+PROCEDURE PrintSwitch( switch : BOOLEAN ); (* ';' at end of declaration *)
+
+BEGIN
+  WriteString("switch is "); (* ';' within statement sequence *)
+  IF switch = TRUE THEN
+    WriteString("on") (* no ';' at end of statement sequence *)
+  ELSE
+    WriteString("off") (* no ';' at end of statement sequence *)
+  END; (* IF *)
+  WriteString("."); (* ';' within statement sequence *)
+  WriteLn (* no ';' at end of statement sequence *)
+END PrintSwitch; (* ';' at end of declaration *)
+```
 
 ## Formatting ##
 
@@ -343,25 +360,6 @@ value := arrayA[indexA] + arrayB[indexB];
 
 ```modula-2
 ch := string^.intern^[index];
-```
-
-### Use of Semicolons ###
-
-Within definition and declaration sections, all dialects of Modula-2 treat semicolon `;` as a terminator. However, within statement sequences and statements, the semicolon is considered a separator, not a terminator. Depending on the dialect, some compilers treat semicolon as an empty statement. Nevertheless, we strictly use the semicolon within statement sequences and statements as a separator only, never as a terminator.
-
-```modula-2
-PROCEDURE PrintSwitch( switch : BOOLEAN ); (* ';' at end of declaration *)
-
-BEGIN
-  WriteString("switch is "); (* ';' within statement sequence *)
-  IF switch = TRUE THEN
-    WriteString("on") (* no ';' at end of statement sequence *)
-  ELSE
-    WriteString("off") (* no ';' at end of statement sequence *)
-  END; (* IF *)
-  WriteString("."); (* ';' within statement sequence *)
-  WriteLn (* no ';' at end of statement sequence *)
-END PrintSwitch; (* ';' at end of declaration *)
 ```
 
 ### Module Header Formatting ###
