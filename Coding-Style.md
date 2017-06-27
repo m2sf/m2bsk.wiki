@@ -178,3 +178,13 @@ An `LOOP` statement should always be hard-wrapped after `LOOP` and before `END`.
     ...
   END; (* LOOP *)
 ```
+
+### WHILE Statement Formatting ###
+
+An `WHILE` statement should always be hard-wrapped after `DO` and before `END`. Further, there should always be a comment `(* WHILE *)` following the `END`.
+
+```modula-2
+  WHILE NOT eof(source) DO
+    ...
+  END; (* WHILE *)
+```
