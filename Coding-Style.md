@@ -139,6 +139,50 @@ BEGIN
 END PrintSwitch; (* ';' at end of declaration *)
 ```
 
+### Module Header Formatting ###
+
+Sample definition module formatting.
+
+```modula-2
+DEFINITION MODULE DefMod;
+
+(* one-line synopsis for this module *)
+
+(* import section *)
+
+
+(* definitions *)
+
+
+END DefMod;
+```
+
+Sample implementation module formatting.
+
+```modula-2
+IMPLEMENTATION MODULE ImpMod;
+
+(* one-line synopsis for this module *)
+
+(* import section *)
+
+
+(* private constant, type and variable declarations *)
+
+
+(* public function and procedure declarations *)
+
+
+(* ************************************************************************ *
+ * Private Operations                                                       *
+ * ************************************************************************ *)
+
+(* private function and procedure declarations *)
+
+
+END ImpMod;
+```
+
 ### Function/Procedure Header Formatting ###
 
 ```modula-2
