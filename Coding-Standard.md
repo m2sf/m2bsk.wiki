@@ -588,7 +588,7 @@ BEGIN
 END newline;
 ```
 
-### FOR Loop Control Variable Access Outside Loop Body ###
+### Reading and Writing a FOR Loop Control Variable ###
 
 PIM does not specify neither whether it is permissible to access a `FOR` loop control variable outside of the `FOR` loop's body, whether it is permissible to write to the variable within the body, nor what the value of the variable ought to be when the body has terminated. ISO Modula-2 clarified this by forbidding write access within the loop body and by not relying on the value after the body has terminated.
 
