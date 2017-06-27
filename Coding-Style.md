@@ -40,3 +40,16 @@ CONST initialValue = 0;
 
 PROCEDURE valueForNextChar ( hash : Key; ch : CHAR ) : Key;
 ```
+
+Two empty lines are also used after each function or procedure definition or declaration.
+
+```modula-2
+(* Print newline to the console. *)
+
+PROCEDURE WriteLn;
+
+
+(* Print a boolean value to the console. *)
+
+PROCEDURE WriteBool ( value : BOOLEAN );
+```
