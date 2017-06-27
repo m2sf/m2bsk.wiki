@@ -85,3 +85,38 @@ BEGIN
   ...
 ```
 
+### Horizontal Spacing ###
+
+As a general rule, there should be exactly one space between any two tokens with the following exceptions:
+
+* no space before a comma `,` or semicolon `;`
+* no space after an opening bracket `[`
+* no space before a closing bracket `]`
+* no space before and after the opening parenthesis of a function or procedure call
+* no space before the closing parenthesis of a function or procedure call
+* no space between within a designator other than after commas and before and after operators
+
+#### Comma Spacing ####
+
+```modula-2
+IF matchesArraySlice(string, array, start, end) THEN
+```
+
+#### Semicolon Spacing ####
+
+```modula-2
+WriteString(str); WriteLn; 
+```
+
+#### Bracket Spacing ####
+
+```modula-2
+value := arrayA[indexA] + arrayB[indexB];
+```
+
+#### Designator Spacing ####
+
+```modula-2
+ch := string^.intern^[index];
+```
+
