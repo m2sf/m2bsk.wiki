@@ -120,3 +120,9 @@ value := arrayA[indexA] + arrayB[indexB];
 ch := string^.intern^[index];
 ```
 
+#### Function/Procedure Header Spacing ####
+
+```modula-2
+PROCEDURE Subtract ( VAR : minuend : INTEGER; subtrahend : INTEGER ) : INTEGER;
+```
+
