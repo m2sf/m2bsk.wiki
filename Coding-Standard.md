@@ -274,11 +274,11 @@ multiple := - (term1 - term2); (* unary minus before multi-term expression *)
 
 The use of type conversion functions is strictly limited to `CHR()`, `ORD()` and `VAL()`.
 
-### CAP, INC and DEC ###
+### Procedures CAP, INC and DEC ###
 
 The use of procedures `CAP`, `INC` and `DEC` is not permitted.
 
-* use `Char.toUpper()` or Char.ToUpper` instead of `CAP`
+* use `Char.toUpper()` or `Char.ToUpper` instead of `CAP`
 * use `value := value + 1` instead of `INC`
 * use `value := value - 1` instead of `DEC`
 
