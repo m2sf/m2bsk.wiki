@@ -27,7 +27,17 @@ M2BSK is licensed under the GNU Lesser General Public License (LGPL) both v.2.1 
 
 ### Prerequisites ###
 
-The M2BSK compiler is written in the Modula-2 dialect described in the third and fourth editions of Niklaus Wirth's "Programming in Modula-2". Therefore a legacy Modula-2 compiler that supports either of these PIM dialects is required to build it. There are no dependencies on any third party libraries.
+The M2BSK compiler is written in the Modula-2 dialect described in the third and fourth editions of Niklaus Wirth's "Programming in Modula-2". Therefore any Modula-2 compiler that supports PIM3, PIM4 or ISO Modula-2 should be able to compile the sources.
+
+The following libraries from Wirth's "Programming in Modula-2" are required.
+
+* Storage
+* Terminal
+* FileSystem
+
+Shim libraries are provided to adapt these PIM libraries to ISO Modula-2 libraries.
+
+**There are no dependencies on any third party libraries.**
 
 ### OS support ###
 
