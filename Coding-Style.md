@@ -1,6 +1,6 @@
-### Naming Convention ###
+## Naming Convention ##
 
-#### Module Identifiers ####
+### Module Identifiers ###
 
 Module identifiers always start with a capital letter.
 
@@ -48,7 +48,7 @@ DEFINITION MODULE CompilerOptions;
 (* compiler option management *)
 ```
 
-#### Constant Identifiers ####
+### Constant Identifiers ###
 
 Constant identifiers always start with a capital letter.
 
@@ -74,7 +74,7 @@ The enumerated values of enumeration types are constants and follow the naming c
 TYPE Status = ( Success, Failure );
 ```
 
-#### Type Identifiers ####
+### Type Identifiers ###
 
 Type identifiers always start with a capital letter.
 
@@ -109,7 +109,7 @@ TYPE String; (* OPAQUE *)
 TYPE StringT = String; (* for unqualified use *)
 ```
 
-#### Variable Identifiers ####
+### Variable Identifiers ###
 
 Variable identifiers always start with a lowercase letter.
 
@@ -127,7 +127,7 @@ VAR
 The use of single-letter variable identifiers should generally be avoided.
 
 
-#### Procedure Identifiers ####
+### Procedure Identifiers ###
 
 Procedure identifiers always start with a capital letter.
 
@@ -141,7 +141,7 @@ Multi-word procedure identifiers are always in Pascal case.
 PROCEDURE WriteString ( string : String );
 ```
 
-#### Function Identifiers ####
+### Function Identifiers ###
 
 Function identifiers generally start with a lowercase letter.
 
@@ -162,7 +162,7 @@ PROCEDURE FIRST( p : Production ) : TokenSet;
 (* returns the FIRST set for production p *)
 ```
 
-#### Formal Parameter Identifiers ####
+### Formal Parameter Identifiers ###
 
 Formal parameter identifiers always start with a lowercase letter.
 
@@ -185,12 +185,49 @@ The use of single-letter formal parameter identifiers should generally be avoide
 PROCEDURE log2 ( n : CARDINAL ) : CARDINAL;
 ```
 
+## Facilities To Avoid ##
 
 ### Control Codes ###
 
 The only control code permitted in source text is *newline*.
 
 **!!! Please set your editor to insert SPACEs for TABs !!!**
+
+### Local Modules ###
+
+The use of local modules is strictly prohibited.
+
+### Public Global Variables ###
+
+Wirth's "Programming in Modula-2" recommends that public global variables should only be exported for read-only access or they should be omitted altogether. Unfortunately, no Modula-2 compiler to date has ever followed this recommendation. Wirth did not even follow it in his own compilers.
+
+We strictly follow this recommendation. Since we have no means to restrict the export of global variables to read-only access, we strictly forbid the use of global variable declarations in definition modules altogether.
+
+Instead of exporting a global variable, export an accessor function that returns its value.
+```modula-2
+DEFINITION MODULE OSParams;
+
+TYPE NewlineMode = ( LineFeed, Return, LineFeedAndReturn );
+
+PROCEDURE newline : NewlineMode;
+```
+
+Place the global variable within the implementation module where it is hidden from public access.
+
+```modula-2
+IMPLEMENTATION MODULE OSParams;
+
+VAR newlineValue : NewlineMode;
+
+PROCEDURE newline : NewlineMode;
+
+BEGIN
+  RETURN newlineValue
+END newline;
+```
+
+
+## Formatting ##
 
 ### Indentation and Line Wrap ###
 
