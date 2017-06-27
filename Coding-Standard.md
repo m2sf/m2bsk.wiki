@@ -541,6 +541,45 @@ In classic Modula-2, a parameter can only be passed by reference using the prefi
 PROCEDURE WriteString ( VAR (* CONST *) str : ARRAY OF CHAR );
 ```
 
+#### Synopsis For Statement Sequence ####
+
+The longer a statement sequence, the more mental load is required by a human reader to associate the code with a mental model in the reader's mind. It becomes a classic not being able to see the forest for the trees scenario.
+
+To reduce mental load for the human reader, we make generous use of short annotation comments that provide a brief synopsis for a group of statements that follow the comment and logically belong together.
+
+```modula2
+PROCEDURE pointerType ( VAR astNode : AstT ) : SymbolT;
+
+VAR
+  baseType : AstT;
+  lookahead := SymbolT;
+  
+BEGIN
+  PARSER_DEBUG_INFO("pointerType");
+  
+  (* POINTER *)
+  lookahead := Lexer.consumeSym(lexer);
+  
+  (* TO *)
+  IF matchToken(Token.To) THEN
+    lookahead := Lexer.consumeSym(lexer)
+  ELSE (* resync *)
+    lookahead := skipToMatchSetOrSet(FIRST(Qualident), FOLLOW(PointerType))
+  END; (* IF *)
+  
+  (* typeIdent *)
+  IF matchSet(FIRST(Qualident)) THEN
+    lookahead := qualident(baseType)
+  ELSE (* resync *)
+    lookahead := skipToMatchSet(FOLLOW(PointerType))
+  END; (* IF *)
+    
+  (* build AST node and pass it back in astNode *)
+  astNode := AST.NewNode(AstNodeType.PointerType, baseType);
+  
+  RETURN lookahead
+END pointerType;
+```
 
 ## Facilities To Avoid ##
 
