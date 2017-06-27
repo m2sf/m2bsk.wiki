@@ -62,10 +62,6 @@ Multi-word constant identifiers are generally in Pascal case.
 CONST BufferSize = 4096;
 ```
 
-```modula-2
-CONST BufferSize = 4096;
-```
-
 In some cases a constant identifier that coincides with a common acronym may be all-uppercase. However, as a general rule of thumb, the definition and declaration of all-uppercase identifiers should preferably be avoided.
 
 ```modula-2
