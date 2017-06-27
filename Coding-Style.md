@@ -87,7 +87,7 @@ Multi-word type identifiers are generally in Pascal case.
 ```modula-2
 Type BufferDescriptor = RECORD
   size : CARDINAL;
-  buffer : ARRAY BufferSize OF CHAR
+  buffer : ARRAY [0..BufferSize-1] OF CHAR
 END; (* BufferDescriptor *) 
 ```
 
