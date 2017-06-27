@@ -141,3 +141,17 @@ PROCEDURE matchesArraySlice
     VAR (* CONST *) array : ARRAY OF CHAR;
     start, end : CARDINAL ) : BOOLEAN;
 ```
+
+### IF Statement Formatting ###
+
+An `IF` statement should always be hard-wrapped after `THEN` and before `ELSIF`, `ELSE` and `END`.
+
+```modula-2
+  IF matchToken(Token.Module) THEN
+    lookahead := Lexer.consumeSym(lexer)
+  ELSE (* resync *)
+    lookahead := skipToMatchTokenOrToken(Token.StdIdent, Token.Semicolon)
+  END; (* IF *)
+```
+
+There should always be a comment `(* IF *)` following the `END` of an `IF` statement and ideally there should be a short comment following an `ELSE`.
