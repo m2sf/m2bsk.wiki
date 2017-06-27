@@ -97,9 +97,7 @@ In some cases a type identifier that coincides with a common acronym may be all-
 TYPE AST; (* Abstract Syntax Tree *)
 ```
 
-The identifier of the primary type provided by a module that follows the module-as-a-type paradigm should match the module identifier verbatim.
-
-For unqualified use, the module should also provide an alias type whose identifier is derived from the module identifier appending capital letter T.
+The identifier of the primary type provided by a module that follows the module-as-a-type paradigm should match the module identifier verbatim. For unqualified use, the module should also provide an alias type whose identifier is derived from the module identifier appending capital letter T.
 
 ```modula-2
 DEFINITION MODULE String;
@@ -110,6 +108,60 @@ TYPE String; (* OPAQUE *)
 
 TYPE StringT = String; (* for unqualified use *)
 ```
+
+#### Variable Identifiers ####
+
+Variable identifiers always start with a lowercase letter.
+
+```modula-2
+VAR ch : CHAR;
+```
+
+Multi-word variable identifiers are always in camel case.
+
+```modula-2
+VAR
+  sourceIndex, targetIndex : CARDINAL;
+```
+
+The use of single-letter variable identifiers should generally be avoided.
+
+
+#### Procedure Identifiers ####
+
+Procedure identifiers always start with a capital letter.
+
+```modula-2
+PROCEDURE Write ( ch : CHAR );
+```
+
+Multi-word procedure identifiers are always in Pascal case.
+
+```modula-2
+PROCEDURE WriteString ( string : String );
+```
+
+#### Function Identifiers ####
+
+Function identifiers generally start with a lowercase letter.
+
+```modula-2
+PROCEDURE length ( string : String ) : CARDINAL;
+```
+
+Multi-word function identifiers are generally in camel case.
+
+```modula-2
+PROCEDURE isQuotable ( ch : CHAR ) : BOOLEAN;
+```
+
+In rare cases a well known function is always denoted in all-uppercase in the literature. In this case it may be preferable to use the all-uppercase denoter as function identifier. However, as a general rule of thumb, the definition and declaration of all-uppercase identifiers should preferably be avoided.
+
+```modula-2
+PROCEDURE FIRST( p : Production ) : TokenSet;
+(* returns the FIRST set for production p *)
+```
+
 
 
 ### Control Codes ###
@@ -147,7 +199,7 @@ Likewise, two empty lines are used after each definition or declaration section.
 ```modula-2
 (* initial value for incremental hash *)
 
-CONST initialValue = 0;
+CONST InitialValue = 0;
 
 
 (* incremental hash function *)
