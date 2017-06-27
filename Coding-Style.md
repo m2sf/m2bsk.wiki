@@ -50,7 +50,7 @@ DEFINITION MODULE CompilerOptions;
 
 #### Type Identifiers ####
 
-Module identifiers always start with a capital letter.
+Type identifiers always start with a capital letter.
 
 ```modula-2
 TYPE Key = CARDINAL;
