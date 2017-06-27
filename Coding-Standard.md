@@ -576,5 +576,6 @@ The specification heading of a function or procedure whose semantics is sufficie
  *  (1) illegal character encountered
  *       TO DO
  * ------------------------------------------------------------------------ *)
+
 PROCEDURE matchDigitSeq ( s : SourceT ) : CHAR;
 ```
