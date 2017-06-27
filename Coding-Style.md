@@ -8,13 +8,13 @@ Module identifiers always start with a capital letter.
 DEFINITION MODULE Foobar;
 ```
 
-Module identifiers are generally in Pascal case,
+Multi-word module identifiers are generally in Pascal case.
 
 ```modula-2
 DEFINITION MODULE FileSystem;
 ```
 
-... but in some cases they may be all-uppercase if they coincide with common acronyms.
+In some cases a module identifier may be all-uppercase if it coincides with a common acronym.
 
 ```modula-2
 DEFINITION MODULE ASCII;
