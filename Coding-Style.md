@@ -162,6 +162,28 @@ PROCEDURE FIRST( p : Production ) : TokenSet;
 (* returns the FIRST set for production p *)
 ```
 
+#### Formal Parameter Identifiers ####
+
+Formal parameter identifiers always start with a lowercase letter.
+
+```modula-2
+PROCEDURE Sub ( VAR difference : CARDINAL; minuend, subtrahend : CARDINAL );
+```
+
+Multi-word formal parameter identifiers are always in camel case.
+
+```modula-2
+PROCEDURE CopySlice
+  ( VAR targetArray : ARRAY OF CHAR;
+    sourceArray : ARRAY OF CHAR;
+    startIndex, endIndex : CARDINAL );
+```
+
+The use of single-letter parameter identifiers should generally be avoided, but is permissible in math functions where n and m denote unsigned integers, i and j denote signed integers and r denotes a real number.
+
+```modula-2
+PROCEDURE log2 ( n : CARDINAL ) : CARDINAL;
+```
 
 
 ### Control Codes ###
