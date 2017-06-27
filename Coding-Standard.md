@@ -199,166 +199,6 @@ The use of single-letter formal parameter identifiers should generally be avoide
 PROCEDURE log2 ( n : CARDINAL ) : CARDINAL;
 ```
 
-## Facilities To Avoid ##
-
-### Control Codes ###
-
-The only control code permitted in source text is *newline*.
-
-**!!! Please set your editor to insert SPACEs for TABs !!!**
-
-### Octal Literals ###
-
-The use of octal literals is strictly prohibited.
-
-The built-in `CHR()` function should be used with a decimal argument instead, ideally with a comment that states the value in `0u` prefixed base-16 notation.
-
-```modula-2
-CONST DEL = CHR(127); (* 0u7F *)
-```
-
-### Base-16 Literals ###
-
-The use of base-16 literals should be avoided.
-
-Decimal equivalents should be used instead, ideally with a comment that states the value in `0x` prefixed base-16 notation.
-
-```modula-2
-CONST MaxWeight = 64*1024; (* 0xFFFF *)
-```
-
-### Local Modules ###
-
-The use of local modules is strictly prohibited.
-
-
-### EXPORT lists ###
-
-The use of `EXPORT` is strictly prohibited. It is only permissible in definition modules in the long outdated PIM2 dialect which we do not and will not support and in local modules which we do not permit.
-
-
-### Public Global Variables ###
-
-Wirth's "Programming in Modula-2" recommends that public global variables should only be exported for read-only access or they should be omitted altogether. Unfortunately though, no Modula-2 compiler to date has ever followed this recommendation. Wirth did not even follow it in his own compilers.
-
-We strictly follow this recommendation. Since we have no means to restrict the export of global variables to read-only access, we strictly forbid the use of global variable declarations in definition modules altogether.
-
-Instead of exporting a global variable, export an accessor function that returns its value.
-```modula-2
-DEFINITION MODULE OSParams;
-
-TYPE NewlineMode = ( LineFeed, Return, LineFeedAndReturn );
-
-PROCEDURE newline : NewlineMode;
-```
-
-Place the global variable within the implementation module where it is hidden from public access.
-
-```modula-2
-IMPLEMENTATION MODULE OSParams;
-
-VAR newlineValue : NewlineMode;
-
-PROCEDURE newline : NewlineMode;
-
-BEGIN
-  RETURN newlineValue
-END newline;
-```
-### Semicolon as Statement Terminator ###
-
-Within definition and declaration sections, all dialects of Modula-2 treat semicolon `;` as a terminator. However, within statement sequences and statements, the semicolon is considered a separator, not a terminator. Depending on the dialect, some compilers treat semicolon as an empty statement. Nevertheless, we strictly use the semicolon within statement sequences and statements as a separator only, never as a terminator.
-
-```modula-2
-PROCEDURE PrintSwitch( switch : BOOLEAN ); (* ';' at end of declaration *)
-
-BEGIN
-  WriteString("switch is "); (* ';' within statement sequence *)
-  IF switch = TRUE THEN
-    WriteString("on") (* no ';' at end of statement sequence *)
-  ELSE
-    WriteString("off") (* no ';' at end of statement sequence *)
-  END; (* IF *)
-  WriteString("."); (* ';' within statement sequence *)
-  WriteLn (* no ';' at end of statement sequence *)
-END PrintSwitch; (* ';' at end of declaration *)
-```
-
-### Unary Minus before Multi-Term Expressions ###
-
-PIM is ambiguous about the semantics of the unary minus operator. It is not specified whether a unary minus before a multi-term expression applies to the first term or to the entire expression. When we asked Wirth, he stated that he thought it should be obvious from the grammar that the latter is intended. However, the implementors of the ACK Modula-2 compiler took a strictly mathematical interpretation and apply the unary minus only to the first term.
-
-As a result of this ambiguity, we strictly forbid the use of the unary minus before a multi-term expression. Instead, parentheses must be used to avoid any ambiguity.
-
-```modula-2
-single := - term; (* unary minus before single-term expression *)
-
-multiple1 := - (term1 - term2); (* unary minus applied to entire multi-term expression *)
-
-multiple2 := (- term1) - term2; (* unary minus applied to first term of multi-term expression *)
-```
-
-### Procedures CAP, INC and DEC ###
-
-The use of procedures `CAP`, `INC` and `DEC` is not permitted.
-
-* use `Char.toUpper()` or `Char.ToUpper` instead of `CAP`
-* use `value := value + 1` instead of `INC`
-* use `value := value - 1` instead of `DEC`
-
-
-### Code Requiring a Specific Type Size ###
-
-Ideally, code that requires a specific size for any given type should be avoided. However, when a module relies on a specific size for any given type, the module must be provided in three versions, one for the type being 16-bit wide, one for the type being 32-bit wide and one for the type being 64-bit wide. 
-
-The filenames for the versions of such a library are to be suffixed as follows:
-
-* the 16-bit version with `.16bit.def` and `.16bit.mod`
-* the 32-bit version with `.32bit.def` and `.32bit.mod`
-* the 64-bit version with `.64bit.def` and `.64bit.mod`
-
-### ADDRESS Arithmetic ###
-
-Arithmetic on values of type `ADDRESS` is strictly prohibited.
-
-
-### Improperly Named Type Conversion Functions ###
-
-The use of type conversion functions is strictly limited to `CHR()`, `ORD()` and `VAL()`.
-
-Seriously, in classic Modula-2 `TRUNC()`is a safe type transfer from `REAL` to `INTEGER` and `FLOAT()` is the opposite safe type transfer from `INTEGER` to `REAL`, but `INTEGER()` and `REAL()` are unsafe type transfers.
-
-In other words, the dangerous operations that should be avoided have the most intuitive names, while the safe operations that should be used preferably have the awkwardly named unintuitive names. This is one of the worst design flaws in the history of computer science !!!
-
-### Unsafe Type Transfer, aka Casting ###
-
-Modula-2 distinguishes between *type conversion* and *type casting*. The term *conversion* is used for safe type transfers provided by built-in functions `CHR()`, `ORD()` and `VAL()` where the compiler guarantees the correctness of the result. The term *casting* is used for unsafe type transfers where the compiler does not guarantee the correctness of the result. Ideally, the latter operation is to be avoided.
-
-Nevertheless, a module that does use casting must be provided in two versions, one for PIM Modula-2 with PIM casting syntax, and one for ISO Modula-2 using ISO's `CAST()` function.
-
-The filenames for the ISO version of such a library are to be suffixed as follows:
-
-* definition modules with `.iso.def`
-* implementation modules with `.iso.mod`
-
-
-### Language Extensions ###
-
-The use of language extensions is strictly prohibited.
-
-
-### ISO Modula-2 Specific Syntax ###
-
-With the exception of the aforementioned `CAST()` function and its usage rules, the use of any other ISO Modula-2 specific syntax is strictly prohibited.
-
-
-### Libraries Not Part of M2BSK ###
-
-Any use of libraries other than the `Storage` module that ships with PIM and ISO Modula-2 compilers is strictly prohibited. Only the libraries that are part of the M2BSK project may be used.
-
-Furthermore, shim libraries `Terminal` and `FileSystem` should not be used directly by contributed code. Libraries `Console` and `SimpleFileIO` should be used instead.
-
-
 ## Formatting ##
 
 ### Indentation and Line Wrap ###
@@ -680,3 +520,162 @@ The specification heading of a function or procedure whose semantics are suffici
 
 PROCEDURE matchDigitSeq ( s : SourceT ) : CHAR;
 ```
+
+## Facilities To Avoid ##
+
+### Control Codes ###
+
+The only control code permitted in source text is *newline*.
+
+**!!! Please set your editor to insert SPACEs for TABs !!!**
+
+### Octal Literals ###
+
+The use of octal literals is strictly prohibited.
+
+The built-in `CHR()` function should be used with a decimal argument instead, ideally with a comment that states the value in `0u` prefixed base-16 notation.
+
+```modula-2
+CONST DEL = CHR(127); (* 0u7F *)
+```
+
+### Base-16 Literals ###
+
+The use of base-16 literals should be avoided.
+
+Decimal equivalents should be used instead, ideally with a comment that states the value in `0x` prefixed base-16 notation.
+
+```modula-2
+CONST MaxWeight = 64*1024; (* 0xFFFF *)
+```
+
+### Local Modules ###
+
+The use of local modules is strictly prohibited.
+
+
+### EXPORT lists ###
+
+The use of `EXPORT` is strictly prohibited. It is only permissible in definition modules in the long outdated PIM2 dialect which we do not and will not support and in local modules which we do not permit.
+
+
+### Public Global Variables ###
+
+Wirth's "Programming in Modula-2" recommends that public global variables should only be exported for read-only access or they should be omitted altogether. Unfortunately though, no Modula-2 compiler to date has ever followed this recommendation. Wirth did not even follow it in his own compilers.
+
+We strictly follow this recommendation. Since we have no means to restrict the export of global variables to read-only access, we strictly forbid the use of global variable declarations in definition modules altogether.
+
+Instead of exporting a global variable, export an accessor function that returns its value.
+```modula-2
+DEFINITION MODULE OSParams;
+
+TYPE NewlineMode = ( LineFeed, Return, LineFeedAndReturn );
+
+PROCEDURE newline : NewlineMode;
+```
+
+Place the global variable within the implementation module where it is hidden from public access.
+
+```modula-2
+IMPLEMENTATION MODULE OSParams;
+
+VAR newlineValue : NewlineMode;
+
+PROCEDURE newline : NewlineMode;
+
+BEGIN
+  RETURN newlineValue
+END newline;
+```
+### Semicolon as Statement Terminator ###
+
+Within definition and declaration sections, all dialects of Modula-2 treat semicolon `;` as a terminator. However, within statement sequences and statements, the semicolon is considered a separator, not a terminator. Depending on the dialect, some compilers treat semicolon as an empty statement. Nevertheless, we strictly use the semicolon within statement sequences and statements as a separator only, never as a terminator.
+
+```modula-2
+PROCEDURE PrintSwitch( switch : BOOLEAN ); (* ';' at end of declaration *)
+
+BEGIN
+  WriteString("switch is "); (* ';' within statement sequence *)
+  IF switch = TRUE THEN
+    WriteString("on") (* no ';' at end of statement sequence *)
+  ELSE
+    WriteString("off") (* no ';' at end of statement sequence *)
+  END; (* IF *)
+  WriteString("."); (* ';' within statement sequence *)
+  WriteLn (* no ';' at end of statement sequence *)
+END PrintSwitch; (* ';' at end of declaration *)
+```
+
+### Unary Minus before Multi-Term Expressions ###
+
+PIM is ambiguous about the semantics of the unary minus operator. It is not specified whether a unary minus before a multi-term expression applies to the first term or to the entire expression. When we asked Wirth, he stated that he thought it should be obvious from the grammar that the latter is intended. However, the implementors of the ACK Modula-2 compiler took a strictly mathematical interpretation and apply the unary minus only to the first term.
+
+As a result of this ambiguity, we strictly forbid the use of the unary minus before a multi-term expression. Instead, parentheses must be used to avoid any ambiguity.
+
+```modula-2
+single := - term; (* unary minus before single-term expression *)
+
+multiple1 := - (term1 - term2); (* unary minus applied to entire multi-term expression *)
+
+multiple2 := (- term1) - term2; (* unary minus applied to first term of multi-term expression *)
+```
+
+### Procedures CAP, INC and DEC ###
+
+The use of procedures `CAP`, `INC` and `DEC` is not permitted.
+
+* use `Char.toUpper()` or `Char.ToUpper` instead of `CAP`
+* use `value := value + 1` instead of `INC`
+* use `value := value - 1` instead of `DEC`
+
+
+### Code Requiring a Specific Type Size ###
+
+Ideally, code that requires a specific size for any given type should be avoided. However, when a module relies on a specific size for any given type, the module must be provided in three versions, one for the type being 16-bit wide, one for the type being 32-bit wide and one for the type being 64-bit wide. 
+
+The filenames for the versions of such a library are to be suffixed as follows:
+
+* the 16-bit version with `.16bit.def` and `.16bit.mod`
+* the 32-bit version with `.32bit.def` and `.32bit.mod`
+* the 64-bit version with `.64bit.def` and `.64bit.mod`
+
+### ADDRESS Arithmetic ###
+
+Arithmetic on values of type `ADDRESS` is strictly prohibited.
+
+
+### Improperly Named Type Conversion Functions ###
+
+The use of type conversion functions is strictly limited to `CHR()`, `ORD()` and `VAL()`.
+
+Seriously, in classic Modula-2 `TRUNC()`is a safe type transfer from `REAL` to `INTEGER` and `FLOAT()` is the opposite safe type transfer from `INTEGER` to `REAL`, but `INTEGER()` and `REAL()` are unsafe type transfers.
+
+In other words, the dangerous operations that should be avoided have the most intuitive names, while the safe operations that should be used preferably have the awkwardly named unintuitive names. This is one of the worst design flaws in the history of computer science !!!
+
+### Unsafe Type Transfer, aka Casting ###
+
+Modula-2 distinguishes between *type conversion* and *type casting*. The term *conversion* is used for safe type transfers provided by built-in functions `CHR()`, `ORD()` and `VAL()` where the compiler guarantees the correctness of the result. The term *casting* is used for unsafe type transfers where the compiler does not guarantee the correctness of the result. Ideally, the latter operation is to be avoided.
+
+Nevertheless, a module that does use casting must be provided in two versions, one for PIM Modula-2 with PIM casting syntax, and one for ISO Modula-2 using ISO's `CAST()` function.
+
+The filenames for the ISO version of such a library are to be suffixed as follows:
+
+* definition modules with `.iso.def`
+* implementation modules with `.iso.mod`
+
+
+### Language Extensions ###
+
+The use of language extensions is strictly prohibited.
+
+
+### ISO Modula-2 Specific Syntax ###
+
+With the exception of the aforementioned `CAST()` function and its usage rules, the use of any other ISO Modula-2 specific syntax is strictly prohibited.
+
+
+### Libraries Not Part of M2BSK ###
+
+Any use of libraries other than the `Storage` module that ships with PIM and ISO Modula-2 compilers is strictly prohibited. Only the libraries that are part of the M2BSK project may be used.
+
+Furthermore, shim libraries `Terminal` and `FileSystem` should not be used directly by contributed code. Libraries `Console` and `SimpleFileIO` should be used instead.
