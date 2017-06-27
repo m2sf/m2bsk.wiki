@@ -258,6 +258,36 @@ BEGIN
 END PrintSwitch; (* ';' at end of declaration *)
 ```
 
+### Unary Minus before Multi-Term Expressions ###
+
+PIM is ambiguous about the semantics of the unary minus operator. It is not specified whether a unary minus before a multi-term expression applies to the first term or to the entire expression. When we asked Wirth, he stated that he thought it should be obvious from the grammar that the latter is intended. However, the implementors of the ACK Modula-2 compiler took a strictly mathematical interpretation and apply the unary minus only to the first term.
+
+As a result of this ambiguity, we strictly forbid the use of the unary minus before a multi-term expression. A multi-term expression following unary minus must always be enclosed in parentheses .
+
+```modula-2
+single := - value; (* unary minus before single-term expression *)
+
+multiple := - (term1 - term2); (* unary minus before multi-term expression *)
+```
+
+### Language Extensions ###
+
+The use of language extensions is strictly prohibited.
+
+### ISO Modula-2 Specific Syntax ###
+
+The use of ISO Modula-2 specific syntax is strictly prohibited, except for the `CAST` function. However, use of casting should be avoided and any module that uses casting must be provided in two versions, one for PIM Modula-2 with PIM casting syntax, and one for ISO Modula-2 using ISO's `CAST` function.
+
+The filenames for the ISO version of such a library are to be suffixed with `.iso.def` and `.iso.mod`.
+
+### ISO Modula-2 Specific Libraries ###
+
+The use of ISO Modula-2 specific libraries is strictly prohibited.
+
+### Third Party Libraries ###
+
+The use of third party libraries is strictly prohibited.
+
 ## Formatting ##
 
 ### Indentation and Line Wrap ###
