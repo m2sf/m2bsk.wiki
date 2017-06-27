@@ -53,3 +53,35 @@ PROCEDURE WriteLn;
 
 PROCEDURE WriteBool ( value : BOOLEAN );
 ```
+
+A single empty line is used between a function or procedure header and the local declaration section.
+
+```modula-2
+PROCEDURE InitTable;
+
+VAR
+  index : CARDINAL;
+```
+
+A single empty line is used between the header and body of a function or procedure declaration.
+
+```modula-2
+PROCEDURE WriteLn;
+
+BEGIN
+  Terminal.WriteLn
+END WriteLn;
+```
+
+A single empty line is also used between the last local declaration section and body of a function or procedure declaration.
+
+```modula-2
+PROCEDURE WriteChar ( char : CHAR );
+
+BEGIN
+  IF char > ASCII.US THEN
+    Terminal.Write(char)
+  END (* IF *)
+END WriteChar;
+```
+
