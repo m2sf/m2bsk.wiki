@@ -48,6 +48,9 @@ DEFINITION MODULE CompilerOptions;
 (* compiler option management *)
 ```
 
+The use of single-letter module identifiers is strictly prohibited.
+
+
 ### Constant Identifiers ###
 
 Constant identifiers always start with a capital letter.
@@ -73,6 +76,9 @@ The enumerated values of enumeration types are constants and follow the naming c
 ```modula-2
 TYPE Status = ( Success, Failure );
 ```
+
+The use of single-letter constant identifiers is strictly prohibited.
+
 
 ### Type Identifiers ###
 
@@ -109,6 +115,9 @@ TYPE String; (* OPAQUE *)
 TYPE StringT = String; (* for unqualified use *)
 ```
 
+The use of single-letter identifiers for public types is strictly prohibited.
+
+
 ### Variable Identifiers ###
 
 Variable identifiers always start with a lowercase letter.
@@ -140,6 +149,8 @@ Multi-word procedure identifiers are always in Pascal case.
 ```modula-2
 PROCEDURE WriteString ( string : String );
 ```
+The use of single-letter identifiers for public procedures is strictly prohibited.
+
 
 ### Function Identifiers ###
 
@@ -161,6 +172,9 @@ In rare cases a well known function is always denoted in all-uppercase in the li
 PROCEDURE FIRST( p : Production ) : TokenSet;
 (* returns the FIRST set for production p *)
 ```
+
+The use of single-letter identifiers for public functions is strictly prohibited.
+
 
 ### Formal Parameter Identifiers ###
 
