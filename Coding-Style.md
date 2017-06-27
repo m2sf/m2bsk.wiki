@@ -126,3 +126,18 @@ ch := string^.intern^[index];
 PROCEDURE Subtract ( VAR minuend : INTEGER; subtrahend : INTEGER ) : INTEGER;
 ```
 
+If the formal parameter list of a function or procedure header exceeds 79 columns, a hard-wrap is used immediately after the function or procedure identifier.
+
+```modula-2
+PROCEDURE SubtractWithCarry
+  ( VAR minuend : INTEGER; subtrahend : INTEGER; carry : BOOLEAN ) : INTEGER;
+```
+
+If the formal parameter list exceeds 79 columns even after wrapping and indenting behind the function or procedure identifier, a hard wrap is used after each formal parameter. The return type remains on the same line as the last formal parameter.
+
+```modula-2
+PROCEDURE matchesArraySlice
+  ( string : String;
+    VAR (* CONST *) array : ARRAY OF CHAR;
+    start, end : CARDINAL ) : BOOLEAN;
+```
