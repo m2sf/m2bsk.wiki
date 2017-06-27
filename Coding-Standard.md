@@ -233,7 +233,7 @@ The use of local modules is strictly prohibited.
 
 ### Public Global Variables ###
 
-Wirth's "Programming in Modula-2" recommends that public global variables should only be exported for read-only access or they should be omitted altogether. Unfortunately, no Modula-2 compiler to date has ever followed this recommendation. Wirth did not even follow it in his own compilers.
+Wirth's "Programming in Modula-2" recommends that public global variables should only be exported for read-only access or they should be omitted altogether. Unfortunately though, no Modula-2 compiler to date has ever followed this recommendation. Wirth did not even follow it in his own compilers.
 
 We strictly follow this recommendation. Since we have no means to restrict the export of global variables to read-only access, we strictly forbid the use of global variable declarations in definition modules altogether.
 
