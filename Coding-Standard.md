@@ -397,7 +397,7 @@ An `IF` statement should always be hard-wrapped after `THEN` and before `ELSIF`,
 
 ### CASE Statement Formatting ###
 
-An `CASE` statement should always be hard-wrapped after `OF` and before each case label, `ELSE` and `END`. Further, there should always be a comment `(* CASE *)` following the `END` and ideally there should be a brief comment following an `ELSE`.
+A `CASE` statement should always be hard-wrapped after `OF` and before each case label, `ELSE` and `END`. Further, there should always be a comment `(* CASE *)` following the `END` and ideally there should be a brief comment following an `ELSE`.
 
 ```modula-2
   CASE token OF
@@ -412,7 +412,7 @@ An `CASE` statement should always be hard-wrapped after `OF` and before each cas
 
 ### LOOP Statement Formatting ###
 
-An `LOOP` statement should always be hard-wrapped after `LOOP` and before `END`. Further, there should always be a comment `(* LOOP *)` following the `END`.
+A `LOOP` statement should always be hard-wrapped after `LOOP` and before `END`. Further, there should always be a comment `(* LOOP *)` following the `END`.
 
 ```modula-2
   LOOP
@@ -422,7 +422,7 @@ An `LOOP` statement should always be hard-wrapped after `LOOP` and before `END`.
 
 ### WHILE Statement Formatting ###
 
-An `WHILE` statement should always be hard-wrapped after `DO` and before `END`. Further, there should always be a comment `(* WHILE *)` following the `END`.
+A `WHILE` statement should always be hard-wrapped after `DO` and before `END`. Further, there should always be a comment `(* WHILE *)` following the `END`.
 
 ```modula-2
   WHILE NOT eof(source) DO
@@ -432,7 +432,7 @@ An `WHILE` statement should always be hard-wrapped after `DO` and before `END`. 
 
 ### REPEAT Statement Formatting ###
 
-An `REPEAT` statement should always be hard-wrapped after `REPEAT` and before `UNTIL`.
+A `REPEAT` statement should always be hard-wrapped after `REPEAT` and before `UNTIL`.
 
 ```modula-2
   REPEAT
@@ -442,7 +442,7 @@ An `REPEAT` statement should always be hard-wrapped after `REPEAT` and before `U
 
 ### FOR Statement Formatting ###
 
-An `FOR` statement should always be hard-wrapped after `DO` and before `END`. Further, there should always be a comment `(* FOR *)` following the `END`.
+A `FOR` statement should always be hard-wrapped after `DO` and before `END`. Further, there should always be a comment `(* FOR *)` following the `END`.
 
 ```modula-2
   FOR index := start TO end DO
@@ -543,7 +543,7 @@ PROCEDURE WriteString ( VAR (* CONST *) str : ARRAY OF CHAR );
 
 #### Synopsis For Statement Sequence ####
 
-The longer a statement sequence, the more mental load is required by a human reader to associate the code with a mental model in the reader's mind. It becomes a classic not being able to see the forest for the trees scenario.
+The longer a statement sequence, the more mental load is incurred by a human reader to associate the code with a mental model in the reader's mind. It becomes a classic not being able to see the forest for the trees scenario.
 
 To reduce mental load for the human reader, we make generous use of short annotation comments that provide a brief synopsis for a group of statements that follow the comment and logically belong together.
 
@@ -693,6 +693,11 @@ multiple1 := - (term1 - term2); (* unary minus applied to entire multi-term expr
 multiple2 := (- term1) - term2; (* unary minus applied to first term of multi-term expression *)
 ```
 
+### Procedures NEW and DISPOSE ###
+
+PIM does not mandate the provision of procedures `NEW` and `DISPOSE`. Their availability cannot be taken for granted. As a result they must be strictly avoided. Procedures `ALLOCATE` and `DEALLOCATE` provided by module `Storage` should be used instead.
+
+
 ### Procedures CAP, INC and DEC ###
 
 The use of procedures `CAP`, `INC` and `DEC` is not permitted.
@@ -744,7 +749,7 @@ The use of coroutines is strictly prohibited.
 
 ### Language Extensions ###
 
-The use of language extensions is strictly prohibited.
+The use of language extensions is strictly prohibited. This also includes pragmas.
 
 
 ### ISO Modula-2 Specific Syntax ###
