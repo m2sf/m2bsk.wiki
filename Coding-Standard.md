@@ -655,6 +655,11 @@ PIM does not specify neither whether it is permissible to access a `FOR` loop co
 We follow the ISO semantics. Thus, a `FOR` loop control variable must not be written to within the loop body and its value must not be read after the loop has terminated.
 
 
+### WITH statement ###
+
+The `WITH` statement should be avoided.
+
+
 ### Semicolon as Statement Terminator ###
 
 Within definition and declaration sections, all dialects of Modula-2 treat semicolon `;` as a terminator. However, within statement sequences and statements, the semicolon is considered a separator, not a terminator. Depending on the dialect, some compilers treat semicolon as an empty statement. Nevertheless, we strictly use the semicolon within statement sequences and statements as a separator only, never as a terminator.
@@ -730,6 +735,11 @@ The filenames for the ISO version of such a library are to be suffixed as follow
 
 * definition modules with `.iso.def`
 * implementation modules with `.iso.mod`
+
+
+### Coroutines ###
+
+The use of coroutines is strictly prohibited.
 
 
 ### Language Extensions ###
