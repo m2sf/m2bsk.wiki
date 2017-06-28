@@ -452,11 +452,18 @@ A `FOR` statement should always be hard-wrapped after `DO` and before `END`. Fur
 
 ## Commenting ##
 
-We distinguish three kinds of comments:
+We distinguish four kinds of comments:
 
+* dialect tags for syntax highlighting
 * module and section headlines
 * specification headings
 * code annotations
+
+
+### Dialect Tags for Syntax Highlighting ###
+
+Some websites, syntax highlighting utilities and syntax aware editors support Modula-2 dialect tag comments. Every Modula-2 source file should be tagged at the very beginning of a source file. We use tag `(*!m2pim*)` by default and tag `(*!m2iso*)` for ISO Modula-2 versions of shim libraries and libraries that use ISO's `CAST()` function. Note that no spaces are permitted within dialect tag comments.
+
 
 ### Module and Section Headlines ###
 
