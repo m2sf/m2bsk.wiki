@@ -700,10 +700,6 @@ multiple1 := - (term1 - term2); (* unary minus applied to entire multi-term expr
 multiple2 := (- term1) - term2; (* unary minus applied to first term of multi-term expression *)
 ```
 
-### Procedures NEW and DISPOSE ###
-
-PIM does not mandate the provision of procedures `NEW` and `DISPOSE`. Their availability cannot be taken for granted. As a result they must be strictly avoided. Procedures `ALLOCATE` and `DEALLOCATE` provided by module `Storage` should be used instead.
-
 
 ### Procedures CAP, INC and DEC ###
 
@@ -712,6 +708,11 @@ The use of procedures `CAP`, `INC` and `DEC` is not permitted.
 * use `Char.toUpper()` or `Char.ToUpper` instead of `CAP`
 * use `value := value + 1` instead of `INC`
 * use `value := value - 1` instead of `DEC`
+
+
+### Procedures NEW and DISPOSE ###
+
+PIM does not mandate the provision of procedures `NEW` and `DISPOSE`. Their availability cannot be taken for granted. As a result they must be strictly avoided. Procedures `ALLOCATE` and `DEALLOCATE` provided by module `Storage` should be used instead.
 
 
 ### Code Requiring a Specific Type Size ###
