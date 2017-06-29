@@ -711,6 +711,25 @@ multiple2 := (- term1) - term2; (* unary minus applied to first term of multi-te
 ```
 
 
+### Operators DIV and MOD on Possibly Negative Operands ###
+
+The use of `DIV` and `MOD` with possibly negative operands is not permitted.
+
+There are several different definitions for integer division all of which
+produce different results when at least one of the operands is negative.
+Different editions of PIM have used different definitions and there are
+differences between some PIM editions and ISO. This makes it impossible
+to write portable code across different Modula-2 implementations when
+using DIV and MOD where one of the operands may be zero.
+
+Libraries `IntMath` and `LongIntMath` provide replacement functions
+that operate consistently across dialects and implementations.
+
+* use functions `ediv()` and `emod()` for Euclidean integer division.
+* use functions `fdiv()` and `fmod()` for floored integer division.
+* use functions `tdiv()` and `tmod()` for truncated integer division.
+
+
 ### Procedures CAP, INC and DEC ###
 
 The use of procedures `CAP`, `INC` and `DEC` is not permitted.
