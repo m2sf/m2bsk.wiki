@@ -596,6 +596,16 @@ The only control code permitted in source text is *newline*.
 
 **!!! Please set your editor to insert SPACEs for TABs !!!**
 
+
+### Synonym Symbols ###
+
+The use of symbols `~`, `&` and `<>` is strictly prohibited.
+
+* use `NOT` instead of `~`
+* use `AND` instead of `&`
+* use `#` instead of `<>`
+
+
 ### Octal Literals ###
 
 The use of octal literals is strictly prohibited.
