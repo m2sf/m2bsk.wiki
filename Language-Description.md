@@ -395,16 +395,22 @@ PROCEDURE INSERT
 PROCEDURE INSERT
   ( c : IndexedCollection; atIndex : LONGCARD; values : ARGLIST OF ComponentType );
 ```
-The first argument may be any collection type that permits insertion. The last argument must be of the component type of the collection.
+The first argument may be of any collection type that permits insertion and removal operations. Values to be inserted must be of the component type of the collection.
 
 
 #### REMOVE ####
 
-Procedure `REMOVE` removes the number of values denoted by its third argument at the index denoted by its second argument from a collection denoted by its first argument.
+Procedure `REMOVE` removes one or more values from a collection. It has two alternative definitions depending on whether the collection is indexed or not.
+
 ```Modula-2
 PROCEDURE REMOVE
-  ( c : Collection; atIndex, numberOfValues : LONGCARD );
+  ( c : Collection; values : ARGLIST OF ComponentType );
 ```
+```Modula-2
+PROCEDURE REMOVE
+  ( c : IndexedCollection; atIndex, numberOfValues : LONGCARD );
+```
+The first argument may be of any collection type that permits insertion and removal operations. Named values to be removed must be of the component type of the collection.
 
 
 ### Predefined Functions ###
