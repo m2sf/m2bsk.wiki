@@ -348,11 +348,13 @@ Real number literals are compatible with type `LONGREAL`.
 
 ### Predefined Procedures ###
 
-Procedures `READ`, `WRITE` and `WRITEF` are Wirthian macros. A Wirthian macro is a built-in procedure whose invocation is replaced by the compiler with an appropriate library call, possibly filling in extra arguments. Classic examples are `NEW` and `DISPOSE` in earlier Modula-2 dialects. Invocations of procedures `READ`, `WRITE` and `WRITEF` are replaced by calls to the appropriate read, write or formatted write procedure of the I/O library for the argument type.
+Procedures `READ`, `WRITE` and `WRITEF` are Wirthian macros. A Wirthian macro is a built-in procedure whose invocation is replaced by the compiler with an appropriate library call, possibly filling in extra arguments. Classic examples are `NEW` and `DISPOSE` in earlier Modula-2 dialects. Wirthian Macros make a facility such as memory management or I/O appear to be built into the language even though it is actually provided by a library.
+
+Invocations of procedures `READ`, `WRITE` and `WRITEF` are replaced by calls to the appropriate read, write or formatted write procedure of the I/O library for the argument type.
 
 #### READ ####
 
-Procedure `READ` reads a value from a communications channel denoted by its first argument and passes it back in its second argument. The first argument may be omitted in which case a default channel is used. It has two alternative definitions
+An invocation of procedure `READ` is mapped to an I/O library call for the appropriate type. It reads a value from the communications channel passed in its first argument and passes it back in its second argument. The first argument may be omitted in which case the default input channel is used. It has two alternative definitions
 
 ```Modula-2
 PROCEDURE READ ( VAR value : AnyType );
@@ -364,7 +366,7 @@ PROCEDURE READ ( chan : Channel; VAR value : AnyType );
 
 #### WRITE ####
 
-Procedure `WRITE` writes a value passed in its second argument to a communications channel denoted by its first argument. The first argument may be omitted in which case a default channel is used. It has two alternative definitions
+An invocation of procedure `WRITE` is mapped to an I/O library call for the appropriate type. It writes the value passed in its second argument to the communications channel passed in its first argument. The first argument may be omitted in which case a default output channel is used. It has two alternative definitions
 
 ```Modula-2
 PROCEDURE WRITE ( value : AnyType );
@@ -375,7 +377,7 @@ PROCEDURE WRITE ( chan : Channel; value : AnyType );
 
 #### WRITEF ####
 
-Procedure `WRITEF` writes one or more values passed as a variadic argument list in its third argument to a communications channel denoted by its first argument, applying formatting indicated by a format string passed in its second argument. The first argument may be omitted in which case a default channel is used. It has two alternative definitions
+An invocation of procedure `WRITEF` is mapped to an I/O library call for the appropriate type. It writes one or more values passed as a variadic argument list in its third argument to the communications channel passed in its first argument, applying formatting indicated by a format string passed in its second argument. The first argument may be omitted in which case the default output channel is used. It has two alternative definitions
 
 ```Modula-2
 PROCEDURE WRITEF ( fmt : ARRAY OF CHAR; values : ARGLIST OF AnyType );
