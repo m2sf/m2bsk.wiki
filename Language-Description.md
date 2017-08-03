@@ -383,9 +383,22 @@ PROCEDURE WRITEF
 ```
 
 
-Procedure `INSERT`
+#### INSERT ####
 
-Procedure `REMOVE`
+Procedure `INSERT` inserts a value denoted by its third argument at the index denoted by its second argument into a collection denoted by its first argument.
+```Modula-2
+PROCEDURE INSERT
+  ( c : Collection; atIndex : LONGCARD; value : ComponentType );
+```
+
+
+#### REMOVE ####
+
+Procedure `REMOVE` removes the number of values denoted by its third argument at the index denoted by its second argument from a collection denoted by its first argument.
+```Modula-2
+PROCEDURE REMOVE
+  ( c : Collection; atIndex, numberOfValues : LONGCARD );
+```
 
 
 ### Predefined Functions ###
