@@ -377,7 +377,56 @@ Functions `CAPACITY`, `COUNT` and `LENGTH`
 
 ### Built-in Macros ###
 
-Macros `TMIN`, `TMAX`, `TSIZE` and `TLIMIT`
+#### TMIN ####
+
+Macro `TMIN` returns the smallest value of its argument.
+
+Its pseudo-definition is
+
+````Modula-2
+PROCEDURE TMIN ( typeIdent ) : ArgType;
+```
+
+The argument must be a scalar type. The return value is of the argument type.
+
+
+#### TMAX ####
+
+Macro `TMAX` returns the largest value of its argument.
+
+Its pseudo-definition is
+
+````Modula-2
+PROCEDURE TMAX ( typeIdent ) : ArgType;
+```
+
+The argument must be a scalar type. The return value is of the argument type.
+
+
+#### TSIZE ####
+
+Macro `TSIZE` returns the allocation size of its argument measured in octets.
+
+Its pseudo-definition is
+
+````Modula-2
+PROCEDURE TSIZE ( typeIdent ) : LONGCARD;
+```
+
+The argument must be a type.
+
+
+#### TLIMIT ####
+
+Macro `TLIMIT` returns the maximum number of items that the collection type indicated by the argument can store.
+
+Its pseudo-definition is
+
+````Modula-2
+PROCEDURE TLIMIT ( typeIdent ) : LONGCARD;
+```
+
+The argument must be a collection type.
 
 
 
