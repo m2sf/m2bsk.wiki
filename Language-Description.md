@@ -368,7 +368,7 @@ Function `CHR` returns the character value whose code point is its argument. Its
 PROCEDURE CHR ( value : BuiltinUnsignedType ) : CHAR;
 ```
 
-The argument may be of any built-in unsigned whole number type, thus `OCTET`, `CARDINAL` or `LONGCARD`.
+The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`.
 
 
 #### ORD ####
