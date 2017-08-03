@@ -259,7 +259,9 @@ Quoted literals representing exactly one ISO 10646 character are compatible with
 
 Type `CARDINAL` represents unsigned whole numbers.
 
-Its value range is `[0..TMAX(CARDINAL)]` where `TMAX(CARDINAL) = POW2(TSIZE(CARDINAL)*8) - 1`.
+Its value range is `[0..TMAX(CARDINAL)]` where
+
+* `TMAX(CARDINAL) = POW2(TSIZE(CARDINAL)*8) - 1`.
 
 The value of `TSIZE(CARDINAL)` is implementation defined.
 
@@ -270,9 +272,13 @@ Whole number literals are compatible with type `CARDINAL`.
 
 Type `LONGCARD` represents extended range unsigned whole numbers.
 
-Its value range is `[0..TMAX(LONGCARD)]` where `TMAX(LONGCARD) = POW2(TSIZE(LONGCARD)*8) - 1`.
+Its value range is `[0..TMAX(LONGCARD)]` where
 
-The value of `TSIZE(LONGCARD)` is implementation defined where `TSIZE(LONGCARD) >= TSIZE(CARDINAL)`.
+* `TMAX(LONGCARD) = POW2(TSIZE(LONGCARD)*8) - 1`.
+
+The value of `TSIZE(LONGCARD)` is implementation defined where
+
+* `TSIZE(LONGCARD) >= TSIZE(CARDINAL)`.
 
 Whole number literals are compatible with type `LONGCARD`.
 
@@ -315,7 +321,10 @@ Type `REAL` represents real numbers.
 
 Its value range is `[TMIN(REAL)..TMAX(REAL)]`.
 
-The internal representation of type `REAL` is implementation defined.
+The internal representation of type `REAL` is implementation defined where
+
+* `TMIN(REAL) <= TMIN(LONGINT)`
+* `TMAX(REAL) >= TMAX(LONGINT)`
 
 Real number literals are compatible with type `REAL`.
 
@@ -326,13 +335,13 @@ Type `LONGREAL` represents extended range/precision real numbers.
 
 Its value range is `[TMIN(LONGREAL)..TMAX(LONGREAL)]`.
 
-The internal representation of type `REAL` is implementation defined within the following constraints:
+The internal representation of type `LONGREAL` is implementation defined where
 
-* `TMIN(REAL)` must be less or equal `TMIN(LONGINT)`
-* `TMAX(REAL)` must be greater or equal `TMAX(LONGINT)`.
-* both range and precision of type `LONGREAL` must be at least as large as those of type `REAL`.
+* `TMIN(LONGREAL) <= TMIN(REAL)`
+* `TMAX(LONGREAL) >= TMAX(REAL)`
+* the precision of type `REAL` must not exceed that of type `LONGREAL`
 
-Real number literals are compatible with type `REAL`.
+Real number literals are compatible with type `LONGREAL`.
 
 
 ### Predefined Procedures ###
