@@ -383,7 +383,7 @@ Macro `TMIN` returns the smallest value of its argument.
 
 Its pseudo-definition is
 
-````Modula-2
+```Modula-2
 PROCEDURE TMIN ( typeIdent ) : ArgType;
 ```
 
@@ -396,7 +396,7 @@ Macro `TMAX` returns the largest value of its argument.
 
 Its pseudo-definition is
 
-````Modula-2
+```Modula-2
 PROCEDURE TMAX ( typeIdent ) : ArgType;
 ```
 
@@ -409,7 +409,7 @@ Macro `TSIZE` returns the allocation size of its argument measured in octets.
 
 Its pseudo-definition is
 
-````Modula-2
+```Modula-2
 PROCEDURE TSIZE ( typeIdent ) : LONGCARD;
 ```
 
@@ -422,7 +422,7 @@ Macro `TLIMIT` returns the maximum number of items that the collection type indi
 
 Its pseudo-definition is
 
-````Modula-2
+```Modula-2
 PROCEDURE TLIMIT ( typeIdent ) : LONGCARD;
 ```
 
