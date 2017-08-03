@@ -352,7 +352,7 @@ Procedures `READ`, `WRITE` and `WRITEF` are Wirthian macros. A Wirthian macro is
 
 #### READ ####
 
-An invocation of procedure `READ` is mapped to an I/O library call for the appropriate type. It reads a value from the communications channel passed in its first argument and passes it back in its second argument. The first argument may be omitted in which case the default input channel is used. It has two alternative definitions
+An invocation of procedure `READ` is mapped to an I/O library call for the appropriate type. It reads a value from the communications channel passed in its first argument and passes it back in its second argument. The first argument may be omitted in which case the compiler fills in the default input channel. It has two alternative definitions
 
 ```Modula-2
 PROCEDURE READ ( VAR value : AnyType );
@@ -364,7 +364,7 @@ PROCEDURE READ ( chan : Channel; VAR value : AnyType );
 
 #### WRITE ####
 
-An invocation of procedure `WRITE` is mapped to an I/O library call for the appropriate type. It writes the value passed in its second argument to the communications channel passed in its first argument. The first argument may be omitted in which case a default output channel is used. It has two alternative definitions
+An invocation of procedure `WRITE` is mapped to an I/O library call for the appropriate type. It writes the value passed in its second argument to the communications channel passed in its first argument. The first argument may be omitted in which case the compiler fills in the default output channel. It has two alternative definitions
 
 ```Modula-2
 PROCEDURE WRITE ( value : AnyType );
@@ -375,7 +375,7 @@ PROCEDURE WRITE ( chan : Channel; value : AnyType );
 
 #### WRITEF ####
 
-An invocation of procedure `WRITEF` is mapped to an I/O library call for the appropriate type. It writes one or more values passed as a variadic argument list in its third argument to the communications channel passed in its first argument, applying formatting indicated by a format string passed in its second argument. The first argument may be omitted in which case the default output channel is used. It has two alternative definitions
+An invocation of procedure `WRITEF` is mapped to an I/O library call for the appropriate type. It writes one or more values passed as a variadic argument list in its third argument to the communications channel passed in its first argument, applying formatting indicated by a format string passed in its second argument. The first argument may be omitted in which case the compiler fills in the default output channel. It has two alternative definitions
 
 ```Modula-2
 PROCEDURE WRITEF ( fmt : ARRAY OF CHAR; values : ARGLIST OF AnyType );
