@@ -195,7 +195,7 @@ Predefined identifiers are language defined and built-in. They are pervasive, th
 
 #### FALSE and TRUE ####
 
-Boolean constants `FALSE` and `TRUE` represent the values of type `BOOLEAN`. Their definitions are
+Boolean constants `FALSE` and `TRUE` represent the values of type `BOOLEAN`. They are defined as
 
 * `ALIAS FALSE = BOOLEAN.FALSE`
 * `ALIAS TRUE = BOOLEAN.TRUE`
