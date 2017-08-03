@@ -1,29 +1,29 @@
-## Lexical Entities ##
+# Lexical Entities #
 
-### Reserved Words ###
+## Reserved Words ##
 `ALIAS`, `AND`, `ARGLIST`, `ARRAY`, `BARE`, `BEGIN`, `CASE`, `CONST`, `DEFINITION`, `DIV`, `DO`,
 `ELSE`, `ELSIF`, `END`, `EXIT`, `FOR`, `IF`, `IMPLEMENTATION`, `IMPORT`, `IN`, `LOOP`, `MOD`,
 `MODULE`, `NEW`, `NOT`, `OF`, `OPAQUE`, `OR`, `POINTER`, `PROCEDURE`, `RECORD`, `RELEASE`,
 `REPEAT`, `RETURN`, `SET`, `THEN`, `TO`, `TYPE`, `UNTIL`, `VAR`, `WHILE`;
 
-### Special Symbols ###
+## Special Symbols ##
 
-#### Delimiters ####
+### Delimiters ###
 `(` `)` `[` `]` `{` `}` `'` `"`
 
-#### Punctuation ####
+### Punctuation ###
 `.` `,` `:` `;` `|` `^` `..` `:=` `++` `--` `+` `*` `.*` 
 
-#### Operators ####
+### Operators ###
 `=` `#` `>` `>=` `<` `<=` `+` `-` `&` `\` `*` `/` `::`
 
-#### Comment Delimiters ####
+### Comment Delimiters ###
 `!` `(*` `*)`
 
-#### Pragma Delimiters ####
+### Pragma Delimiters ###
 `<*` `*>`
 
-### Identifiers ###
+## Identifiers ##
 Identifiers denote predefined or user defined names for syntactic entities. A standard Modula-2 identifier starts with a letter and may be followed by letters and digits.
 
     StdIdent := Letter ( Letter | Digit )* ;
@@ -36,10 +36,10 @@ A foreign identifier may also contain leading, non-trailing, non-consecutive `$`
     ForeignIdentTail :=
       ( '$' | '_' ) ( Letter | Digit )+ ;
 
-### Numeric Literals ###
+## Numeric Literals ##
 Numeric literals denote numeric values, either real number values, whole number values or character code values.
 
-#### Real Numbers ####
+### Real Numbers ###
 Real number values are always given in decimal notation, start with an integral part, followed by an optional fractional part, followed by an optional exponent part.
 
     RealNumber := integralPart fractionalPart? exponentialPart? ;
@@ -52,7 +52,7 @@ Real number values are always given in decimal notation, start with an integral 
     
     DigitSequence := DecimalNumber ;
 
-#### Whole Numbers ####
+### Whole Numbers ###
 Whole number values may be given in decimal, radix-2 or radix-16 notation. C-style prefixes are used to indicate the radix of non-decimal literals. Prefix `0b` indicates radix-2 and prefix `0x` indicates radix-16. Digits may be grouped using `'` as a digit separator. A digit separator must always be preceded and followed by a digit.
 
     WholeNumber := DecimalNumber | Base2Number | Base16Number ;
@@ -69,12 +69,12 @@ Whole number values may be given in decimal, radix-2 or radix-16 notation. C-sty
     
     Base16Digit := Digit | 'A' .. 'F' ;
 
-#### Character Codes ####
+### Character Codes ###
 Character code values are always given in radix-16 notation with prefix `0u`.
 
     CharacterCode := '0u' Base16Digit+ ( DigitSeparator Base16Digit+ )* ;
 
-### Quoted Literals ###
+## Quoted Literals ##
 Quoted literals denote text. They are delimited by single quotes `'` or double quotes `"`.
 
     QuotedLiteral := SingleQuotedLiteral | DoubleQuotedLiteral ;
@@ -89,58 +89,58 @@ Backslash escape sequences may be used to insert newline and tabulator control c
 
     EscSeq := '\' ( 'n' | 't' | '\' ) ;
 
-### Non-Semantic Entities ###
+## Non-Semantic Entities ##
 
-#### Whitespace ####
+### Whitespace ###
 
 Whitespace `ASCII(0x20)` terminates a symbol, except within quoted literals, pragmas and comments.
 
-#### Tabulator ####
+### Tabulator ###
 
 Tabulator `ASCII(0x09)` terminates a symbol, except within pragmas and comments. It may not occur within quoted literals.
 
-#### Newline ####
+### Newline ###
 
 `ASCII-CR`, `ASCII-LF` and `ASCII-CR` immediately followed by `ASCII-LF` are interpreted as a single newline. Newline terminates a symbol, except within pragmas and block comments. It may not occur within quoted literals. Newline increments the line counter and resets the column counter for use in informational, warning and error messages.
 
-### Comments ###
+## Comments ##
 Comments are non-semantic symbols ignored by the language processor. They may occur anywhere before or after semantic symbols and are used for documentation and annotation. There are line comments and block comments.
 
-#### Line Comments ####
+### Line Comments ###
 Line comments start with a `!` and are terminated by newline.
 
     LineComment := '!' ( AnyPrintable | Tabulator )* Newline ;
 
-#### Block Comments ####
+### Block Comments ###
 Block comments are delimited by block comment delimiters `(*` and `*)`. Block comments may span multiple lines and may be nested up to a maximum of ten levels including the outermost comment.
 
     BlockComment := '(*' ( BlockComment | AnyPrintable | Tabulator | Newline )* '*)' ;
 
-### Pragmas ###
+## Pragmas ##
 Pragmas are directives to the language processor to control or influence the compilation process. They are delimited by pragma delimiters `<*` and `*>`. Pragmas may span multiple lines and may not be nested.
 
     Pragma := '<*' PragmaBody '*>' ;
 
 There are language defined pragmas and implementation defined pragmas.
 
-#### Language Defined Pragmas ####
+### Language Defined Pragmas ###
 The revised Modula-2 language defines 15 language defined pragmas but the Bootstrap Kernel subset only includes the two pragmas for foreign function interfacing.
 
-##### FFI Pragma #####
+#### FFI Pragma ####
 The FFI pragma follows the module header and establishes the calling convention of the specified foreign API, language and its execution environment for the module.
 
     FFIPragma := '<*' FFI '=' ForeignAPISpecifier '*>' ;
     
     ForeignAPISpecifier := '"C"' | '"CLR"' | '"JVM"' ;
 
-##### FFIdent Pragma #####
+#### FFIdent Pragma ####
 The FFIdent pragma follows a constant, type, variable or function definition or declaration and maps the identifier to a foreign API identifier given in the pragma.
 
     FFIdentPramga := '<*' FFIdent '=' ForeignIdentifier '*>' ;
     
     ForeignIdentifier := QuotedLiteral ;
 
-#### Implementation Defined Pragmas ####
+### Implementation Defined Pragmas ###
 Implementation defined pragmas are specific to a language processor and should therefore be ignored by other language processors. An implementation defined pragma may be preceded with an implementation specific prefix in order to distinguish it from other implementation defined pragmas for other processors that may use the same pragma symbol. When a processor does not understand an implementation defined pragma it will emit an informational, warning, error or fatal error message depending on the pragma's message mode suffix.
 
     ImplDefinedPragma :=
@@ -150,15 +150,15 @@ Implementation defined pragmas are specific to a language processor and should t
     
     ctMsgMode := INFO | WARN | ERROR | FATAL ;
     
-## Syntactic Entities ##
+# Syntactic Entities #
 
-### Compilation Units ###
+## Compilation Units ##
 Modula-2 programs and libraries consist of one or more compilation units called modules. A program consists of exactly one program `MODULE` and any number of library modules. A library module consists of a definition part, called a `DEFINITION` `MODULE`, and an optional implementation part, called an `IMPLEMENTATION` `MODULE`. The definition part defines the client interface of the library. The implementation part implements the library according to the interface.
 
-### Identifier Visibility ###
+## Identifier Visibility ##
 There are two kinds of identifiers, predefined and user defined. Predefined identifiers are defined in the language and built-in. They are visible in every scope. User defined identifiers are defined within compilation units and are visible only within the scope in which they are defined.
 
-### Import and Export ###
+## Import and Export ##
 Identifiers defined within a definition module are automatically exported for import and use by client modules. By contrast, program and implementation modules do not export any identifiers. An `IMPORT` directive may be used within any kind of module to explicitly import the identifiers exported by definition modules. A definition module does not implicitly re-export imported identifiers.
 
 ```modula-2
@@ -187,25 +187,28 @@ BEGIN
 END Local;
 ```
 
-### Predefined Identifiers ###
+## Predefined Identifiers ##
 Predefined identifiers are language defined and built-in. They are pervasive, that is, they are visible in every scope without import. Pervasive identifiers do not have qualified names and are always referenced unqualified. Unlike earlier versions of Modula-2, pervasive identifiers are now reserved and may not be redefined.
 
-#### Predefined Constants ####
 
-##### Constants TRUE and FALSE #####
+### Predefined Constants ###
 
-Boolean constants `FALSE` and `TRUE` represent boolean truth values.
+#### Constants FALSE and TRUE ####
 
-* `FALSE` is an alias for `BOOLEAN.FALSE`.
-* `TRUE` is an alias for `BOOLEAN.TRUE`.
+Boolean constants `FALSE` and `TRUE` represent the values of type `BOOLEAN`.
 
-##### Constant NIL #####
+* `FALSE` is an alias for `BOOLEAN.FALSE`
+* `TRUE` is an alias for `BOOLEAN.TRUE`
+
+
+#### Constant NIL ####
 
 Constant `NIL` represents an invalid pointer or address value.
 
 It is compatible with any pointer type, including all opaque pointer types and all procedure types.
 
-##### Constant EMPTY #####
+
+#### Constant EMPTY ####
 
 Constant `EMPTY` represents an empty collection value.
 
@@ -213,9 +216,9 @@ It is an alias name for expressions `{}` and `""` depending on context.
 
 It is compatible with any collection type that permits empty values.
 
-#### Predefined Types ####
+### Predefined Types ###
 
-Boolean Type `BOOLEAN`
+#### Type BOOLEAN ####
 
 Type `BOOLEAN` represents logical truth values used in boolean expressions. It is defined as
 
@@ -224,17 +227,20 @@ TYPE BOOLEAN = ( FALSE, TRUE );
 ```
 The order is significant. `ORD(FALSE)` is always zero, `ORD(TRUE)` is always one.
 
-Smallest Addressable Unit Type `OCTET`
+
+#### Type OCTET ####
 
 Type `OCTET` represents the smallest addressable unit which is per definition 8 bits. Its value range is always `[0..255]`.
 
-Character Types `CHAR` and `UNICHAR`
+
+#### Types CHAR and UNICHAR ####
 
 Type `CHAR` represents the 7-bit character codes of ISO 646 (aka ASCII). Its value range is always `[0u0..0u7F]`.
 
 Type `UNICHAR` represents the 32-bit character codes of ISO 10646 UCS-4. Its value range is `[0u0..0u10FFFF]`.
 
-Unsigned Whole Number Types `CARDINAL` and `LONGCARD`
+
+#### Types CARDINAL and LONGCARD ####
 
 Type `CARDINAL` represents unsigned whole numbers. Its value range is `[0..TMAX(CARDINAL)]`.
 
@@ -244,7 +250,8 @@ Type `LONGCARD` represents extended range unsigned whole numbers. Its value rang
 
 The values of `TSIZE(CARDINAL)` and `TSIZE(LONGCARD)` are implementation defined where `TSIZE(LONGCARD) >= TSIZE(CARDINAL)`.
 
-Signed Whole Number Types `INTEGER` and `LONGINT`
+
+#### Types INTEGER and LONGINT ####
 
 TYPE `INTEGER` represents signed whole numbers. Its value range is `[TMIN(INTEGER)..TMAX(INTEGER)]`.
 
@@ -257,10 +264,15 @@ The internal representation of signed whole numbers is always in two's complemen
 
 The values of `TSIZE(INTEGER)` and `TSIZE(LONGINT)` match their unsigned counterparts. `TSIZE(INTEGER) = TSIZE(CARDINAL)` and `TSIZE(LONGINT) = TSIZE(LONGCARD)`.
 
-Real Number Types `REAL` and `LONGREAL`
- 
+#### Types REAL and LONGREAL ####
 
-#### Predefined Procedures ####
+Type `REAL` represents real numbers. Its value range is [TMIN(REAL)..TMAX(REAL)].
+
+Type `LONGREAL` represents extended range/precision real numbers. Its value range is [TMIN(LONGREAL)..TMAX(LONGREAL)].
+
+The internal representation of real numbers is implementation defined. However, both range and precision of type `LONGREAL` must be at least as large as those of type `REAL`, `TMIN(REAL)` must be less or equal `TMIN(LONGINT)` and `TMAX(REAL)` must be greater or equal `TMAX(LONGINT)`.
+
+### Predefined Procedures ###
 
 Procedure `READ`
 
@@ -273,7 +285,7 @@ Procedure `INSERT`
 Procedure `REMOVE`
 
 
-#### Predefined Functions ####
+### Predefined Functions ###
 
 Function `CHR`
 
@@ -290,7 +302,7 @@ Functions `PRED` and `SUCC`
 Functions `CAPACITY`, `COUNT` and `LENGTH`
 
 
-#### Built-in Macros ####
+### Built-in Macros ###
 
 Macros `TMIN`, `TMAX`, `TSIZE` and `TLIMIT`
 
