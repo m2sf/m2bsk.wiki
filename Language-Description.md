@@ -384,7 +384,7 @@ Macro `TMIN` returns the smallest value of its argument.
 Its pseudo-definition is
 
 ```Modula-2
-PROCEDURE TMIN ( typeIdent ) : ArgType;
+(*MACRO*) PROCEDURE TMIN ( typeIdent ) : ArgType;
 ```
 
 The argument must be a scalar type. The return value is of the argument type.
@@ -397,7 +397,7 @@ Macro `TMAX` returns the largest value of its argument.
 Its pseudo-definition is
 
 ```Modula-2
-PROCEDURE TMAX ( typeIdent ) : ArgType;
+(*MACRO*) PROCEDURE TMAX ( typeIdent ) : ArgType;
 ```
 
 The argument must be a scalar type. The return value is of the argument type.
@@ -410,7 +410,7 @@ Macro `TSIZE` returns the allocation size of its argument measured in octets.
 Its pseudo-definition is
 
 ```Modula-2
-PROCEDURE TSIZE ( typeIdent ) : LONGCARD;
+(*MACRO*) PROCEDURE TSIZE ( typeIdent ) : LONGCARD;
 ```
 
 The argument must be a type.
@@ -423,7 +423,7 @@ Macro `TLIMIT` returns the maximum number of items that the collection type indi
 Its pseudo-definition is
 
 ```Modula-2
-PROCEDURE TLIMIT ( typeIdent ) : LONGCARD;
+(*MACRO*) PROCEDURE TLIMIT ( typeIdent ) : LONGCARD;
 ```
 
 The argument must be a collection type.
