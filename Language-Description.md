@@ -418,7 +418,7 @@ The argument must be a type.
 
 #### TLIMIT ####
 
-Macro `TLIMIT` returns the maximum number of items that the collection type indicated by the argument can store.
+Macro `TLIMIT` returns the maximum number of items that the collection type indicated by its argument can store.
 
 Its pseudo-definition is
 
