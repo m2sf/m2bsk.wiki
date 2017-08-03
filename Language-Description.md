@@ -237,11 +237,11 @@ Function `ODD`
 
 Function `ABS`
 
+Functions `MIN` and `MAX`
+
 Functions `PRED` and `SUCC`
 
 Functions `CAPACITY`, `COUNT` and `LENGTH`
-
-Functions `MIN` and `MAX`
 
 
 #### Built-in Macros ####
