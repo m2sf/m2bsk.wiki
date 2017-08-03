@@ -350,8 +350,6 @@ Real number literals are compatible with type `LONGREAL`.
 
 Procedures `READ`, `WRITE` and `WRITEF` are Wirthian macros. A Wirthian macro is a built-in procedure whose invocation is replaced by the compiler with an appropriate library call, possibly filling in extra arguments. Classic examples are `NEW` and `DISPOSE` in earlier Modula-2 dialects. Wirthian Macros make a facility such as memory management or I/O appear to be built into the language even though it is actually provided by a library.
 
-Invocations of procedures `READ`, `WRITE` and `WRITEF` are replaced by calls to the appropriate read, write or formatted write procedure of the I/O library for the argument type.
-
 #### READ ####
 
 An invocation of procedure `READ` is mapped to an I/O library call for the appropriate type. It reads a value from the communications channel passed in its first argument and passes it back in its second argument. The first argument may be omitted in which case the default input channel is used. It has two alternative definitions
