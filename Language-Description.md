@@ -218,7 +218,7 @@ It is compatible with any collection type that permits empty values.
 
 ### Predefined Types ###
 
-#### Type BOOLEAN ####
+#### BOOLEAN ####
 
 Type `BOOLEAN` represents logical truth values used in boolean expressions. It is defined as
 
@@ -228,49 +228,112 @@ TYPE BOOLEAN = ( FALSE, TRUE );
 The order is significant. `ORD(FALSE)` is always zero, `ORD(TRUE)` is always one.
 
 
-#### Type OCTET ####
+#### OCTET ####
 
-Type `OCTET` represents the smallest addressable unit which is per definition 8 bits. Its value range is always `[0..255]`.
+Type `OCTET` represents the smallest addressable unit which is per definition 8 bits.
 
+Its value range is always `[0..255]`.
 
-#### Types CHAR and UNICHAR ####
-
-Type `CHAR` represents the 7-bit character codes of ISO 646 (aka ASCII). Its value range is always `[0u0..0u7F]`.
-
-Type `UNICHAR` represents the 32-bit character codes of ISO 10646 UCS-4. Its value range is `[0u0..0u10FFFF]`.
+Whole number literals are compatible with type `OCTET`.
 
 
-#### Types CARDINAL and LONGCARD ####
+#### CHAR ####
 
-Type `CARDINAL` represents unsigned whole numbers. Its value range is `[0..TMAX(CARDINAL)]`.
+Type `CHAR` represents the 7-bit character codes of ISO 646 (aka ASCII).
 
-Type `LONGCARD` represents extended range unsigned whole numbers. Its value range is `[0..TMAX(LONGCARD)]`.
+Its value range is always `[0u0..0u7F]`.
 
-`TMAX(CARDINAL) = POW2(TSIZE(CARDINAL)*8) - 1` and `TMAX(LONGCARD) = POW2(TSIZE(LONGCARD)*8) - 1`.
-
-The values of `TSIZE(CARDINAL)` and `TSIZE(LONGCARD)` are implementation defined where `TSIZE(LONGCARD) >= TSIZE(CARDINAL)`.
+Quoted literals representing exactly one ISO 646 character are compatible with type `CHAR`.
 
 
-#### Types INTEGER and LONGINT ####
+#### UNICHAR ####
 
-TYPE `INTEGER` represents signed whole numbers. Its value range is `[TMIN(INTEGER)..TMAX(INTEGER)]`.
+Type `UNICHAR` represents the 32-bit character codes of ISO 10646 UCS-4.
 
-TYPE `LONGINT` represents extended range signed whole numbers. Its value range is `[TMIN(LONGINT)..TMAX(LONGINT)]`.
+Its value range is `[0u0..0u10FFFF]`.
 
-The internal representation of signed whole numbers is always in two's complement. Thus
+Quoted literals representing exactly one ISO 10646 character are compatible with type `UNICHAR`.
 
-`TMIN(INTEGER) = (-1) * POW2(TSIZE(INTEGER)*8) - 1)` and `TMAX(INTEGER) = POW2(TSIZE(INTEGER)*8) - 1) - 1`.
-`TMIN(LONGINT) = (-1) * POW2(TSIZE(LONGTIN)*8) - 1)` and `TMAX(LONGINT) = POW2(TSIZE(LONGINT)*8) - 1) - 1`.
 
-The values of `TSIZE(INTEGER)` and `TSIZE(LONGINT)` match their unsigned counterparts. `TSIZE(INTEGER) = TSIZE(CARDINAL)` and `TSIZE(LONGINT) = TSIZE(LONGCARD)`.
+#### CARDINAL ####
 
-#### Types REAL and LONGREAL ####
+Type `CARDINAL` represents unsigned whole numbers.
 
-Type `REAL` represents real numbers. Its value range is [TMIN(REAL)..TMAX(REAL)].
+Its value range is `[0..TMAX(CARDINAL)]` where `TMAX(CARDINAL) = POW2(TSIZE(CARDINAL)*8) - 1`.
 
-Type `LONGREAL` represents extended range/precision real numbers. Its value range is [TMIN(LONGREAL)..TMAX(LONGREAL)].
+The value of `TSIZE(CARDINAL)` is implementation defined.
 
-The internal representation of real numbers is implementation defined. However, both range and precision of type `LONGREAL` must be at least as large as those of type `REAL`, `TMIN(REAL)` must be less or equal `TMIN(LONGINT)` and `TMAX(REAL)` must be greater or equal `TMAX(LONGINT)`.
+Whole number literals are compatible with type `CARDINAL`.
+
+
+#### LONGCARD ####
+
+Type `LONGCARD` represents extended range unsigned whole numbers.
+
+Its value range is `[0..TMAX(LONGCARD)]` where `TMAX(LONGCARD) = POW2(TSIZE(LONGCARD)*8) - 1`.
+
+The value of `TSIZE(LONGCARD)` is implementation defined where `TSIZE(LONGCARD) >= TSIZE(CARDINAL)`.
+
+Whole number literals are compatible with type `LONGCARD`.
+
+
+#### INTEGER ####
+
+TYPE `INTEGER` represents signed whole numbers.
+
+Its value range is `[TMIN(INTEGER)..TMAX(INTEGER)]`.
+
+The internal representation of type `INTEGER` is always in two's complement. Thus
+
+* `TMIN(INTEGER) = (-1) * POW2(TSIZE(INTEGER)*8) - 1)`
+* `TMAX(INTEGER) = POW2(TSIZE(INTEGER)*8) - 1) - 1`
+
+The value of `TSIZE(INTEGER)` is always equal to `TSIZE(CARDINAL)`.
+
+Whole number literals are compatible with type `INTEGER`.
+
+
+#### LONGINT ####
+
+TYPE `LONGINT` represents extended range signed whole numbers.
+
+Its value range is `[TMIN(LONGINT)..TMAX(LONGINT)]`.
+
+The internal representation of type `LONGINT` is always in two's complement. Thus
+
+* `TMIN(LONGINT) = (-1) * POW2(TSIZE(LONGINT)*8) - 1)`
+* `TMAX(LONGINT) = POW2(TSIZE(LONGINT)*8) - 1) - 1`
+
+The value of `TSIZE(LONGINT)` is always equal to `TSIZE(LONGCARD)`.
+
+Whole number literals are compatible with type `LONGINT`.
+
+
+#### REAL ####
+
+Type `REAL` represents real numbers.
+
+Its value range is `[TMIN(REAL)..TMAX(REAL)]`.
+
+The internal representation of type `REAL` is implementation defined.
+
+Real number literals are compatible with type `REAL`.
+
+
+#### LONGREAL ####
+
+Type `LONGREAL` represents extended range/precision real numbers.
+
+Its value range is `[TMIN(LONGREAL)..TMAX(LONGREAL)]`.
+
+The internal representation of type `REAL` is implementation defined within the following constraints:
+
+* `TMIN(REAL)` must be less or equal `TMIN(LONGINT)`
+* `TMAX(REAL)` must be greater or equal `TMAX(LONGINT)`.
+* both range and precision of type `LONGREAL` must be at least as large as those of type `REAL`.
+
+Real number literals are compatible with type `REAL`.
+
 
 ### Predefined Procedures ###
 
