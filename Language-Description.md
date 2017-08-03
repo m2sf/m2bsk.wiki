@@ -376,16 +376,49 @@ The argument must be of a built-in unsigned whole number type, thus `OCTET`, `CA
 Function `ORD` returns the ordinal value of its argument. Its definition is
 
 ```Modula-2
-PROCEDURE ORD ( value : AnyCountableType ) : CHAR;
+PROCEDURE ORD ( value : AnyCountableType ) : LONGCARD;
 ```
 
 The argument may be of any countable type, thus `BOOLEAN`, `CHAR`, `OCTET`, `CARDINAL`, `LONGCARD`, `INTEGER`, `LONGINT` and any enumeration type. 
 
-Function `ODD`
+#### ODD ####
 
-Function `ABS`
+Function `ODD` returns `TRUE` if its argument is odd, otherwise `FALSE`. Its definition is
 
-Functions `MIN` and `MAX`
+```Modula-2
+PROCEDURE ODD ( value : AnyWholeNumberType ) : BOOLEAN;
+```
+The argument may be of any whole number type, thus `OCTET`, `CARDINAL`, `LONGCARD`, `INTEGER` and `LONGINT`.
+
+#### ABS ####
+
+Function `ABS` returns the absolute value of its argument. Its definition is
+
+```Modula-2
+PROCEDURE ABS ( value : AnyScalarNumberType ) : ArgType;
+```
+The argument may be of any scalar number type. The return type is of the argument type.
+
+
+#### MIN ####
+
+Function `MIN` returns the smallest value in its variadic argument list. Its definition is
+
+```Modula-2
+PROCEDURE MIN ( values : ARGLIST OF AnyScalarType ) : ArgType;
+```
+All arguments must be of the same type which may be any scalar type, including enumeration types. The return type is of the argument type.
+
+
+#### MAX ####
+
+Function `MAX` returns the largest value in its variadic argument list. Its definition is
+
+```Modula-2
+PROCEDURE MAX ( values : ARGLIST OF AnyScalarType ) : ArgType;
+```
+All arguments must be of the same type which may be any scalar type, including enumeration types. The return type is of the argument type.
+
 
 Functions `PRED` and `SUCC`
 
