@@ -239,14 +239,14 @@ Function `ABS`
 
 Functions `PRED` and `SUCC`
 
-Functions `COUNT` and `LENGTH`
+Functions `CAPACITY`, `COUNT` and `LENGTH`
 
 Functions `MIN` and `MAX`
 
 
 #### Built-in Macros ####
 
-Macros `TMIN`, `TMAX` and `TSIZE`
+Macros `TMIN`, `TMAX`, `TSIZE` and `TLIMIT`
 
 
 
