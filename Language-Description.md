@@ -395,9 +395,9 @@ The argument may be of any whole number type, thus `OCTET`, `CARDINAL`, `LONGCAR
 Function `ABS` returns the absolute value of its argument. Its definition is
 
 ```Modula-2
-PROCEDURE ABS ( value : AnyScalarNumberType ) : ArgType;
+PROCEDURE ABS ( value : AnySignedNumberType ) : ArgType;
 ```
-The argument may be of any scalar number type. The return type is of the argument type.
+The argument may be of any signed number type. The return type is of the argument type.
 
 
 #### MIN ####
@@ -420,7 +420,25 @@ PROCEDURE MAX ( values : ARGLIST OF AnyScalarType ) : ArgType;
 All arguments must be of the same type which may be any scalar type, including enumeration types. The return type is of the argument type.
 
 
-Functions `PRED` and `SUCC`
+#### PRED ####
+
+Function `PRED` returns the ordinal predecessor of its argument. Its definition is
+
+```Modula-2
+PROCEDURE PRED ( value : EnumType ) : ArgType;
+```
+The argument may be of any enumeration type. The return type is of the argument type.
+
+
+#### SUCC ####
+
+Function `SUCC` returns the ordinal successor of its argument. Its definition is
+
+```Modula-2
+PROCEDURE SUCC ( value : EnumType ) : ArgType;
+```
+The argument may be of any enumeration type. The return type is of the argument type.
+
 
 Functions `CAPACITY`, `COUNT` and `LENGTH`
 
