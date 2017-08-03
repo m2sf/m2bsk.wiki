@@ -385,11 +385,17 @@ PROCEDURE WRITEF
 
 #### INSERT ####
 
-Procedure `INSERT` inserts a value denoted by its third argument at the index denoted by its second argument into a collection denoted by its first argument.
+Procedure `INSERT` inserts one or more values into a collection. It has two alternative definitions, depending on whether the collection is indexed or not.
+
 ```Modula-2
 PROCEDURE INSERT
-  ( c : Collection; atIndex : LONGCARD; value : ComponentType );
+  ( c : Collection; values : ARGLIST OF ComponentType );
 ```
+```Modula-2
+PROCEDURE INSERT
+  ( c : IndexedCollection; atIndex : LONGCARD; values : ARGLIST OF ComponentType );
+```
+The first argument may be any collection type that permits insertion. The last argument must be of the component type of the collection.
 
 
 #### REMOVE ####
