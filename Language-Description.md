@@ -385,7 +385,7 @@ An invocation of macro `TMIN` is replaced by the smallest value of the type deno
 (*MACRO*) PROCEDURE TMIN ( typeIdent ) : ArgType;
 ```
 
-The argument must be a scalar type. The return value is of the argument type.
+The argument must be the identifier of a scalar type. The replacement value is of the argument type.
 
 
 #### TMAX ####
@@ -396,7 +396,7 @@ An invocation of macro `TMAX` is replaced by the largest value of the type denot
 (*MACRO*) PROCEDURE TMAX ( typeIdent ) : ArgType;
 ```
 
-The argument must be a scalar type. The return value is of the argument type.
+The argument must be the identifier of a scalar type. The replacement value is of the argument type.
 
 
 #### TSIZE ####
@@ -407,7 +407,7 @@ An invocation of macro `TSIZE` is replaced by the allocation size of the type de
 (*MACRO*) PROCEDURE TSIZE ( typeIdent ) : LONGCARD;
 ```
 
-The argument must be a type.
+The argument must be the identifier of a type. The replacement value is of type `LONGCARD`.
 
 
 #### TLIMIT ####
@@ -418,7 +418,7 @@ An invocation of macro `TLIMIT` is replaced by the maximum number of items that 
 (*MACRO*) PROCEDURE TLIMIT ( typeIdent ) : LONGCARD;
 ```
 
-The argument must be a collection type.
+The argument must be the identifier of a collection type. The replacement value is of type `LONGCARD`.
 
 
 
