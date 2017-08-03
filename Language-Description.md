@@ -447,12 +447,14 @@ The argument may be of any whole number type, thus `OCTET`, `CARDINAL`, `LONGCAR
 
 #### ABS ####
 
-Function `ABS` returns the absolute value of its argument. Its definition is
+Function `ABS` returns the value of its argument with the sign removed. Its definition is
 
 ```Modula-2
 PROCEDURE ABS ( value : AnySignedNumberType ) : ArgType;
 ```
 The argument may be of any signed number type. The return type is of the argument type.
+
+Function `ABS` is strictly for sign-removal only. To obtain the absolute value following the mathematical definition, function `abs` from the appropriate math library for the type should be used instead.
 
 
 #### MIN ####
