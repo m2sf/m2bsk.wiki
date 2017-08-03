@@ -243,7 +243,7 @@ Type `CHAR` represents the 7-bit character codes of ISO 646 (aka ASCII).
 
 Its value range is always `[0u0..0u7F]`.
 
-Quoted literals representing exactly one ISO 646 character are compatible with type `CHAR`.
+Quoted literals representing exactly one ISO 646 code point are compatible with type `CHAR`.
 
 
 #### UNICHAR ####
@@ -252,7 +252,7 @@ Type `UNICHAR` represents the 32-bit character codes of ISO 10646 UCS-4.
 
 Its value range is `[0u0..0u10FFFF]`.
 
-Quoted literals representing exactly one ISO 10646 character are compatible with type `UNICHAR`.
+Quoted literals representing exactly one ISO 10646 code point are compatible with type `UNICHAR`.
 
 
 #### CARDINAL ####
@@ -261,7 +261,7 @@ Type `CARDINAL` represents unsigned whole numbers.
 
 Its value range is `[0..TMAX(CARDINAL)]` where
 
-* `TMAX(CARDINAL) = POW2(TSIZE(CARDINAL)*8) - 1`.
+* `TMAX(CARDINAL) = POW2(TSIZE(CARDINAL)*8) - 1`
 
 The value of `TSIZE(CARDINAL)` is implementation defined.
 
@@ -274,18 +274,18 @@ Type `LONGCARD` represents extended range unsigned whole numbers.
 
 Its value range is `[0..TMAX(LONGCARD)]` where
 
-* `TMAX(LONGCARD) = POW2(TSIZE(LONGCARD)*8) - 1`.
+* `TMAX(LONGCARD) = POW2(TSIZE(LONGCARD)*8) - 1`
 
 The value of `TSIZE(LONGCARD)` is implementation defined where
 
-* `TSIZE(LONGCARD) >= TSIZE(CARDINAL)`.
+* `TSIZE(LONGCARD) >= TSIZE(CARDINAL)`
 
 Whole number literals are compatible with type `LONGCARD`.
 
 
 #### INTEGER ####
 
-TYPE `INTEGER` represents signed whole numbers.
+Type `INTEGER` represents signed whole numbers.
 
 Its value range is `[TMIN(INTEGER)..TMAX(INTEGER)]`.
 
@@ -301,7 +301,7 @@ Whole number literals are compatible with type `INTEGER`.
 
 #### LONGINT ####
 
-TYPE `LONGINT` represents extended range signed whole numbers.
+Type `LONGINT` represents extended range signed whole numbers.
 
 Its value range is `[TMIN(LONGINT)..TMAX(LONGINT)]`.
 
@@ -324,7 +324,7 @@ Its value range is `[TMIN(REAL)..TMAX(REAL)]`.
 The internal representation of type `REAL` is implementation defined where
 
 * `TMIN(REAL) <= TMIN(LONGINT)`
-* `TMAX(REAL) >= TMAX(LONGINT)`
+* `TMAX(REAL) >= TMAX(LONGCARD)`
 
 Real number literals are compatible with type `REAL`.
 
