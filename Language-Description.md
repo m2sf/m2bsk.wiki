@@ -359,9 +359,28 @@ PROCEDURE READ ( chan : Channel; VAR value : AnyType );
 ```
 
 
-Procedure `WRITE`
+#### WRITE ####
 
-Procedure `WRITEF`
+Procedure `WRITE` writes a value passed in its second argument to a communications channel denoted by its first argument. The first argument may be omitted in which case a default channel is used. It has two alternative definitions
+
+```Modula-2
+PROCEDURE WRITE ( value : AnyType );
+```
+```Modula-2
+PROCEDURE WRITE ( chan : Channel; value : AnyType );
+```
+
+#### WRITEF ####
+
+Procedure `WRITEF` writes one or more values passed as a variadic argument list in its third argument to a communications channel denoted by its first argument, applying formatting indicated by a format string passed in its second argument. The first argument may be omitted in which case a default channel is used. It has two alternative definitions
+
+```Modula-2
+PROCEDURE WRITEF ( fmt : ARRAY OF CHAR; values : ARGLIST OF AnyType );
+```
+```Modula-2
+PROCEDURE WRITEF ( chan : Channel; fmt : ARRAY OF CHAR; values : ARGLIST OF AnyType );
+```
+
 
 Procedure `INSERT`
 
