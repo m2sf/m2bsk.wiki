@@ -347,7 +347,17 @@ Real number literals are compatible with type `LONGREAL`.
 
 ### Predefined Procedures ###
 
-Procedure `READ`
+#### READ ####
+
+Procedure `READ` reads a value from a communications channel denoted by its first argument and passes it back in its second argument. The first argument may be omitted in which case a default channel is used. It has two alternative definitions
+
+```Modula-2
+PROCEDURE READ ( VAR value : AnyType );
+```
+```Modula-2
+PROCEDURE READ ( chan : Channel; VAR value : AnyType );
+```
+
 
 Procedure `WRITE`
 
