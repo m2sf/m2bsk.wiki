@@ -504,7 +504,7 @@ Function `CAPACITY` returns the capacity of its argument. Its definition is
 ```Modula-2
 PROCEDURE CAPACITY ( collection : CollectionType ) : LONGCARD;
 ```
-The argument must be an instance of a collection type or the denoter of an open array parameter.
+The argument must be an instance of a collection type or the identifier of an open array parameter.
 
 The capacity of a collection is the total number of values that can be stored in the collection. The capacity of an open array parameter passed by value is the number of values stored in the collection passed to the parameter. The capacity of an open array parameter passed by reference is the capacity of the collection passed to the parameter.
 
@@ -516,7 +516,7 @@ Function `COUNT` returns the value count of the collection denoted by its argume
 ```Modula-2
 PROCEDURE COUNT ( collection : CollectionType ) : LONGCARD;
 ```
-The argument must be an instance of a collection type whose component type is not a character type, the denoter of an open array parameter whose component type is not a character type or the denoter of a variadic argument list.
+The argument must be an instance of a collection type whose component type is not a character type, the identifier of an open array parameter whose component type is not a character type or the identifier of a variadic argument list.
 
 The value count of a collection is the total number of values stored in the collection. The value count of an open array parameter is the value count of the collection passed to the parameter. The value count of a variadic argument list is the number of arguments passed in the variadic argument list.
 
@@ -528,7 +528,7 @@ Function `LENGTH` returns the length of a character string denoted by its argume
 ```Modula-2
 PROCEDURE LENGTH ( chars : CharacterArray ) : LONGCARD;
 ```
-The argument must be an instance of a collection type whose component type is a character type or the denoter of an open array parameter whose component type is a character type.
+The argument must be an instance of a collection type whose component type is a character type or the identifier of an open array parameter whose component type is a character type.
 
 The length of a character string is the number of characters present in the string excluding its NUL terminator.
 
