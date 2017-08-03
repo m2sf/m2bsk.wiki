@@ -407,7 +407,7 @@ An invocation of macro `TSIZE` is replaced by the allocation size of the type de
 (*MACRO*) PROCEDURE TSIZE ( typeIdent ) : LONGCARD;
 ```
 
-The argument must be the identifier of a type. The replacement value is of type `LONGCARD`.
+The argument must be the identifier of a type.
 
 
 #### TLIMIT ####
@@ -418,7 +418,7 @@ An invocation of macro `TLIMIT` is replaced by the maximum number of items that 
 (*MACRO*) PROCEDURE TLIMIT ( typeIdent ) : LONGCARD;
 ```
 
-The argument must be the identifier of a collection type. The replacement value is of type `LONGCARD`.
+The argument must be the identifier of a collection type.
 
 
 
