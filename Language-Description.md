@@ -194,22 +194,60 @@ Predefined identifiers are language defined and built-in. They are pervasive, th
 
 Boolean Constants `FALSE` and `TRUE`
 
+Constant `FALSE` is an alias for `BOOLEAN.FALSE`.
+Constant `TRUE` is an alias for `BOOLEAN.TRUE`.
+
 Undefined Reference Constant `NIL`
+
+Constant `NIL` represents an invalid pointer or address value. It is compatible with any pointer type, including all opaque pointer types and all procedure types.
 
 Empty Collection Constant `EMPTY`
 
+Constant `EMPTY` represents an empty collection value. It is an alias name for expressions `{}` and `""` depending on context. It is compatible with any collection type that permits empty values.
 
 #### Predefined Types ####
 
 Boolean Type `BOOLEAN`
 
+Type `BOOLEAN` represents logical truth values used in boolean expressions. It is defined as
+
+```Modula-2
+TYPE BOOLEAN = ( FALSE, TRUE );
+```
+The order is significant. `ORD(FALSE)` is always zero, `ORD(TRUE)` is always one.
+
 Smallest Addressable Unit Type `OCTET`
+
+Type `OCTET` represents the smallest addressable unit which is per definition 8 bits. Its value range is always `[0..255]`.
 
 Character Types `CHAR` and `UNICHAR`
 
+Type `CHAR` represents the 7-bit character codes of ISO 646 (aka ASCII). Its value range is always `[0u0..0u7F]`.
+
+Type `UNICHAR` represents the 32-bit character codes of ISO 10646 UCS-4. Its value range is `[0u0..0u10FFFF]`.
+
 Unsigned Whole Number Types `CARDINAL` and `LONGCARD`
 
+Type `CARDINAL` represents unsigned whole numbers. Its value range is `[0..TMAX(CARDINAL)]`.
+
+Type `LONGCARD` represents extended range unsigned whole numbers. Its value range is `[0..TMAX(LONGCARD)]`.
+
+`TMAX(CARDINAL) = POW2(TSIZE(CARDINAL)*8) - 1` and `TMAX(LONGCARD) = POW2(TSIZE(LONGCARD)*8) - 1`.
+
+The values of `TSIZE(CARDINAL)` and `TSIZE(LONGCARD)` are implementation defined where `TSIZE(LONGCARD) >= TSIZE(CARDINAL)`.
+
 Signed Whole Number Types `INTEGER` and `LONGINT`
+
+TYPE `INTEGER` represents signed whole numbers. Its value range is `[TMIN(INTEGER)..TMAX(INTEGER)]`.
+
+TYPE `LONGINT` represents extended range signed whole numbers. Its value range is `[TMIN(LONGINT)..TMAX(LONGINT)]`.
+
+The internal representation of signed whole numbers is always in two's complement. Thus
+
+`TMIN(INTEGER) = (-1) * POW2(TSIZE(INTEGER)*8) - 1)` and `TMAX(INTEGER) = POW2(TSIZE(INTEGER)*8) - 1) - 1`.
+`TMIN(LONGINT) = (-1) * POW2(TSIZE(LONGTIN)*8) - 1)` and `TMAX(LONGINT) = POW2(TSIZE(LONGINT)*8) - 1) - 1`.
+
+The values of `TSIZE(INTEGER)` and `TSIZE(LONGINT)` match their unsigned counterparts. `TSIZE(INTEGER) = TSIZE(CARDINAL)` and `TSIZE(LONGINT) = TSIZE(LONGCARD)`.
 
 Real Number Types `REAL` and `LONGREAL`
  
