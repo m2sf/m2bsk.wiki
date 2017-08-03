@@ -379,7 +379,7 @@ Functions `CAPACITY`, `COUNT` and `LENGTH`
 
 #### TMIN ####
 
-An invocation of macro `TMIN` is replaced by the smallest value of its argument.
+An invocation of macro `TMIN` is replaced by the smallest value of the type denoted by its argument.
 
 Its pseudo-definition is
 
@@ -392,7 +392,7 @@ The argument must be a scalar type. The return value is of the argument type.
 
 #### TMAX ####
 
-An invocation of macro `TMAX` is replaced by the largest value of its argument.
+An invocation of macro `TMAX` is replaced by the largest value of the type denoted by its argument.
 
 Its pseudo-definition is
 
@@ -405,7 +405,7 @@ The argument must be a scalar type. The return value is of the argument type.
 
 #### TSIZE ####
 
-An invocation of macro `TSIZE` is replaced by the allocation size of its argument measured in octets.
+An invocation of macro `TSIZE` is replaced by the allocation size of the type denoted by its argument measured in octets.
 
 Its pseudo-definition is
 
@@ -418,7 +418,7 @@ The argument must be a type.
 
 #### TLIMIT ####
 
-An invocation of macro `TLIMIT` is replaced by the maximum number of items that the collection type indicated by its argument can store.
+An invocation of macro `TLIMIT` is replaced by the maximum number of items that the collection type denoted by its argument can store.
 
 Its pseudo-definition is
 
