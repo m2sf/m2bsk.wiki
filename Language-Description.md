@@ -378,7 +378,8 @@ Procedure `WRITEF` writes one or more values passed as a variadic argument list 
 PROCEDURE WRITEF ( fmt : ARRAY OF CHAR; values : ARGLIST OF AnyType );
 ```
 ```Modula-2
-PROCEDURE WRITEF ( chan : Channel; fmt : ARRAY OF CHAR; values : ARGLIST OF AnyType );
+PROCEDURE WRITEF
+  ( chan : Channel; fmt : ARRAY OF CHAR; values : ARGLIST OF AnyType );
 ```
 
 
