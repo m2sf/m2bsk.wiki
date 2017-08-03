@@ -279,6 +279,7 @@ Its value range is `[0..TMAX(LONGCARD)]` where
 The value of `TSIZE(LONGCARD)` is implementation defined where
 
 * `TSIZE(LONGCARD) >= TSIZE(CARDINAL)`
+* `TMAX(LONGCARD)` must be sufficient to index every memory location in any `ARRAY OF OCTET`.
 
 Whole number literals are compatible with type `LONGCARD`.
 
