@@ -192,18 +192,26 @@ Predefined identifiers are language defined and built-in. They are pervasive, th
 
 #### Predefined Constants ####
 
-Boolean Constants `FALSE` and `TRUE`
+##### Constants TRUE and FALSE #####
 
-Constant `FALSE` is an alias for `BOOLEAN.FALSE`.
-Constant `TRUE` is an alias for `BOOLEAN.TRUE`.
+Boolean constants `FALSE` and `TRUE` represent boolean truth values.
 
-Undefined Reference Constant `NIL`
+* `FALSE` is an alias for `BOOLEAN.FALSE`.
+* `TRUE` is an alias for `BOOLEAN.TRUE`.
 
-Constant `NIL` represents an invalid pointer or address value. It is compatible with any pointer type, including all opaque pointer types and all procedure types.
+##### Constant NIL #####
 
-Empty Collection Constant `EMPTY`
+Constant `NIL` represents an invalid pointer or address value.
 
-Constant `EMPTY` represents an empty collection value. It is an alias name for expressions `{}` and `""` depending on context. It is compatible with any collection type that permits empty values.
+It is compatible with any pointer type, including all opaque pointer types and all procedure types.
+
+##### Constant EMPTY #####
+
+Constant `EMPTY` represents an empty collection value.
+
+It is an alias name for expressions `{}` and `""` depending on context.
+
+It is compatible with any collection type that permits empty values.
 
 #### Predefined Types ####
 
