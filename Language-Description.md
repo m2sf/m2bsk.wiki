@@ -195,7 +195,7 @@ Predefined identifiers are language defined and built-in. They are pervasive, th
 
 #### FALSE and TRUE ####
 
-Boolean constants `FALSE` and `TRUE` represent the values of type `BOOLEAN`. They are defined as
+Identifiers `FALSE` and `TRUE` represent the values of type `BOOLEAN`. They are defined as
 
 * `ALIAS FALSE = BOOLEAN.FALSE`
 * `ALIAS TRUE = BOOLEAN.TRUE`
@@ -203,18 +203,19 @@ Boolean constants `FALSE` and `TRUE` represent the values of type `BOOLEAN`. The
 
 #### NIL ####
 
-Constant `NIL` represents an invalid pointer or address value.
+Identifier `NIL` represents an invalid pointer or address value.
 
 It is per definition compatible with any pointer type, including all opaque pointer types and all procedure types.
 
 
 #### EMPTY ####
 
-Constant `EMPTY` represents an empty collection value.
+Identifier `EMPTY` represents an empty collection value.
 
 It is an alias name for expressions `{}` and `""` depending on context.
 
 It is per definition compatible with any collection type that permits empty values.
+
 
 ### Predefined Types ###
 
