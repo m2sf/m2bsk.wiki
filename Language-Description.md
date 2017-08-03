@@ -360,9 +360,26 @@ Procedure `REMOVE`
 
 ### Predefined Functions ###
 
-Function `CHR`
+#### CHR ###
 
-Function `ORD`
+Function `CHR` returns the character value whose code point is its argument. Its definition is
+
+```Modula-2
+PROCEDURE CHR ( value : BuiltinUnsignedType ) : CHAR;
+```
+
+The argument must be of a built-in unsigned whole number type, thus `OCTET`, `CARDINAL` or `LONGCARD`.
+
+
+#### ORD ####
+
+Function `ORD` returns the ordinal value of its argument. Its definition is
+
+```Modula-2
+PROCEDURE ORD ( value : AnyCountableType ) : CHAR;
+```
+
+The argument may be of any countable type, thus `BOOLEAN`, `CHAR`, `OCTET`, `CARDINAL`, `LONGCARD`, `INTEGER`, `LONGINT` and any enumeration type. 
 
 Function `ODD`
 
