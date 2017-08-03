@@ -279,7 +279,7 @@ Its value range is `[0..TMAX(LONGCARD)]` where
 The value of `TSIZE(LONGCARD)` is implementation defined where
 
 * `TSIZE(LONGCARD) >= TSIZE(CARDINAL)`
-* the type's range is sufficient to index every memory location of the target architecture.
+* the type's range is sufficient to express the address range of the target architecture.
 
 Whole number literals are compatible with type `LONGCARD`.
 
