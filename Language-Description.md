@@ -205,7 +205,7 @@ Boolean constants `FALSE` and `TRUE` represent the values of type `BOOLEAN`. The
 
 Constant `NIL` represents an invalid pointer or address value.
 
-It is compatible with any pointer type, including all opaque pointer types and all procedure types.
+It is per definition compatible with any pointer type, including all opaque pointer types and all procedure types.
 
 
 #### EMPTY ####
@@ -214,7 +214,7 @@ Constant `EMPTY` represents an empty collection value.
 
 It is an alias name for expressions `{}` and `""` depending on context.
 
-It is compatible with any collection type that permits empty values.
+It is per definition compatible with any collection type that permits empty values.
 
 ### Predefined Types ###
 
