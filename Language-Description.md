@@ -382,6 +382,7 @@ PROCEDURE WRITEF ( fmt : ARRAY OF CHAR; values : ARGLIST OF AnyType );
 PROCEDURE WRITEF
   ( chan : Channel; fmt : ARRAY OF CHAR; values : ARGLIST OF AnyType );
 ```
+Values to be written must all be of the same type.
 
 
 #### INSERT ####
