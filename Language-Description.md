@@ -317,7 +317,7 @@ Whole number literals are compatible with type `LONGINT`.
 
 #### REAL ####
 
-Type `REAL` represents real numbers.
+Type `REAL` represents signed real numbers.
 
 Its value range is `[TMIN(REAL)..TMAX(REAL)]`.
 
@@ -331,7 +331,7 @@ Real number literals are compatible with type `REAL`.
 
 #### LONGREAL ####
 
-Type `LONGREAL` represents extended range/precision real numbers.
+Type `LONGREAL` represents signed real numbers with extended range/precision.
 
 Its value range is `[TMIN(LONGREAL)..TMAX(LONGREAL)]`.
 
