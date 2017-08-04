@@ -176,7 +176,7 @@ person.friend := Rubbles.Barney;
 person.friend.spouse := Rubbles.Betty;
 ```
 
-However, for convenience and readability, an `ALIAS` declaration may be used within program and implementation modules to declare an unqualified alias for a qualified identifier within the local scope in which the declaration is made. The alias must match the unqualified identifier it represents. This facility replaces unqualified import in earlier versions of Modula-2.
+However, for convenience and readability, an `ALIAS` declaration may be used within program and implementation modules to declare an unqualified alias for a qualified identifier within the local scope in which the declaration is made. The alias name must match the unqualified identifier it represents. This facility replaces unqualified import in earlier versions of Modula&#8209;2.
 
 ```modula-2
 PROCEDURE Local;
