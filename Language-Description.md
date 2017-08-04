@@ -326,7 +326,7 @@ The internal representation of type `REAL` is implementation defined where
 * `TMIN(REAL) <= TMIN(LONGINT)`
 * `TMAX(REAL) >= TMAX(LONGCARD)`
 
-However, IEEE 754 single or double precision format is recommended for type `REAL`.
+IEEE 754 single or double precision format is recommended for type `REAL`.
 
 Real number literals are compatible with type `REAL`.
 
@@ -343,7 +343,7 @@ The internal representation of type `LONGREAL` is implementation defined where
 * `TMAX(LONGREAL) >= TMAX(REAL)`
 * the precision of type `REAL` must not exceed that of type `LONGREAL`
 
-However, IEEE 754 double or quadruple precision format is recommended for type `LONGREAL`.
+IEEE 754 double or quadruple precision format is recommended for type `LONGREAL`.
 
 Real number literals are compatible with type `LONGREAL`.
 
