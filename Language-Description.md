@@ -212,9 +212,7 @@ It is per definition compatible with any pointer type, including all opaque poin
 
 Identifier `EMPTY` represents an empty collection value.
 
-It is an alias name for expressions `{}` and `""` depending on context.
-
-It is per definition compatible with any collection type that permits empty values.
+It is a synonym for expressions `{}` and `""` depending on context.
 
 
 ### Predefined Types ###
