@@ -346,7 +346,7 @@ Real number literals are compatible with type `LONGREAL`.
 
 ### Predefined Procedures ###
 
-Procedures `READ`, `WRITE` and `WRITEF` are Wirthian macros. A Wirthian macro is a built-in procedure whose invocation is replaced by the compiler with an appropriate library call, possibly filling in extra arguments. Classic examples are `NEW` and `DISPOSE` in earlier Modula-2 dialects. Wirthian Macros make a facility such as memory management or I/O appear to be built into the language even though it is actually provided by a library.
+Procedures `READ`, `WRITE` and `WRITEF` are Wirthian macros. A Wirthian macro is a built-in procedure whose invocation is replaced by the compiler with an appropriate library call, possibly filling in extra arguments. Classic examples are `NEW` and `DISPOSE` in earlier versions of Modula-2. Wirthian Macros make a facility such as memory management or I/O appear to be built into the language even though it is actually provided by a library.
 
 #### READ ####
 
