@@ -260,7 +260,7 @@ Type `CARDINAL` represents unsigned whole numbers.
 
 Its value range is `[0..TMAX(CARDINAL)]` where
 
-* `TMAX(CARDINAL) = POW2(TSIZE(CARDINAL)*8) - 1`
+* `TMAX(CARDINAL) = POW2(8*TSIZE(CARDINAL)) - 1`
 
 The value of `TSIZE(CARDINAL)` is implementation defined.
 
@@ -273,7 +273,7 @@ Type `LONGCARD` represents extended range unsigned whole numbers.
 
 Its value range is `[0..TMAX(LONGCARD)]` where
 
-* `TMAX(LONGCARD) = POW2(TSIZE(LONGCARD)*8) - 1`
+* `TMAX(LONGCARD) = POW2(8*TSIZE(LONGCARD)) - 1`
 
 The value of `TSIZE(LONGCARD)` is implementation defined where
 
@@ -291,8 +291,8 @@ Its value range is `[TMIN(INTEGER)..TMAX(INTEGER)]`.
 
 The internal representation of type `INTEGER` is always in two's complement. Thus
 
-* `TMIN(INTEGER) = (-1) * POW2(TSIZE(INTEGER)*8) - 1)`
-* `TMAX(INTEGER) = POW2(TSIZE(INTEGER)*8) - 1) - 1`
+* `TMIN(INTEGER) = (-1) * POW2(8*TSIZE(INTEGER)) - 1)`
+* `TMAX(INTEGER) = POW2(8*TSIZE(INTEGER)) - 1) - 1`
 
 The value of `TSIZE(INTEGER)` is always equal to `TSIZE(CARDINAL)`.
 
@@ -307,8 +307,8 @@ Its value range is `[TMIN(LONGINT)..TMAX(LONGINT)]`.
 
 The internal representation of type `LONGINT` is always in two's complement. Thus
 
-* `TMIN(LONGINT) = (-1) * POW2(TSIZE(LONGINT)*8) - 1)`
-* `TMAX(LONGINT) = POW2(TSIZE(LONGINT)*8) - 1) - 1`
+* `TMIN(LONGINT) = (-1) * POW2(8*TSIZE(LONGINT)) - 1)`
+* `TMAX(LONGINT) = POW2(8*TSIZE(LONGINT)) - 1) - 1`
 
 The value of `TSIZE(LONGINT)` is always equal to `TSIZE(LONGCARD)`.
 
@@ -477,6 +477,28 @@ Function `MAX` returns the largest value in its variadic argument list. Its defi
 PROCEDURE MAX ( values : ARGLIST OF AnyScalarType ) : ArgType;
 ```
 All arguments must be of the same type which may be any scalar type, including enumeration types. The return type is of the argument type.
+
+
+#### LOG2 ####
+
+Function `LOG2` returns the truncated binary logarithm of its argument. Its definition is
+
+```Modula-2
+PROCEDURE LOG2 ( n : BuiltinUnsignedType ) : ArgType;
+```
+
+The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type is the argument type.
+
+
+#### POW2 ####
+
+Function `POW2` returns the power of 2 of its argument. Its definition is
+
+```Modula-2
+PROCEDURE POW2 ( n : BuiltinUnsignedType ) : ArgType;
+```
+
+The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type is the argument type.
 
 
 #### PRED ####
