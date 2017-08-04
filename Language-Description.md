@@ -326,8 +326,8 @@ The internal representation of type `REAL` is implementation defined where
 * `TMIN(REAL) <= TMIN(LONGINT)`
 * `TMAX(REAL) >= TMAX(LONGCARD)`
 
-IEEE 754 (single)[https://en.wikipedia.org/wiki/Single-precision_floating-point_format]
-or (double)[https://en.wikipedia.org/wiki/Double-precision_floating-point_format]
+IEEE 754 [single](https://en.wikipedia.org/wiki/Single-precision_floating-point_format)
+or [double](https://en.wikipedia.org/wiki/Double-precision_floating-point_format)
 precision format is recommended for type `REAL`.
 
 Real number literals are compatible with type `REAL`.
@@ -345,8 +345,8 @@ The internal representation of type `LONGREAL` is implementation defined where
 * `TMAX(LONGREAL) >= TMAX(REAL)`
 * the precision of type `REAL` must not exceed that of type `LONGREAL`
 
-IEEE 754 (double)[https://en.wikipedia.org/wiki/Double-precision_floating-point_format]
-or (quadruple)[https://en.wikipedia.org/wiki/Quadruple-precision_floating-point_format]
+IEEE 754 [double](https://en.wikipedia.org/wiki/Double-precision_floating-point_format)
+or [quadruple](https://en.wikipedia.org/wiki/Quadruple-precision_floating-point_format)
 precision format is recommended for type `LONGREAL`.
 
 Real number literals are compatible with type `LONGREAL`.
@@ -427,7 +427,7 @@ The first argument may be of any collection type that permits insertion and remo
 
 #### CHR ###
 
-Function `CHR` returns the character value whose code point is its argument. Its definition is
+Function `CHR` returns the character whose character code is its argument. Its definition is
 
 ```Modula-2
 PROCEDURE CHR ( value : BuiltinUnsignedType ) : CHAR;
@@ -457,7 +457,7 @@ The argument may be of any whole number type, thus `OCTET`, `CARDINAL`, `LONGCAR
 
 #### ABS ####
 
-Function `ABS` returns the (absolute value)[https://en.wikipedia.org/wiki/Absolute_value]
+Function `ABS` returns the [absolute value](https://en.wikipedia.org/wiki/Absolute_value)
 of its argument. Its definition is
 
 ```Modula-2
@@ -468,7 +468,7 @@ The argument may be of any signed number type. The return type is of the argumen
 
 #### SGN ####
 
-Function `SGN` returns the (signum value)[https://en.wikipedia.org/wiki/Sign_function]
+Function `SGN` returns the [signum value](https://en.wikipedia.org/wiki/Sign_function)
 of its argument. Its definition is
 
 ```Modula-2
@@ -499,7 +499,7 @@ All arguments must be of the same type which may be any scalar type, including e
 
 #### LOG2 ####
 
-Function `LOG2` returns the truncated (binary logarithm)[https://en.wikipedia.org/wiki/Binary_logarithm]
+Function `LOG2` returns the truncated [binary logarithm](https://en.wikipedia.org/wiki/Binary_logarithm)
 of its argument. Its definition is
 
 ```Modula-2
@@ -511,8 +511,8 @@ The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type i
 
 #### POW2 ####
 
-Function `POW2` returns the (power of 2)[https://en.wikipedia.org/wiki/Power_of_two]
-`of its argument. Its definition is
+Function `POW2` returns the [power of 2](https://en.wikipedia.org/wiki/Power_of_two)
+of its argument. Its definition is
 
 ```Modula-2
 PROCEDURE POW2 ( n : BuiltinUnsignedType ) : ArgType;
@@ -523,7 +523,7 @@ The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type i
 
 #### ENTIER ####
 
-Function `ENTIER` returns the (integral part)[https://en.wikipedia.org/wiki/Floor_and_ceiling_functions]
+Function `ENTIER` returns the [integral part](https://en.wikipedia.org/wiki/Floor_and_ceiling_functions)
 of its argument. Its definition is
 
 ```Modula-2
