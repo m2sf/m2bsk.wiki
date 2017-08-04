@@ -238,7 +238,8 @@ Whole number literals are compatible with type `OCTET`.
 
 #### CHAR ####
 
-Type `CHAR` represents the 7-bit character codes of ISO 646 (aka ASCII).
+Type `CHAR` represents the 7-bit character codes of [ISO 646](https://en.wikipedia.org/wiki/ISO/IEC_646)
+(aka ASCII).
 
 Its value range is always `[0u0..0u7F]`.
 
@@ -247,7 +248,7 @@ Quoted literals representing exactly one ISO 646 code point are compatible with 
 
 #### UNICHAR ####
 
-Type `UNICHAR` represents the 32-bit character codes of ISO 10646 UCS-4.
+Type `UNICHAR` represents the 32-bit character codes of [ISO 10646](https://en.wikipedia.org/wiki/Universal_Coded_Character_Set) UCS-4.
 
 Its value range is `[0u0..0u10FFFF]`.
 
