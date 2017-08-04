@@ -513,6 +513,16 @@ PROCEDURE POW2 ( n : BuiltinUnsignedType ) : ArgType;
 The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type is the argument type.
 
 
+#### ENTIER ####
+
+Function `ENTIER` returns the integral part of its argument. Its definition is
+
+```Modula-2
+PROCEDURE ENTIER ( value : RealdNumberType ) : ArgType;
+```
+The argument may be of type `REAL` or `LONGREAL`. The return type is of the argument type.
+
+
 #### PRED ####
 
 Function `PRED` returns the ordinal predecessor of its argument. Its definition is
