@@ -292,8 +292,8 @@ Its value range is `[TMIN(INTEGER)..TMAX(INTEGER)]`.
 
 The internal representation of type `INTEGER` is always in two's complement. Thus
 
-* `TMIN(INTEGER) = (-1) * POW2(8*TSIZE(INTEGER)) - 1)`
-* `TMAX(INTEGER) = POW2(8*TSIZE(INTEGER)) - 1) - 1`
+* `TMIN(INTEGER) = (-1) * POW2(8*TSIZE(INTEGER) - 1)`
+* `TMAX(INTEGER) = POW2(8*TSIZE(INTEGER) - 1) - 1`
 
 The value of `TSIZE(INTEGER)` is always equal to `TSIZE(CARDINAL)`.
 
@@ -308,8 +308,8 @@ Its value range is `[TMIN(LONGINT)..TMAX(LONGINT)]`.
 
 The internal representation of type `LONGINT` is always in two's complement. Thus
 
-* `TMIN(LONGINT) = (-1) * POW2(8*TSIZE(LONGINT)) - 1)`
-* `TMAX(LONGINT) = POW2(8*TSIZE(LONGINT)) - 1) - 1`
+* `TMIN(LONGINT) = (-1) * POW2(8*TSIZE(LONGINT) - 1)`
+* `TMAX(LONGINT) = POW2(8*TSIZE(LONGINT) - 1) - 1`
 
 The value of `TSIZE(LONGINT)` is always equal to `TSIZE(LONGCARD)`.
 
