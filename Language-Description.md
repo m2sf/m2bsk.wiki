@@ -222,7 +222,117 @@ A type is defined by a type definition clause of which there are 10 kinds:
 * pointer type definition
 * procedure type definition
 
-TO DO
+
+#### Opaque Type Definition ###
+
+An opaque type is defined by an opaque type definition clause of the form:
+```antlr
+opaqueTypeDefinition :=
+  TYPE ident '=' OPAQUE
+  ;
+```
+
+
+#### Alias Type Definition ###
+
+An alias type is defined by an alias type definition clause of the form:
+```antlr
+aliasTypeDefinition :=
+  TYPE ident '=' ALIAS OF typeIdent
+  ;
+```
+
+
+#### Derived Type Definition ###
+
+A derived type is defined by a derived type definition clause of the form:
+```antlr
+derivedTypeDefinition :=
+  TYPE ident '=' typeIdent
+  ;
+```
+
+
+#### Subrange Type Definition ###
+
+A subrange type is defined by a subrange type definition clause of the form:
+```antlr
+subrangeTypeDefinition :=
+  TYPE ident '=' range OF ordinalType
+  ;
+
+range :=
+  '[' lowerBound '..' upperBound ']'
+  ;
+
+alias lowerBound, upperBound = constExpression;
+
+alias ordinalType = typeIdent;
+```
+
+
+#### Enumeration Type Definition ###
+
+An enumeration type is defined by an enumeration type definition clause of the form:
+```antlr
+enumTypeDefinition :=
+  TYPE ident '=' '(' ( '+' enumTypeToExtend ',' )? identList ')'
+  ;
+
+alias enumTypeToExtend = typeIdent;
+```
+
+
+#### Set Type Definition ###
+
+A set type is defined by a set type definition clause of the form:
+```antlr
+setTypeDefinition :=
+  TYPE ident '=' SET OF typeIdent
+  ;
+```
+
+
+#### Array Type Definition ###
+
+An array type is defined by an array type definition clause of the form:
+```antlr
+arrayTypeDefinition :=
+  TYPE ident '=' ARRAY valueCount OF typeIdent
+  ;
+```
+
+
+#### Record Type Definition ###
+
+A record type is defined by a record type definition clause of the form:
+```antlr
+recordTypeDefinition :=
+  TYPE ident '=' RECORD ( '(' recTypeToExtend ')' )?
+  fieldList ( ';' fieldList )* END
+  ;
+```
+
+
+#### Pointer Type Definition ###
+
+A pointer type is defined by a pointer type definition clause of the form:
+```antlr
+pointerTypeDefinition :=
+  TYPE ident '=' POINTER TO typeIdent
+  ;
+```
+
+
+#### Procedure Type Definition ###
+
+A procedure type is defined by a procedure type definition clause of the form:
+```antlr
+procedureTypeDefinition :=
+  TYPE ident '=' PROCEDURE
+    ( '(' formalType ( ',' formalType )* ')' )? ( ':' returnedType )?
+  ;
+```
 
 
 ### Variable Definition ###
