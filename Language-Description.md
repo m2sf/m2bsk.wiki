@@ -473,7 +473,7 @@ The argument may be of any signed number type. The return type is the argument t
 
 #### SGN ####
 
-Function `SGN` returns the [signum value](https://en.wikipedia.org/wiki/Sign_function)
+Function `SGN` returns the [signum value](https://github.com/m2sf/m2bsk/wiki/Language-Description#signum-value)
 of its argument. Its definition is
 
 ```Modula-2
