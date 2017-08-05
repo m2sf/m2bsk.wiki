@@ -656,13 +656,13 @@ The *capacity limit* of a collection type is the maximum number of items that an
 ### Fractional Part ###
 
 In this specification, the *fractional part* of a real number x is the value that represents the decimal digits of x after the decimal point if x was to be written out in decimal notation without an exponent. As such it is based on the truncated definition, not the more common floored definition for fractional part. It is defined as follows:
-* *fractionalPart*(x) = `SGN(x) * (ABS(x) - ENTIER(ABS(x)))`
+* *tfrac*(x) = `SGN(x) * (ABS(x) - ENTIER(ABS(x)))`
 
 
 ### Integral Part ###
 
 In this specification, the *integral part* of a real number x is the value that represents the decimal digits of x before the decimal point if x was to be written out in decimal notation without an exponent. As such it is based on the truncated definition, not the more common floored definition for integral part. It is defined as follows:
-* *integralPart*(x) = `SGN(x) * ENTIER(ABS(x))`
+* *tint*(x) = `SGN(x) * ENTIER(ABS(x))`
 
 
 ### Length ###
