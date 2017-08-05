@@ -231,7 +231,12 @@ opaqueTypeDefinition :=
   TYPE ident '=' OPAQUE
   ;
 ```
+An opaque type definition defines only the type identifier but not the structure of the type. In this sense, an opaque type definition is incomplete and must be completed by a corresponding type declaration in the corresponding implementation module. Opaque types are always pointer types.
 
+The corresponding type declaration in the corresponding implementation module has the form
+```Modula-2
+TYPE OpaqueType = POINTER TO HiddenType;
+```
 
 #### Alias Type Definition ###
 
@@ -241,6 +246,7 @@ aliasTypeDefinition :=
   TYPE ident '=' ALIAS OF typeIdent
   ;
 ```
+An alias type definition defines an alias name for an existing type. Both the alias name and the original name represent the same type and one may be used in place of the other.
 
 
 #### Derived Type Definition ###
@@ -251,6 +257,7 @@ derivedTypeDefinition :=
   TYPE ident '=' typeIdent
   ;
 ```
+A derived type definition defines a new type derived from an another type. A derived type and its original type are different types and one may not be used in place of the other.
 
 
 #### Subrange Type Definition ###
@@ -269,6 +276,7 @@ alias lowerBound, upperBound = constExpression;
 
 alias ordinalType = typeIdent;
 ```
+A subrange type definition defines a new ordinal type as a subset of another ordinal type. A subrange type is always upwards compatible with its parent type, but a parent type is not downwards compatible with its subtypes.
 
 
 #### Enumeration Type Definition ###
@@ -281,7 +289,12 @@ enumTypeDefinition :=
 
 alias enumTypeToExtend = typeIdent;
 ```
+An enumeration type definition defines an ordinal type with the values given in its type definition. The first value always has the ordinal value zero. The ordinal value of any following value is the ordinal value of its predecessor incremented by one.
 
+The definition of an enumeration type may reference the identifier of another enumeration type before the value list prefixed by a plus. This has the effect of copy-pasting the values of the referenced enumeration type into the type definition. A type so defined is called a type extension of the referenced type.
+
+An enumeration type is always downwards compatible with any of its type extensions, but an enumeration type extension is not upwards compatible with its parent type.
+ 
 
 #### Set Type Definition ###
 
@@ -291,6 +304,7 @@ setTypeDefinition :=
   TYPE ident '=' SET OF typeIdent
   ;
 ```
+A set type definition defines a collection type representing a mathematical set of finite values. A set type is always based on an enumeration type, which is called its component type. The component type determines the finite values of the set type. Each value may be stored in the set at most once.
 
 
 #### Array Type Definition ###
