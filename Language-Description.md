@@ -408,6 +408,8 @@ PROCEDURE INSERT
 ```
 The first argument may be of any collection type that permits insertion and removal operations. Values to be inserted must be of the component type of the collection.
 
+For arguments of opaque types, the procedure acts as a Wirthian macro. An invocation of `INSERT` with an argument of an opaque type is replaced with a call to procedure `##typeIdent##.Insert` where `##typeIdent##` is replaced with the type identifier of the opaque type.
+
 
 #### REMOVE ####
 
@@ -422,6 +424,8 @@ PROCEDURE REMOVE
   ( c : IndexedCollection; atIndex, numberOfValues : LONGCARD );
 ```
 The first argument may be of any collection type that permits insertion and removal operations. Named values to be removed must be of the component type of the collection.
+
+For arguments of opaque types, the procedure acts as a Wirthian macro. An invocation of `REMOVE` with an argument of an opaque type is replaced with a call to procedure `##typeIdent##.Remove` where `##typeIdent##` is replaced with the type identifier of the opaque type.
 
 
 ### Predefined Functions ###
@@ -576,6 +580,8 @@ The argument must be an instance of a collection type whose component type is no
 
 The value count of a collection is the total number of values stored in the collection. The value count of an open array parameter is the value count of the collection passed to the parameter. The value count of a variadic argument list is the number of arguments passed in the variadic argument list.
 
+For arguments of opaque types, the function acts as a Wirthian macro. An invocation of `COUNT` with an argument of an opaque type is replaced with a call to function `##typeIdent##.count` where `##typeIdent##` is replaced with the type identifier of the opaque type.
+
 
 #### LENGTH ####
 
@@ -584,9 +590,11 @@ Function `LENGTH` returns the length of a character string denoted by its argume
 ```Modula-2
 PROCEDURE LENGTH ( chars : CharacterArray ) : LONGCARD;
 ```
-The argument must be an instance of a collection type whose component type is a character type or the identifier of an open array parameter whose component type is a character type.
+The argument must be an instance of a collection type that represents a character string or the identifier of an open array parameter whose component type is a character type.
 
 The length of a character string is the number of characters present in the string excluding its NUL terminator.
+
+For arguments of opaque types, function `LENGTH` acts as a Wirthian macro. An invocation with an argument of an opaque type is replaced with a library call to function `##typeIdent##.length` where `##typeIdent##` is replaced with the type identifier of the opaque type.
 
 
 ### Built-in Macros ###
