@@ -270,7 +270,7 @@ Whole number literals are compatible with type `CARDINAL`.
 
 #### LONGCARD ####
 
-Type `LONGCARD` represents extended range unsigned whole numbers.
+Type `LONGCARD` represents unsigned whole numbers with extended range.
 
 Its value range is `[0..TMAX(LONGCARD)]` where
 
@@ -302,7 +302,7 @@ Whole number literals are compatible with type `INTEGER`.
 
 #### LONGINT ####
 
-Type `LONGINT` represents extended range signed whole numbers.
+Type `LONGINT` represents signed whole numbers with extended range.
 
 Its value range is `[TMIN(LONGINT)..TMAX(LONGINT)]`.
 
@@ -336,7 +336,7 @@ Real number literals are compatible with type `REAL`.
 
 #### LONGREAL ####
 
-Type `LONGREAL` represents signed real numbers with extended range/precision.
+Type `LONGREAL` represents signed real numbers with extended range or precision or both.
 
 Its value range is `[TMIN(LONGREAL)..TMAX(LONGREAL)]`.
 
@@ -408,7 +408,8 @@ PROCEDURE INSERT
 ```
 The first argument may be of any collection type that permits insertion and removal operations. Values to be inserted must be of the component type of the collection.
 
-For arguments of opaque types, the procedure acts as a Wirthian macro. An invocation of `INSERT` with a first argument of an opaque type is replaced with a library call to procedure `Insert` qualified with the type identifier of the opaque type.
+For arguments of opaque types, the procedure acts as a [Wirthian macro](https://github.com/m2sf/m2bsk/wiki/Language-Description#wirthian-macro).
+An invocation of `INSERT` with a first argument of an opaque type is replaced with a library call to procedure `Insert` qualified with the type identifier of the opaque type.
 
 
 #### REMOVE ####
