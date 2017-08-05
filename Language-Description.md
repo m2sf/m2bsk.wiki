@@ -205,10 +205,37 @@ constDefinition :=
   CONST ident '=' constExpression
   ;
 ```
+The expression that defines the constant must be computable at compile time.
+
 
 ### Type Definition ###
 
+A type is defined by a type definition clause of which there are 10 kinds:
+* opaque type defintion
+* alias type definition
+* derived type definition
+* subrange type definition
+* enumeration type definition
+* set type definition
+* array type definition
+* record type definition
+* pointer type definition
+* procedure type definition
+
+TO DO
+
+
 ### Variable Definition ###
+
+A variable is defined by a variable definition clause of the form:
+
+```antlr
+varDefinition :=
+  VAR ( identList ':' typeIdent ';' )+
+  ;
+```
+Variables defined in a definition module are always exported immutable. Such a variable is mutable within the corresponding implementation module but immutable within any module that imports the module that defines it.
+
 
 ### Procedure/Function Definition ###
 
