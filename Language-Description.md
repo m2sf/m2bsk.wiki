@@ -205,7 +205,7 @@ constDefinition :=
   CONST ident '=' constExpression
   ;
 ```
-The expression that defines the constant must be a constant expression.
+The expression that defines the constant must be a [constant expression](https://github.com/m2sf/m2bsk/wiki/Language-Description#constant-expression).
 
 
 ### Type Definition ###
