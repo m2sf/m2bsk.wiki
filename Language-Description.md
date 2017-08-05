@@ -576,32 +576,32 @@ TO DO
 
 ### Addition ###
 
-The infix operator `+` denotes addition when its operands are of numeric type. An expression of the form `a + b` returns the sum of `a` and `b`. Both operands must be of compatible numeric types.
+The binary infix operator `+` denotes addition when its operands are of numeric type. An expression of the form `a + b` returns the sum of `a` and `b`. Both operands must be of compatible numeric types.
 
 
 ### Set Union ###
 
-The infix operator `+` denotes set union when its operands are of a set type. An expression of the form `set1 + set2` returns the set union of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
+The binary infix operator `+` denotes set union when its operands are of a set type. An expression of the form `set1 + set2` returns the set union of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
 
 
 ### Subtraction ###
 
-The infix operator `-` denotes subtraction. An expression of the form `a - b` returns the difference of `a` and `b`. Both operands must be of compatible numeric types.
+The binary infix operator `-` denotes subtraction. An expression of the form `a - b` returns the difference of `a` and `b`. Both operands must be of compatible numeric types.
 
 
 ### Set Difference ###
 
-The infix operator `\` denotes set difference. An expression of the form `set1 \ set2` returns the set difference of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
+The binary infix operator `\` denotes set difference. An expression of the form `set1 \ set2` returns the set difference of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
 
 
 ### Logical Disjunction ###
 
-The infix operator `OR` denotes logical disjunction. An expression of the form `a OR b` returns the logical disjunction of `a` and `b`. Both operands must be of type `BOOLEAN`.
+The binary infix operator `OR` denotes logical disjunction. An expression of the form `a OR b` returns the logical disjunction of `a` and `b`. Both operands must be of type `BOOLEAN`.
 
 
 ### Concatenation ###
 
-The infix operator `&` denotes concatenation. An expression of the form `collection1 & collection2` returns the concatenation product of `collection1` and `collection2`. Both operands must be collection types. The component types of the operands must be of the same type.
+The binary infix operator `&` denotes concatenation. An expression of the form `c1 & c2` returns the concatenation product of `c1` and `c2`. Both operands must be of a collection type. The component types of the operands must be of the same type.
 
 
 ### Arithmetic Negation ###
@@ -611,37 +611,37 @@ The unary prefix operator `-` denotes arithmetic negation. An expression of the 
 
 ### Multiplication ###
 
-The infix operator `*` denotes multiplication when its operands are of numeric type. An expression of the form `a * b` returns the product of `a` and `b`. Both operands must be of compatible numeric types.
+The binary infix operator `*` denotes multiplication when its operands are of numeric type. An expression of the form `a * b` returns the product of `a` and `b`. Both operands must be of compatible numeric types.
 
 
 ### Set Intersection ###
 
-The infix operator `*` denotes set intersection when its operands are of a set type. An expression of the form `set1 * set2` returns the set intersection of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
+The binary infix operator `*` denotes set intersection when its operands are of a set type. An expression of the form `set1 * set2` returns the set intersection of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
 
 
 ### Real Number Division ###
 
-The infix operator `/` denotes real number division when its operands are of a real number type. An expression of the form `a / b` returns the quotient of `a` and `b`. Both operands must be of compatible real number types.
+The binary infix operator `/` denotes real number division when its operands are of a real number type. An expression of the form `a / b` returns the quotient of `a` and `b`. Both operands must be of compatible real number types.
 
 
 ### Symmetric Set Difference ###
 
-The infix operator `/` denotes symmetric set difference when its operands are of a set type. An expression of the form `set1 / set2` returns the symmetric set difference of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
+The binary infix operator `/` denotes symmetric set difference when its operands are of a set type. An expression of the form `set1 / set2` returns the symmetric set difference of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
 
 
 ### Integer Division ###
 
-The infix operator `DIV` denotes Euclidean integer division. An expression of the form `a DIV b` returns the integer division quotient of `a` and `b` following the Euclidean definition of integer division. Both operands must be of a compatible whole number type.
+The binary infix operator `DIV` denotes Euclidean integer division. An expression of the form `a DIV b` returns the quotient of `a` and `b`. Both operands must be of a compatible whole number type.
 
 
 ### Modulus ###
 
-The infix operator `MOD` denotes the modulus of Euclidean integer division. An expression of the form `a MOD b` returns the modulus of `a` and `b` following the Euclidean definition of integer division. Both operands must be of a compatible whole number type.
+The binary infix operator `MOD` denotes the modulus of Euclidean integer division. An expression of the form `a MOD b` returns the modulus of `a` and `b`. Both operands must be of a compatible whole number type.
 
 
 ### Logical Conjunction ###
 
-The infix operator `AND` denotes logical conjunction. An expression of the form `a AND b` returns the logical conjunction of `a` and `b`. Both operands must be of type `BOOLEAN`.
+The binary infix operator `AND` denotes logical conjunction. An expression of the form `a AND b` returns the logical conjunction of `a` and `b`. Both operands must be of type `BOOLEAN`.
 
 
 ### Logical Negation ###
@@ -651,7 +651,7 @@ The unary prefix operator `NOT` denotes logical negation. An expression of the f
 
 ### Type Conversion ###
 
-The infix operator `::` denotes type conversion. An expression of the form `A :: b` returns a value of type `A` that is equivalent (or an approximation) of the value of `a`. The left operand must be a type identifier. The right operand may be a value or expression of any convertible type.
+The binary infix operator `::` denotes type conversion. An expression of the form `A :: b` returns a value of type `A` that is equivalent (or an approximation) of the value of `a`. The left operand must be a type identifier. The right operand may be a value or expression of any convertible type.
 
 
 ## Predefined Identifiers ##
