@@ -437,7 +437,6 @@ Function `CHR` returns the character whose character code is its argument. Its d
 ```Modula-2
 PROCEDURE CHR ( value : BuiltinUnsignedType ) : CHAR;
 ```
-
 The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`.
 
 
@@ -448,8 +447,8 @@ Function `ORD` returns the ordinal value of its argument. Its definition is
 ```Modula-2
 PROCEDURE ORD ( value : AnyCountableType ) : LONGCARD;
 ```
-
 The argument may be of any countable type, thus `BOOLEAN`, `CHAR`, `OCTET`, `CARDINAL`, `LONGCARD`, `INTEGER`, `LONGINT` and any enumeration type. 
+
 
 #### ODD ####
 
@@ -460,6 +459,7 @@ PROCEDURE ODD ( value : AnyWholeNumberType ) : BOOLEAN;
 ```
 The argument may be of any whole number type, thus `OCTET`, `CARDINAL`, `LONGCARD`, `INTEGER` and `LONGINT`.
 
+
 #### ABS ####
 
 Function `ABS` returns the [absolute value](https://en.wikipedia.org/wiki/Absolute_value)
@@ -468,7 +468,7 @@ of its argument. Its definition is
 ```Modula-2
 PROCEDURE ABS ( value : AnySignedNumberType ) : ArgType;
 ```
-The argument may be of any signed number type. The return type is of the argument type.
+The argument may be of any signed number type. The return type is the argument type.
 
 
 #### SGN ####
@@ -479,7 +479,7 @@ of its argument. Its definition is
 ```Modula-2
 PROCEDURE SGN ( value : AnySignedNumberType ) : ArgType;
 ```
-The argument may be of any signed number type. The return type is of the argument type.
+The argument may be of any signed number type. The return type is the argument type.
 
 
 #### MIN ####
@@ -489,7 +489,7 @@ Function `MIN` returns the smallest value in its variadic argument list. Its def
 ```Modula-2
 PROCEDURE MIN ( values : ARGLIST OF AnyScalarType ) : ArgType;
 ```
-All arguments must be of the same type which may be any scalar type, including enumeration types. The return type is of the argument type.
+All arguments must be of the same type which may be any scalar type, including enumeration types. The return type is the argument type.
 
 
 #### MAX ####
@@ -499,7 +499,7 @@ Function `MAX` returns the largest value in its variadic argument list. Its defi
 ```Modula-2
 PROCEDURE MAX ( values : ARGLIST OF AnyScalarType ) : ArgType;
 ```
-All arguments must be of the same type which may be any scalar type, including enumeration types. The return type is of the argument type.
+All arguments must be of the same type which may be any scalar type, including enumeration types. The return type is the argument type.
 
 
 #### LOG2 ####
@@ -534,7 +534,7 @@ of its argument. Its definition is
 ```Modula-2
 PROCEDURE ENTIER ( value : RealdNumberType ) : ArgType;
 ```
-The argument may be of type `REAL` or `LONGREAL`. The return type is of the argument type.
+The argument may be of type `REAL` or `LONGREAL`. The return type is the argument type.
 
 
 #### PRED ####
@@ -544,7 +544,7 @@ Function `PRED` returns the ordinal predecessor of its argument. Its definition 
 ```Modula-2
 PROCEDURE PRED ( value : EnumType ) : ArgType;
 ```
-The argument may be of any enumeration type. The return type is of the argument type.
+The argument may be of any enumeration type. The return type is the argument type.
 
 
 #### SUCC ####
@@ -554,7 +554,7 @@ Function `SUCC` returns the ordinal successor of its argument. Its definition is
 ```Modula-2
 PROCEDURE SUCC ( value : EnumType ) : ArgType;
 ```
-The argument may be of any enumeration type. The return type is of the argument type.
+The argument may be of any enumeration type. The return type is the argument type.
 
 
 #### CAPACITY ####
@@ -566,8 +566,6 @@ PROCEDURE CAPACITY ( collection : CollectionType ) : LONGCARD;
 ```
 The argument must be an instance of a collection type or the identifier of an open array parameter.
 
-The capacity of a collection is the total number of values that can be stored in the collection. The capacity of an open array parameter passed by value is the number of values stored in the collection passed to the parameter. The capacity of an open array parameter passed by reference is the capacity of the collection passed to the parameter.
-
 
 #### COUNT ####
 
@@ -577,8 +575,6 @@ Function `COUNT` returns the value count of the collection denoted by its argume
 PROCEDURE COUNT ( collection : CollectionType ) : LONGCARD;
 ```
 The argument must be an instance of a collection type whose component type is not a character type, the identifier of an open array parameter whose component type is not a character type or the identifier of a variadic argument list.
-
-The value count of a collection is the total number of values stored in the collection. The value count of an open array parameter is the value count of the collection passed to the parameter. The value count of a variadic argument list is the number of arguments passed in the variadic argument list.
 
 For arguments of opaque types, the function acts as a Wirthian macro. An invocation of `COUNT` with an argument of an opaque type is replaced with a library call to function `count` qualified with the type identifier of the opaque type.
 
@@ -592,8 +588,6 @@ PROCEDURE LENGTH ( chars : CharacterArray ) : LONGCARD;
 ```
 The argument must be an instance of a collection type that represents a character string or the identifier of an open array parameter whose component type is a character type.
 
-The length of a character string is the number of characters present in the string excluding its NUL terminator.
-
 For arguments of opaque types, function `LENGTH` acts as a Wirthian macro. An invocation with an argument of an opaque type is replaced with a library call to function `length` qualified with the type identifier of the opaque type.
 
 
@@ -606,7 +600,6 @@ An invocation of macro `TMIN` is replaced by the smallest value of the type deno
 ```Modula-2
 (*MACRO*) PROCEDURE TMIN ( typeIdent ) : ArgType;
 ```
-
 The argument must be the identifier of a scalar type. The replacement value is of the argument type.
 
 
@@ -617,7 +610,6 @@ An invocation of macro `TMAX` is replaced by the largest value of the type denot
 ```Modula-2
 (*MACRO*) PROCEDURE TMAX ( typeIdent ) : ArgType;
 ```
-
 The argument must be the identifier of a scalar type. The replacement value is of the argument type.
 
 
@@ -641,12 +633,37 @@ An invocation of macro `TLIMIT` is replaced by the capacity limit of the collect
 ```
 The argument must be the identifier of a collection type.
 
-The capacity limit of a collection type is the maximum number of items that an instance of the type can store.
-
 For arguments of opaque types, macro `TLIMIT` acts as a Wirthian macro. An invocation with an argument of an opaque type is replaced with a library constant `CapacityLimit` qualified with the type identifier of the opaque type. Dynamic collection types that do not impose a hard limit must define the constant with a value of zero.
 
 
+# Glossary #
+
+### Allocation Size ###
+
+The *allocation size* of a type is the size of the memory required to allocate an instance of the type. It is measured in units of 8 bits called octets.
+
+
+### Capacity ###
+
+The *capacity* of a collection is the total number of values that can be stored in the collection. The *capacity* of an open array parameter passed by value is the number of values stored in the collection passed to the parameter. The *capacity* of an open array parameter passed by reference is the capacity of the collection passed to the parameter.
+
+
+### Capacity Limit ###
+
+The *capacity limit* of a collection type is the maximum number of items that an instance of the type can store. A capacity limit of zero indicates that the collection type does not impose any hard limit.
 
 
 
-  
+### Length ###
+
+The *length* of a character string is the number of characters stored in the string excluding the string's NUL terminator.
+
+
+### Value Count ###
+
+The *value count* of a collection is the total number of values stored in the collection. The *value count* of an open array parameter is the value count of the collection passed to the parameter. The *value count* of a variadic argument list is the number of arguments passed in the variadic argument list.
+
+
+### Wirthian Macro ###
+
+A *Wirthian macro* is a built-in procedure or function whose invocation is replaced by the compiler with an appropriate library call, possibly filling in extra arguments. Classic examples of Wirthian macros are procedures `NEW` and `DISPOSE` in earlier versions of Modula-2.
