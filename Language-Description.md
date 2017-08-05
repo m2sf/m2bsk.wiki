@@ -408,7 +408,7 @@ PROCEDURE INSERT
 ```
 The first argument may be of any collection type that permits insertion and removal operations. Values to be inserted must be of the component type of the collection.
 
-For arguments of opaque types, the procedure acts as a Wirthian macro. An invocation of `INSERT` with an argument of an opaque type is replaced with a call to procedure `##typeIdent##.Insert` where `##typeIdent##` is replaced with the type identifier of the opaque type.
+For arguments of opaque types, the procedure acts as a Wirthian macro. An invocation of `INSERT` with a first argument of an opaque type is replaced with a call to procedure `##typeIdent##.Insert` where `##typeIdent##` is replaced with the type identifier of the opaque type.
 
 
 #### REMOVE ####
@@ -425,7 +425,7 @@ PROCEDURE REMOVE
 ```
 The first argument may be of any collection type that permits insertion and removal operations. Named values to be removed must be of the component type of the collection.
 
-For arguments of opaque types, the procedure acts as a Wirthian macro. An invocation of `REMOVE` with an argument of an opaque type is replaced with a call to procedure `##typeIdent##.Remove` where `##typeIdent##` is replaced with the type identifier of the opaque type.
+For arguments of opaque types, the procedure acts as a Wirthian macro. An invocation of `REMOVE` with a first argument of an opaque type is replaced with a call to procedure `##typeIdent##.Remove` where `##typeIdent##` is replaced with the type identifier of the opaque type.
 
 
 ### Predefined Functions ###
