@@ -190,7 +190,7 @@ END Local;
 
 ## Definition ##
 
-Identifiers are defined by a definition of which there are four kinds:
+A definition is a declaration within a definition module. Identifiers are defined by a definition clause of which there are four kinds:
 * constant definitions
 * type definitions
 * variable definitions
@@ -238,6 +238,20 @@ Variables defined in a definition module are always exported immutable. Such a v
 
 
 ### Procedure/Function Definition ###
+
+A procedure is defined by a procedure definition clause of the form:
+
+```antlr
+procedureHeader :=
+  PROCEDURE procedureSignature
+  ;
+
+procedureSignature :=
+  ident ( '(' formalParams ( ';' formalParams )* ')' )?
+  ( ':' returnedType )?
+  ;
+```
+A procedure whose definition lacks a return type is called a regular procedure. A procedure whose definition includes a return type is called a function or function procedure.
 
 
 ## Predefined Identifiers ##
