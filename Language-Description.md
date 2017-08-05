@@ -529,8 +529,7 @@ The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type i
 
 #### ENTIER ####
 
-Function `ENTIER` returns the [integral part](https://en.wikipedia.org/wiki/Floor_and_ceiling_functions)
-of its argument. Its definition is
+Function `ENTIER` returns the value of its argument rounded towards negative infinity. Its definition is
 
 ```Modula-2
 PROCEDURE ENTIER ( value : RealdNumberType ) : ArgType;
