@@ -177,7 +177,7 @@ The FFIdent pragma follows a constant, type, variable or function definition or 
 ```antlr
 FFIdentPramga := '<*' FFIdent '=' ForeignIdentifier '*>' ;
 
-ForeignIdentifier := QuotedLiteral ;
+alias ForeignIdentifier = QuotedLiteral ;
 ```
 
 
@@ -188,7 +188,7 @@ Implementation defined pragmas are specific to a language processor and should t
 ImplDefinedPragma :=
   '<*' ( ImplPrefix '.' )? PragmaSymbol ( '=' constExpr )? '|' ctMsgMode '*>' ;
 
-ImplPrefix, PragmaSymbol := StdIdent ;
+alias ImplPrefix, PragmaSymbol = StdIdent ;
 
 ctMsgMode := INFO | WARN | ERROR | FATAL ;
 ```
