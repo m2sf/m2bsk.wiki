@@ -187,9 +187,34 @@ BEGIN
 END Local;
 ```
 
+
+## Definition ##
+
+Identifiers are defined by a definition of which there are four kinds:
+* constant definitions
+* type definitions
+* variable definitions
+* procedure/function definitions
+
+### Constant Definition ###
+
+A constant is defined by a constant definition clause of the form:
+
+```antlr
+constDefinition :=
+  CONST ident '=' constExpression
+  ;
+```
+
+### Type Definition ###
+
+### Variable Definition ###
+
+### Procedure/Function Definition ###
+
+
 ## Predefined Identifiers ##
 Predefined identifiers are language defined and built-in. They are pervasive, that is, they are visible in every scope without import. Pervasive identifiers do not have qualified names and are always referenced unqualified. Unlike earlier versions of Modula-2, pervasive identifiers are now reserved and may not be redefined.
-
 
 ### Predefined Constants ###
 
