@@ -659,6 +659,14 @@ The *capacity limit* of a collection type is the maximum number of items that an
 The *length of a character string* is the number of characters stored in the string excluding the string's NUL terminator.
 
 
+### Signum Value ###
+
+The *signum value* of a signed number x is defined as follows:
+* for x < 0, *sgn*(x) = -1
+* for x = 0, *sgn*(x) = 0
+* for x > 0, *sgn*(x) = 1
+
+
 ### Value Count ###
 
 The *value count of a collection* is the total number of values stored in the collection. The *value count of an open array* parameter is the value count of the collection passed to the parameter. The *value count of a variadic argument list* is the number of arguments passed in the variadic argument list.
