@@ -656,13 +656,13 @@ The *capacity limit* of a collection type is the maximum number of items that an
 ### Fractional Part ###
 
 In this specification, the *fractional part* of a real number x is defined as follows:
-* *frac*(x) = x - ENTIER(ABS(x))
+* *frac*(x) = `x - ENTIER(ABS(x))`
 
 
 ### Integral Part ###
 
 In this specification, the *integral part* of a real number x is defined as follows:
-* *int*(x) = *sgn*(x) * ENTIER(ABS(x))
+* *int*(x) = `SGN(x) * ENTIER(ABS(x))`
 
 
 ### Length ###
