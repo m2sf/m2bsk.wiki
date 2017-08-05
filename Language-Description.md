@@ -372,6 +372,13 @@ recordTypeDefinition :=
   fieldList ( ';' fieldList )* END
   ;
 ```
+A record type definition defines a compound type with an arbitrary number of fields. Fields are specified in its definition with a field identifier and a field type. A record type may be extensible or non-extensible.
+
+An extensible record type is defined by specifying a base type enclosed in parentheses following reserved word `RECORD` in the type definition. A record type whose definition lacks a base type specification is non-extensible.
+
+An extensible record type that specifies `NIL` as its base type is a root type. Any extensible record type inherits all the fields from its base type, including any fields the base type may have inherited. A type so defined is also called a type extension of the base type.
+
+A type extension is upwards compatible with its base type, but the base type is not downwards compatible with its type extensions.
 
 
 #### Pointer Type Definition ###
@@ -382,6 +389,7 @@ pointerTypeDefinition :=
   TYPE ident '=' POINTER TO typeIdent
   ;
 ```
+A pointer type definition defines a reference type associated with a target type. The target type is specified within its definition. The instance of a pointer type may store any references to values of the target type.
 
 
 #### Procedure Type Definition ###
@@ -393,6 +401,7 @@ procedureTypeDefinition :=
     ( '(' formalType ( ',' formalType )* ')' )? ( ':' returnedType )?
   ;
 ```
+A procedure type definition defines a special pointer type associated with a procedure signature. The procedure signature is specified within its definition. The instance of a procedure type may store references to procedures whose signature match the procedure signature associated with the procedure type.
 
 
 ### Variable Definition ###
