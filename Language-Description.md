@@ -26,15 +26,20 @@
 ## Identifiers ##
 Identifiers denote predefined or user defined names for syntactic entities. A standard Modula-2 identifier starts with a letter and may be followed by letters and digits.
 
-    StdIdent := Letter ( Letter | Digit )* ;
+```antlr
+StdIdent := Letter ( Letter | Digit )* ;
+```
 
 A foreign identifier may also contain leading, non-trailing, non-consecutive `$` characters and non-leading, non-trailing, non-consecutive `_` characters. Foreign identifiers are used in connection with foreign library APIs. Their use is enabled by pragma or compiler option.
 
-    ForeignIdent :=
-      '$' ( Letter | Digit ) ForeignIdentTail* | StdIdent ForeignIdentTail+ ;
-    
-    ForeignIdentTail :=
-      ( '$' | '_' ) ( Letter | Digit )+ ;
+```antlr
+ForeignIdent :=
+  '$' ( Letter | Digit ) ForeignIdentTail* | StdIdent ForeignIdentTail+ ;
+
+ForeignIdentTail :=
+  ( '$' | '_' ) ( Letter | Digit )+ ;
+```
+
 
 ## Numeric Literals ##
 Numeric literals denote numeric values, either real number values, whole number values or character code values.
@@ -42,52 +47,67 @@ Numeric literals denote numeric values, either real number values, whole number 
 ### Real Numbers ###
 Real number values are always given in decimal notation, start with an [integral part](https://github.com/m2sf/m2bsk/wiki/Language-Description#integral-part), followed by an optional [fractional part](https://github.com/m2sf/m2bsk/wiki/Language-Description#fractional-part), followed by an optional exponent part.
 
-    RealNumber := integralPart fractionalPart? exponentialPart? ;
-    
-    integralPart := '0' | ( '1' .. '9' ) ( DigitSeparator? DigitSequence )? ;
-    
-    fractionalPart := '.' DigitSequence ;
-    
-    exponent := 'e' ( '+' | '-' )? DigitSequence ;
-    
-    DigitSequence := DecimalNumber ;
+```antlr
+RealNumber := integralPart fractionalPart? exponentialPart? ;
+
+integralPart := '0' | ( '1' .. '9' ) ( DigitSeparator? DigitSequence )? ;
+
+fractionalPart := '.' DigitSequence ;
+
+exponent := 'e' ( '+' | '-' )? DigitSequence ;
+
+DigitSequence := DecimalNumber ;
+```
 
 ### Whole Numbers ###
 Whole number values may be given in decimal, radix-2 or radix-16 notation. C-style prefixes are used to indicate the radix of non-decimal literals. Prefix `0b` indicates radix-2 and prefix `0x` indicates radix-16. Digits may be grouped using `'` as a digit separator. A digit separator must always be preceded and followed by a digit.
 
-    WholeNumber := DecimalNumber | Base2Number | Base16Number ;
-    
-    DecimalNumber := Digit+ ( DigitSeparator Digit+ )* ;
-    
-    Base2Number := '0b' Base2Digit+ ( DigitSeparator Base2Digit+ )* ;
-    
-    Base16Number := '0x' Base16Digit+ ( DigitSeparator Base16Digit+ )* ;
-    
-    Digit := '0' .. '9' ;
+```antlr
+WholeNumber := DecimalNumber | Base2Number | Base16Number ;
 
-    Base2Digit := '0' | '1' ;
-    
-    Base16Digit := Digit | 'A' .. 'F' ;
+DecimalNumber := Digit+ ( DigitSeparator Digit+ )* ;
+
+Base2Number := '0b' Base2Digit+ ( DigitSeparator Base2Digit+ )* ;
+
+Base16Number := '0x' Base16Digit+ ( DigitSeparator Base16Digit+ )* ;
+
+Digit := '0' .. '9' ;
+
+Base2Digit := '0' | '1' ;
+
+Base16Digit := Digit | 'A' .. 'F' ;
+```
+
 
 ### Character Codes ###
 Character code values are always given in radix-16 notation with prefix `0u`.
 
-    CharacterCode := '0u' Base16Digit+ ( DigitSeparator Base16Digit+ )* ;
+```antlr
+CharacterCode := '0u' Base16Digit+ ( DigitSeparator Base16Digit+ )* ;
+```
+
 
 ## Quoted Literals ##
 Quoted literals denote text. They are delimited by single quotes `'` or double quotes `"`.
 
-    QuotedLiteral := SingleQuotedLiteral | DoubleQuotedLiteral ;
+```antlr
+QuotedLiteral := SingleQuotedLiteral | DoubleQuotedLiteral ;
+```
 
 A single quoted literal may contain double quotes but not single quotes. A double quoted literal may contain single quotes but not double quotes. A quoted literal may contain whitespace but not any control codes. It may not span multiple lines.
 
-    SingleQuotedLiteral := "'" ( AnyPrintableExceptSingleQuote | EscSeq )* "'" ;
-    
-    DoubleQuotedLiteral := '"' ( AnyPrintableExceptDoubleQuote | EscSeq )* '"' ;
+```antlr
+SingleQuotedLiteral := "'" ( AnyPrintableExceptSingleQuote | EscSeq )* "'" ;
+
+DoubleQuotedLiteral := '"' ( AnyPrintableExceptDoubleQuote | EscSeq )* '"' ;
+```
 
 Backslash escape sequences may be used to insert newline and tabulator control codes into a quoted literal. Escape sequence `\n` inserts newline and `\t` inserts tabulator. A verbatim backslash must be escaped as `\\`.
 
-    EscSeq := '\' ( 'n' | 't' | '\' ) ;
+```antlr
+EscSeq := '\' ( 'n' | 't' | '\' ) ;
+```
+
 
 ## Non-Semantic Entities ##
 
@@ -95,13 +115,16 @@ Backslash escape sequences may be used to insert newline and tabulator control c
 
 Whitespace `ASCII(0x20)` terminates a symbol, except within quoted literals, pragmas and comments.
 
+
 ### Tabulator ###
 
 Tabulator `ASCII(0x09)` terminates a symbol, except within pragmas and comments. It may not occur within quoted literals.
 
+
 ### Newline ###
 
 `ASCII-CR`, `ASCII-LF` and `ASCII-CR` immediately followed by `ASCII-LF` are interpreted as a single newline. Newline terminates a symbol, except within pragmas and block comments. It may not occur within quoted literals. Newline increments the line counter and resets the column counter for use in informational, warning and error messages.
+
 
 ## Comments ##
 Comments are non-semantic symbols ignored by the language processor. They may occur anywhere before or after semantic symbols and are used for documentation and annotation. There are line comments and block comments.
@@ -109,54 +132,76 @@ Comments are non-semantic symbols ignored by the language processor. They may oc
 ### Line Comments ###
 Line comments start with a `!` and are terminated by newline.
 
-    LineComment := '!' ( AnyPrintable | Tabulator )* Newline ;
+```antlr
+LineComment := '!' ( AnyPrintable | Tabulator )* Newline ;
+```
+
 
 ### Block Comments ###
 Block comments are delimited by block comment delimiters `(*` and `*)`. Block comments may span multiple lines and may be nested up to a maximum of ten levels including the outermost comment.
 
-    BlockComment := '(*' ( BlockComment | AnyPrintable | Tabulator | Newline )* '*)' ;
+```antlr
+BlockComment := '(*' ( BlockComment | AnyPrintable | Tabulator | Newline )* '*)' ;
+```
+
 
 ## Pragmas ##
 Pragmas are directives to the language processor to control or influence the compilation process. They are delimited by pragma delimiters `<*` and `*>`. Pragmas may span multiple lines and may not be nested.
 
-    Pragma := '<*' PragmaBody '*>' ;
+```antlr
+Pragma := '<*' PragmaBody '*>' ;
+```
 
 There are language defined pragmas and implementation defined pragmas.
+
 
 ### Language Defined Pragmas ###
 The revised Modula-2 language defines 15 language defined pragmas but the Bootstrap Kernel subset only includes the two pragmas for foreign function interfacing.
 
+
 #### FFI Pragma ####
 The FFI pragma follows the module header and establishes the calling convention of the specified foreign API, language and its execution environment for the module.
 
-    FFIPragma := '<*' FFI '=' ForeignAPISpecifier '*>' ;
-    
-    ForeignAPISpecifier := '"C"' | '"CLR"' | '"JVM"' ;
+```antlr
+FFIPragma := '<*' FFI '=' ForeignAPISpecifier '*>' ;
+
+ForeignAPISpecifier := '"C"' | '"CLR"' | '"JVM"' ;
+```
+
 
 #### FFIdent Pragma ####
 The FFIdent pragma follows a constant, type, variable or function definition or declaration and maps the identifier to a foreign API identifier given in the pragma.
 
-    FFIdentPramga := '<*' FFIdent '=' ForeignIdentifier '*>' ;
-    
-    ForeignIdentifier := QuotedLiteral ;
+```antlr
+FFIdentPramga := '<*' FFIdent '=' ForeignIdentifier '*>' ;
+
+ForeignIdentifier := QuotedLiteral ;
+```
+
 
 ### Implementation Defined Pragmas ###
 Implementation defined pragmas are specific to a language processor and should therefore be ignored by other language processors. An implementation defined pragma may be preceded with an implementation specific prefix in order to distinguish it from other implementation defined pragmas for other processors that may use the same pragma symbol. When a processor does not understand an implementation defined pragma it will emit an informational, warning, error or fatal error message depending on the pragma's message mode suffix.
 
-    ImplDefinedPragma :=
-      '<*' ( ImplPrefix '.' )? PragmaSymbol ( '=' constExpr )? '|' ctMsgMode '*>' ;
-    
-    ImplPrefix, PragmaSymbol := StdIdent ;
-    
-    ctMsgMode := INFO | WARN | ERROR | FATAL ;
-    
+```antlr
+ImplDefinedPragma :=
+  '<*' ( ImplPrefix '.' )? PragmaSymbol ( '=' constExpr )? '|' ctMsgMode '*>' ;
+
+ImplPrefix, PragmaSymbol := StdIdent ;
+
+ctMsgMode := INFO | WARN | ERROR | FATAL ;
+```
+
+
 # Syntactic Entities #
 
 ## Compilation Units ##
+
 Modula-2 programs and libraries consist of one or more compilation units called modules. A program consists of exactly one program `MODULE` and any number of library modules. A library module consists of a definition part, called a `DEFINITION` `MODULE`, and an optional implementation part, called an `IMPLEMENTATION` `MODULE`. The definition part defines the client interface of the library. The implementation part implements the library according to the interface.
+
 
 ## Identifier Visibility ##
 There are two kinds of identifiers, predefined and user defined. Predefined identifiers are defined in the language and built-in. They are visible in every scope. User defined identifiers are defined within compilation units and are visible only within the scope in which they are defined.
+
 
 ## Import and Export ##
 Identifiers defined within a definition module are automatically exported for import and use by client modules. By contrast, program and implementation modules do not export any identifiers. An `IMPORT` directive may be used within any kind of module to explicitly import the identifiers exported by definition modules. A definition module does not implicitly re-export imported identifiers.
