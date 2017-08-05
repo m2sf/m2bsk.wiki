@@ -643,7 +643,7 @@ The argument must be the identifier of a collection type.
 
 The capacity limit of a collection type is the maximum number of items that an instance of the type can store.
 
-For arguments of opaque types, macro `TLIMIT` acts as a Wirthian macro. An invocation with an argument of an opaque type is replaced with a library constant `CapacityLimit` qualified with the type identifier of the opaque type. Dynamic collection types that do not impose a hard limit this constant must set the constant to zero.
+For arguments of opaque types, macro `TLIMIT` acts as a Wirthian macro. An invocation with an argument of an opaque type is replaced with a library constant `CapacityLimit` qualified with the type identifier of the opaque type. Dynamic collection types that do not impose a hard limit must define the constant with a value of zero.
 
 
 
