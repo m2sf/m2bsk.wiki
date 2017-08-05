@@ -263,11 +263,7 @@ A derived type definition defines a new type derived from an another type. A der
 A subrange type is defined by a subrange type definition clause of the form:
 ```antlr
 subrangeTypeDefinition :=
-  TYPE ident '=' range OF ordinalType
-  ;
-
-range :=
-  '[' lowerBound '..' upperBound ']'
+  TYPE ident '=' '[' lowerBound '..' upperBound ']' OF ordinalType
   ;
 
 alias lowerBound, upperBound = constExpression;
