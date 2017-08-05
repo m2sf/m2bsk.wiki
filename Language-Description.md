@@ -651,7 +651,7 @@ The unary prefix operator `NOT` denotes logical negation. An expression of the f
 
 ### Type Conversion ###
 
-The binary infix operator `::` denotes type conversion. An expression of the form `A :: b` returns a value of type `A` that is equivalent (or an approximation) of the value of `b`. The left operand must be a type identifier. The right operand may be a value or expression of any convertible type.
+The binary infix operator `::` denotes type conversion. An expression of the form `T :: v` converts value `v` to type `T` and returns the converted value. The left operand must be a type identifier. The right operand may be a value or expression of any convertible type.
 
 
 ## Predefined Identifiers ##
