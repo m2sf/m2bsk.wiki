@@ -532,7 +532,7 @@ The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type i
 Function `ENTIER` returns the value of its argument rounded towards negative infinity. Its definition is
 
 ```Modula-2
-PROCEDURE ENTIER ( value : RealdNumberType ) : ArgType;
+PROCEDURE ENTIER ( value : RealNumberType ) : ArgType;
 ```
 The argument may be of type `REAL` or `LONGREAL`. The return type is the argument type.
 
