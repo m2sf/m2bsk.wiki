@@ -205,7 +205,7 @@ constDefinition :=
   CONST ident '=' constExpression
   ;
 ```
-The expression that defines the constant must be computable at compile time.
+The expression that defines the constant must be a constant expression.
 
 
 ### Type Definition ###
@@ -827,6 +827,11 @@ The *capacity of a collection* is the total number of values that can be stored 
 ### Capacity Limit ###
 
 The *capacity limit* of a collection type is the maximum number of items that an instance of the type can store. A capacity limit of zero indicates that the collection type does not impose any hard limit.
+
+
+### Constant Expression ###
+
+A constant expression is an expression that is computable at compile time. A constant expression does not reference any variables nor invoke any library functions.
 
 
 ### Fractional Part ###
