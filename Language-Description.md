@@ -434,6 +434,31 @@ A procedure whose definition lacks a return type is called a regular procedure. 
 
 ## Type Semantics ##
 
+### Alias Types ###
+
+An alias type has the same semantics as the type for which it is an alias.
+
+
+### Derived Types ###
+
+A derived type inherits its semantics from the type from which it is derived.
+
+
+### Subrange Types ###
+
+A subrange type inherits its semantics from the type of which it is a subrange, except for its lower and upper bound which are defined in the subrange type's definition.
+
+
+### Enumeration Types ###
+
+TO DO
+
+
+### Sets ###
+
+TO DO
+
+
 ### Arrays ###
 
 Unlike earlier versions of Modula-2, the number of values stored in an array may change at runtime between zero and the capacity limit of the array type. To this end, the array type is internally represented by a record type that consists of a value count field and a payload field. The value count field holds the number of values stored in the array and the payload field holds the values stored in the array.
@@ -444,6 +469,82 @@ Array types support insert, append, concatenation, slicing and removal operation
 
 For arrays whose component type is not a character type, the value count may be obtained using predefined function `COUNT`. For arrays whose component type is a character type, the character count may be obtained using predefined function `LENGTH` which returns the number of characters excluding the NUL terminator.
 
+
+### Records ###
+
+TO DO
+
+
+### Pointer Types ###
+
+TO DO
+
+
+### Procedure Types ###
+
+TO DO
+
+
+## Statements ##
+
+### Assignments ###
+
+TO DO
+
+
+### Procedure Calls ###
+
+TO DO
+
+
+### The RETURN Statement ###
+
+TO DO
+
+
+### The NEW Statement ###
+
+TO DO
+
+
+### The RELEASE Statement ###
+
+TO DO
+
+
+### The IF Statement ###
+
+TO DO
+
+
+### The CASE Statement ###
+
+TO DO
+
+
+### The LOOP Statement ###
+
+TO DO
+
+
+### The WHILE Statement ###
+
+TO DO
+
+
+### The REPEAT Statement ###
+
+TO DO
+
+
+### The FOR Statement ###
+
+TO DO
+
+
+## Designators and Expressions ##
+
+TO DO
 
 
 ## Predefined Identifiers ##
