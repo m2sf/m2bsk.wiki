@@ -653,6 +653,17 @@ The *capacity of a collection* is the total number of values that can be stored 
 The *capacity limit* of a collection type is the maximum number of items that an instance of the type can store. A capacity limit of zero indicates that the collection type does not impose any hard limit.
 
 
+### Fractional Part ###
+
+In this specification, the *fractional part* of a real number x is defined as follows:
+* *frac*(x) = x - ENTIER(ABS(x))
+
+
+### Integral Part ###
+
+In this specification, the *integral part* of a real number x is defined as follows:
+* *int*(x) = *sgn*(x) * ENTIER(ABS(x))
+
 
 ### Length ###
 
