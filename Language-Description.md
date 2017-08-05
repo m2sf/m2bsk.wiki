@@ -40,7 +40,7 @@ A foreign identifier may also contain leading, non-trailing, non-consecutive `$`
 Numeric literals denote numeric values, either real number values, whole number values or character code values.
 
 ### Real Numbers ###
-Real number values are always given in decimal notation, start with an integral part, followed by an optional fractional part, followed by an optional exponent part.
+Real number values are always given in decimal notation, start with an [integral part](https://github.com/m2sf/m2bsk/wiki/Language-Description#integral-part), followed by an optional [fractional part](https://github.com/m2sf/m2bsk/wiki/Language-Description#fractional-part), followed by an optional exponent part.
 
     RealNumber := integralPart fractionalPart? exponentialPart? ;
     
