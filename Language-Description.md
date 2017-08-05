@@ -626,14 +626,15 @@ The argument must be the identifier of a type.
 
 #### TLIMIT ####
 
-An invocation of macro `TLIMIT` is replaced by the capacity limit of the collection type denoted by its argument. Its pseudo-definition is
+An invocation of macro `TLIMIT` is replaced by the [capacity limit](https://github.com/m2sf/m2bsk/wiki/Language-Description#capacity-limit) of the collection type denoted by its argument. Its pseudo-definition is
 
 ```Modula-2
 (*MACRO*) PROCEDURE TLIMIT ( typeIdent ) : LONGCARD;
 ```
 The argument must be the identifier of a collection type.
 
-For arguments of opaque types, macro `TLIMIT` acts as a Wirthian macro. An invocation with an argument of an opaque type is replaced with a library constant `CapacityLimit` qualified with the type identifier of the opaque type. Dynamic collection types that do not impose a hard limit must define the constant with a value of zero.
+For arguments of opaque types, macro `TLIMIT` acts as a [Wirthian macro](https://github.com/m2sf/m2bsk/wiki/Language-Description#value-count).
+An invocation with an argument of an opaque type is replaced with a library constant `CapacityLimit` qualified with the type identifier of the opaque type.
 
 
 # Glossary #
@@ -645,7 +646,7 @@ The *allocation size* of a type is the size of the memory required to allocate a
 
 ### Capacity ###
 
-The *capacity* of a collection is the total number of values that can be stored in the collection. The *capacity* of an open array parameter passed by value is the number of values stored in the collection passed to the parameter. The *capacity* of an open array parameter passed by reference is the capacity of the collection passed to the parameter.
+The *capacity of a collection* is the total number of values that can be stored in the collection. The *capacity of an open array parameter passed by value* is the number of values stored in the collection passed to the parameter. The *capacity of an open array parameter passed by reference* is the capacity of the collection passed to the parameter.
 
 
 ### Capacity Limit ###
@@ -656,12 +657,12 @@ The *capacity limit* of a collection type is the maximum number of items that an
 
 ### Length ###
 
-The *length* of a character string is the number of characters stored in the string excluding the string's NUL terminator.
+The *length of a character string* is the number of characters stored in the string excluding the string's NUL terminator.
 
 
 ### Value Count ###
 
-The *value count* of a collection is the total number of values stored in the collection. The *value count* of an open array parameter is the value count of the collection passed to the parameter. The *value count* of a variadic argument list is the number of arguments passed in the variadic argument list.
+The *value count of a collection* is the total number of values stored in the collection. The *value count of an open array* parameter is the value count of the collection passed to the parameter. The *value count of a variadic argument list* is the number of arguments passed in the variadic argument list.
 
 
 ### Wirthian Macro ###
