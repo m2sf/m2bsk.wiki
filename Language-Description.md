@@ -294,6 +294,8 @@ An enumeration type definition defines an ordinal type with the values given in 
 The definition of an enumeration type may reference the identifier of another enumeration type before the value list prefixed by a plus. This has the effect of copy-pasting the values of the referenced enumeration type into the type definition. A type so defined is called a type extension of the referenced type.
 
 An enumeration type is always downwards compatible with any of its type extensions, but an enumeration type extension is not upwards compatible with its parent type.
+
+The maximum number of values in an enumeration type that an implementation supports must be at least 4096.
  
 
 #### Set Type Definition ###
@@ -306,6 +308,8 @@ setTypeDefinition :=
 ```
 A set type definition defines a collection type representing a mathematical set of finite values. A set type is always based on an enumeration type, which is called its component type. The component type determines the finite values of the set type. Each value may be stored in the set at most once.
 
+The maximum number of values in a set type that an implementation supports but must be at least 128.
+
 
 #### Array Type Definition ###
 
@@ -315,6 +319,15 @@ arrayTypeDefinition :=
   TYPE ident '=' ARRAY valueCount OF typeIdent
   ;
 ```
+An array type definition defines an indexed collection type with a component type and a capacity limit. Capacity limit and component type are given in its definition. The capacity limit determines the maximum number of values that can be stored in an instance of the array type. The component type determines the type of the values that can be stored.
+
+Unlike earlier versions of Modula-2, the number of values stored in an array may change at runtime between zero and the capacity limit of the array type. To this end, the array type is internally represented by a record type that consists of a value count field and a payload field. The value count field holds the number of values stored in the array and the payload field holds the values stored in the array.
+
+Values are stored contiguously from the lowest index which is always zero, up to the highest index which is one less than the array's value count and bounded by the capacity limit of the array type. Values are addressed by their indexed position within the array using subscript notation.
+
+Array types support insert, append, concatenation, slicing and removal operations. A value is insertable and appendable if it is compatible with the array's component type. An array or array slice is insertable, appendable and concatenable if its component type is compatible with the array's component type.
+
+For arrays whose component type is not a character type, the value count may be obtained using predefined function `COUNT`. For arrays whose component type is a character type, the character count may be obtained using predefined function `LENGTH` which returns the number of characters excluding the NUL terminator.
 
 
 #### Record Type Definition ###
