@@ -76,6 +76,8 @@ Digit := '0' .. '9' ;
 Base2Digit := '0' | '1' ;
 
 Base16Digit := Digit | 'A' .. 'F' ;
+
+alias DigitSeparator = "'" ;
 ```
 
 
@@ -102,7 +104,7 @@ SingleQuotedLiteral := "'" ( AnyPrintableExceptSingleQuote | EscSeq )* "'" ;
 DoubleQuotedLiteral := '"' ( AnyPrintableExceptDoubleQuote | EscSeq )* '"' ;
 ```
 
-Backslash escape sequences may be used to insert newline and tabulator control codes into a quoted literal. Escape sequence `\n` inserts newline and `\t` inserts tabulator. A verbatim backslash must be escaped as `\\`.
+Backslash escape sequences may be used to insert newline and tabulator control codes into a quoted literal. Escape sequence `\n` inserts newline and `\t` inserts tabulator. A verbatim backslash must be escaped as `\\`. No other escape sequences shall be supported.
 
 ```antlr
 EscSeq := '\' ( 'n' | 't' | '\' ) ;
