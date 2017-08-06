@@ -593,7 +593,7 @@ The binary infix operator `<` denotes a ranks-before comparison when the operand
 
 ### Strict Subset ###
 
-The binary infix operator `<` denotes a strict subset comparison when the operands are of a set type. An expression of the form `set1 < set2` returns `TRUE` if `set1` is a strict subset of `set2`, otherwise `FALSE`. The component types of the operands must be of the same type.
+The binary infix operator `<` denotes a strict subset comparison when the operands are of a set type. An expression of the form `set1 < set2` returns `TRUE` if `set1` &sub; `set2`, otherwise `FALSE`. The component types of the operands must be of the same type.
 
 
 ### Less-Than-Or-Equal ###
@@ -608,7 +608,7 @@ The binary infix operator `<=` denotes a ranks-before-or-equal comparison when t
 
 ### Subset ###
 
-The binary infix operator `<=` denotes a subset comparison when the operands are of a set type. An expression of the form `set1 <= set2` returns `TRUE` if `set1` is a subset of `set2`, otherwise `FALSE`. The component types of the operands must be of the same type.
+The binary infix operator `<=` denotes a subset comparison when the operands are of a set type. An expression of the form `set1 <= set2` returns `TRUE` if `set1` &sube; `set2`, otherwise `FALSE`. The component types of the operands must be of the same type.
 
 
 ### Greater-Than ###
@@ -623,7 +623,7 @@ The binary infix operator `>` denotes a ranks-after comparison when the operands
 
 ### Strict Superset ###
 
-The binary infix operator `>` denotes a strict superset comparison when the operands are of a set type. An expression of the form `set1 > set2` returns `TRUE` if `set1` is a strict superset of `set2`, otherwise `FALSE`. The component types of the operands must be of the same type.
+The binary infix operator `>` denotes a strict superset comparison when the operands are of a set type. An expression of the form `set1 > set2` returns `TRUE` if `set1` &sup; `set2`, otherwise `FALSE`. The component types of the operands must be of the same type.
 
 
 ### Greater-Than-Or-Equal ###
@@ -637,29 +637,29 @@ The binary infix operator `>=` denotes a ranks-after-or-equal comparison when th
 
 ### Superset ###
 
-The binary infix operator `>=` denotes a superset comparison when the operands are of a set type. An expression of the form `set1 > set2` returns `TRUE` if `set1` is a superset of `set2`, otherwise `FALSE`. The component types of the operands must be of the same type.
+The binary infix operator `>=` denotes a superset comparison when the operands are of a set type. An expression of the form `set1 > set2` returns `TRUE` if `set1` &supe; `set2`, otherwise `FALSE`. The component types of the operands must be of the same type.
 
 
 ### Set Membership ###
 
-The binary infix operator `IN` denotes a set membership test. An expression of the form `a IN set` returns `TRUE` if `set` contains `a`, otherwise `FALSE`. The right operand must be of a set type. The left operand must be of the component type of the set type.
+The binary infix operator `IN` denotes a set membership test. An expression of the form `a IN set` returns `TRUE` if `a` &in; `set`, otherwise `FALSE`. The right operand must be of a set type. The left operand must be of the component type of the set type.
 
 
 ## Logical Operations ##
 
 ### Disjunction ###
 
-The binary infix operator `OR` denotes logical disjunction. An expression of the form `a OR b` returns the logical disjunction of `a` and `b`. Both operands must be of type `BOOLEAN`.
+The binary infix operator `OR` denotes logical disjunction. An expression of the form `a OR b` returns the logical disjunction `a` &or; `b`. Both operands must be of type `BOOLEAN`.
 
 
 ### Conjunction ###
 
-The binary infix operator `AND` denotes logical conjunction. An expression of the form `a AND b` returns the logical conjunction of `a` and `b`. Both operands must be of type `BOOLEAN`.
+The binary infix operator `AND` denotes logical conjunction. An expression of the form `a AND b` returns the logical conjunction `a` &and; `b`. Both operands must be of type `BOOLEAN`.
 
 
 ### Logical Negation ###
 
-The unary prefix operator `NOT` denotes logical negation. An expression of the form `NOT a` returns the logical inverse of `a`. The operand must be of type BOOLEAN.
+The unary prefix operator `NOT` denotes logical negation. An expression of the form `NOT a` returns the logical inverse &not;`a`. The operand must be of type BOOLEAN.
 
 
 ## Arithmetic Operations ##
