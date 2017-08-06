@@ -771,6 +771,7 @@ The binary infix operator `::` denotes type conversion. An expression of the for
 
 
 # Predefined Identifiers #
+
 Predefined identifiers are language defined and built-in. They are pervasive, that is, they are visible in every scope without import. Pervasive identifiers do not have qualified names and are always referenced unqualified. Unlike earlier versions of Modula-2, pervasive identifiers are now reserved and may not be redefined.
 
 ## Predefined Constants ##
@@ -1218,9 +1219,9 @@ For arguments of opaque types, macro `TLIMIT` acts as a [Wirthian macro](https:/
 An invocation with an argument of an opaque type is replaced with a library constant `CapacityLimit` qualified with the type identifier of the opaque type.
 
 
-# Built-in Module UNSAFE #
+# Low-Level Facilities #
 
-Module `UNSAFE` appears like a library but is built into the language. It provides low-level facilities that are potentially unsafe, that is to say the use of the facilities may bypass the type regime of the language and they must therefore be used with caution. Although built-in, the module must be imported before its facilities can be used.
+Module `UNSAFE` provides low-level facilities. It appears like a library but is built into the language. The facilities that are potentially unsafe, that is to say the use of the facilities may bypass the type regime of the language and they must therefore be used with caution. Although built-in, the module must be imported before its facilities can be used.
 
 ## Constants ##
 
@@ -1275,15 +1276,12 @@ Whole number literals are compatible with type `ADDRESS`. Depending on the targe
 
 ### HALT ###
 
-Procedure `HALT` terminates the running program. It has two alternative definitions
+Procedure `HALT` terminates the running program. Its definition is
 
-```Modula-2
-PROCEDURE HALT;
-```
 ```Modula-2
 PROCEDURE HALT ( exitValue : BuiltInWholeNumberType );
 ```
-On platforms that support an exit value, the interpretation of the value is platform dependent. On platforms that do not support an exit value, the exit value is simply discarded. If `HALT` is called without passing an exit value on a platform that supports an exit value, an implementation defined default exit value is used.
+On platforms that do not support an exit value, the exit value is simply discarded. On platforms that support an exit value, the interpretation of the exit value is platform dependent.
 
 
 ## FUNCTIONS ##
