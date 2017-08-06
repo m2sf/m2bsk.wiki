@@ -678,7 +678,7 @@ The binary infix operator `-` denotes subtraction. An expression of the form `a 
 
 The unary prefix operator `-` denotes arithmetic negation. An expression of the form `-a` returns the complement of `a`. The operand must be of a signed numeric type.
 
-A unary `-` operator may only appear before a multi-term expression if the multi-term expression is enclosed in parentheses. This resolves an ambiguity in earlier versions of Modula-2.
+A unary `-` operator may only appear before a multi-term expression if the expression is enclosed in parentheses. This resolves an ambiguity in earlier versions of Modula-2.
 
 
 ### Multiplication ###
