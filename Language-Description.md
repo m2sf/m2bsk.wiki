@@ -1497,7 +1497,7 @@ Constant `TargetsC` defines a boolean value indicating whether the language proc
 
 ### TargetsLegacyM2 ###
 
-Constant `TargetsLegacyM2` defines a boolean value indicating whether the language processor generates legacy Modula-2 source.
+Constant `TargetsLegacyM2` defines a boolean value indicating whether the language processor generates legacy Modula-2 source (PIM2, PIM3, PIM4 or ISO Modula-2).
 
 ### MaxIdentLength ###
 
