@@ -1546,13 +1546,17 @@ A constant expression is an expression that is computable at compile time. A con
 
 ### Fractional Part ###
 
-In this specification, the *fractional part* of a real number x is the value that represents the digits of x after the decimal point if x was to be written out in decimal notation without an exponent. As such it is based on the truncated definition, not the more common floored definition for fractional part. It is defined as follows:
-* *tfrac*(x) = `SGN(x) * (ABS(x) - ENTIER(ABS(x)))`
+The *fractional part* of a real number x is the value that represents the digits of x after the decimal point if x was to be written out in decimal notation without an exponent.
+
+It is defined as follows:
+* **frac** *x* = `x - SGN(x) * ENTIER(ABS(x))`
 
 
 ### Integral Part ###
 
-The *integral part* of a real number x is the value that represents the digits of x before the decimal point if x was to be written out in decimal notation without an exponent. It is defined as follows:
+The *integral part* of a real number x is the value that represents the digits of x before the decimal point if x was to be written out in decimal notation without an exponent.
+
+It is defined as follows:
 * **int** *x* = `SGN(x) * ENTIER(ABS(x))`
 
 
