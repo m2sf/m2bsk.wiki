@@ -566,7 +566,36 @@ TO DO
 
 ### Operator Precedence Levels ###
 
-TO DO
+Expressions are evaluated according to the precedence level and associativity of the operators within the expression. Where operators have the same precedence and associativity, the evaluation order is left to right.
+
+Arity, associativity and precedence levels of operators are given in the table below:
+
+|Operator |Arity  |Associativity     |Precedence Level |
+|---------|-------|------------------|-----------------|
+| `=`     |binary |non-associative   |1 (lowest)       |
+| `#`     |binary |non-associative   |1 (lowest)       |
+| `<`     |binary |non-associative   |1 (lowest)       |
+| `<=`    |binary |non-associative   |1 (lowest)       |
+| `>`     |binary |non-associative   |1 (lowest)       |
+| `>=`    |binary |non-associative   |1 (lowest)       |
+| `IN`    |binary |non-associative   |1 (lowest)       |
+|---------|-------|------------------|-----------------|
+| `+`     |binary |left-associative  |2                |
+| `-`     |unary  |non-associative   |2                |
+| `-`     |binary |left-associative  |2                |
+| `&`     |binary |left-associative  |2                |
+| `\`     |binary |left-associative  |2                |
+| `OR`    |binary |left-associative  |2                |
+|---------|-------|------------------|-----------------|
+| `*`     |binary |left-associative  |3                |
+| `/`     |binary |left-associative  |3                |
+| `DIV`   |binary |left-associative  |3                |
+| `MOD`   |binary |left-associative  |3                |
+| `AND`   |binary |left-associative  |3                |
+|---------|-------|------------------|-----------------|
+| `NOT`   |unary  |non-associative   |4                |
+|---------|-------|------------------|-----------------|
+| `::`    |binary |non-associative   |5                |
 
 
 ## Relational Operations ##
