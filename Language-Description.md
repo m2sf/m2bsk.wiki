@@ -1427,7 +1427,7 @@ Constant `SupportsOutPragma` defines a boolean value indicating whether the lang
 
 ### SupportsForwardPragma ###
 
-Constant `SupportsForwardPragma` defines a boolean value indicating whether the language processor supports the `FORWARD` pragma.
+Constant `SupportsForwardPragma` defines a boolean value indicating whether the language processor recognises the `FORWARD` pragma.
 
 ### SupportsEncodingPragma ###
 
@@ -1487,7 +1487,7 @@ Constant `SupportsJVMFFI` defines a boolean value indicating whether the languag
 
 ### SupportsCTarget ###
 
-Constant `SupportsCTarget` defines a boolean value indicating whether the language processor can generate C source.
+Constant `SupportsCTarget` defines a boolean value indicating whether the language processor generates C source.
 
 ### MaxIdentLength ###
 
