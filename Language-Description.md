@@ -1489,11 +1489,15 @@ Constant `SupportsJVMFFI` defines a boolean value indicating whether the languag
 
 ### SupportsTCE ###
 
-Constant `SupportsTCE` defines a boolean value indicating whether the language processor supports tail call elimination. Language processors that generate C source may not support tail call elimination.
+Constant `SupportsTCE` defines a boolean value indicating whether the language processor supports tail call elimination. Language processors that generate C or legacy Modula-2 source may not support tail call elimination.
 
 ### TargetsC ###
 
 Constant `TargetsC` defines a boolean value indicating whether the language processor generates C source.
+
+### TargetsLegacyM2 ###
+
+Constant `TargetsLegacyM2` defines a boolean value indicating whether the language processor generates legacy Modula-2 source.
 
 ### MaxIdentLength ###
 
