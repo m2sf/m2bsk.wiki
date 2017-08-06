@@ -570,8 +570,8 @@ Expressions are evaluated according to the precedence level and associativity of
 
 The properties of operators are given in the table below:
 
-|Operator |Arity  |Positionality |Associativity     |Precedence  |
-|---------|-------|--------------|------------------|------------|
+|Operator |Math Symbol |Arity  |Position |Associativity     |Precedence  |
+|---------|------------|-------|---------|------------------|------------|
 | `=`     |binary |infix         |non-associative   |1 (lowest)  |
 | `#`     |binary |infix         |non-associative   |1 (lowest)  |
 | `<`     |binary |infix         |non-associative   |1 (lowest)  |
