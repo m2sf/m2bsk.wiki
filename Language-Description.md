@@ -574,21 +574,21 @@ The properties of operators are given in the table below:
 |---------|-------------|-------|---------|------------------|------------|
 | `=`     |=            |binary |infix    |non-associative   |1 (lowest)  |
 | `#`     |&ne;         |binary |infix    |non-associative   |1 (lowest)  |
-| `<`     |&lt; &#8826; &sub; |binary |infix    |non-associative   |1 (lowest)  |
-| `<=`    |&le;         |binary |infix    |non-associative   |1 (lowest)  |
-| `>`     |&gt;         |binary |infix    |non-associative   |1 (lowest)  |
-| `>=`    |&ge;         |binary |infix    |non-associative   |1 (lowest)  |
+| `<`     |&lt; &#8826; &sub;  |binary |infix    |non-associative   |1 (lowest)  |
+| `<=`    |&le; &#8828; &sube; |binary |infix    |non-associative   |1 (lowest)  |
+| `>`     |&gt; &#8827; &sup;  |binary |infix    |non-associative   |1 (lowest)  |
+| `>=`    |&ge; &#8829; &supe; |binary |infix    |non-associative   |1 (lowest)  |
 | `IN`    |&in;         |binary |infix    |non-associative   |1 (lowest)  |
 |         |             |       |         |                  |            |
-| `+`     |&plus;       |binary |infix    |left-associative  |2           |
+| `+`     |&plus; &cup; |binary |infix    |left-associative  |2           |
 | `-`     |&minus;      |unary  |prefix   |non-associative   |2           |
 | `-`     |&minus;      |binary |infix    |left-associative  |2           |
 | `&`     |&#124;&#124; |binary |infix    |left-associative  |2           |
 | `\`     |&#8726;      |binary |infix    |left-associative  |2           |
 | `OR`    |&or;         |binary |infix    |left-associative  |2           |
 |         |             |       |         |                  |            |
-| `*`     |&times;      |binary |infix    |left-associative  |3           |
-| `/`     |&divide;     |binary |infix    |left-associative  |3           |
+| `*`     |&times; &cap; |binary |infix    |left-associative  |3           |
+| `/`     |&divide; &#9651; |binary |infix    |left-associative  |3           |
 | `DIV`   |&divide;     |binary |infix    |left-associative  |3           |
 | `MOD`   |             |binary |infix    |left-associative  |3           |
 | `AND`   |&and;        |binary |infix    |left-associative  |3           |
