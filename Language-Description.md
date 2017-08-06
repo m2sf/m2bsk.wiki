@@ -1546,7 +1546,7 @@ A constant expression is an expression that is computable at compile time. A con
 
 ### Fractional Part ###
 
-The *fractional part* of a real number x is the value that represents the digits of x after the decimal point if x was to be written out in decimal notation without an exponent.
+The *fractional part* **frac** of a real number x is the value that represents the digits of x after the decimal point if x was to be written out in decimal notation without an exponent.
 
 It is defined as follows:
 * **frac** *x* = `x - SGN(x) * ENTIER(ABS(x))`
@@ -1554,7 +1554,7 @@ It is defined as follows:
 
 ### Integral Part ###
 
-The *integral part* of a real number x is the value that represents the digits of x before the decimal point if x was to be written out in decimal notation without an exponent.
+The *integral part* **int** of a real number x is the value that represents the digits of x before the decimal point if x was to be written out in decimal notation without an exponent.
 
 It is defined as follows:
 * **int** *x* = `SGN(x) * ENTIER(ABS(x))`
@@ -1567,10 +1567,10 @@ The *length of a character string* is the number of characters stored in the str
 
 ### Signum Value ###
 
-The *signum value* of a signed number x is defined as follows:
-* for x > 0, *sgn*(x) = 1
-* for x = 0, *sgn*(x) = 0
-* for x < 0, *sgn*(x) = -1
+The *signum value* **sgn** of a signed number x is defined as follows:
+* for x > 0, **sgn** x = 1
+* for x = 0, **sgn** x = 0
+* for x < 0, **sgn** x = -1
 
 
 ### Value Count ###
