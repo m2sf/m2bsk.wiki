@@ -575,29 +575,36 @@ TO DO
 
 The binary infix operator `=` denotes an equality test. An expression of the form `a = b` returns `TRUE` if `a` and `b` are equal, otherwise `FALSE`. If both operands are arrays, or both operands are sets, their component types must be the same. Otherwise, both operands must be of the same type.
 
+
 ### Inequality ###
 
 The binary infix operator `#` denotes an inequality test. An expression of the form `a # b` returns `TRUE` if `a` and `b` are not equal, otherwise `FALSE`. If both operands are arrays, or both operands are sets, their component types must be the same. Otherwise, both operands must be of the same type.
+
 
 ### Less-Than ###
 
 The binary infix operator `<` denotes a less-than comparison when the operands are of a scalar type. An expression of the form `a < b` returns `TRUE` if the value of `a` is less than the value of `b`, otherwise `FALSE`. Both operands must be of the same type.
 
-### Collates-Before ###
 
-The binary infix operator `<` denotes a collates-before comparison when the operands represent character strings. An expression of the form `a < b` returns `TRUE` if `a` collates before `b` using ASCII collation order, otherwise `FALSE`.
+### Ranks-Before ###
+
+The binary infix operator `<` denotes a ranks-before comparison when the operands represent character strings. An expression of the form `a < b` returns `TRUE` if `a` ranks before `b` using ASCII collation order, otherwise `FALSE`.
+
 
 ### Strict Subset ###
 
 The binary infix operator `<` denotes a strict subset comparison when the operands are of a set type. An expression of the form `set1 < set2` returns `TRUE` if `set1` is a strict subset of `set2`, otherwise `FALSE`. The component types of the operands must be of the same type.
 
+
 ### Less-Than-Or-Equal ###
 
 The binary infix operator `<=` denotes a less-than-or-equal comparison when the operands are of a scalar type. An expression of the form `a <= b` returns `TRUE` if the value of `a` is less than or equal to the value of `b`, otherwise `FALSE`. Both operands must be of the same type.
 
-### Collates-Before-Or-Matches ###
 
-The binary infix operator `<=` denotes a collates-before-or-matches comparison when the operands represent character strings. An expression of the form `a <= b` returns `TRUE` if `a` collates before `b` using ASCII collation order or if both are equal, otherwise `FALSE`.
+### Ranks-Before-Or-Equal ###
+
+The binary infix operator `<=` denotes a ranks-before-or-equal comparison when the operands represent character strings. An expression of the form `a <= b` returns `TRUE` if `a` ranks before `b` or if both rank equally using ASCII collation order, otherwise `FALSE`.
+
 
 ### Subset ###
 
@@ -608,21 +615,25 @@ The binary infix operator `<=` denotes a subset comparison when the operands are
 
 The binary infix operator `>` denotes a greater-than comparison when the operands are of a scalar type. An expression of the form `a > b` returns `TRUE` if the value of `a` is greater than the value of `b`, otherwise `FALSE`. Both operands must be of the same type.
 
-### Collates-After ###
 
-The binary infix operator `>` denotes a collates-after comparison when the operands represent character strings. An expression of the form `a > b` returns `TRUE` if `a` collates after `b` using ASCII collation order, otherwise `FALSE`.
+### Ranks-After ###
+
+The binary infix operator `>` denotes a ranks-after comparison when the operands represent character strings. An expression of the form `a > b` returns `TRUE` if `a` ranks after `b` using ASCII collation order, otherwise `FALSE`.
+
 
 ### Strict Superset ###
 
 The binary infix operator `>` denotes a strict superset comparison when the operands are of a set type. An expression of the form `set1 > set2` returns `TRUE` if `set1` is a strict superset of `set2`, otherwise `FALSE`. The component types of the operands must be of the same type.
 
+
 ### Greater-Than-Or-Equal ###
 
 The binary infix operator `>=` denotes a greater-than-or-equal comparison when the operands are of a scalar type. An expression of the form `a >= b` returns `TRUE` if the value of `a` is greater than or equal to the value of `b`, otherwise `FALSE`. Both operands must be of the same type.
 
-### Collates-After-Or-Matches ###
 
-The binary infix operator `>=` denotes a collates-after-or-matches comparison when the operands represent character strings. An expression of the form `a >= b` returns `TRUE` if `a` collates after `b` using ASCII collation order or if both are equal, otherwise `FALSE`.
+### Ranks-After-Or-Equal ###
+
+The binary infix operator `>=` denotes a ranks-after-or-equal comparison when the operands represent character strings. An expression of the form `a >= b` returns `TRUE` if `a` ranks after `b` or if both rank equally using ASCII collation order, otherwise `FALSE`.
 
 ### Superset ###
 
@@ -634,34 +645,33 @@ The binary infix operator `>=` denotes a superset comparison when the operands a
 The binary infix operator `IN` denotes a membership test. An operation of the form `a IN set` returns `TRUE` if `set` contains `a`, otherwise `FALSE`. The left operand must be of the component type of the right operand. The right operand must be of a set type.
 
 
+### Logical Operations ###
+
+### Disjunction ###
+
+The binary infix operator `OR` denotes logical disjunction. An expression of the form `a OR b` returns the logical disjunction of `a` and `b`. Both operands must be of type `BOOLEAN`.
+
+
+### Conjunction ###
+
+The binary infix operator `AND` denotes logical conjunction. An expression of the form `a AND b` returns the logical conjunction of `a` and `b`. Both operands must be of type `BOOLEAN`.
+
+
+### Logical Negation ###
+
+The unary prefix operator `NOT` denotes logical negation. An expression of the form `NOT a` returns the logical inverse of `a`. The operand must be of type BOOLEAN.
+
+
+### Arithmetic Operations ###
+
 ### Addition ###
 
 The binary infix operator `+` denotes addition when its operands are of numeric type. An expression of the form `a + b` returns the sum of `a` and `b`. Both operands must be of compatible numeric types.
 
 
-### Set Union ###
-
-The binary infix operator `+` denotes set union when its operands are of a set type. An expression of the form `set1 + set2` returns the set union of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
-
-
 ### Subtraction ###
 
 The binary infix operator `-` denotes subtraction. An expression of the form `a - b` returns the difference of `a` and `b`. Both operands must be of compatible numeric types.
-
-
-### Set Difference ###
-
-The binary infix operator `\` denotes set difference. An expression of the form `set1 \ set2` returns the set difference of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
-
-
-### Logical Disjunction ###
-
-The binary infix operator `OR` denotes logical disjunction. An expression of the form `a OR b` returns the logical disjunction of `a` and `b`. Both operands must be of type `BOOLEAN`.
-
-
-### Concatenation ###
-
-The binary infix operator `&` denotes concatenation. An expression of the form `c1 & c2` returns the concatenation product of `c1` and `c2`. Both operands must be of a collection type. The component types of the operands must be of the same type.
 
 
 ### Arithmetic Negation ###
@@ -674,19 +684,9 @@ The unary prefix operator `-` denotes arithmetic negation. An expression of the 
 The binary infix operator `*` denotes multiplication when its operands are of numeric type. An expression of the form `a * b` returns the product of `a` and `b`. Both operands must be of compatible numeric types.
 
 
-### Set Intersection ###
-
-The binary infix operator `*` denotes set intersection when its operands are of a set type. An expression of the form `set1 * set2` returns the set intersection of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
-
-
 ### Real Number Division ###
 
 The binary infix operator `/` denotes real number division when its operands are of a real number type. An expression of the form `a / b` returns the quotient of `a` and `b`. Both operands must be of compatible real number types.
-
-
-### Symmetric Set Difference ###
-
-The binary infix operator `/` denotes symmetric set difference when its operands are of a set type. An expression of the form `set1 / set2` returns the symmetric set difference of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
 
 
 ### Integer Division ###
@@ -699,14 +699,33 @@ The binary infix operator `DIV` denotes Euclidean integer division. An expressio
 The binary infix operator `MOD` denotes the modulus of Euclidean integer division. An expression of the form `a MOD b` returns the modulus of `a` and `b`. Both operands must be of a compatible whole number type.
 
 
-### Logical Conjunction ###
+### Set Operations ###
 
-The binary infix operator `AND` denotes logical conjunction. An expression of the form `a AND b` returns the logical conjunction of `a` and `b`. Both operands must be of type `BOOLEAN`.
+### Set Union ###
+
+The binary infix operator `+` denotes set union when its operands are of a set type. An expression of the form `set1 + set2` returns the set union of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
 
 
-### Logical Negation ###
+### Set Difference ###
 
-The unary prefix operator `NOT` denotes logical negation. An expression of the form `NOT a` returns the logical inverse of `a`. The operand must be of type BOOLEAN.
+The binary infix operator `\` denotes set difference. An expression of the form `set1 \ set2` returns the set difference of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
+
+
+### Set Intersection ###
+
+The binary infix operator `*` denotes set intersection when its operands are of a set type. An expression of the form `set1 * set2` returns the set intersection of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
+
+
+### Symmetric Set Difference ###
+
+The binary infix operator `/` denotes symmetric set difference when its operands are of a set type. An expression of the form `set1 / set2` returns the symmetric set difference of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
+
+
+### Other Operations ###
+
+### Concatenation ###
+
+The binary infix operator `&` denotes concatenation. An expression of the form `a & b` returns the concatenation product of `a` and `b`. Both operands must be of a collection type. The component types of the operands must be of the same type.
 
 
 ### Type Conversion ###
