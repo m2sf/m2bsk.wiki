@@ -1385,7 +1385,7 @@ Constant `VersionMinor` defines an unsigned whole number with the minor version 
 
 ### HostEnvironment ###
 
-Constant `HostEnvironment` defines a quoted string literal with name of the host environment of the language processor, typically the name of the operating system.
+Constant `HostEnvironment` defines a quoted string literal with the name of the host environment of the language processor, typically the name of the operating system.
 
 ### SupportsBSK ###
 
