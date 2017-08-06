@@ -569,7 +569,7 @@ TO DO
 TO DO
 
 
-### Relational Operations ###
+## Relational Operations ##
 
 ### Equality ###
 
@@ -645,7 +645,7 @@ The binary infix operator `>=` denotes a superset comparison when the operands a
 The binary infix operator `IN` denotes a membership test. An operation of the form `a IN set` returns `TRUE` if `set` contains `a`, otherwise `FALSE`. The left operand must be of the component type of the right operand. The right operand must be of a set type.
 
 
-### Logical Operations ###
+## Logical Operations ##
 
 ### Disjunction ###
 
@@ -662,7 +662,7 @@ The binary infix operator `AND` denotes logical conjunction. An expression of th
 The unary prefix operator `NOT` denotes logical negation. An expression of the form `NOT a` returns the logical inverse of `a`. The operand must be of type BOOLEAN.
 
 
-### Arithmetic Operations ###
+## Arithmetic Operations ##
 
 ### Addition ###
 
@@ -699,7 +699,7 @@ The binary infix operator `DIV` denotes Euclidean integer division. An expressio
 The binary infix operator `MOD` denotes the modulus of Euclidean integer division. An expression of the form `a MOD b` returns the modulus of `a` and `b`. Both operands must be of a compatible whole number type.
 
 
-### Set Operations ###
+## Set Operations ##
 
 ### Set Union ###
 
@@ -721,7 +721,7 @@ The binary infix operator `*` denotes set intersection when its operands are of 
 The binary infix operator `/` denotes symmetric set difference when its operands are of a set type. An expression of the form `set1 / set2` returns the symmetric set difference of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
 
 
-### Other Operations ###
+## Other Operations ##
 
 ### Concatenation ###
 
