@@ -1363,7 +1363,9 @@ The argument may be of any built-in type. The return type is the argument type.
 
 # Implementation Specific Information #
 
-Special module `Implementation` provides constants with implementation specific information. It appears like a library but is built into the language. Although built-in, the module must be imported before its constants can be used.
+Each implementation is required to supply an informational module `Implementation`. The module must provide constants with implementation specific information. Where the constants are dependent on compiler options, an implementation may choose to implement the module as a special built-in module.
+
+Module `Implementation` must provide the following constants:
 
 ## Constants ##
 
