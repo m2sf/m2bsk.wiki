@@ -571,7 +571,67 @@ TO DO
 
 ### Relational Operations ###
 
-TO DO
+### Equality ###
+
+The binary infix operator `=` denotes an equality test. An expression of the form `a = b` returns `TRUE` if `a` and `b` are equal, otherwise `FALSE`. If both operands are arrays, or both operands are sets, their component types must be the same. Otherwise, both operands must be of the same type.
+
+### Inequality ###
+
+The binary infix operator `#` denotes an inequality test. An expression of the form `a # b` returns `TRUE` if `a` and `b` are not equal, otherwise `FALSE`. If both operands are arrays, or both operands are sets, their component types must be the same. Otherwise, both operands must be of the same type.
+
+### Less-Than ###
+
+The binary infix operator `<` denotes a less-than comparison when the operands are of a scalar type. An expression of the form `a < b` returns `TRUE` if the value of `a` is less than the value of `b`, otherwise `FALSE`. Both operands must be of the same type.
+
+### Collates-Before ###
+
+The binary infix operator `<` denotes a collates-before comparison when the operands represent character strings. An expression of the form `a < b` returns `TRUE` if `a` collates before `b` using ASCII collation order, otherwise `FALSE`.
+
+### Strict Subset ###
+
+The binary infix operator `<` denotes a strict subset comparison when the operands are of a set type. An expression of the form `set1 < set2` returns `TRUE` if `set1` is a strict subset of `set2`, otherwise `FALSE`. The component types of the operands must be of the same type.
+
+### Less-Than-Or-Equal ###
+
+The binary infix operator `<=` denotes a less-than-or-equal comparison when the operands are of a scalar type. An expression of the form `a <= b` returns `TRUE` if the value of `a` is less than or equal to the value of `b`, otherwise `FALSE`. Both operands must be of the same type.
+
+### Collates-Before-Or-Matches ###
+
+The binary infix operator `<=` denotes a collates-before-or-matches comparison when the operands represent character strings. An expression of the form `a <= b` returns `TRUE` if `a` collates before `b` using ASCII collation order or if both are equal, otherwise `FALSE`.
+
+### Subset ###
+
+The binary infix operator `<=` denotes a subset comparison when the operands are of a set type. An expression of the form `set1 <= set2` returns `TRUE` if `set1` is a subset of `set2`, otherwise `FALSE`. The component types of the operands must be of the same type.
+
+
+### Greater-Than ###
+
+The binary infix operator `>` denotes a greater-than comparison when the operands are of a scalar type. An expression of the form `a > b` returns `TRUE` if the value of `a` is greater than the value of `b`, otherwise `FALSE`. Both operands must be of the same type.
+
+### Collates-After ###
+
+The binary infix operator `>` denotes a collates-after comparison when the operands represent character strings. An expression of the form `a > b` returns `TRUE` if `a` collates after `b` using ASCII collation order, otherwise `FALSE`.
+
+### Strict Superset ###
+
+The binary infix operator `>` denotes a strict superset comparison when the operands are of a set type. An expression of the form `set1 > set2` returns `TRUE` if `set1` is a strict superset of `set2`, otherwise `FALSE`. The component types of the operands must be of the same type.
+
+### Greater-Than-Or-Equal ###
+
+The binary infix operator `>=` denotes a greater-than-or-equal comparison when the operands are of a scalar type. An expression of the form `a >= b` returns `TRUE` if the value of `a` is greater than or equal to the value of `b`, otherwise `FALSE`. Both operands must be of the same type.
+
+### Collates-After-Or-Matches ###
+
+The binary infix operator `>=` denotes a collates-after-or-matches comparison when the operands represent character strings. An expression of the form `a >= b` returns `TRUE` if `a` collates after `b` using ASCII collation order or if both are equal, otherwise `FALSE`.
+
+### Superset ###
+
+The binary infix operator `>=` denotes a superset comparison when the operands are of a set type. An expression of the form `set1 > set2` returns `TRUE` if `set1` is a superset of `set2`, otherwise `FALSE`. The component types of the operands must be of the same type.
+
+
+### Membership ###
+
+The binary infix operator `IN` denotes a membership test. An operation of the form `a IN set` returns `TRUE` if `set` contains `a`, otherwise `FALSE`. The left operand must be of the component type of the right operand. The right operand must be of a set type.
 
 
 ### Addition ###
