@@ -1221,7 +1221,7 @@ An invocation with an argument of an opaque type is replaced with a library cons
 
 # Low-Level Facilities #
 
-Module `UNSAFE` provides low-level facilities. It appears like a library but is built into the language. The facilities that are potentially unsafe, that is to say the use of the facilities may bypass the type regime of the language and they must therefore be used with caution. Although built-in, the module must be imported before its facilities can be used.
+Module `UNSAFE` provides low-level facilities. It appears like a library but is built into the language. The facilities are potentially unsafe, that is to say the use of the facilities may bypass the type regime of the language and they must therefore be used with caution. Although built-in, the module must be imported before its facilities can be used.
 
 ## Constants ##
 
@@ -1229,9 +1229,17 @@ Module `UNSAFE` provides low-level facilities. It appears like a library but is 
 
 Constant `BitsPerByte` represents the bit width of the smallest addressable machine unit of the target architecture measured in bits. Its value is therefore target architecture dependent. For the overwhelming majority of platforms in use this value will be eight.
 
+
 ### BytesPerWord ###
 
-Constant `BytesPerWord` represents the number of bytes that fit into a machine register of the target architecture. Its value is therefore target architecture dependent. For target architectures with machine registers of different sizes, the value is dependent on the memory model of the language processor. The memory model may be user selectable by compiler option or by implementation defined pragma.
+Constant `BytesPerWord` represents the number of bytes that fit into a machine register of the target architecture. Its value is therefore target architecture dependent. For target architectures with machine registers of different sizes, the value is dependent on the memory model of the language processor.
+
+The memory model may be implementation defined or it may be user selectable by compiler option or by implementation defined pragma.
+
+
+### BitsPerAddress ###
+
+Constant `BitsPerAddress` represents the bit width of addresses of the target architecture.
 
 
 ## Types ##
