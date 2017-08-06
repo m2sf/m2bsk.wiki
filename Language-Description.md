@@ -705,22 +705,22 @@ The binary infix operator `MOD` denotes the modulus of Euclidean integer divisio
 
 ### Set Union ###
 
-The binary infix operator `+` denotes set union when its operands are of a set type. An expression of the form `set1 + set2` returns the set union of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
+The binary infix operator `+` denotes set union when its operands are of a set type. An expression of the form `set1 + set2` returns the set union `set1` &union; `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
 
 
 ### Set Difference ###
 
-The binary infix operator `\` denotes set difference. An expression of the form `set1 \ set2` returns the set difference of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
+The binary infix operator `\` denotes set difference. An expression of the form `set1 \ set2` returns the set difference `set1` &8726; `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
 
 
 ### Set Intersection ###
 
-The binary infix operator `*` denotes set intersection when its operands are of a set type. An expression of the form `set1 * set2` returns the set intersection of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
+The binary infix operator `*` denotes set intersection when its operands are of a set type. An expression of the form `set1 * set2` returns the set intersection `set1` &cap; `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
 
 
 ### Symmetric Set Difference ###
 
-The binary infix operator `/` denotes symmetric set difference when its operands are of a set type. An expression of the form `set1 / set2` returns the symmetric set difference of `set1` and `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
+The binary infix operator `/` denotes symmetric set difference when its operands are of a set type. An expression of the form `set1 / set2` returns the symmetric set difference `set1` &9651; `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
 
 
 ## Other Operations ##
