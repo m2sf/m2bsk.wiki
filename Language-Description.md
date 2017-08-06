@@ -642,7 +642,7 @@ The binary infix operator `>=` denotes a superset comparison when the operands a
 
 ### Set Membership ###
 
-The binary infix operator `IN` denotes a set membership test. An operation of the form `a IN set` returns `TRUE` if `set` contains `a`, otherwise `FALSE`. The right operand must be of a set type. The left operand must be of the component type of the set type.
+The binary infix operator `IN` denotes a set membership test. An expression of the form `a IN set` returns `TRUE` if `set` contains `a`, otherwise `FALSE`. The right operand must be of a set type. The left operand must be of the component type of the set type.
 
 
 ## Logical Operations ##
