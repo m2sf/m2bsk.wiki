@@ -566,9 +566,9 @@ TO DO
 
 ### Operator Precedence Levels ###
 
-Expressions are evaluated according to the precedence level and associativity of the operators within the expression. Where operators have the same precedence and associativity, the evaluation order is left to right.
+Expressions are evaluated according to the precedence level and associativity of the operators within the expression. Operators of higher precedence are evaluated before operators of lower precedence. Where operators have the same precedence, the associativity determines evaluation order. For left-associative operators of the same precedence the evaluation order is left to right. A sub-expressions enclosed in parentheses has a higher precedence than the highest operator precedence and is evaluated first.
 
-Arity, associativity and precedence levels of operators are given in the table below:
+The properties of operators are given in the table below:
 
 |Operator |Arity  |Positionality |Associativity     |Precedence  |
 |---------|-------|--------------|------------------|------------|
