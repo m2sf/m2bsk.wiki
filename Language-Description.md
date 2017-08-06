@@ -670,6 +670,11 @@ The binary infix operator `>=` denotes a ranks-after-or-equal comparison when th
 The binary infix operator `>=` denotes a superset comparison when the operands are of a set type. An expression of the form `a > b` returns `TRUE` if `a` &supe; `b`, otherwise `FALSE`. The component types of the operands must be of the same type.
 
 
+### Identity ###
+
+The binary infix operator `==` denotes an identity test. An expression of the form `a == b` returns `TRUE` if `ADR(a)` equals `ADR(b)` , otherwise `FALSE`.
+
+
 ### Set Membership ###
 
 The binary infix operator `IN` denotes a set membership test. An expression of the form `a IN set` returns `TRUE` if `a` &in; `set`, otherwise `FALSE`. The right operand must be of a set type. The left operand must be of the component type of the set type.
