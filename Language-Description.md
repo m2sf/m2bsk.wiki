@@ -1321,7 +1321,7 @@ Function `SHL` returns the value of its first argument bit-shifted to the left b
 PROCEDURE SHL
   ( value : BuiltinType; shiftFactor : UnsignedWholeNumberType ) : ArgType;
 ```
-The first argument may be of any predefined type, `BYTE`, `WORD` or `ADDRESS`. The second argument may be of type `OCTET, `CARDINAL` or `LONGCARD`. The return type is the same as the type of the first argument. 
+The first argument may be of any predefined type, `BYTE`, `WORD` or `ADDRESS`. The second argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type is the same as the type of the first argument. 
 
 
 ### SHR ###
@@ -1331,7 +1331,7 @@ Function `SHR` returns the value of its first argument bit-shifted to the right 
 PROCEDURE SHR
   ( value : BuiltinType; shiftFactor : UnsignedWholeNumberType ) : ArgType;
 ```
-The first argument may be of any predefined type, `BYTE`, `WORD` or `ADDRESS`. The second argument may be of type `OCTET, `CARDINAL` or `LONGCARD`. The return type is the same as the type of the first argument. 
+The first argument may be of any predefined type, `BYTE`, `WORD` or `ADDRESS`. The second argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type is the same as the type of the first argument. 
 
 Bits that are shifted out to the right are simply discarded and will not cause overflow.
 
