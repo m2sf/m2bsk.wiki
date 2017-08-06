@@ -710,7 +710,7 @@ The binary infix operator `+` denotes set union when its operands are of a set t
 
 ### Set Difference ###
 
-The binary infix operator `\` denotes set difference. An expression of the form `set1 \ set2` returns the set difference `set1` &8726; `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
+The binary infix operator `\` denotes set difference. An expression of the form `set1 \ set2` returns the set difference `set1` &#8726; `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
 
 
 ### Set Intersection ###
@@ -720,7 +720,7 @@ The binary infix operator `*` denotes set intersection when its operands are of 
 
 ### Symmetric Set Difference ###
 
-The binary infix operator `/` denotes symmetric set difference when its operands are of a set type. An expression of the form `set1 / set2` returns the symmetric set difference `set1` &9651; `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
+The binary infix operator `/` denotes symmetric set difference when its operands are of a set type. An expression of the form `set1 / set2` returns the symmetric set difference `set1` &#9651; `set2`. Both operands must be of a set type. The component types of the operands must be of the same type.
 
 
 ## Other Operations ##
