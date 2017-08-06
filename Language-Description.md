@@ -1221,7 +1221,7 @@ An invocation with an argument of an opaque type is replaced with a library cons
 
 # Low-Level Facilities #
 
-Module `UNSAFE` provides low-level facilities. It appears like a library but is built into the language. The facilities are potentially unsafe, that is to say the use of the facilities may bypass the type regime of the language and they must therefore be used with caution. Although built-in, the module must be imported before its facilities can be used.
+Low-level facilities are provided by special module `UNSAFE`. It appears like a library but is built into the language. Its facilities are potentially unsafe, that is to say the use of the facilities may bypass the type regime of the language and they must therefore be used with caution. Although built-in, the module must be imported before its facilities can be used.
 
 ## Constants ##
 
@@ -1359,6 +1359,165 @@ Function `BWNOT` returns the bitwise NOT of its argument. Its definition is
 PROCEDURE BWNOT ( value : BuiltinType ) : ArgType;
 ```
 The argument may be of any built-in type. The return type is the argument type.
+
+
+# Implementation Specific Information #
+
+Special module `Implementation` provides constants with implementation specific information. It appears like a library but is built into the language. Although built-in, the module must be imported before its constants can be used.
+
+## Constants ##
+
+### ShortName ###
+
+Constant `ShortName` defines a quoted string literal with the short name of the language processor.
+
+### LongName ###
+
+Constant `LongName` defines a quoted string literal with the full name of the language processor.
+
+### VersionMajor ###
+
+Constant `VersionMajor` defines an unsigned whole number with the major version of the language processor.
+
+### VersionMinor ###
+
+Constant `VersionMinor` defines an unsigned whole number with the minor version of the language processor.
+
+### HostEnvironment ###
+
+Constant `HostEnvironment` defines a quoted string literal with name of the host environment of the language processor, typically the name of the operating system.
+
+### SupportsBSK ###
+
+Constant `SupportsBSK` defines a boolean value indicating whether the language processor supports the Modula-2 Bootstrap Kernel Subset (M2BSK).
+
+### SupportsFullSpec ###
+
+Constant `SupportsFullSpec` defines a boolean value indicating whether the language processor supports the full specification of Modula-2 Revision 2010 (M2R10).
+
+### SupportsUtf8Source ###
+
+Constant `SupportsUtf8Source` defines a boolean value indicating whether the language processor supports Modula-2 source files encoded in UTF-8.
+
+### SupportsMsgPragma ###
+
+Constant `SupportsMsgPragma` defines a boolean value indicating whether the language processor supports the `MSG` pragma.
+
+### SupportsIfPragma ###
+
+Constant `SupportsIfPragma` defines a boolean value indicating whether the language processor supports the `IF`, `ELIF`, `ELSE` and `ENDIF` pragmas for conditional compilation.
+
+### SupportsInlinePragma ###
+
+Constant `SupportsInlinePragma` defines a boolean value indicating whether the language processor supports the `INLINE` and `NOINLINE` pragmas.
+
+### SupportsBlockingPragma ###
+
+Constant `SupportsBlockingPragma` defines a boolean value indicating whether the language processor supports the `BLOCKING` pragma.
+
+### SupportsNoReturnPragma ###
+
+Constant `SupportsNoReturnPragma` defines a boolean value indicating whether the language processor supports the `NORETURN` pragma.
+
+### SupportsOutPragma ###
+
+Constant `SupportsOutPragma` defines a boolean value indicating whether the language processor supports the `OUT` pragma.
+
+### SupportsForwardPragma ###
+
+Constant `SupportsForwardPragma` defines a boolean value indicating whether the language processor supports the `FORWARD` pragma.
+
+### SupportsEncodingPragma ###
+
+Constant `SupportsEncodingPragma` defines a boolean value indicating whether the language processor supports the `ENCODING` pragma.
+
+### SupportsAlignPragma ###
+
+Constant `SupportsAlignPragma` defines a boolean value indicating whether the language processor supports the `ALIGN` pragma.
+
+### SupportsPadBitsPragma ###
+
+Constant `SupportsPadBitsPragma` defines a boolean value indicating whether the language processor supports the `PADBITS` pragma.
+
+### SupportsPurityPragma ###
+
+Constant `SupportsPurityPragma` defines a boolean value indicating whether the language processor supports the `PURITY` pragma.
+
+### SupportsSingleAssignPragma ###
+
+Constant `SupportsSingleAssignPragma` defines a boolean value indicating whether the language processor supports the `SINGLEASSIGN` pragma.
+
+### SupportsLowLatencyPragma ###
+
+Constant `SupportsLowLatencyPragma` defines a boolean value indicating whether the language processor supports the `LOWLATENCY` pragma.
+
+### SupportsVolatilePragma ###
+
+Constant `SupportsVolatilePragma` defines a boolean value indicating whether the language processor supports the `VOLATILE` pragma.
+
+### SupportsDeprecatedPragma ###
+
+Constant `SupportsDeprecatedPragma` defines a boolean value indicating whether the language processor supports the `DEPRECATED` pragma.
+
+### SupportsGenTimestampPragma ###
+
+Constant `SupportsGenTimestampPragma` defines a boolean value indicating whether the language processor supports the `GENERATED` pragma.
+
+### SupportsAddrPragma ###
+
+Constant `SupportsAddrPragma` defines a boolean value indicating whether the language processor supports the `ADDR` pragma.
+
+### SupportsCFFI ###
+
+Constant `SupportsCFFI` defines a boolean value indicating whether the language processor supports a foreign function interface to C and recognises the `FFI="C"` pragma.
+
+### SupportsFortranFFI ###
+
+Constant `SupportsFortranFFI` defines a boolean value indicating whether the language processor supports a foreign function interface to Fortran and recognises the `FFI="Fortran"` pragma.
+
+### SupportsCLRFFI ###
+
+Constant `SupportsCLRFFI` defines a boolean value indicating whether the language processor supports a foreign function interface to the Microsoft Common Language Runtime (CLR) and recognises the `FFI="CLR"` pragma.
+
+### SupportsJVMFFI ###
+
+Constant `SupportsJVMFFI` defines a boolean value indicating whether the language processor supports a foreign function interface to the Java Virtual Machine (JVM) and recognises the `FFI="JVM"` pragma.
+
+### SupportsCTarget ###
+
+Constant `SupportsCTarget` defines a boolean value indicating whether the language processor can generate C source.
+
+### MaxIdentLength ###
+
+Constant `MaxIdentLength` defines a whole number value with the maximum significant length of identifiers recognised by the language processor.
+
+### MaxNumLiteralLength ###
+
+Constant `MaxNumLiteralLength` defines a whole number value with the maximum length of number literals recognised by the language processor.
+
+### MaxStrLiteralLength ###
+
+Constant `MaxStrLiteralLength` defines a whole number value with the maximum length of string literals recognised by the language processor.
+
+### MaxLineCounter ###
+
+Constant `MaxLineCounter` defines a whole number value with the maximum value of the language processor's line counter.
+
+### MaxColumnCounter ###
+
+Constant `MaxColumnCounter` defines a whole number value with the maximum value of the language processor's column counter.
+
+### MaxEnumValues ###
+
+Constant `MaxEnumValues` defines a whole number value with the maximum number of values in an enumeration type that the language processor supports.
+
+### MaxSetElements ###
+
+Constant `MaxSetElements` defines a whole number value with the maximum number of elements in an enumerated set type that the language processor supports.
+
+### MaxProcNestLevel ###
+
+Constant `MaxProcNestLevel` defines a whole number value with the maximum nesting level of local procedures that the language processor supports.
 
 
 # Glossary #
