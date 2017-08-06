@@ -1284,7 +1284,7 @@ Whole number literals are compatible with type `ADDRESS`. Depending on the targe
 
 ### HALT ###
 
-Procedure `HALT` terminates the running program. Its definition is
+Procedure `HALT` terminates the running program and passes an exit value to its host environment. Its definition is
 
 ```Modula-2
 PROCEDURE HALT ( exitValue : BuiltInWholeNumberType );
