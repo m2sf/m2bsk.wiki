@@ -1318,7 +1318,8 @@ The first argument must be a type identifier. The second argument may be any con
 
 Function `SHL` returns the value of its first argument bit-shifted to the left by the number of positions passed in its second argument. Its definition is
 ```Modula-2
-PROCEDURE SHL ( value : BuiltinType; shiftFactor : UnsignedWholeNumberType ) : ArgType;
+PROCEDURE SHL
+  ( value : BuiltinType; shiftFactor : UnsignedWholeNumberType ) : ArgType;
 ```
 The first argument may be of any predefined type, `BYTE`, `WORD` or `ADDRESS`. The second argument may be of type `OCTET, `CARDINAL` or `LONGCARD`. The return type is the same as the type of the first argument. 
 
@@ -1327,7 +1328,8 @@ The first argument may be of any predefined type, `BYTE`, `WORD` or `ADDRESS`. T
 
 Function `SHR` returns the value of its first argument bit-shifted to the right by the number of positions passed in its second argument. Its definition is
 ```Modula-2
-PROCEDURE SHR ( value : BuiltinType; shiftFactor : UnsignedWholeNumberType ) : ArgType;
+PROCEDURE SHR
+  ( value : BuiltinType; shiftFactor : UnsignedWholeNumberType ) : ArgType;
 ```
 The first argument may be of any predefined type, `BYTE`, `WORD` or `ADDRESS`. The second argument may be of type `OCTET, `CARDINAL` or `LONGCARD`. The return type is the same as the type of the first argument. 
 
@@ -1485,9 +1487,13 @@ Constant `SupportsCLRFFI` defines a boolean value indicating whether the languag
 
 Constant `SupportsJVMFFI` defines a boolean value indicating whether the language processor supports a foreign function interface to the Java Virtual Machine (JVM) and recognises the `FFI="JVM"` pragma.
 
-### SupportsCTarget ###
+### SupportsTCE ###
 
-Constant `SupportsCTarget` defines a boolean value indicating whether the language processor generates C source.
+Constant `SupportsTCE` defines a boolean value indicating whether the language processor supports tail call elimination. Language processors that generate C source may not support tail call elimination.
+
+### TargetsC ###
+
+Constant `TargetsC` defines a boolean value indicating whether the language processor generates C source.
 
 ### MaxIdentLength ###
 
