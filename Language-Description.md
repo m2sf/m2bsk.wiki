@@ -574,7 +574,7 @@ The properties of operators are given in the table below:
 |---------|-------------|-------|---------|------------------|------------|
 | `=`     |=            |binary |infix    |non-associative   |1 (lowest)  |
 | `#`     |&ne;         |binary |infix    |non-associative   |1 (lowest)  |
-| `<`     |&lt;         |binary |infix    |non-associative   |1 (lowest)  |
+| `<`     |&lt; &#8826; &sub; |binary |infix    |non-associative   |1 (lowest)  |
 | `<=`    |&le;         |binary |infix    |non-associative   |1 (lowest)  |
 | `>`     |&gt;         |binary |infix    |non-associative   |1 (lowest)  |
 | `>=`    |&ge;         |binary |infix    |non-associative   |1 (lowest)  |
