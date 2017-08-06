@@ -770,12 +770,12 @@ The binary infix operator `&` denotes concatenation. An expression of the form `
 The binary infix operator `::` denotes type conversion. An expression of the form `T :: v` converts value `v` to type `T` and returns the converted value. The left operand must be a type identifier. The right operand may be a value or expression of any convertible type.
 
 
-## Predefined Identifiers ##
+# Predefined Identifiers #
 Predefined identifiers are language defined and built-in. They are pervasive, that is, they are visible in every scope without import. Pervasive identifiers do not have qualified names and are always referenced unqualified. Unlike earlier versions of Modula-2, pervasive identifiers are now reserved and may not be redefined.
 
-### Predefined Constants ###
+## Predefined Constants ##
 
-#### FALSE and TRUE ####
+### FALSE and TRUE ###
 
 Identifiers `FALSE` and `TRUE` represent the values of type `BOOLEAN`. They are defined as
 
@@ -783,23 +783,23 @@ Identifiers `FALSE` and `TRUE` represent the values of type `BOOLEAN`. They are 
 * `ALIAS TRUE = BOOLEAN.TRUE`
 
 
-#### NIL ####
+### NIL ###
 
 Identifier `NIL` represents an invalid pointer or address value.
 
 It is per definition compatible with any pointer type, including all opaque pointer types and all procedure types.
 
 
-#### EMPTY ####
+### EMPTY ###
 
 Identifier `EMPTY` represents an empty collection value.
 
 It is a synonym for expressions `{}` and `""` depending on context.
 
 
-### Predefined Types ###
+## Predefined Types ##
 
-#### BOOLEAN ####
+### BOOLEAN ###
 
 Type `BOOLEAN` represents logical truth values used in boolean expressions. It is defined as
 
@@ -809,7 +809,7 @@ TYPE BOOLEAN = ( FALSE, TRUE );
 The order is significant. `ORD(FALSE)` is always zero, `ORD(TRUE)` is always one.
 
 
-#### OCTET ####
+### OCTET ###
 
 Type `OCTET` represents the smallest addressable unit which is per definition 8 bits.
 
@@ -818,7 +818,7 @@ Its value range is always `[0..255]`.
 Whole number literals are compatible with type `OCTET`.
 
 
-#### CHAR ####
+### CHAR ###
 
 Type `CHAR` represents the 7-bit character codes of [ISO 646](https://en.wikipedia.org/wiki/ISO/IEC_646)
 (aka ASCII).
@@ -828,7 +828,7 @@ Its value range is always `[0u0..0u7F]`.
 Quoted literals representing exactly one ISO 646 code point are compatible with type `CHAR`.
 
 
-#### UNICHAR ####
+### UNICHAR ###
 
 Type `UNICHAR` represents the 32-bit character codes of [ISO 10646](https://en.wikipedia.org/wiki/Universal_Coded_Character_Set) UCS-4.
 
@@ -837,7 +837,7 @@ Its value range is `[0u0..0u10FFFF]`.
 Quoted literals representing exactly one ISO 10646 code point are compatible with type `UNICHAR`.
 
 
-#### CARDINAL ####
+### CARDINAL ###
 
 Type `CARDINAL` represents unsigned whole numbers.
 
@@ -850,7 +850,7 @@ The value of `TSIZE(CARDINAL)` is implementation defined.
 Whole number literals are compatible with type `CARDINAL`.
 
 
-#### LONGCARD ####
+### LONGCARD ###
 
 Type `LONGCARD` represents unsigned whole numbers with extended range.
 
@@ -866,7 +866,7 @@ The value of `TSIZE(LONGCARD)` is implementation defined where
 Whole number literals are compatible with type `LONGCARD`.
 
 
-#### INTEGER ####
+### INTEGER ###
 
 Type `INTEGER` represents signed whole numbers.
 
@@ -882,7 +882,7 @@ The value of `TSIZE(INTEGER)` is always equal to `TSIZE(CARDINAL)`.
 Whole number literals are compatible with type `INTEGER`.
 
 
-#### LONGINT ####
+### LONGINT ###
 
 Type `LONGINT` represents signed whole numbers with extended range.
 
@@ -898,7 +898,7 @@ The value of `TSIZE(LONGINT)` is always equal to `TSIZE(LONGCARD)`.
 Whole number literals are compatible with type `LONGINT`.
 
 
-#### REAL ####
+### REAL ###
 
 Type `REAL` represents signed real numbers.
 
@@ -916,7 +916,7 @@ precision format is recommended for type `REAL`.
 Real number literals are compatible with type `REAL`.
 
 
-#### LONGREAL ####
+### LONGREAL ###
 
 Type `LONGREAL` represents signed real numbers with extended range or precision or both.
 
@@ -935,11 +935,11 @@ precision format is recommended for type `LONGREAL`.
 Real number literals are compatible with type `LONGREAL`.
 
 
-### Predefined Procedures ###
+## Predefined Procedures ##
 
 Procedures `READ`, `WRITE` and `WRITEF` are Wirthian macros. A Wirthian macro is a built-in procedure whose invocation is replaced by the compiler with an appropriate library call, possibly filling in extra arguments. Classic examples are `NEW` and `DISPOSE` in earlier versions of Modula-2. Wirthian Macros make a facility such as memory management or I/O&nbsp;appear to be built into the language even though it is actually provided by a library.
 
-#### READ ####
+### READ ###
 
 An invocation of procedure `READ` is mapped to an I/O library call for the appropriate type. It reads a value from the communications channel passed in its first argument and passes it back in its second argument. The first argument may be omitted in which case the compiler fills in the default input channel. It has two alternative definitions
 
@@ -951,7 +951,7 @@ PROCEDURE READ ( chan : Channel; VAR value : AnyType );
 ```
 
 
-#### WRITE ####
+### WRITE ###
 
 An invocation of procedure `WRITE` is mapped to an I/O library call for the appropriate type. It writes the value passed in its second argument to the communications channel passed in its first argument. The first argument may be omitted in which case the compiler fills in the default output channel. It has two alternative definitions
 
@@ -962,7 +962,7 @@ PROCEDURE WRITE ( value : AnyType );
 PROCEDURE WRITE ( chan : Channel; value : AnyType );
 ```
 
-#### WRITEF ####
+### WRITEF ###
 
 An invocation of procedure `WRITEF` is mapped to an I/O library call for the appropriate type. It writes one or more values passed as a variadic argument list in its third argument to the communications channel passed in its first argument, applying formatting indicated by a format string passed in its second argument. The first argument may be omitted in which case the compiler fills in the default output channel. It has two alternative definitions
 
@@ -976,7 +976,7 @@ PROCEDURE WRITEF
 Values to be written must all be of the same type.
 
 
-#### INSERT ####
+### INSERT ###
 
 Procedure `INSERT` inserts one or more values into a collection. It has two alternative definitions, depending on whether the collection is indexed or not.
 
@@ -994,7 +994,7 @@ For arguments of opaque types, the procedure acts as a [Wirthian macro](https://
 An invocation of `INSERT` with a first argument of an opaque type is replaced with a library call to procedure `Insert` qualified with the type identifier of the opaque type.
 
 
-#### REMOVE ####
+### REMOVE ###
 
 Procedure `REMOVE` removes one or more values from a collection. It has two alternative definitions depending on whether the collection is indexed or not.
 
@@ -1011,9 +1011,9 @@ The first argument may be of any collection type that permits insertion and remo
 For arguments of opaque types, the procedure acts as a Wirthian macro. An invocation of `REMOVE` with a first argument of an opaque type is replaced with a library call to procedure `Remove` qualified with the type identifier of the opaque type.
 
 
-### Predefined Functions ###
+## Predefined Functions ##
 
-#### CHR ###
+### CHR ###
 
 Function `CHR` returns the character whose character code is its argument. Its definition is
 
@@ -1023,7 +1023,7 @@ PROCEDURE CHR ( value : BuiltinUnsignedType ) : CHAR;
 The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`.
 
 
-#### ORD ####
+### ORD ###
 
 Function `ORD` returns the ordinal value of its argument. Its definition is
 
@@ -1033,7 +1033,7 @@ PROCEDURE ORD ( value : AnyCountableType ) : LONGCARD;
 The argument may be of any countable type, thus `BOOLEAN`, `CHAR`, `OCTET`, `CARDINAL`, `LONGCARD`, `INTEGER`, `LONGINT` and any enumeration type. 
 
 
-#### ODD ####
+### ODD ###
 
 Function `ODD` returns `TRUE` if its argument is odd, otherwise `FALSE`. Its definition is
 
@@ -1043,7 +1043,7 @@ PROCEDURE ODD ( value : AnyWholeNumberType ) : BOOLEAN;
 The argument may be of any whole number type, thus `OCTET`, `CARDINAL`, `LONGCARD`, `INTEGER` and `LONGINT`.
 
 
-#### ABS ####
+### ABS ###
 
 Function `ABS` returns its argument with the sign removed. Its definition is
 
@@ -1053,7 +1053,7 @@ PROCEDURE ABS ( value : AnySignedNumberType ) : ArgType;
 The argument may be of any signed number type. The return type is the argument type.
 
 
-#### SGN ####
+### SGN ###
 
 Function `SGN` returns the [signum value](https://github.com/m2sf/m2bsk/wiki/Language-Description#signum-value)
 of its argument. Its definition is
@@ -1064,7 +1064,7 @@ PROCEDURE SGN ( value : AnySignedNumberType ) : ArgType;
 The argument may be of any signed number type. The return type is the argument type.
 
 
-#### MIN ####
+### MIN ###
 
 Function `MIN` returns the smallest value in its variadic argument list. Its definition is
 
@@ -1074,7 +1074,7 @@ PROCEDURE MIN ( values : ARGLIST OF AnyScalarType ) : ArgType;
 All arguments must be of the same type which may be any scalar type, including enumeration types. The return type is the argument type.
 
 
-#### MAX ####
+### MAX ###
 
 Function `MAX` returns the largest value in its variadic argument list. Its definition is
 
@@ -1084,7 +1084,7 @@ PROCEDURE MAX ( values : ARGLIST OF AnyScalarType ) : ArgType;
 All arguments must be of the same type which may be any scalar type, including enumeration types. The return type is the argument type.
 
 
-#### LOG2 ####
+### LOG2 ###
 
 Function `LOG2` returns the truncated [binary logarithm](https://en.wikipedia.org/wiki/Binary_logarithm)
 of its argument. Its definition is
@@ -1096,7 +1096,7 @@ PROCEDURE LOG2 ( n : BuiltinUnsignedType ) : ArgType;
 The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type is the argument type.
 
 
-#### POW2 ####
+### POW2 ###
 
 Function `POW2` returns the [power of 2](https://en.wikipedia.org/wiki/Power_of_two)
 of its argument. Its definition is
@@ -1108,7 +1108,7 @@ PROCEDURE POW2 ( n : BuiltinUnsignedType ) : ArgType;
 The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type is the argument type.
 
 
-#### ENTIER ####
+### ENTIER ###
 
 Function `ENTIER` returns the value of its argument rounded towards negative infinity. Its definition is
 
@@ -1118,7 +1118,7 @@ PROCEDURE ENTIER ( value : RealNumberType ) : ArgType;
 The argument may be of type `REAL` or `LONGREAL`. The return type is the argument type.
 
 
-#### PRED ####
+### PRED ###
 
 Function `PRED` returns the ordinal predecessor of its argument. Its definition is
 
@@ -1128,7 +1128,7 @@ PROCEDURE PRED ( value : EnumType ) : ArgType;
 The argument may be of any enumeration type. The return type is the argument type.
 
 
-#### SUCC ####
+### SUCC ###
 
 Function `SUCC` returns the ordinal successor of its argument. Its definition is
 
@@ -1138,7 +1138,7 @@ PROCEDURE SUCC ( value : EnumType ) : ArgType;
 The argument may be of any enumeration type. The return type is the argument type.
 
 
-#### CAPACITY ####
+### CAPACITY ###
 
 Function `CAPACITY` returns the capacity of its argument. Its definition is
 
@@ -1148,7 +1148,7 @@ PROCEDURE CAPACITY ( collection : CollectionType ) : LONGCARD;
 The argument must be an instance of a collection type or the identifier of an open array parameter.
 
 
-#### COUNT ####
+### COUNT ###
 
 Function `COUNT` returns the value count of the collection denoted by its argument. Its definition is
 
@@ -1160,7 +1160,7 @@ The argument must be an instance of a collection type whose component type is no
 For arguments of opaque types, the function acts as a Wirthian macro. An invocation of `COUNT` with an argument of an opaque type is replaced with a library call to function `count` qualified with the type identifier of the opaque type.
 
 
-#### LENGTH ####
+### LENGTH ###
 
 Function `LENGTH` returns the length of a character string denoted by its argument. Its definition is
 
@@ -1172,9 +1172,9 @@ The argument must be an instance of a collection type that represents a characte
 For arguments of opaque types, function `LENGTH` acts as a Wirthian macro. An invocation with an argument of an opaque type is replaced with a library call to function `length` qualified with the type identifier of the opaque type.
 
 
-### Built-in Macros ###
+## Built-in Macros ##
 
-#### TMIN ####
+### TMIN ###
 
 An invocation of macro `TMIN` is replaced by the smallest value of the type denoted by its argument. Its pseudo-definition is
 
@@ -1184,7 +1184,7 @@ An invocation of macro `TMIN` is replaced by the smallest value of the type deno
 The argument must be the identifier of a scalar type. The replacement value is of the argument type.
 
 
-#### TMAX ####
+### TMAX ###
 
 An invocation of macro `TMAX` is replaced by the largest value of the type denoted by its argument. Its pseudo-definition is
 
@@ -1194,7 +1194,7 @@ An invocation of macro `TMAX` is replaced by the largest value of the type denot
 The argument must be the identifier of a scalar type. The replacement value is of the argument type.
 
 
-#### TSIZE ####
+### TSIZE ###
 
 An invocation of macro `TSIZE` is replaced by the allocation size of the type denoted by its argument measured in octets. Its pseudo-definition is
 
@@ -1205,7 +1205,7 @@ An invocation of macro `TSIZE` is replaced by the allocation size of the type de
 The argument must be the identifier of a type.
 
 
-#### TLIMIT ####
+### TLIMIT ###
 
 An invocation of macro `TLIMIT` is replaced by the [capacity limit](https://github.com/m2sf/m2bsk/wiki/Language-Description#capacity-limit) of the collection type denoted by its argument. Its pseudo-definition is
 
@@ -1216,6 +1216,131 @@ The argument must be the identifier of a collection type.
 
 For arguments of opaque types, macro `TLIMIT` acts as a [Wirthian macro](https://github.com/m2sf/m2bsk/wiki/Language-Description#value-count).
 An invocation with an argument of an opaque type is replaced with a library constant `CapacityLimit` qualified with the type identifier of the opaque type.
+
+
+# Built-in Module UNSAFE #
+
+Module `UNSAFE` appears like a library but is built into the language. It provides low-level facilities that are potentially unsafe, that is to say the use of the facilities may bypass the type regime of the language and they must therefore be used with caution. Although built-in, the module must be imported before its facilities can be used.
+
+## Constants ##
+
+### BitsPerByte ###
+
+Constant `BitsPerByte` represents the bit width of the smallest addressable machine unit of the target architecture measured in bits. Its value is therefore target architecture dependent. For the overwhelming majority of platforms in use this value will be eight.
+
+### BytesPerWord ###
+
+Constant `BytesPerWord` represents the number of bytes that fit into a machine register of the target architecture. Its value is therefore target architecture dependent. For target architectures with machine registers of different sizes, the value is dependent on the memory model of the language processor. The memory model may be user selectable by compiler option or by implementation defined pragma.
+
+
+## Types ##
+
+Operations on values of types provided by module `UNSAFE` follow modular arithmetic. Their values will *"wrap around"* upon overflow.
+
+
+### BYTE ###
+
+Type `BYTE` represents the smallest addressable machine unit of the target architecture.
+
+Its bit width is defined by constant `BitsPerByte`.
+
+Its value range is `[0..POW2(BitsPerByte)]`.
+
+Whole number literals are compatible with type `BYTE`.
+
+
+### WORD ###
+
+Type `WORD` represents a machine register sized unit of the target architecture.
+
+Its bit width is defined by constant `BytesPerWord`.
+
+Its value range is `[0..POW2(BitsPerByte*BytesPerWord)]`.
+
+Whole number literals are compatible with type `WORD`.
+
+
+### ADDRESS ###
+
+Type `ADDRESS` represents addresses of the target architecture.
+
+Its bit width is defined by constant `BitsPerAddress`.
+
+Its value range is `[0..POW2(BitsPerAddress)]`.
+
+Whole number literals are compatible with type `ADDRESS`. Depending on the target architecture, the address space may not be contiguous, and all addresses may be odd or all addresses may be even. Not every whole number value within the value range may therefore represent a valid address of the target architecture.
+
+
+## PROCEDURES ##
+
+
+## FUNCTIONS ##
+
+### ADR ###
+
+Function `ADR` returns the address of its argument. Its definition is
+
+```Modula-2
+PROCEDURE ADR ( value : AnyType ) : ADDRESS;
+```
+The argument may be of any type.
+
+
+### CAST ###
+
+Function `CAST` represents an unsafe type transfer operation. It returns the value of its second argument, interpreted as if it was of the type given by its first argument, regardless of whether the value makes sense for the target type or not. Its definition is
+
+```Modula-2
+PROCEDURE CAST ( targetTypeIdent; value : AnyType ) : TargetType;
+```
+The first argument must be a type identifier. The second argument may be any constant or variable of any type. The return type is the type indicated by the first argument. If the allocation size of the second argument is smaller than the allocation size of the target type, the higher bits will be filled with zeroes up to the bit width of the target type.
+
+
+### SHL ###
+
+Function `SHL` returns the value of its first argument bit-shifted to the left by the number of positions passed in its second argument. Its definition is
+```Modula-2
+PROCEDURE SHL ( value : BuiltinType; shiftFactor : UnsignedWholeNumberType ) : ArgType;
+```
+The first argument may be of any predefined type, `BYTE`, `WORD` or `ADDRESS`. The second argument may be of type `OCTET, `CARDINAL` or `LONGCARD`. The return type is the same as the type of the first argument. 
+
+
+### SHR ###
+
+Function `SHR` returns the value of its first argument bit-shifted to the right by the number of positions passed in its second argument. Its definition is
+```Modula-2
+PROCEDURE SHR ( value : BuiltinType; shiftFactor : UnsignedWholeNumberType ) : ArgType;
+```
+The first argument may be of any predefined type, `BYTE`, `WORD` or `ADDRESS`. The second argument may be of type `OCTET, `CARDINAL` or `LONGCARD`. The return type is the same as the type of the first argument. 
+
+Bits that are shifted out to the right are simply discarded and will not cause overflow.
+
+
+### BWAND ###
+
+Function `BWAND` returns the bitwise AND of its arguments. Its definition is
+```Modula-2
+PROCEDURE BWAND ( left, right : BuiltinType ) : ArgType;
+```
+The arguments may be of any built-in type. Both arguments must be of the same type. The return type is the argument type.
+
+
+### BWOR ###
+
+Function `BWOR` returns the bitwise OR of its arguments. Its definition is
+```Modula-2
+PROCEDURE BWOR ( left, right : BuiltinType ) : ArgType;
+```
+The arguments may be of any built-in type. Both arguments must be of the same type. The return type is the argument type.
+
+
+### BWNOT ###
+
+Function `BWNOT` returns the bitwise NOT of its argument. Its definition is
+```Modula-2
+PROCEDURE BWNOT ( value : BuiltinType ) : ArgType;
+```
+The argument may be of any built-in type. The return type is the argument type.
 
 
 # Glossary #
