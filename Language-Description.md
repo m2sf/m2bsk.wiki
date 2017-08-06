@@ -572,29 +572,29 @@ The properties of operators are given in the table below:
 
 |Operator |Math Symbol |Arity  |Position |Associativity     |Precedence  |
 |---------|------------|-------|---------|------------------|------------|
-| `=`     |`=`         |binary |infix    |non-associative   |1 (lowest)  |
-| `#`     |`&ne;`      |binary |infix    |non-associative   |1 (lowest)  |
-| `<`     |binary |infix         |non-associative   |1 (lowest)  |
-| `<=`    |binary |infix         |non-associative   |1 (lowest)  |
-| `>`     |binary |infix         |non-associative   |1 (lowest)  |
-| `>=`    |binary |infix         |non-associative   |1 (lowest)  |
-| `IN`    |binary |infix         |non-associative   |1 (lowest)  |
-|         |       |              |                  |            |
-| `+`     |binary |infix         |left-associative  |2           |
-| `-`     |unary  |prefix        |non-associative   |2           |
-| `-`     |binary |infix         |left-associative  |2           |
+| `=`     |=           |binary |infix    |non-associative   |1 (lowest)  |
+| `#`     |&ne;        |binary |infix    |non-associative   |1 (lowest)  |
+| `<`     |&lt;        |binary |infix    |non-associative   |1 (lowest)  |
+| `<=`    |&le;        |binary |infix    |non-associative   |1 (lowest)  |
+| `>`     |&gt;        |binary |infix    |non-associative   |1 (lowest)  |
+| `>=`    |&ge;        |binary |infix    |non-associative   |1 (lowest)  |
+| `IN`    |&in;        |binary |infix    |non-associative   |1 (lowest)  |
+|         |            |       |         |                  |            |
+| `+`     |&plus;      |binary |infix    |left-associative  |2           |
+| `-`     |&minus;     |unary  |prefix   |non-associative   |2           |
+| `-`     |&minus;     |binary |infix    |left-associative  |2           |
 | `&`     |binary |infix         |left-associative  |2           |
 | `\`     |binary |infix         |left-associative  |2           |
 | `OR`    |binary |infix         |left-associative  |2           |
-|         |       |              |                  |            |
+|         |            |       |         |                  |            |
 | `*`     |binary |infix         |left-associative  |3           |
 | `/`     |binary |infix         |left-associative  |3           |
 | `DIV`   |binary |infix         |left-associative  |3           |
 | `MOD`   |binary |infix         |left-associative  |3           |
 | `AND`   |binary |infix         |left-associative  |3           |
-|         |       |              |                  |            |
+|         |            |       |         |                  |            |
 | `NOT`   |unary  |prefix        |non-associative   |4           |
-|         |       |              |                  |            |
+|         |            |       |         |                  |            |
 | `::`    |binary |infix         |non-associative   |5 (highest) |
 
 
