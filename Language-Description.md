@@ -578,6 +578,7 @@ The properties of operators are given in the table below:
 | `<=`    |&le; and &#8828; and &sube; |binary |infix    |non-associative   |1 (lowest)  |
 | `>`     |&gt; and &#8827; and &sup;  |binary |infix    |non-associative   |1 (lowest)  |
 | `>=`    |&ge; and &#8829; and &supe; |binary |infix    |non-associative   |1 (lowest)  |
+| `==`    |&equiv;      |binary |infix    |non-associative   |1 (lowest)  |
 | `IN`    |&in;         |binary |infix    |non-associative   |1 (lowest)  |
 |         |             |       |         |                  |            |
 | `+`     |&plus; and &cup; |binary |infix    |left-associative  |2           |
