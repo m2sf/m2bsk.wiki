@@ -1552,8 +1552,8 @@ In this specification, the *fractional part* of a real number x is the value tha
 
 ### Integral Part ###
 
-In this specification, the *integral part* of a real number x is the value that represents the digits of x before the decimal point if x was to be written out in decimal notation without an exponent. As such it is based on the truncated definition, not the more common floored definition for integral part. It is defined as follows:
-* *tint*(x) = `SGN(x) * ENTIER(ABS(x))`
+The *integral part* of a real number x is the value that represents the digits of x before the decimal point if x was to be written out in decimal notation without an exponent. It is defined as follows:
+* **int** *x* = `SGN(x) * ENTIER(ABS(x))`
 
 
 ### Length ###
@@ -1564,9 +1564,9 @@ The *length of a character string* is the number of characters stored in the str
 ### Signum Value ###
 
 The *signum value* of a signed number x is defined as follows:
-* for x < 0, *sgn*(x) = -1
-* for x = 0, *sgn*(x) = 0
 * for x > 0, *sgn*(x) = 1
+* for x = 0, *sgn*(x) = 0
+* for x < 0, *sgn*(x) = -1
 
 
 ### Value Count ###
