@@ -572,8 +572,8 @@ The properties of operators are given in the table below:
 
 |Operator |Math Symbol |Arity  |Position |Associativity     |Precedence  |
 |---------|------------|-------|---------|------------------|------------|
-| `=`     |binary |infix         |non-associative   |1 (lowest)  |
-| `#`     |binary |infix         |non-associative   |1 (lowest)  |
+| `=`     |`=`         |binary |infix    |non-associative   |1 (lowest)  |
+| `#`     |`&ne;`      |binary |infix    |non-associative   |1 (lowest)  |
 | `<`     |binary |infix         |non-associative   |1 (lowest)  |
 | `<=`    |binary |infix         |non-associative   |1 (lowest)  |
 | `>`     |binary |infix         |non-associative   |1 (lowest)  |
