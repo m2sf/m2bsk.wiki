@@ -1584,7 +1584,7 @@ A constant expression is an expression that is computable at compile time. A con
 The *fractional part* of a real number *x* is the value that represents the digits of *x* after the decimal point if *x* was to be written out in decimal notation without an exponent.
 
 Its definition is
-* **frac** *x* = *x* - **sgn** *x* &middot; **int** *x*
+* **frac** *x* = *x* - **int** *x*
 
 
 ### Integral Part ###
