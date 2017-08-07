@@ -1408,13 +1408,13 @@ Module `Implementation` must provide the following constants:
 
 ### Language Processor Identity ###
 
-|Constant               |Type     | Meaning                                     |
-|-----------------------|---------|---------------------------------------------|
-|ShortName              |String   |short name of the language processor         |
-|LongName               |String   |long name of the language processor          |
-|VersionMajor           |Cardinal |major version of the language processor      |
-|VersionMinor           |Cardinal |minor version of the language processor      |
-|HostEnvironment        |String   |name of host environment or operating system |
+|Constant         |Type           | Meaning                                     |
+|-----------------|---------------|---------------------------------------------|
+|ShortName        |String literal |short name of the language processor         |
+|LongName         |String literal |long name of the language processor          |
+|VersionMajor     |Whole number   |major version of the language processor      |
+|VersionMinor     |Whole number   |minor version of the language processor      |
+|HostEnvironment  |String literal |name of host environment or operating system |
 
 ### Language Processor Capability Flags ###
 
@@ -1442,7 +1442,7 @@ Module `Implementation` must provide the following constants:
 |SupportsGenAddrPragma      |`ADDR` pragma                                      |
 |SupportsCFFI               |C foreign function interface and `FFI="C"` pragma  |
 |SupportsFortranFFI         |Fortran FFI and `FFI="Fortran"` pragma             |
-|SupportsCLRFFI             |Common Language Runtime FFI and `FFI="CLR"` pragma |
+|SupportsCLRFFI             |Microsoft CLR FFI and `FFI="CLR"` pragma           |
 |SupportsJVMFFI             |Java Virtual Machine FFI and `FFI="JVM"` pragma    |
 |SupportsTCE                |Tail call elimination                              |
 
@@ -1455,7 +1455,7 @@ Module `Implementation` must provide the following constants:
 
 ### Language Processor Limits ###
 
-|Cardinal Constant        |indicates ...                                        |
+|Whole Number Constant    |indicates ...                                        |
 |-------------------------|-----------------------------------------------------|
 |MaxIdentLength           |maximum significant length of identifiers            |
 |MaxNumLiteralLength      |maximum length of number literals                    |
