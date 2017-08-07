@@ -1589,6 +1589,12 @@ Its definition is
 * **int** *x* = `SGN(x) * ENTIER(ABS(x))`
 
 
+### Largest Integer or Entier ###
+
+The *entier* value of a real number *x* is the largest integer less than *x*. Its definition is
+* **entier** *x* = &lfloor; *x* &rfloor; = `ENTIER(x)`
+
+
 ### Length ###
 
 The *length* of a character string *s* is the number of characters stored in *s* excluding the NUL terminator. Its definition is
