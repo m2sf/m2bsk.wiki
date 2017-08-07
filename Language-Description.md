@@ -1,7 +1,7 @@
 [[Lexical Entities|Language-Description#lexical-entities]] |
 [[Syntactic Entities|Language-Description#syntactic-entities]] |
 [[Low Level Facilities|Language-Description#low-level-facilities]] |
-[[Implementation Specifics|Language-Description#implementation-specific-information]] |
+[[Implementation Info|Language-Description#implementation-specific-information]] |
 [[Glossary|Language-Description#glossary]]
 
 
