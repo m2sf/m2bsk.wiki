@@ -1602,9 +1602,9 @@ The *length* of a character string *s* is the number of characters stored in *s*
 
 ### Odd ###
 
-The *odd* property of a whole number value *n* indicates whether *n* is even or odd. Its definition is
-* **odd** *n* = ***true*** for *n* &in; { &#8484; | *n* **mod** 1 = 1 },
-* **odd** *n* = ***false*** for *n* &in; { &#8484; | *n* **mod** 1 = 0 },
+The *odd* value of a whole number value *n* indicates whether *n* is odd. Its definition is
+* **odd** *n* = ***true*** for *n* &in; { &#8484; | *n* **mod** 1 = 1 }
+* **odd** *n* = ***false*** for *n* &in; { &#8484; | *n* **mod** 1 = 0 }
 
 ### Signum Value ###
 
