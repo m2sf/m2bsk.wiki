@@ -1148,7 +1148,7 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*enum*</sub>
 Function `SUCC` returns the successor of its argument. Its definition is
 
 ```Modula-2
-PROCEDURE SUCC ( value : EnumType ) : ArgType;
+PROCEDURE SUCC ( value : T1 ) : T2;
 ```
 where *T*<sub>*1*</sub> &in; *T*<sub>*enum*</sub>
 &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
@@ -1623,6 +1623,15 @@ The *signum* or ***sgn*** value of a signed number *x* indicates the sign of *x*
 * **sgn** *x* = 1 for *x* &in; { &#8477; | *x* > 0 }
 * **sgn** *x* = 0 for *x* &in; { &#8477; | *x* = 0 }
 * **sgn** *x* = -1 for *x* &in; { &#8477; | *x* < 0 }
+
+
+### Countable Type ###
+
+A *countable type* is a type that represents a countable set of values.
+* **countable** *T* if &exist; *f* : *T* &rarr; &#8469;
+
+The set of all countable types is denoted *T*<sub>*countable*</sub>.
+* &forall; **countable** *T*, *T* &in; *T*<sub>*countable*</sub>
 
 
 ### Value Count ###
