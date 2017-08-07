@@ -1598,7 +1598,7 @@ Its definition is
 ### Largest Integer or Entier ###
 
 The *entier* value of a real number *x* is the largest integer less than *x*. Its definition is
-* **entier** *x* = &lfloor; *x* &rfloor; = `ENTIER(x)`
+* **entier** *x* = **max** *i* for *i* &in; { &#8484; | i < x }
 
 
 ### Length ###
@@ -1609,9 +1609,9 @@ The *length* of a character string *s* is the number of characters stored in *s*
 
 ### Odd ###
 
-The *odd* value of a whole number *n* indicates whether *n* is odd. Its definition is
-* **odd** *n* = ***true*** for *n* &in; { &#8484; | *n* **mod** 2 = 1 }
-* **odd** *n* = ***false*** for *n* &in; { &#8484; | *n* **mod** 2 = 0 }
+The *odd* value of a whole number *i* indicates whether *i* is odd. Its definition is
+* **odd** *i* = ***true*** for *i* &in; { &#8484; | **abs** *i* **mod** 2 = 1 }
+* **odd** *i* = ***false*** for *i* &in; { &#8484; | **abs** *i* **mod** 2 = 0 }
 
 ### Signum Value ###
 
