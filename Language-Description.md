@@ -1,5 +1,6 @@
 [[Lexical Entities|Language-Description#lexical-entities]] |
 [[Syntactic Entities|Language-Description#syntactic-entities]] |
+[[Predefined Entities|Language-Description#predefine-identifiers]] |
 [[Low Level Facilities|Language-Description#low-level-facilities]] |
 [[Implementation Info|Language-Description#implementation-specific-information]] |
 [[Glossary|Language-Description#glossary]]
