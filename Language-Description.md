@@ -1634,6 +1634,15 @@ The set of all countable types is denoted *T*<sub>*countable*</sub>.
 * &forall; **countable** *T*, *T* &in; *T*<sub>*countable*</sub>
 
 
+### Type, Enumerated ###
+
+An *enumerated type* is a type that represents a finite ordered set of identifiers.
+* **enumerated** *T* if &forall; *e* &in; *T*, **identifier** *e* &and; &exist; *f* : *T* &rarr; &#8469;&#8320;
+
+The set of all enumerated types is denoted *T*<sub>*enum*</sub>.
+* &forall; **enumerated** *T*, *T* &in; *T*<sub>*enum*</sub>
+
+
 ### Type, Signed ###
 
 A *signed* type is a numeric type that represents both positive and negative numbers.
