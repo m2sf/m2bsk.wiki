@@ -1101,8 +1101,7 @@ The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type i
 
 ### POW2 ###
 
-Function `POW2` returns the [power of 2](https://en.wikipedia.org/wiki/Power_of_two)
-of its argument. Its definition is
+Function `POW2` returns the value of its argument raised to the [power of 2](https://en.wikipedia.org/wiki/Power_of_two). Its definition is
 
 ```Modula-2
 PROCEDURE POW2 ( n : BuiltinUnsignedType ) : ArgType;
@@ -1123,7 +1122,7 @@ The argument may be of type `REAL` or `LONGREAL`. The return type is the argumen
 
 ### PRED ###
 
-Function `PRED` returns the ordinal predecessor of its argument. Its definition is
+Function `PRED` returns the predecessor of its argument. Its definition is
 
 ```Modula-2
 PROCEDURE PRED ( value : EnumType ) : ArgType;
@@ -1133,7 +1132,7 @@ The argument may be of any enumeration type. The return type is the argument typ
 
 ### SUCC ###
 
-Function `SUCC` returns the ordinal successor of its argument. Its definition is
+Function `SUCC` returns the successor of its argument. Its definition is
 
 ```Modula-2
 PROCEDURE SUCC ( value : EnumType ) : ArgType;
