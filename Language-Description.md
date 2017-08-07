@@ -1028,9 +1028,9 @@ For arguments of opaque types, the procedure acts as a Wirthian macro. An invoca
 Function `CHR` returns the character whose character code is its argument. Its definition is
 
 ```Modula-2
-PROCEDURE CHR ( value : BuiltinUnsignedType ) : CHAR;
+PROCEDURE CHR ( value : T ) : CHAR;
 ```
-The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`.
+where *T* &in; { `OCTET`, `CARDINAL`, `LONGCARD` }.
 
 
 ### ORD ###
