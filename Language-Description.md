@@ -1592,7 +1592,7 @@ Its definition is
 The *integral part* of a real number *x* is the value that represents the digits of *x* before the decimal point if *x* was to be written out in decimal notation without an exponent.
 
 Its definition is
-* **int** *x* = **sgn** *x* &middledot; **entier** **abs** *x*
+* **int** *x* = **sgn** *x* &middot; **entier** **abs** *x*
 
 
 ### Largest Integer or Entier ###
