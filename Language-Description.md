@@ -823,7 +823,8 @@ The order is significant. `ORD(FALSE)` is always zero, `ORD(TRUE)` is always one
 
 Type `OCTET` represents the smallest addressable unit which is per definition 8 bits.
 
-Its value range is always `[0..255]`.
+Its value range is always `[0..255]`. `OCTET` &in; *T*<sub>*cardinal*</sub>.
+
 
 Whole number literals are compatible with type `OCTET`.
 
@@ -833,7 +834,7 @@ Whole number literals are compatible with type `OCTET`.
 Type `CHAR` represents the 7-bit character codes of [ISO 646](https://en.wikipedia.org/wiki/ISO/IEC_646)
 (aka ASCII).
 
-Its value range is always `[0u0..0u7F]`.
+Its value range is always `[0u0..0u7F]`. `CHAR` &in; *T*<sub>*countable*</sub>.
 
 Quoted literals representing exactly one ISO 646 code point are compatible with type `CHAR`.
 
@@ -857,6 +858,8 @@ Its value range is `[0..TMAX(CARDINAL)]` where
 
 The value of `TSIZE(CARDINAL)` is implementation defined.
 
+`CARDINAL` &in; *T*<sub>*cardinal*</sub>.
+
 Whole number literals are compatible with type `CARDINAL`.
 
 
@@ -872,6 +875,8 @@ The value of `TSIZE(LONGCARD)` is implementation defined where
 
 * `TSIZE(LONGCARD) >= TSIZE(CARDINAL)`
 * the type's range is sufficient to express the address range of the target architecture.
+
+`LONGCARD` &in; *T*<sub>*cardinal*</sub>.
 
 Whole number literals are compatible with type `LONGCARD`.
 
@@ -889,6 +894,8 @@ The internal representation of type `INTEGER` is always in two's complement. Thu
 
 The value of `TSIZE(INTEGER)` is always equal to `TSIZE(CARDINAL)`.
 
+`INTEGER` &in; *T*<sub>*integer*</sub>.
+
 Whole number literals are compatible with type `INTEGER`.
 
 
@@ -904,6 +911,8 @@ The internal representation of type `LONGINT` is always in two's complement. Thu
 * `TMAX(LONGINT) = POW2(8*TSIZE(LONGINT) - 1) - 1`
 
 The value of `TSIZE(LONGINT)` is always equal to `TSIZE(LONGCARD)`.
+
+`LONGINT` &in; *T*<sub>*integer*</sub>.
 
 Whole number literals are compatible with type `LONGINT`.
 
@@ -923,6 +932,8 @@ IEEE 754 [single](https://en.wikipedia.org/wiki/Single-precision_floating-point_
 or [double](https://en.wikipedia.org/wiki/Double-precision_floating-point_format)
 precision format is recommended for type `REAL`.
 
+`REAL` &in; *T*<sub>*real*</sub>.
+
 Real number literals are compatible with type `REAL`.
 
 
@@ -941,6 +952,8 @@ The internal representation of type `LONGREAL` is implementation defined where
 IEEE 754 [double](https://en.wikipedia.org/wiki/Double-precision_floating-point_format)
 or [quadruple](https://en.wikipedia.org/wiki/Quadruple-precision_floating-point_format)
 precision format is recommended for type `LONGREAL`.
+
+`LONGREAL` &in; *T*<sub>*real*</sub>.
 
 Real number literals are compatible with type `LONGREAL`.
 
