@@ -821,20 +821,22 @@ The order is significant. `ORD(FALSE)` is always zero, `ORD(TRUE)` is always one
 
 ### OCTET ###
 
-Type `OCTET` is a [[cardinal type|Language-Description#type-cardinal]]. It represents the smallest addressable unit which is per definition 8 bits.
+Type `OCTET` is a [[cardinal type|Language-Description#type-cardinal]].
+
+It represents the smallest addressable unit which is per definition 8 bits.
 
 Its value range is always `[0..255]`.
-
-Type `OCTET` is a [[cardinal type|Language-Description#type-cardinal]]. `OCTET` &in; *T*<sub>*cardinal*</sub>.
 
 Whole number literals are compatible with type `OCTET`.
 
 
 ### CHAR ###
 
-Type `CHAR` is a [[countable type|Language-Description#type-countable]]. It represents the 7-bit character codes of [ISO 646](https://en.wikipedia.org/wiki/ISO/IEC_646) (aka ASCII).
+Type `CHAR` is a [[countable type|Language-Description#type-countable]].
 
-`CHAR` &in; *T*<sub>*countable*</sub>. Its value range is always `[0u0..0u7F]`.
+It represents the 7-bit character codes of [ISO 646](https://en.wikipedia.org/wiki/ISO/IEC_646) (aka ASCII).
+
+Its value range is always `[0u0..0u7F]`.
 
 Quoted literals of exactly one ISO 646 code point are compatible with type `CHAR`.
 
@@ -850,7 +852,9 @@ Quoted literals of exactly one ISO 10646 code point are compatible with type `UN
 
 ### CARDINAL ###
 
-Type `CARDINAL` is a [[cardinal type|Language-Description#type-cardinal]]. It represents unsigned whole numbers.
+Type `CARDINAL` is a [[cardinal type|Language-Description#type-cardinal]].
+
+It represents unsigned whole numbers.
 
 Its value range is `[0..TMAX(CARDINAL)]` where
 
@@ -863,7 +867,9 @@ Whole number literals are compatible with type `CARDINAL`.
 
 ### LONGCARD ###
 
-Type `LONGCARD` is a [[cardinal type|Language-Description#type-cardinal]]. It represents unsigned whole numbers with extended range.
+Type `LONGCARD` is a [[cardinal type|Language-Description#type-cardinal]].
+
+It represents unsigned whole numbers with extended range.
 
 Its value range is `[0..TMAX(LONGCARD)]` where
 
@@ -879,7 +885,9 @@ Whole number literals are compatible with type `LONGCARD`.
 
 ### INTEGER ###
 
-Type `INTEGER` is an [[integer type|Language-Description#type-integer]]. It represents signed whole numbers.
+Type `INTEGER` is an [[integer type|Language-Description#type-integer]].
+
+It represents signed whole numbers.
 
 Its value range is `[TMIN(INTEGER)..TMAX(INTEGER)]`.
 
@@ -895,7 +903,9 @@ Whole number literals are compatible with type `INTEGER`.
 
 ### LONGINT ###
 
-Type `LONGINT` is an [[integer type|Language-Description#type-integer]]. It represents signed whole numbers with extended range.
+Type `LONGINT` is an [[integer type|Language-Description#type-integer]].
+
+It represents signed whole numbers with extended range.
 
 Its value range is `[TMIN(LONGINT)..TMAX(LONGINT)]`.
 
@@ -911,7 +921,9 @@ Whole number literals are compatible with type `LONGINT`.
 
 ### REAL ###
 
-Type `REAL` is a [[real number type|Language-Description#type-real]]. It represents real numbers with standard range and precision.
+Type `REAL` is a [[real number type|Language-Description#type-real]].
+
+It represents real numbers with standard range and precision.
 
 Its value range is `[TMIN(REAL)..TMAX(REAL)]`.
 
@@ -929,7 +941,9 @@ Real number literals are compatible with type `REAL`.
 
 ### LONGREAL ###
 
-Type `LONGREAL` is a [[real number type|Language-Description#type-real]]. It represents real numbers with extended range or precision or both.
+Type `LONGREAL` is a [[real number type|Language-Description#type-real]].
+
+It represents real numbers with extended range or precision or both.
 
 Its value range is `[TMIN(LONGREAL)..TMAX(LONGREAL)]`.
 
