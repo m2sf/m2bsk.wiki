@@ -1605,7 +1605,7 @@ The *signum value* **sgn** of a signed number *x* is defined as follows:
 
 ### Value Count ###
 
-The *value count* of a collection *c* is the total number of values stored in *c*. It is bounded by the  [[capacity|Language-Description#capacity]] of *c*. Its definition is
+The *value count* or *cardinality* of a collection *c* is the total number of values stored in *c*. It is bounded by the  [[capacity|Language-Description#capacity]] of *c*. Its definition is
 * **count** *c* = `COUNT(c)`
 
 The *value count* of an open array parameter *p* is equivalent to the value count of the collection passed to *p*, regardless of whether it is passed by value or by reference. Its definition is
