@@ -1,3 +1,10 @@
+[[Lexical Entities|Language-Description#lexical-entities]] |
+[[Syntactic Entities|Language-Description#syntactic-entities]] |
+[[Low Level Facilities|Language-Description#low-level-facilities]] |
+[[Implementation Specific Information|Language-Description#implementation-specific-information]] |
+[[Glossary|Language-Description#glossary]] |
+
+
 # Lexical Entities #
 
 ## Reserved Words ##
@@ -1603,8 +1610,8 @@ The *length* of a character string *s* is the number of characters stored in *s*
 ### Odd ###
 
 The *odd* value of a whole number *n* indicates whether *n* is odd. Its definition is
-* **odd** *n* = ***true*** for *n* &in; { &#8484; | *n* **mod** 1 = 1 }
-* **odd** *n* = ***false*** for *n* &in; { &#8484; | *n* **mod** 1 = 0 }
+* **odd** *n* = ***true*** for *n* &in; { &#8484; | *n* **mod** 2 = 1 }
+* **odd** *n* = ***false*** for *n* &in; { &#8484; | *n* **mod** 2 = 0 }
 
 ### Signum Value ###
 
