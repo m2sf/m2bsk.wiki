@@ -1187,7 +1187,8 @@ Function `COUNT` returns the [[cardinality|Language-Description#cardinality]] or
 ```Modula-2
 PROCEDURE COUNT ( entity : T ) : LONGCARD;
 ```
-where *T* &in; *T*<sub>*collection*</sub> &cup; *T*<sub>*openarray*</sub> &#8726; *T*<sub>*string*</sub>
+where *T* &in; *T*<sub>*collection*</sub> &#8726; *T*<sub>*string*</sub>
+&or; *T* &in; *T*<sub>*openarray*</sub> &#8726; *T*<sub>*string*</sub>
 &or; *T* &in; *T*<sub>*arglist*</sub>
 
 The argument must be (1) an instance of a collection type `T` whose component type is not a character type, (2) the identifier of a formal open array parameter whose component type is not a character type or (3) the identifier of a variadic argument list.
@@ -1735,6 +1736,13 @@ The set of all collection types is denoted *T*<sub>*collection*</sub>.
 An *array type* is an indexed collection type whose components are identified by an ordinal index.
 
 The set of all array types is denoted *T*<sub>*array*</sub>.
+
+
+### Type, String ###
+
+An *string type* is an indexed collection type whose components are characters, identified by an ordinal index.
+
+The set of all string types is denoted *T*<sub>*string*</sub>.
 
 
 ### Type, Open Array ###
