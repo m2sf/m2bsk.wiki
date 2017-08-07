@@ -1177,7 +1177,7 @@ Function `CAPACITY` returns the [[capacity|Language-Description#capacity]] of it
 ```Modula-2
 PROCEDURE CAPACITY ( entity : T ) : LONGCARD;
 ```
-The argument must be (1) an instance of a collection type or (2) the identifier of an open array parameter.
+where *T* &in; *T*<sub>*collection*</sub> &cup; *T*<sub>*openarray*</sub>
 
 
 ### COUNT ###
@@ -1187,6 +1187,9 @@ Function `COUNT` returns the [[cardinality|Language-Description#cardinality]] or
 ```Modula-2
 PROCEDURE COUNT ( entity : T ) : LONGCARD;
 ```
+where *T* &in; *T*<sub>*collection*</sub> &cup; *T*<sub>*openarray*</sub> &#8726; *T*<sub>*string*</sub>
+&or; *T* &in; *T*<sub>*arglist*</sub>
+
 The argument must be (1) an instance of a collection type `T` whose component type is not a character type, (2) the identifier of a formal open array parameter whose component type is not a character type or (3) the identifier of a variadic argument list.
 
 For arguments of opaque types, the function acts as a Wirthian macro. An invocation of `COUNT` with an argument of an opaque type is replaced with a library call to function `count` qualified with the type identifier of the opaque type.
