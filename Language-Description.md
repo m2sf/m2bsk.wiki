@@ -1571,7 +1571,7 @@ A capacity limit of zero indicates that the collection type does not impose any 
 
 ### Cardinality ###
 
-The *cardinality* of a collection *c* is the number of items stored in *c*, see [[value count|Language-Description#value-count]].
+The *cardinality* of a set *A* is a measure of the number of elements in *A*, denoted as |*A*|, *n*(*A*) or **card** *A*. In this specification, the mathematical definition is extended to include any kind of collection. The cardinality of a collection *C* is the number of components stored in *C*. For further details, see [Wikipedia entry on Cardinality](https://en.wikipedia.org/wiki/Cardinality).
 
 
 ### Constant Expression ###
@@ -1623,8 +1623,8 @@ The *signum* or ***sgn*** value of a signed number *x* indicates the sign of *x*
 
 ### Value Count ###
 
-The *value count* or *cardinality* of a collection *c* is the total number of values stored in *c*. It is bounded by the  [[capacity|Language-Description#capacity]] of *c*. Its definition is
-* **count** *c* = `COUNT(c)`
+The *value count* of a collection *c* is the total number of values stored in *c*. It is bounded by the  [[capacity|Language-Description#capacity]] of *c*. Its definition is
+* **count** *c* = **card** *c*, known as the [[cardinality|Language-Description#cardinality]] of *c*
 
 The *value count* of an open array parameter *p* is equivalent to the value count of the collection passed to *p*, regardless of whether it is passed by value or by reference. Its definition is
 * **count** *p* = `COUNT(p)` = `COUNT(c)` where *c* is the collection passed to *p*
