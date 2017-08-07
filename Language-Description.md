@@ -546,7 +546,7 @@ TO DO
 
 ### Array Subscripts ###
 
-An array subscript designator addresses a component of an array by subscript. The designator consists of an array designator followed by an index value enclosed in square brackets `[` and `]`. Positive indices represent offsets from index of the first array component. The index of the first array component is always zero. Negative indices represent offsets from the index of the last array component plus one.
+An array subscript designator addresses a component of an array by subscript. The designator consists of an array designator followed by an index value enclosed in square brackets `[` and `]`. Positive indices represent offsets from the index of the first array component. The index of the first array component is always zero. Negative indices represent offsets from the index of the last array component plus one.
 
 An expression of the form `a[n]` for `n` &in; &#8469;&#8320; addresses the component of array `a` with the index `n :: LONGCARD`. An expression of the form `a[i]` for `i` &in; &#8484;&#8315; addresses the component of array `a` with the index `COUNT(array) - ABS(i) :: LONGCARD`.
 
