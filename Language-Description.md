@@ -1616,9 +1616,9 @@ The *odd* value of a whole number *n* indicates whether *n* is odd. Its definiti
 ### Signum Value ###
 
 The *signum* or ***sgn*** value of a signed number *x* indicates the sign of *x*. Its definition is
-* **sgn** *x* = 1 for x &in; { &#8477; | *x* > 0 }
-* **sgn** *x* = 0 for x &in; { &#8477; | *x* = 0 }
-* **sgn** *x* = -1 for x &in; { &#8477; | *x* < 0 }
+* **sgn** *x* = 1 for *x* &in; { &#8477; | *x* > 0 }
+* **sgn** *x* = 0 for *x* &in; { &#8477; | *x* = 0 }
+* **sgn** *x* = -1 for *x* &in; { &#8477; | *x* < 0 }
 
 
 ### Value Count ###
