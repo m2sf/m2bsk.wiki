@@ -1060,7 +1060,8 @@ Function `ABS` returns its argument with the sign removed. Its definition is
 ```Modula-2
 PROCEDURE ABS ( x : T1 ) : T2;
 ```
-where *T1* &in; *T*<sub>*signed*</sub> &cap; *T*<sub>*scalar*</sub> &and; *T2* = *T1*.
+where *T*<sub>*1*</sub> &in; *T*<sub>*signed*</sub> &cap; *T*<sub>*scalar*</sub>
+&and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
 ### SGN ###
@@ -1071,7 +1072,8 @@ of its argument. Its definition is
 ```Modula-2
 PROCEDURE SGN ( value : T1 ) : T2;
 ```
-where *T1* &in; *T*<sub>*signed*</sub> &cap; *T*<sub>*scalar*</sub> &and; *T2* = *T1*.
+where *T*<sub>*1*</sub> &in; *T*<sub>*signed*</sub> &cap; *T*<sub>*scalar*</sub>
+&and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
 ### MIN ###
@@ -1081,7 +1083,8 @@ Function `MIN` returns the smallest value in its variadic argument list. Its def
 ```Modula-2
 PROCEDURE MIN ( values : ARGLIST OF T1 ) : T2;
 ```
-where *T1* &in; *T*<sub>*scalar*</sub> &cup; *T*<sub>*enum*</sub> &and; *T2* = *T1*.
+where *T*<sub>*1*</sub> &in; *T*<sub>*scalar*</sub> &cup; *T*<sub>*enum*</sub>
+&and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
 ### MAX ###
@@ -1091,7 +1094,8 @@ Function `MAX` returns the largest value in its variadic argument list. Its defi
 ```Modula-2
 PROCEDURE MAX ( values : ARGLIST OF T1 ) : T2;
 ```
-where *T1* &in; *T*<sub>*scalar*</sub> &cup; *T*<sub>*enum*</sub> &and; *T2* = *T1*.
+where *T*<sub>*1*</sub> &in; *T*<sub>*scalar*</sub> &cup; *T*<sub>*enum*</sub>
+&and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
 ### LOG2 ###
@@ -1102,7 +1106,9 @@ of its argument. Its definition is
 ```Modula-2
 PROCEDURE LOG2 ( n : T1 ) : T2;
 ```
-where *T1* &in; { `OCTET`, `CARDINAL`, `LONGCARD` } &and; *T2* = *T1*.
+where *T*<sub>*1*</sub> &in; { `OCTET`, `CARDINAL`, `LONGCARD` }
+&and; *n* &in; { *T*<sub>*1*</sub> | *n* &ne; 0 }
+&and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
 ### POW2 ###
@@ -1112,7 +1118,8 @@ Function `POW2` returns the value of its argument raised to the [power of 2](htt
 ```Modula-2
 PROCEDURE POW2 ( n : T1 ) : T2;
 ```
-where *T1* &in; { `OCTET`, `CARDINAL`, `LONGCARD` } &and; *T2* = *T1*.
+where *T*<sub>*1*</sub> &in; { `OCTET`, `CARDINAL`, `LONGCARD` }
+&and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
 ### ENTIER ###
@@ -1122,7 +1129,7 @@ Function `ENTIER` returns the [[largest integer|Language-Description#largest-int
 ```Modula-2
 PROCEDURE ENTIER ( r : T1 ) : T2;
 ```
-where *T1* &in; { `REAL`, `LONGREAL` } &and; *T2* = *T1*.
+where *T*<sub>*1*</sub> &in; { `REAL`, `LONGREAL` } &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
 ### PRED ###
@@ -1132,7 +1139,8 @@ Function `PRED` returns the predecessor of its argument. Its definition is
 ```Modula-2
 PROCEDURE PRED ( value : T1 ) : T2;
 ```
-where *T1* &in; *T*<sub>*enum*</sub> &and; *T2* = *T1*.
+where *T*<sub>*1*</sub> &in; *T*<sub>*enum*</sub>
+&and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
 ### SUCC ###
@@ -1142,7 +1150,8 @@ Function `SUCC` returns the successor of its argument. Its definition is
 ```Modula-2
 PROCEDURE SUCC ( value : EnumType ) : ArgType;
 ```
-where *T1* &in; *T*<sub>*enum*</sub> &and; *T2* = *T1*.
+where *T*<sub>*1*</sub> &in; *T*<sub>*enum*</sub>
+&and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
 ### CAPACITY ###
