@@ -1069,9 +1069,9 @@ Function `SGN` returns the sign or [[signum value|Language-Description#signum-va
 of its argument. Its definition is
 
 ```Modula-2
-PROCEDURE SGN ( value : AnySignedNumberType ) : ArgType;
+PROCEDURE SGN ( value : T1 ) : T2;
 ```
-The argument may be of any signed number type. The return type is the argument type.
+where `T1` &in; T<sub>*signed*</sub> &cap; T<sub>scalar</sub> and `T2` = `T1`.
 
 
 ### MIN ###
@@ -1079,9 +1079,9 @@ The argument may be of any signed number type. The return type is the argument t
 Function `MIN` returns the smallest value in its variadic argument list. Its definition is
 
 ```Modula-2
-PROCEDURE MIN ( values : ARGLIST OF AnyScalarType ) : ArgType;
+PROCEDURE MIN ( values : ARGLIST OF T1 ) : T2;
 ```
-All arguments must be of the same type which may be any scalar type, including enumeration types. The return type is the argument type.
+where `T1` &in; T<sub>*scalar*</sub> &cup; T<sub>enumeration</sub> and `T2` = `T1`.
 
 
 ### MAX ###
@@ -1089,9 +1089,9 @@ All arguments must be of the same type which may be any scalar type, including e
 Function `MAX` returns the largest value in its variadic argument list. Its definition is
 
 ```Modula-2
-PROCEDURE MAX ( values : ARGLIST OF AnyScalarType ) : ArgType;
+PROCEDURE MAX ( values : ARGLIST OF T1 ) : T2;
 ```
-All arguments must be of the same type which may be any scalar type, including enumeration types. The return type is the argument type.
+where `T1` &in; T<sub>*scalar*</sub> &cup; T<sub>enumeration</sub> and `T2` = `T1`.
 
 
 ### LOG2 ###
@@ -1100,10 +1100,9 @@ Function `LOG2` returns the truncated [binary logarithm](https://en.wikipedia.or
 of its argument. Its definition is
 
 ```Modula-2
-PROCEDURE LOG2 ( n : BuiltinUnsignedType ) : ArgType;
+PROCEDURE LOG2 ( n : T1 ) : T2;
 ```
-
-The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type is the argument type.
+where `T1` &in; { `OCTET`, `CARDINAL`, `LONGCARD` } and `T2` = `T1`.
 
 
 ### POW2 ###
@@ -1111,10 +1110,9 @@ The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type i
 Function `POW2` returns the value of its argument raised to the [power of 2](https://en.wikipedia.org/wiki/Power_of_two). Its definition is
 
 ```Modula-2
-PROCEDURE POW2 ( n : BuiltinUnsignedType ) : ArgType;
+PROCEDURE POW2 ( n : T1 ) : T2;
 ```
-
-The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type is the argument type.
+where `T1` &in; { `OCTET`, `CARDINAL`, `LONGCARD` } and `T2` = `T1`.
 
 
 ### ENTIER ###
@@ -1122,9 +1120,9 @@ The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type i
 Function `ENTIER` returns the [[largest integer|Language-Description#largest-integer-or-entier]] less than its real number argument. Its definition is
 
 ```Modula-2
-PROCEDURE ENTIER ( value : RealNumberType ) : ArgType;
+PROCEDURE ENTIER ( r : T1 ) : T2;
 ```
-The argument may be of type `REAL` or `LONGREAL`. The return type is the argument type.
+where `T1` &in; { `REAL`, `LONGREAL` } and `T2` = `T1`.
 
 
 ### PRED ###
@@ -1152,19 +1150,19 @@ The argument may be of any enumeration type. The return type is the argument typ
 Function `CAPACITY` returns the [[capacity|Language-Description#capacity]] of its argument. Its definition is
 
 ```Modula-2
-PROCEDURE CAPACITY ( collection : CollectionType ) : LONGCARD;
+PROCEDURE CAPACITY ( entity : T ) : LONGCARD;
 ```
-The argument must be an instance of a collection type or the identifier of an open array parameter.
+The argument must be (1) an instance of a collection type or (2) the identifier of an open array parameter.
 
 
 ### COUNT ###
 
-Function `COUNT` returns the [[cardinality|#cardinality]] or value-count of its argument. Its definition is
+Function `COUNT` returns the [[cardinality|Language-Description#cardinality]] or value-count of its argument. Its definition is
 
 ```Modula-2
 PROCEDURE COUNT ( entity : T ) : LONGCARD;
 ```
-The argument must be (1) an instance of a collection type whose component type is not a character type, (2) the identifier of an open array parameter whose component type is not a character type or (3) the identifier of a variadic argument list.
+The argument must be (1) an instance of a collection type `T` whose component type is not a character type, (2) the identifier of a formal open array parameter whose component type is not a character type or (3) the identifier of a variadic argument list.
 
 For arguments of opaque types, the function acts as a Wirthian macro. An invocation of `COUNT` with an argument of an opaque type is replaced with a library call to function `count` qualified with the type identifier of the opaque type.
 
@@ -1174,9 +1172,9 @@ For arguments of opaque types, the function acts as a Wirthian macro. An invocat
 Function `LENGTH` returns the [[length|Language-Description#length] of the character string denoted by its argument. Its definition is
 
 ```Modula-2
-PROCEDURE LENGTH ( chars : CharacterArray ) : LONGCARD;
+PROCEDURE LENGTH ( chars : T ) : LONGCARD;
 ```
-The argument must be an instance of a collection type that represents a character string or the identifier of an open array parameter whose component type is a character type.
+The argument must be (1) an instance of a collection type `T` that represents a character string or (2) the identifier of a formal open array parameter whose component type is a character type.
 
 For arguments of opaque types, function `LENGTH` acts as a Wirthian macro. An invocation with an argument of an opaque type is replaced with a library call to function `length` qualified with the type identifier of the opaque type.
 
