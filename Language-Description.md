@@ -1539,25 +1539,25 @@ Constant `MaxProcNestLevel` defines a whole number value with the maximum nestin
 
 ### Allocation Size ###
 
-The *allocation size* of a type is the size of the memory required to allocate an instance of the type. It is measured in units of 8 bits called octets. It is defined as follows
+The *allocation size* of a type is the size of the memory required to allocate an instance of the type. It is measured in units of 8 bits called octets. Its definition is
 * **tsize** *T* = `TSIZE(T)`
 
 
 ### Capacity ###
 
-The *capacity* **capacity** of a collection *c* is the maximal number of values that can be stored *c*. Its definition is
+The *capacity* of a collection *c* is the maximal number of values that can be stored in *c*. Its definition is
 * **capacity** *c* = `CAPACITY(c)` = `TLIMIT(T)` where `T` is the type of *c*.
 
-The *capacity* **capacity** of an open array parameter ***passed by value*** *p<sub>val</sub>* is equivalent to the [[value count|Language-Description#value-count]] of the collection passed to *p<sub>val</sub>*. Its definition is
+The *capacity* of an open array parameter ***passed by value*** *p<sub>val</sub>* is equivalent to the [[value count|Language-Description#value-count]] of the collection passed to *p<sub>val</sub>*. Its definition is
 * **capacity** *p<sub>val</sub>* = `CAPACITY(p)` = `COUNT(c)` where *c* is the collection passed to *p<sub>val</sub>*.
 
-The *capacity* **capacity** of an open array parameter ***passed by reference*** *p<sub>ref</sub>* is equivalent to the capacity of the collection passed to *p<sub>ref</sub>*. Its definition is
+The *capacity* of an open array parameter ***passed by reference*** *p<sub>ref</sub>* is equivalent to the capacity of the collection passed to *p<sub>ref</sub>*. Its definition is
 * **capacity** *p<sub>ref</sub>* = `CAPACITY(p)` = `CAPACITY(c)` where *c* is the collection passed to *p<sub>ref</sub>*.
 
 
 ### Capacity Limit ###
 
-The *capacity limit* **tlimit** of a collection type *T* is the maximum number of items that an instance of *T* can store. Its definition is
+The *capacity limit* of a collection type *T* is the maximum number of items that an instance of *T* can store. Its definition is
 * **tlimit** *T* = `TLIMIT(T)`
 
 A capacity limit of zero indicates that the collection type does not impose any hard limit.
@@ -1575,23 +1575,24 @@ A constant expression is an expression that is computable at compile time. A con
 
 ### Fractional Part ###
 
-The *fractional part* **frac** of a real number *x* is the value that represents the digits of *x* after the decimal point if *x* was to be written out in decimal notation without an exponent.
+The *fractional part* of a real number *x* is the value that represents the digits of *x* after the decimal point if *x* was to be written out in decimal notation without an exponent.
 
-It is defined as follows:
+Its definition is
 * **frac** *x* = `x - SGN(x) * ENTIER(ABS(x))`
 
 
 ### Integral Part ###
 
-The *integral part* **int** of a real number *x* is the value that represents the digits of *x* before the decimal point if *x* was to be written out in decimal notation without an exponent.
+The *integral part* of a real number *x* is the value that represents the digits of *x* before the decimal point if *x* was to be written out in decimal notation without an exponent.
 
-It is defined as follows:
+Its definition is
 * **int** *x* = `SGN(x) * ENTIER(ABS(x))`
 
 
 ### Length ###
 
-The *length of a character string* is the number of characters stored in the string excluding the string's NUL terminator.
+The *length* of a character string *s* is the number of characters stored in *s* excluding the NUL terminator. Its definition is
+* **length** *s* = `LENGTH(s)`
 
 
 ### Signum Value ###
@@ -1604,13 +1605,13 @@ The *signum value* **sgn** of a signed number *x* is defined as follows:
 
 ### Value Count ###
 
-The *value count* **count** of a collection *c* is the total number of values stored in *c*. It is bounded by the  [[capacity|Language-Description#capacity]] of *c*. Its definition is
+The *value count* of a collection *c* is the total number of values stored in *c*. It is bounded by the  [[capacity|Language-Description#capacity]] of *c*. Its definition is
 * **count** *c* = `COUNT(c)`
 
-The *value count* **count** of an open array parameter *p* is equivalent to the value count of the collection passed to *p*. Its definition is
+The *value count* of an open array parameter *p* is equivalent to the value count of the collection passed to *p*. Its definition is
 * **count** *p* = `COUNT(p)` = `COUNT(c)` where *c* is the collection passed to *p*
 
-The *value count* **count** of a variadic argument list *v* is the number of arguments passed in *v*. Its definition is
+The *value count* of a variadic argument list *v* is the number of arguments passed in *v*. Its definition is
 * **count** *v* = `COUNT(v)`
 
 
