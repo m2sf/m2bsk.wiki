@@ -1406,6 +1406,34 @@ Each implementation is required to supply an informational module `Implementatio
 
 Module `Implementation` must provide the following constants:
 
+| Identifier            | Type    | Meaning                                        |
+|-----------------------|---------|------------------------------------------------|
+|ShortName              |String   |short name of the language processor (LP)       |
+|LongName               |String   |long name of the language processor (LP)        |
+|VersionMajor           |Cardinal |major version of the language processor (LP)    |
+|VersionMinor           |Cardinal |minor version of the language processor (LP)    |
+|HostEnvironment        |String   |name of host environment or operating system    |
+|                       |         |                                                |
+|SupportsBSK            |Boolean  |whether LP supports M2BSK subset                |
+|SupportsFullSpec       |Boolean  |whether LP supports full M2R10 specification    |
+|SupportsUtf8Source     |Boolean  |whether LP supports source encoded in UTF-8     |
+|SupportsUtf8Source     |Boolean  |whether LP supports source encoded in UTF-8     |
+|SupportsMsgPragma      |Boolean  |whether LP supports the `MSG` pragma            |
+|SupportsIfPragma       |Boolean  |whether LP supports `IF`/`ELIF`/`ELSE` pragmas  |
+|SupportsInlinePragma   |Boolean  |whether LP supports `INLINE`/`NOINLINE` pragmas |
+|SupportsBlockingPragma |Boolean  |whether LP supports the `BLOCKING` pragma       |
+|SupportsNoReturnPragma |Boolean  |whether LP supports the `NORETURN` pragma       |
+|SupportsOutPragma      |Boolean  |whether LP supports the `OUT` pragma            |
+|SupportsForwardPragma  |Boolean  |whether LP recognises the `FORWARD` pragma      |
+|SupportsEncodingPragma     |Boolean  |whether LP supports the `ENCODING` pragma       |
+|SupportsAlignPragma        |Boolean  |whether LP supports the `ALIGN` pragma          |
+|SupportsPadBitsPragma      |Boolean  |whether LP supports the `PADBITS` pragma        |
+|SupportsPurityPragma       |Boolean  |whether LP supports the `PURITY` pragma         |
+|SupportsSingleAssignPragma |Boolean  |whether LP supports the `PURITY` pragma         |
+
+
+
+
 ## Constants ##
 
 ### ShortName ###
