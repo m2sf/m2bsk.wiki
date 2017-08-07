@@ -1622,7 +1622,7 @@ The *signum* or ***sgn*** value of a signed number *x* indicates the sign of *x*
 
 ### Value Count ###
 
-The *value count* of a collection, open array parameter or variadic argument list is synonym with their respective [[cardinality|Language-Description#cardinality]]. Its definition is
+The *value count* of an entity *e* is synonym with the [[cardinality|Language-Description#cardinality]] of *e*. Its definition is
 * **count** *e* &equiv; **card** *e*, where **card** *e* is the cardinality of entity *e*
 
 
