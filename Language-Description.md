@@ -1626,14 +1626,8 @@ The *signum* or ***sgn*** value of a signed number *x* indicates the sign of *x*
 
 ### Value Count ###
 
-The *value count* of a collection *c* is the total number of values stored in *c*. It is bounded by the  [[capacity|Language-Description#capacity]] of *c*. Its definition is
-* **count** *c* &equiv; **card** *c*, where **card** *c* is the [[cardinality|Language-Description#cardinality]] of *c*
-
-The *value count* of an open array parameter *p* is equivalent to the value count of the collection passed to *p*, regardless of whether it is passed by value or by reference. Its definition is
-* **count** *p* = **count** *c* where *c* is the collection passed to *p*
-
-The *value count* of a variadic argument list *v* is the number of arguments passed in *v*. Its definition is
-* **count** *v* = **card** *v*, where **card** *v* is the [[cardinality|Language-Description#cardinality]] of *v*
+The *value count* of a collection, open array parameter or variadic argument list is synonym with their respective [[cardinality|Language-Description#cardinality]]. Its definition is
+* **count** *e* &equiv; **card** *e*, where **card** *e* is the [[cardinality|Language-Description#cardinality]] of entity *e*
 
 
 ### Wirthian Macro ###
