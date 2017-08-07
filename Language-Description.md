@@ -1035,22 +1035,22 @@ where *T* &in; { `OCTET`, `CARDINAL`, `LONGCARD` } &and; *n* &in; { *T* | 0 &le;
 
 ### ORD ###
 
-Function `ORD` returns the ordinal value of its argument. Its definition is
+Function `ORD` returns the ordinal value of its countable argument. Its definition is
 
 ```Modula-2
-PROCEDURE ORD ( value : AnyCountableType ) : LONGCARD;
+PROCEDURE ORD ( value : T ) : LONGCARD;
 ```
-The argument may be of any countable type, thus `BOOLEAN`, `CHAR`, `OCTET`, `CARDINAL`, `LONGCARD`, `INTEGER`, `LONGINT` and any enumeration type. 
+where *T* &in; *T*<sub>*countable*</sub>.
 
 
 ### ODD ###
 
-Function `ODD` returns `TRUE` if its argument is odd, otherwise `FALSE`. Its definition is
+Function `ODD` returns `TRUE` if its argument is [[odd|Language-Description#odd-value]], otherwise `FALSE`. Its definition is
 
 ```Modula-2
-PROCEDURE ODD ( value : AnyWholeNumberType ) : BOOLEAN;
+PROCEDURE ODD ( value : T ) : BOOLEAN;
 ```
-The argument may be of any whole number type, thus `OCTET`, `CARDINAL`, `LONGCARD`, `INTEGER` and `LONGINT`.
+where *T* &in; { `OCTET`, `CARDINAL`, `LONGCARD`, `INTEGER`, `LONGINT` }.
 
 
 ### ABS ###
@@ -1058,9 +1058,9 @@ The argument may be of any whole number type, thus `OCTET`, `CARDINAL`, `LONGCAR
 Function `ABS` returns its argument with the sign removed. Its definition is
 
 ```Modula-2
-PROCEDURE ABS ( value : AnySignedNumberType ) : ArgType;
+PROCEDURE ABS ( x : T1 ) : T2;
 ```
-The argument may be of any signed number type. The return type is the argument type.
+where *T1* &in; *T*<sub>*signed*</sub> &cap; *T*<sub>*scalar*</sub> &and; *T2* = *T1*.
 
 
 ### SGN ###
@@ -1071,7 +1071,7 @@ of its argument. Its definition is
 ```Modula-2
 PROCEDURE SGN ( value : T1 ) : T2;
 ```
-where `T1` &in; T<sub>*signed*</sub> &cap; T<sub>scalar</sub> and `T2` = `T1`.
+where *T1* &in; *T*<sub>*signed*</sub> &cap; *T*<sub>*scalar*</sub> &and; *T2* = *T1*.
 
 
 ### MIN ###
@@ -1081,7 +1081,7 @@ Function `MIN` returns the smallest value in its variadic argument list. Its def
 ```Modula-2
 PROCEDURE MIN ( values : ARGLIST OF T1 ) : T2;
 ```
-where `T1` &in; T<sub>*scalar*</sub> &cup; T<sub>enumeration</sub> and `T2` = `T1`.
+where *T1* &in; *T*<sub>*scalar*</sub> &cup; *T*<sub>*enum*</sub> &and; *T2* = *T1*.
 
 
 ### MAX ###
@@ -1091,7 +1091,7 @@ Function `MAX` returns the largest value in its variadic argument list. Its defi
 ```Modula-2
 PROCEDURE MAX ( values : ARGLIST OF T1 ) : T2;
 ```
-where `T1` &in; T<sub>*scalar*</sub> &cup; T<sub>enumeration</sub> and `T2` = `T1`.
+where *T1* &in; *T*<sub>*scalar*</sub> &cup; *T*<sub>*enum*</sub> &and; *T2* = *T1*.
 
 
 ### LOG2 ###
@@ -1102,7 +1102,7 @@ of its argument. Its definition is
 ```Modula-2
 PROCEDURE LOG2 ( n : T1 ) : T2;
 ```
-where `T1` &in; { `OCTET`, `CARDINAL`, `LONGCARD` } and `T2` = `T1`.
+where *T1* &in; { `OCTET`, `CARDINAL`, `LONGCARD` } &and; *T2* = *T1*.
 
 
 ### POW2 ###
@@ -1112,7 +1112,7 @@ Function `POW2` returns the value of its argument raised to the [power of 2](htt
 ```Modula-2
 PROCEDURE POW2 ( n : T1 ) : T2;
 ```
-where `T1` &in; { `OCTET`, `CARDINAL`, `LONGCARD` } and `T2` = `T1`.
+where *T1* &in; { `OCTET`, `CARDINAL`, `LONGCARD` } &and; *T2* = *T1*.
 
 
 ### ENTIER ###
@@ -1122,7 +1122,7 @@ Function `ENTIER` returns the [[largest integer|Language-Description#largest-int
 ```Modula-2
 PROCEDURE ENTIER ( r : T1 ) : T2;
 ```
-where `T1` &in; { `REAL`, `LONGREAL` } and `T2` = `T1`.
+where *T1* &in; { `REAL`, `LONGREAL` } &and; *T2* = *T1*.
 
 
 ### PRED ###
@@ -1130,9 +1130,9 @@ where `T1` &in; { `REAL`, `LONGREAL` } and `T2` = `T1`.
 Function `PRED` returns the predecessor of its argument. Its definition is
 
 ```Modula-2
-PROCEDURE PRED ( value : EnumType ) : ArgType;
+PROCEDURE PRED ( value : T1 ) : T2;
 ```
-The argument may be of any enumeration type. The return type is the argument type.
+where *T1* &in; *T*<sub>*enum*</sub> &and; *T2* = *T1*.
 
 
 ### SUCC ###
@@ -1142,7 +1142,7 @@ Function `SUCC` returns the successor of its argument. Its definition is
 ```Modula-2
 PROCEDURE SUCC ( value : EnumType ) : ArgType;
 ```
-The argument may be of any enumeration type. The return type is the argument type.
+where *T1* &in; *T*<sub>*enum*</sub> &and; *T2* = *T1*.
 
 
 ### CAPACITY ###
@@ -1602,7 +1602,7 @@ The *length* of a character string *s* is the number of characters stored in *s*
 * **length** *s* = **min** *n* for *n* &in; { &#8469; | *s*<sub>*n*</sub> = ASCII.NUL }
 
 
-### Odd ###
+### Odd Value ###
 
 The *odd* value of a whole number *i* indicates whether *i* is odd. Its definition is
 * **odd** *i* = ***true*** for *i* &in; { &#8484; | **abs** *i* **mod** 2 = 1 }
