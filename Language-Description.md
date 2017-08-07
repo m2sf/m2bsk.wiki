@@ -1554,10 +1554,10 @@ The *allocation size* of a type is the size of the memory required to allocate a
 The *capacity* of a collection *c* is the maximal number of values that can be stored in *c*. Its value is determined by the type of of *c*. Its definition is
 * **capacity** *c* = **tlimit** *T* where *T* is the type of *c*.
 
-The *capacity* of an open array parameter ***passed by value*** *p<sub>val</sub>* is equivalent to the [[cardinality|Language-Description#cardinality]] or [[value count|Language-Description#value-count]] of the collection passed to *p<sub>val</sub>*. Its definition is
+The *capacity* of a ***pass-by-value*** open array parameter *p<sub>val</sub>* is equivalent to the [[cardinality|Language-Description#cardinality]] or [[value count|Language-Description#value-count]] of the collection passed to *p<sub>val</sub>*. Its definition is
 * **capacity** *p<sub>val</sub>* = **count** *c* where *c* is the collection passed to *p<sub>val</sub>*.
 
-The *capacity* of an open array parameter ***passed by reference*** *p<sub>ref</sub>* is equivalent to the capacity of the collection passed to *p<sub>ref</sub>*. Its definition is
+The *capacity* of a ***pass-by-reference*** open array parameter *p<sub>ref</sub>* is equivalent to the capacity of the collection passed to *p<sub>ref</sub>*. Its definition is
 * **capacity** *p<sub>ref</sub>* = **capacity** *c* where *c* is the collection passed to *p<sub>ref</sub>*.
 
 
