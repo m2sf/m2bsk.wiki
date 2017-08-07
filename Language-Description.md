@@ -1571,7 +1571,7 @@ A capacity limit of zero indicates that the collection type does not impose any 
 
 ### Cardinality ###
 
-In mathematics, the *cardinality* of a set *A* is a measure of the number of elements in *A*, denoted as |*A*|, *n*(*A*) or **card** *A*. In this specification, the definition is extended to include any kind of collection. The cardinality of a collection *C* is the number of components stored in *C*, bounded by the [[capacity|Language-Description#capacity]] of the collection.
+In mathematics, the *cardinality* of a set *A* is a measure of the number of elements in *A*, denoted as |*A*|, *n*(*A*) or **card** *A*. In this specification, the definition is extended to include any kind of collection. The cardinality of a collection *C* is the number of components stored in *C*.
 
 
 ### Constant Expression ###
