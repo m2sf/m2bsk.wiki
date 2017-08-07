@@ -1448,10 +1448,10 @@ Module `Implementation` must provide the following constants:
 
 ### Language Processor Target Flags ###
 
-|Boolean Constant           |indicates whether language processor ...           |
-|---------------------------|---------------------------------------------------|
-|TargetsC                   |generates C, may not support TCE                   |
-|TargetsLegacyM2            |generates legacy Modula-2, may not support TCE     |
+|Boolean Constant       |indicates whether language processor ...               |
+|-----------------------|-------------------------------------------------------|
+|TargetsC               |generates C source, may not support TCE                |
+|TargetsLegacyM2        |generates legacy Modula-2 source, may not support TCE  |
 
 ### Language Processor Limits ###
 
