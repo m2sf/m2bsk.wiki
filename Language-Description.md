@@ -1045,7 +1045,7 @@ Function `CHR` returns the character whose character code is its argument. Its d
 ```Modula-2
 PROCEDURE CHR ( n : T ) : CHAR;
 ```
-where *T* &in; *T*<sub>*cardinal*</sub> &and; *n* &in; { *T* | 0 &le; *n* &le; 255 }. 
+where *T* &in; *T*<sub>*cardinal*</sub> &and; *n* &in; { *T* | 0 &le; *n* &le; 127 }. 
 
 
 ### ORD ###
@@ -1193,7 +1193,7 @@ For arguments of opaque types, the function acts as a Wirthian macro. An invocat
 
 ### LENGTH ###
 
-Function `LENGTH` returns the [[length|Language-Description#length] of the character string denoted by its argument. Its definition is
+Function `LENGTH` returns the [[length|Language-Description#length]] of the character string denoted by its argument. Its definition is
 
 ```Modula-2
 PROCEDURE LENGTH ( chars : T ) : LONGCARD;
