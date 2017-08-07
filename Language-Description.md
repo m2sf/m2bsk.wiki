@@ -1539,7 +1539,8 @@ Constant `MaxProcNestLevel` defines a whole number value with the maximum nestin
 
 ### Allocation Size ###
 
-The *allocation size* of a type is the size of the memory required to allocate an instance of the type. It is measured in units of 8 bits called octets.
+The *allocation size* of a type is the size of the memory required to allocate an instance of the type. It is measured in units of 8 bits called octets. It is defined as follows
+* **tsize** *T* = `TSIZE(T)`
 
 
 ### Capacity ###
@@ -1548,10 +1549,10 @@ The *capacity* **capacity** of a collection *c* is the maximal number of values 
 * **capacity** *c* = `CAPACITY(c)` = `TLIMIT(T)` where *T* is the type of *c*.
 
 The *capacity* **capacity** of an open array parameter *p* ***passed by value*** is equivalent to the [[value count|Language-Description#value-count]] of the collection passed to *p*. Its definition is
-* **capacity** *p* = `CAPACITY(p)` = `COUNT(c)` where *c* is the collection passed to *p*.
+* **capacity** *p<sub>val</sub>* = `CAPACITY(p)` = `COUNT(c)` where *c* is the collection passed to *p*.
 
 The *capacity* **capacity** of an open array parameter *p* ***passed by reference*** is equivalent to the capacity of the collection passed to *p*. Its definition is
-* **capacity** *p* = `CAPACITY(p)` = `CAPACITY(c)` where *c* is the collection passed to *p*.
+* **capacity** *p<sub>ref</sub>* = `CAPACITY(p)` = `CAPACITY(c)` where *c* is the collection passed to *p*.
 
 
 ### Capacity Limit ###
@@ -1564,7 +1565,7 @@ A capacity limit of zero indicates that the collection type does not impose any 
 
 ### Cardinality ###
 
-The *cardinality* **card** of a collection *c* is the number of items stored in *c*, called the [[value count|Language-Description#value-count]] of *c*.
+The *cardinality* of a collection *c* is the number of items stored in *c*, called the [[value count|Language-Description#value-count]] of *c*.
 
 
 ### Constant Expression ###
@@ -1596,9 +1597,9 @@ The *length of a character string* is the number of characters stored in the str
 ### Signum Value ###
 
 The *signum value* **sgn** of a signed number *x* is defined as follows:
-* for x > 0, **sgn** *x* = 1
-* for x = 0, **sgn** *x* = 0
-* for x < 0, **sgn** *x* = -1
+* for x > 0, **sgn** *x* = `SGN(x)` = 1
+* for x = 0, **sgn** *x* = `SGN(x)` = 0
+* for x < 0, **sgn** *x* = `SGN(x)` = -1
 
 
 ### Value Count ###
