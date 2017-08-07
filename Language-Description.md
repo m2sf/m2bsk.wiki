@@ -1159,20 +1159,19 @@ The argument must be an instance of a collection type or the identifier of an op
 
 ### COUNT ###
 
-Function `COUNT` returns the cardinality or [[value count|value-count]]
-of the collection denoted by its argument. Its definition is
+Function `COUNT` returns the [[cardinality|#cardinality]] or value-count of its argument. Its definition is
 
 ```Modula-2
-PROCEDURE COUNT ( collection : CollectionType ) : LONGCARD;
+PROCEDURE COUNT ( entity : T ) : LONGCARD;
 ```
-The argument must be an instance of a collection type whose component type is not a character type, the identifier of an open array parameter whose component type is not a character type or the identifier of a variadic argument list.
+The argument must be (1) an instance of a collection type whose component type is not a character type, (2) the identifier of an open array parameter whose component type is not a character type or (3) the identifier of a variadic argument list.
 
 For arguments of opaque types, the function acts as a Wirthian macro. An invocation of `COUNT` with an argument of an opaque type is replaced with a library call to function `count` qualified with the type identifier of the opaque type.
 
 
 ### LENGTH ###
 
-Function `LENGTH` returns the [[length|Language-Description#length] of a character string denoted by its argument. Its definition is
+Function `LENGTH` returns the [[length|Language-Description#length] of the character string denoted by its argument. Its definition is
 
 ```Modula-2
 PROCEDURE LENGTH ( chars : CharacterArray ) : LONGCARD;
@@ -1206,12 +1205,11 @@ The argument must be the identifier of a scalar type. The replacement value is o
 
 ### TSIZE ###
 
-An invocation of macro `TSIZE` is replaced by the allocation size of the type denoted by its argument measured in octets. Its pseudo-definition is
+An invocation of macro `TSIZE` is replaced by the [[allocation size|Language-Description#allocation-size]] of the type denoted by its argument. Its pseudo-definition is
 
 ```Modula-2
 (*MACRO*) PROCEDURE TSIZE ( typeIdent ) : LONGCARD;
 ```
-
 The argument must be the identifier of a type.
 
 
