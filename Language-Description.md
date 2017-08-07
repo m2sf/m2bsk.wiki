@@ -1406,195 +1406,65 @@ Each implementation is required to supply an informational module `Implementatio
 
 Module `Implementation` must provide the following constants:
 
-|Identifier             | Type    | Meaning                                        |
-|-----------------------|---------|------------------------------------------------|
-|ShortName              |String   |short name of the language processor (LP)       |
-|LongName               |String   |long name of the language processor (LP)        |
-|VersionMajor           |Cardinal |major version of the language processor (LP)    |
-|VersionMinor           |Cardinal |minor version of the language processor (LP)    |
-|HostEnvironment        |String   |name of host environment or operating system    |
-|                       |         |                                                |
-|SupportsBSK            |Boolean  |whether LP supports M2BSK subset                |
-|SupportsFullSpec       |Boolean  |whether LP supports full M2R10 specification    |
-|SupportsUtf8Source     |Boolean  |whether LP supports source encoded in UTF-8     |
-|SupportsUtf8Source     |Boolean  |whether LP supports source encoded in UTF-8     |
-|SupportsMsgPragma      |Boolean  |whether LP supports the `MSG` pragma            |
-|SupportsIfPragma       |Boolean  |whether LP supports `IF`/`ELIF`/`ELSE` pragmas  |
-|SupportsInlinePragma   |Boolean  |whether LP supports `INLINE`/`NOINLINE` pragmas |
-|SupportsBlockingPragma |Boolean  |whether LP supports the `BLOCKING` pragma       |
-|SupportsNoReturnPragma |Boolean  |whether LP supports the `NORETURN` pragma       |
-|SupportsOutPragma      |Boolean  |whether LP supports the `OUT` pragma            |
-|SupportsForwardPragma  |Boolean  |whether LP recognises the `FORWARD` pragma      |
-|SupportsEncodingPragma |Boolean  |whether LP supports the `ENCODING` pragma       |
-|SupportsAlignPragma    |Boolean  |whether LP supports the `ALIGN` pragma          |
-|SupportsPadBitsPragma  |Boolean  |whether LP supports the `PADBITS` pragma        |
-|SupportsPurityPragma   |Boolean  |whether LP supports the `PURITY` pragma         |
-|SupportsSSAPragma      |Boolean  |whether LP supports the `SINGLEASSIGN` pragma   |
-
-
-
-
-## Constants ##
-
-### ShortName ###
-
-Constant `ShortName` defines a quoted string literal with the short name of the language processor.
-
-### LongName ###
-
-Constant `LongName` defines a quoted string literal with the full name of the language processor.
-
-### VersionMajor ###
-
-Constant `VersionMajor` defines an unsigned whole number with the major version of the language processor.
-
-### VersionMinor ###
-
-Constant `VersionMinor` defines an unsigned whole number with the minor version of the language processor.
-
-### HostEnvironment ###
-
-Constant `HostEnvironment` defines a quoted string literal with the name of the host environment of the language processor, typically the name of the operating system.
-
-### SupportsBSK ###
-
-Constant `SupportsBSK` defines a boolean value indicating whether the language processor supports the Modula-2 Bootstrap Kernel Subset (M2BSK).
-
-### SupportsFullSpec ###
-
-Constant `SupportsFullSpec` defines a boolean value indicating whether the language processor supports the full specification of Modula-2 Revision 2010 (M2R10).
-
-### SupportsUtf8Source ###
-
-Constant `SupportsUtf8Source` defines a boolean value indicating whether the language processor supports Modula-2 source files encoded in UTF-8.
-
-### SupportsMsgPragma ###
-
-Constant `SupportsMsgPragma` defines a boolean value indicating whether the language processor supports the `MSG` pragma.
-
-### SupportsIfPragma ###
-
-Constant `SupportsIfPragma` defines a boolean value indicating whether the language processor supports the `IF`, `ELIF`, `ELSE` and `ENDIF` pragmas for conditional compilation.
-
-### SupportsInlinePragma ###
-
-Constant `SupportsInlinePragma` defines a boolean value indicating whether the language processor supports the `INLINE` and `NOINLINE` pragmas.
-
-### SupportsBlockingPragma ###
-
-Constant `SupportsBlockingPragma` defines a boolean value indicating whether the language processor supports the `BLOCKING` pragma.
-
-### SupportsNoReturnPragma ###
-
-Constant `SupportsNoReturnPragma` defines a boolean value indicating whether the language processor supports the `NORETURN` pragma.
-
-### SupportsOutPragma ###
-
-Constant `SupportsOutPragma` defines a boolean value indicating whether the language processor supports the `OUT` pragma.
-
-### SupportsForwardPragma ###
-
-Constant `SupportsForwardPragma` defines a boolean value indicating whether the language processor recognises the `FORWARD` pragma.
-
-### SupportsEncodingPragma ###
-
-Constant `SupportsEncodingPragma` defines a boolean value indicating whether the language processor supports the `ENCODING` pragma.
-
-### SupportsAlignPragma ###
-
-Constant `SupportsAlignPragma` defines a boolean value indicating whether the language processor supports the `ALIGN` pragma.
-
-### SupportsPadBitsPragma ###
-
-Constant `SupportsPadBitsPragma` defines a boolean value indicating whether the language processor supports the `PADBITS` pragma.
-
-### SupportsPurityPragma ###
-
-Constant `SupportsPurityPragma` defines a boolean value indicating whether the language processor supports the `PURITY` pragma.
-
-### SupportsSingleAssignPragma ###
-
-Constant `SupportsSingleAssignPragma` defines a boolean value indicating whether the language processor supports the `SINGLEASSIGN` pragma.
-
-### SupportsLowLatencyPragma ###
-
-Constant `SupportsLowLatencyPragma` defines a boolean value indicating whether the language processor supports the `LOWLATENCY` pragma.
-
-### SupportsVolatilePragma ###
-
-Constant `SupportsVolatilePragma` defines a boolean value indicating whether the language processor supports the `VOLATILE` pragma.
-
-### SupportsDeprecatedPragma ###
-
-Constant `SupportsDeprecatedPragma` defines a boolean value indicating whether the language processor supports the `DEPRECATED` pragma.
-
-### SupportsGenTimestampPragma ###
-
-Constant `SupportsGenTimestampPragma` defines a boolean value indicating whether the language processor supports the `GENERATED` pragma.
-
-### SupportsAddrPragma ###
-
-Constant `SupportsAddrPragma` defines a boolean value indicating whether the language processor supports the `ADDR` pragma.
-
-### SupportsCFFI ###
-
-Constant `SupportsCFFI` defines a boolean value indicating whether the language processor supports a foreign function interface to C and recognises the `FFI="C"` pragma.
-
-### SupportsFortranFFI ###
-
-Constant `SupportsFortranFFI` defines a boolean value indicating whether the language processor supports a foreign function interface to Fortran and recognises the `FFI="Fortran"` pragma.
-
-### SupportsCLRFFI ###
-
-Constant `SupportsCLRFFI` defines a boolean value indicating whether the language processor supports a foreign function interface to the Microsoft Common Language Runtime (CLR) and recognises the `FFI="CLR"` pragma.
-
-### SupportsJVMFFI ###
-
-Constant `SupportsJVMFFI` defines a boolean value indicating whether the language processor supports a foreign function interface to the Java Virtual Machine (JVM) and recognises the `FFI="JVM"` pragma.
-
-### SupportsTCE ###
-
-Constant `SupportsTCE` defines a boolean value indicating whether the language processor supports tail call elimination. Language processors that generate C or legacy Modula-2 source may not support tail call elimination.
-
-### TargetsC ###
-
-Constant `TargetsC` defines a boolean value indicating whether the language processor generates C source.
-
-### TargetsLegacyM2 ###
-
-Constant `TargetsLegacyM2` defines a boolean value indicating whether the language processor generates legacy Modula-2 source (PIM2, PIM3, PIM4 or ISO Modula-2).
-
-### MaxIdentLength ###
-
-Constant `MaxIdentLength` defines a whole number value with the maximum significant length of identifiers recognised by the language processor.
-
-### MaxNumLiteralLength ###
-
-Constant `MaxNumLiteralLength` defines a whole number value with the maximum length of number literals recognised by the language processor.
-
-### MaxStrLiteralLength ###
-
-Constant `MaxStrLiteralLength` defines a whole number value with the maximum length of string literals recognised by the language processor.
-
-### MaxLineCounter ###
-
-Constant `MaxLineCounter` defines a whole number value with the maximum value of the language processor's line counter.
-
-### MaxColumnCounter ###
-
-Constant `MaxColumnCounter` defines a whole number value with the maximum value of the language processor's column counter.
-
-### MaxEnumValues ###
-
-Constant `MaxEnumValues` defines a whole number value with the maximum number of values in an enumeration type that the language processor supports.
-
-### MaxSetElements ###
-
-Constant `MaxSetElements` defines a whole number value with the maximum number of elements in an enumerated set type that the language processor supports.
-
-### MaxProcNestLevel ###
-
-Constant `MaxProcNestLevel` defines a whole number value with the maximum nesting level of local procedures that the language processor supports.
+### Language Processor Identity ###
+
+|Constant               |Type     | Meaning                                     |
+|-----------------------|---------|---------------------------------------------|
+|ShortName              |String   |short name of the language processor         |
+|LongName               |String   |long name of the language processor          |
+|VersionMajor           |Cardinal |major version of the language processor      |
+|VersionMinor           |Cardinal |minor version of the language processor      |
+|HostEnvironment        |String   |name of host environment or operating system |
+
+### Language Processor Capability Flags ###
+
+|Boolean Constant           |indicates whether language processor supports ...  |
+|---------------------------|---------------------------------------------------|
+|SupportsBSK                |Modula-2 R10 Bootstrap Kernel (M2BSK) subset       |
+|SupportsFullSpec           |Modula-2 R10 (M2R10) full specification            |
+|SupportsUtf8Source         |source files encoded in UTF-8                      |
+|SupportsMsgPragma          |`MSG` pragma                                       |
+|SupportsIfPragma           |`IF`/`ELIF`/`ELSE`/`ENDIF` pragmas                 |
+|SupportsInlinePragma       |`INLINE`/`NOINLINE` pragmas                        |
+|SupportsBlockingPragma     |`BLOCKING` pragma                                  |
+|SupportsNoReturnPragma     |`NORETURN` pragma                                  |
+|SupportsOutPragma          |`OUT` pragma                                       |
+|SupportsForwardPragma      |`FORWARD` pragma                                   |
+|SupportsEncodingPragma     |`ENCODING` pragma                                  |
+|SupportsAlignPragma        |`ALIGN` pragma                                     |
+|SupportsPadBitsPragma      |`PADBITS` pragma                                   |
+|SupportsPurityPragma       |`PURITY` pragma                                    |
+|SupportsSingleAssignPragma |`SINGLEASSIGN` pragma                              |
+|SupportsLowLatencyPragma   |`LOWLATENCY` pragma                                |
+|SupportsVolatilePragma     |`VOLATILE` pragma                                  |
+|SupportsDeprecationPragma  |`DEPRECATED` pragma                                |
+|SupportsGenTimestampPragma |`GENERATED` pragma                                 |
+|SupportsGenAddrPragma      |`ADDR` pragma                                      |
+|SupportsCFFI               |C foreign function interface and `FFI="C"` pragma  |
+|SupportsFortranFFI         |Fortran FFI and `FFI="Fortran"` pragma             |
+|SupportsCLRFFI             |Common Language Runtime FFI and `FFI="CLR"` pragma |
+|SupportsJVMFFI             |Java Virtual Machine FFI and `FFI="JVM"` pragma    |
+|SupportsTCE                |Tail call elimination                              |
+
+### Language Processor Target Flags ###
+
+|Boolean Constant           |indicates whether language processor ...           |
+|---------------------------|---------------------------------------------------|
+|TargetsC                   |generates C, may not support TCE                   |
+|TargetsLegacyM2            |generates legacy Modula-2, may not support TCE     |
+
+### Language Processor Limits ###
+
+|Cardinal Constant        |indicates ...                                        |
+|-------------------------|-----------------------------------------------------|
+|MaxIdentLength           |maximum significant length of identifiers            |
+|MaxNumLiteralLength      |maximum length of number literals                    |
+|MaxStrLiteralLength      |maximum length of string literals                    |
+|MaxLineCounter           |maximum value of line counter for error messages     |
+|MaxColumnCounter         |maximum value of column counter for error messages   |
+|MaxEnumValues            |maximum number of values in an enumeration type      |
+|MaxSetElements           |maximum number of elements in an enumerated set type |
+|MaxProcNestLevel         |maximum nesting level of local procedures            |
 
 
 # Glossary #
