@@ -1571,7 +1571,10 @@ A capacity limit of zero indicates that the collection type does not impose any 
 
 ### Cardinality ###
 
-In mathematics, the *cardinality* of a set *A* is a measure of the number of elements in *A*, denoted as |*A*| or **card** *A*. In this specification, the definition is extended to include any kind of collection. The cardinality of a collection *C* is the number of components stored in *C*.
+In mathematics, the *cardinality* of a set *A* is a measure of the number of elements in *A*, denoted as |*A*| or **card** *A*. In this specification, the definition is extended to include any kind of collection, open array parameters and variadic argument lists.
+* the cardinality of a collection *c* is the number of components stored in *c*
+* the cardinality of an open array parameter *p* is the number of items passed to *p*
+* the cardinality of a variadic argument list *v* is the number of arguments passed in *v*
 
 
 ### Constant Expression ###
@@ -1624,13 +1627,13 @@ The *signum* or ***sgn*** value of a signed number *x* indicates the sign of *x*
 ### Value Count ###
 
 The *value count* of a collection *c* is the total number of values stored in *c*. It is bounded by the  [[capacity|Language-Description#capacity]] of *c*. Its definition is
-* **count** *c* = **card** *c*, known as the [[cardinality|Language-Description#cardinality]] of *c*
+* **count** *c* &equiv; **card** *c*, known as the [[cardinality|Language-Description#cardinality]] of *c*
 
 The *value count* of an open array parameter *p* is equivalent to the value count of the collection passed to *p*, regardless of whether it is passed by value or by reference. Its definition is
-* **count** *p* = `COUNT(p)` = `COUNT(c)` where *c* is the collection passed to *p*
+* **count** *p* = **count** *c* where *c* is the collection passed to *p*
 
 The *value count* of a variadic argument list *v* is the number of arguments passed in *v*. Its definition is
-* **count** *v* = `COUNT(v)`
+* **count** *v* &equiv; **card** *v*
 
 
 ### Wirthian Macro ###
