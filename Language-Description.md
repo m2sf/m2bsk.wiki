@@ -542,16 +542,18 @@ TO DO
 TO DO
 
 
-## Designators and Expressions ##
+## Designators ##
 
 ### Array Subscripts ###
 
-TO DO
+An array subscript designator addresses a component of an array by its index. The designator consists of an array designator followed by the index enclosed in square brackets `[` and `]`. Positive indices represent offsets from the index of the first array component, which is always zero. Negative indices represent offsets from the index of the last array component plus one.
+
+An expression of the form `a[n]` for `n` &in; &#8469;&#8320; addresses the component of array `a` with the index `n :: LONGCARD`. An expression of the form `a[i]` for `i` &in; &#8484;&#8315; addresses the component of array `a` with the index `COUNT(array) + 1 - ABS(i) :: LONGCARD`.
 
 
 ### Array Slices ###
 
-TO DO
+An array slice designator addresses a slice of an array by its first and last ordinal index within the array. The designator consists of an array designator followed by an index range enclosed in square brackets `[` and `]`. An index range consists of the ordinal index of the first component followed by `..` followed by the ordinal index.
 
 
 ### Record Field Selectors ###
