@@ -1191,7 +1191,7 @@ where *T* &in; *T*<sub>*collection*</sub> &#8726; *T*<sub>*string*</sub>
 &or; *T* &in; *T*<sub>*openarray*</sub> &#8726; *T*<sub>*string*</sub>
 &or; *T* &in; *T*<sub>*arglist*</sub>
 
-The argument must be (1) an instance of a collection type `T` whose component type is not a character type, (2) the identifier of a formal open array parameter whose component type is not a character type or (3) the identifier of a variadic argument list.
+The argument must be (1) an instance of a collection type whose component type is not a character type, (2) the identifier of a formal open array parameter whose component type is not a character type or (3) the identifier of a variadic argument list.
 
 For arguments of opaque types, the function acts as a Wirthian macro. An invocation of `COUNT` with an argument of an opaque type is replaced with a library call to function `count` qualified with the type identifier of the opaque type.
 
@@ -1203,7 +1203,10 @@ Function `LENGTH` returns the [[length|Language-Description#length]] of the char
 ```Modula-2
 PROCEDURE LENGTH ( chars : T ) : LONGCARD;
 ```
-The argument must be (1) an instance of a collection type `T` that represents a character string or (2) the identifier of a formal open array parameter whose component type is a character type.
+where *T* &in; *T*<sub>*collection*</sub> &cap; *T*<sub>*string*</sub>
+&or; *T* &in; *T*<sub>*openarray*</sub> &cap; *T*<sub>*string*</sub>
+
+The argument must be (1) an instance of a collection type that represents a character string or (2) the identifier of a formal open array parameter whose component type is a character type.
 
 For arguments of opaque types, function `LENGTH` acts as a Wirthian macro. An invocation with an argument of an opaque type is replaced with a library call to function `length` qualified with the type identifier of the opaque type.
 
@@ -1756,7 +1759,7 @@ The set of all open array types is denoted *T*<sub>*openarray*</sub>.
 
 A *variadic parameter list* is a formal collection type whose cardinality is indeterminate at compile time.
 
-The set of all variadic parameter lists is denoted *T*<sub>*varargs*</sub>.
+The set of all variadic parameter lists is denoted *T*<sub>*arglist*</sub>.
 
 
 ### Value Count ###
