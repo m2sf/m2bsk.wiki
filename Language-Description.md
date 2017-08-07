@@ -1,8 +1,8 @@
-[[Lexical Entities|Language-Description#lexical-entities]] |
+Navigation: [[Lexical Entities|Language-Description#lexical-entities]] |
 [[Syntactic Entities|Language-Description#syntactic-entities]] |
 [[Low Level Facilities|Language-Description#low-level-facilities]] |
-[[Implementation Specific Information|Language-Description#implementation-specific-information]] |
-[[Glossary|Language-Description#glossary]] |
+[[Implementation Specifics|Language-Description#implementation-specific-information]] |
+[[Glossary|Language-Description#glossary]]
 
 
 # Lexical Entities #
