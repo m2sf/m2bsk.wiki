@@ -1713,6 +1713,41 @@ The set of all integer types is denoted *T*<sub>*integer*</sub>.
 * &forall; **integer** *T*, *T* &in; *T*<sub>*integer*</sub>
 
 
+### Type, Scalar ###
+
+A *scalar type* is a numeric type that represents scalar values.
+
+The set of all scalar types is denoted *T*<sub>*scalar*</sub>.
+
+
+### Type, Collection ###
+
+A *collection type* represents n-tuples of an arbitrary component type, where *n* is its cardinality.
+
+The set of all collection types is denoted *T*<sub>*collection*</sub>.
+
+
+### Type, Array ###
+
+An *array type* is an indexed collection type whose components are identified by an ordinal index.
+
+The set of all array types is denoted *T*<sub>*array*</sub>.
+
+
+### Type, Open Array ###
+
+An *open array type* is a formal array type whose cardinality is indeterminate at compile time.
+
+The set of all open array types is denoted *T*<sub>*openarray*</sub>.
+
+
+### Type, Variadic Parameter List ###
+
+A *variadic parameter list* is a formal collection type whose cardinality is indeterminate at compile time.
+
+The set of all variadic parameter lists is denoted *T*<sub>*varargs*</sub>.
+
+
 ### Value Count ###
 
 The *value count* of an entity *e* is synonym with the [[cardinality|Language-Description#cardinality]] of *e*. Its definition is
