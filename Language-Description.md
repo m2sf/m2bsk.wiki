@@ -1406,7 +1406,7 @@ Each implementation is required to supply an informational module `Implementatio
 
 Module `Implementation` must provide the following constants:
 
-| Identifier            | Type    | Meaning                                        |
+|Identifier             | Type    | Meaning                                        |
 |-----------------------|---------|------------------------------------------------|
 |ShortName              |String   |short name of the language processor (LP)       |
 |LongName               |String   |long name of the language processor (LP)        |
@@ -1425,11 +1425,11 @@ Module `Implementation` must provide the following constants:
 |SupportsNoReturnPragma |Boolean  |whether LP supports the `NORETURN` pragma       |
 |SupportsOutPragma      |Boolean  |whether LP supports the `OUT` pragma            |
 |SupportsForwardPragma  |Boolean  |whether LP recognises the `FORWARD` pragma      |
-|SupportsEncodingPragma     |Boolean  |whether LP supports the `ENCODING` pragma       |
-|SupportsAlignPragma        |Boolean  |whether LP supports the `ALIGN` pragma          |
-|SupportsPadBitsPragma      |Boolean  |whether LP supports the `PADBITS` pragma        |
-|SupportsPurityPragma       |Boolean  |whether LP supports the `PURITY` pragma         |
-|SupportsSingleAssignPragma |Boolean  |whether LP supports the `PURITY` pragma         |
+|SupportsEncodingPragma |Boolean  |whether LP supports the `ENCODING` pragma       |
+|SupportsAlignPragma    |Boolean  |whether LP supports the `ALIGN` pragma          |
+|SupportsPadBitsPragma  |Boolean  |whether LP supports the `PADBITS` pragma        |
+|SupportsPurityPragma   |Boolean  |whether LP supports the `PURITY` pragma         |
+|SupportsSSAPragma      |Boolean  |whether LP supports the `SINGLEASSIGN` pragma   |
 
 
 
