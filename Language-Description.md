@@ -1625,13 +1625,22 @@ The *signum* or ***sgn*** value of a signed number *x* indicates the sign of *x*
 * **sgn** *x* = -1 for *x* &in; { &#8477; | *x* < 0 }
 
 
-### Countable Type ###
+### Type, Countable ###
 
 A *countable type* is a type that represents a countable set of values.
 * **countable** *T* if &exist; *f* : *T* &rarr; &#8469;
 
 The set of all countable types is denoted *T*<sub>*countable*</sub>.
 * &forall; **countable** *T*, *T* &in; *T*<sub>*countable*</sub>
+
+
+### Type, Signed ###
+
+A *signed* type is a type that represents both positive and negative values.
+* **signed** *T* if &exist; *n*, *m* &in; { *T* | *n* < 0 *and; *m* > 0 }
+
+The set of all signed types is denoted *T*<sub>*signed*</sub>.
+* &forall; **signed** *T*, *T* &in; *T*<sub>*signed*</sub>
 
 
 ### Value Count ###
