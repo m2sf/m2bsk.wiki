@@ -1554,8 +1554,7 @@ The *capacity limit* of a collection type is the maximum number of items that an
 
 ### Cardinality ###
 
-The *cardinality* **card** of a collection *c* is the number of items stored in *c*. Its definition is
-* **card** *c* = `COUNT(c)`
+The *cardinality* **card** of a collection *c* is the number of items stored in *c*, called the [[value count|Language-Description*value-count]] of *c*.
 
 
 ### Constant Expression ###
@@ -1594,7 +1593,7 @@ The *signum value* **sgn** of a signed number *x* is defined as follows:
 
 ### Value Count ###
 
-The *value count* **count** of a collection *c* is the total number of values stored in *c*, also called the [[cardinality|cardinality]] of *c*. Its definition is
+The *value count* **count** of a collection *c* is the total number of values stored in *c*, bounded by its capacity. Its definition is
 * **count** *c* = `COUNT(c)`
 
 The *value count* **count** of an open array parameter *p* is the value count of the collection passed to *p*. Its definition is
