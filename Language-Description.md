@@ -811,7 +811,7 @@ It is a synonym for expressions `{}` and `""` depending on context.
 
 ### BOOLEAN ###
 
-Type `BOOLEAN` represents logical truth values used in boolean expressions. It is defined as
+Type `BOOLEAN` is an [[enumerated type|Language-Description#type-enumerated]]. It represents logical truth values used in boolean expressions. It is defined as
 
 ```Modula-2
 TYPE BOOLEAN = ( FALSE, TRUE );
@@ -821,22 +821,22 @@ The order is significant. `ORD(FALSE)` is always zero, `ORD(TRUE)` is always one
 
 ### OCTET ###
 
-Type `OCTET` represents the smallest addressable unit which is per definition 8 bits.
+Type `OCTET` is a [[cardinal type|Language-Description#type-cardinal]]. It represents the smallest addressable unit which is per definition 8 bits.
 
-Its value range is always `[0..255]`. `OCTET` &in; *T*<sub>*cardinal*</sub>.
+Its value range is always `[0..255]`.
 
+Type `OCTET` is a [[cardinal type|Language-Description#type-cardinal]]. `OCTET` &in; *T*<sub>*cardinal*</sub>.
 
 Whole number literals are compatible with type `OCTET`.
 
 
 ### CHAR ###
 
-Type `CHAR` represents the 7-bit character codes of [ISO 646](https://en.wikipedia.org/wiki/ISO/IEC_646)
-(aka ASCII).
+Type `CHAR` is a [[countable type|Language-Description#type-countable]]. It represents the 7-bit character codes of [ISO 646](https://en.wikipedia.org/wiki/ISO/IEC_646) (aka ASCII).
 
-Its value range is always `[0u0..0u7F]`. `CHAR` &in; *T*<sub>*countable*</sub>.
+`CHAR` &in; *T*<sub>*countable*</sub>. Its value range is always `[0u0..0u7F]`.
 
-Quoted literals representing exactly one ISO 646 code point are compatible with type `CHAR`.
+Quoted literals of exactly one ISO 646 code point are compatible with type `CHAR`.
 
 
 ### UNICHAR ###
@@ -845,12 +845,12 @@ Type `UNICHAR` represents the 32-bit character codes of [ISO 10646](https://en.w
 
 Its value range is `[0u0..0u10FFFF]`.
 
-Quoted literals representing exactly one ISO 10646 code point are compatible with type `UNICHAR`.
+Quoted literals of exactly one ISO 10646 code point are compatible with type `UNICHAR`.
 
 
 ### CARDINAL ###
 
-Type `CARDINAL` represents unsigned whole numbers.
+Type `CARDINAL` is a [[cardinal type|Language-Description#type-cardinal]]. It represents unsigned whole numbers.
 
 Its value range is `[0..TMAX(CARDINAL)]` where
 
@@ -858,14 +858,12 @@ Its value range is `[0..TMAX(CARDINAL)]` where
 
 The value of `TSIZE(CARDINAL)` is implementation defined.
 
-`CARDINAL` &in; *T*<sub>*cardinal*</sub>.
-
 Whole number literals are compatible with type `CARDINAL`.
 
 
 ### LONGCARD ###
 
-Type `LONGCARD` represents unsigned whole numbers with extended range.
+Type `LONGCARD` is a [[cardinal type|Language-Description#type-cardinal]]. It represents unsigned whole numbers with extended range.
 
 Its value range is `[0..TMAX(LONGCARD)]` where
 
@@ -876,14 +874,12 @@ The value of `TSIZE(LONGCARD)` is implementation defined where
 * `TSIZE(LONGCARD) >= TSIZE(CARDINAL)`
 * the type's range is sufficient to express the address range of the target architecture.
 
-`LONGCARD` &in; *T*<sub>*cardinal*</sub>.
-
 Whole number literals are compatible with type `LONGCARD`.
 
 
 ### INTEGER ###
 
-Type `INTEGER` represents signed whole numbers.
+Type `INTEGER` is an [[integer type|Language-Description#type-integer]]. It represents signed whole numbers.
 
 Its value range is `[TMIN(INTEGER)..TMAX(INTEGER)]`.
 
@@ -894,14 +890,12 @@ The internal representation of type `INTEGER` is always in two's complement. Thu
 
 The value of `TSIZE(INTEGER)` is always equal to `TSIZE(CARDINAL)`.
 
-`INTEGER` &in; *T*<sub>*integer*</sub>.
-
 Whole number literals are compatible with type `INTEGER`.
 
 
 ### LONGINT ###
 
-Type `LONGINT` represents signed whole numbers with extended range.
+Type `LONGINT` is an [[integer type|Language-Description#type-integer]]. It represents signed whole numbers with extended range.
 
 Its value range is `[TMIN(LONGINT)..TMAX(LONGINT)]`.
 
@@ -912,14 +906,12 @@ The internal representation of type `LONGINT` is always in two's complement. Thu
 
 The value of `TSIZE(LONGINT)` is always equal to `TSIZE(LONGCARD)`.
 
-`LONGINT` &in; *T*<sub>*integer*</sub>.
-
 Whole number literals are compatible with type `LONGINT`.
 
 
 ### REAL ###
 
-Type `REAL` represents signed real numbers.
+Type `REAL` is a [[real number type|Language-Description#type-real]]. It represents real numbers with standard range and precision.
 
 Its value range is `[TMIN(REAL)..TMAX(REAL)]`.
 
@@ -932,14 +924,12 @@ IEEE 754 [single](https://en.wikipedia.org/wiki/Single-precision_floating-point_
 or [double](https://en.wikipedia.org/wiki/Double-precision_floating-point_format)
 precision format is recommended for type `REAL`.
 
-`REAL` &in; *T*<sub>*real*</sub>.
-
 Real number literals are compatible with type `REAL`.
 
 
 ### LONGREAL ###
 
-Type `LONGREAL` represents signed real numbers with extended range or precision or both.
+Type `LONGREAL` is a [[real number type|Language-Description#type-real]]. It represents real numbers with extended range or precision or both.
 
 Its value range is `[TMIN(LONGREAL)..TMAX(LONGREAL)]`.
 
@@ -952,8 +942,6 @@ The internal representation of type `LONGREAL` is implementation defined where
 IEEE 754 [double](https://en.wikipedia.org/wiki/Double-precision_floating-point_format)
 or [quadruple](https://en.wikipedia.org/wiki/Quadruple-precision_floating-point_format)
 precision format is recommended for type `LONGREAL`.
-
-`LONGREAL` &in; *T*<sub>*real*</sub>.
 
 Real number literals are compatible with type `LONGREAL`.
 
