@@ -1637,7 +1637,7 @@ The set of all countable types is denoted *T*<sub>*countable*</sub>.
 ### Type, Signed ###
 
 A *signed* type is a type that represents both positive and negative values.
-* **signed** *T* if &exist; *n*, *m* &in; { *T* | *n* < 0 *and; *m* > 0 }
+* **signed** *T* if &exist; *n*, *m* &in; { *T* | *n* < 0 &and; *m* > 0 }
 
 The set of all signed types is denoted *T*<sub>*signed*</sub>.
 * &forall; **signed** *T*, *T* &in; *T*<sub>*signed*</sub>
