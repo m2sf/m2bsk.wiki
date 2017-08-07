@@ -1058,7 +1058,7 @@ The argument may be of any signed number type. The return type is the argument t
 
 ### SGN ###
 
-Function `SGN` returns the [[signum value|Language-Description#signum-value]]
+Function `SGN` returns the sign or [[signum value|Language-Description#signum-value]]
 of its argument. Its definition is
 
 ```Modula-2
