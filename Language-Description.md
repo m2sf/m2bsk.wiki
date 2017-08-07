@@ -1628,7 +1628,7 @@ The *signum* or ***sgn*** value of a signed number *x* indicates the sign of *x*
 ### Type, Countable ###
 
 A *countable type* is a type that represents a countable set of values.
-* **countable** *T* if &exist; *f* : *T* &rarr; &#8469;
+* **countable** *T* if &exist; *f* : *T* &rarr; &#8469;&#8320;
 
 The set of all countable types is denoted *T*<sub>*countable*</sub>.
 * &forall; **countable** *T*, *T* &in; *T*<sub>*countable*</sub>
