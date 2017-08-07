@@ -1544,12 +1544,22 @@ The *allocation size* of a type is the size of the memory required to allocate a
 
 ### Capacity ###
 
-The *capacity of a collection* is the total number of values that can be stored in the collection. The *capacity of an open array parameter passed by value* is the number of values stored in the collection passed to the parameter. The *capacity of an open array parameter passed by reference* is the capacity of the collection passed to the parameter.
+The *capacity* **capacity** of a collection *c* is the maximal number of values that can be stored *c*. Its definition is
+* **capacity** *c* = `CAPACITY(c)` = `TLIMIT(T)` where *T* is the type of *c*.
+
+The *capacity* **capacity** of an open array parameter *p* ***passed by value*** is equivalent to the [[value count|Language-Description#value-count]] of the collection passed to *p*. Its definition is
+* **capacity** *p* = `CAPACITY(p)` = `COUNT(c)` where *c* is the collection passed to *p*.
+
+The *capacity* **capacity** of an open array parameter *p* ***passed by reference*** is equivalent to the capacity of the collection passed to *p*. Its definition is
+* **capacity** *p* = `CAPACITY(p)` = `CAPACITY(c)` where *c* is the collection passed to *p*.
 
 
 ### Capacity Limit ###
 
-The *capacity limit* of a collection type is the maximum number of items that an instance of the type can store. A capacity limit of zero indicates that the collection type does not impose any hard limit.
+The *capacity limit* **tlimit** of a collection type *T* is the maximum number of items that an instance of *T* can store. Its definition is
+* **tlimit** *T* = `TLIMIT(T)`
+
+A capacity limit of zero indicates that the collection type does not impose any hard limit.
 
 
 ### Cardinality ###
@@ -1593,7 +1603,7 @@ The *signum value* **sgn** of a signed number *x* is defined as follows:
 
 ### Value Count ###
 
-The *value count* **count** of a collection *c* is the total number of values stored in *c*, bounded by its capacity. Its definition is
+The *value count* **count** of a collection *c* is the total number of values stored in *c*. It is bounded by the  [[capacity|Language-Description#capacity]] of *c*. Its definition is
 * **count** *c* = `COUNT(c)`
 
 The *value count* **count** of an open array parameter *p* is equivalent to the value count of the collection passed to *p*. Its definition is
