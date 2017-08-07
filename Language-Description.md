@@ -1563,10 +1563,7 @@ The *capacity* of an open array parameter ***passed by reference*** *p<sub>ref</
 
 ### Capacity Limit ###
 
-The *capacity limit* of a collection type *T* is the maximum number of items that an instance of *T* can store. Its definition is
-* **tlimit** *T* = `TLIMIT(T)`
-
-A capacity limit of zero indicates that the collection type does not impose any hard limit.
+The *capacity limit* of a collection type *T* is the maximum number of items that an instance of *T* can store, denoted as **tlimit** *T*. A capacity limit of zero indicates that the collection type does not impose any hard limit.
 
 
 ### Cardinality ###
