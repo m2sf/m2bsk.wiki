@@ -1045,7 +1045,7 @@ Function `CHR` returns the character whose character code is its argument. Its d
 ```Modula-2
 PROCEDURE CHR ( n : T ) : CHAR;
 ```
-where *T* &in; { `OCTET`, `CARDINAL`, `LONGCARD` } &and; *n* &in; { *T* | 0 &le; *n* &le; 255 }. 
+where *T* &in; *T*<sub>*cardinal*</sub> &and; *n* &in; { *T* | 0 &le; *n* &le; 255 }. 
 
 
 ### ORD ###
@@ -1065,7 +1065,7 @@ Function `ODD` returns `TRUE` if its argument is [[odd|Language-Description#odd-
 ```Modula-2
 PROCEDURE ODD ( value : T ) : BOOLEAN;
 ```
-where *T* &in; { `OCTET`, `CARDINAL`, `LONGCARD`, `INTEGER`, `LONGINT` }.
+where *T* &in; *T*<sub>*whole*</sub>.
 
 
 ### ABS ###
@@ -1121,7 +1121,7 @@ of its argument. Its definition is
 ```Modula-2
 PROCEDURE LOG2 ( n : T1 ) : T2;
 ```
-where *T*<sub>*1*</sub> &in; { `OCTET`, `CARDINAL`, `LONGCARD` }
+where *T*<sub>*1*</sub> &in; *T*<sub>*cardinal*</sub>
 &and; *n* &in; { *T*<sub>*1*</sub> | *n* &ne; 0 }
 &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
@@ -1133,7 +1133,7 @@ Function `POW2` returns the value of its argument raised to the [power of 2](htt
 ```Modula-2
 PROCEDURE POW2 ( n : T1 ) : T2;
 ```
-where *T*<sub>*1*</sub> &in; { `OCTET`, `CARDINAL`, `LONGCARD` }
+where *T*<sub>*1*</sub> &in; *T*<sub>*cardinal*</sub>
 &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
@@ -1144,7 +1144,7 @@ Function `ENTIER` returns the [[largest integer|Language-Description#largest-int
 ```Modula-2
 PROCEDURE ENTIER ( r : T1 ) : T2;
 ```
-where *T*<sub>*1*</sub> &in; { `REAL`, `LONGREAL` } &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
+where *T*<sub>*1*</sub> &in; *T*<sub>*real*</sub> &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
 ### PRED ###
