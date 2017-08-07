@@ -1153,7 +1153,8 @@ The argument must be an instance of a collection type or the identifier of an op
 
 ### COUNT ###
 
-Function `COUNT` returns the value count of the collection denoted by its argument. Its definition is
+Function `COUNT` returns the [[value count|value-count]] (aka cardinality)
+of the collection denoted by its argument. Its definition is
 
 ```Modula-2
 PROCEDURE COUNT ( collection : CollectionType ) : LONGCARD;
@@ -1551,6 +1552,12 @@ The *capacity of a collection* is the total number of values that can be stored 
 The *capacity limit* of a collection type is the maximum number of items that an instance of the type can store. A capacity limit of zero indicates that the collection type does not impose any hard limit.
 
 
+### Cardinality ###
+
+The *cardinality* **card** of a collection *c* is the number of items stored in *c*. Its definition is
+* **card** *c* = `COUNT(c)`
+
+
 ### Constant Expression ###
 
 A constant expression is an expression that is computable at compile time. A constant expression does not reference any variables nor invoke any library functions.
@@ -1587,7 +1594,14 @@ The *signum value* **sgn** of a signed number *x* is defined as follows:
 
 ### Value Count ###
 
-The *value count of a collection* is the total number of values stored in the collection. The *value count of an open array* parameter is the value count of the collection passed to the parameter. The *value count of a variadic argument list* is the number of arguments passed in the variadic argument list.
+The *value count* **count** of a collection *c* is the total number of values stored in *c*, also called the [[cardinality|cardinality]] of *c*. Its definition is
+* **count** *c* = `COUNT(c)`
+
+The *value count* **count** of an open array parameter *p* is the value count of the collection passed to *p*. Its definition is
+* **count** *p* = `COUNT(c)` where *c* is the collection passed to *p*
+
+The *value count* **count** of a variadic argument list *v* is the number of arguments passed in *v*. Its definition is
+* **count** *v* = `COUNT(v)`
 
 
 ### Wirthian Macro ###
