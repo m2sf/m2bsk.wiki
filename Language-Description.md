@@ -1636,11 +1636,38 @@ The set of all countable types is denoted *T*<sub>*countable*</sub>.
 
 ### Type, Signed ###
 
-A *signed* type is a type that represents both positive and negative values.
-* **signed** *T* if &exist; *n*, *m* &in; { *T* | *n* < 0 &and; *m* > 0 }
+A *signed* type is a numeric type that represents both positive and negative numbers.
+* **signed** *T* if &exist; *x*, *y* &in; { *T* | *x* < 0 &and; *y* > 0 }
 
 The set of all signed types is denoted *T*<sub>*signed*</sub>.
 * &forall; **signed** *T*, *T* &in; *T*<sub>*signed*</sub>
+
+
+### Type, Unsigned ###
+
+An *unsigned* type is a numeric type that represents only positive numbers and zero.
+* **unsigned** *T* if &forall; *x* &in; { *T* | *x* &ge; 0 }
+
+The set of all unsigned types is denoted *T*<sub>*unsigned*</sub>.
+* &forall; **unsigned** *T*, *T* &in; *T*<sub>*unsigned*</sub>
+
+
+### Type, Whole Number ###
+
+A *whole number* type is a numeric type that represents whole numbers.
+* **whole** *T* if &forall; *n* &in; { *T* | *n* &in; &#8484; }
+
+The set of all whole number types is denoted *T*<sub>*whole*</sub>.
+* &forall; **whole** *T*, *T* &in; *T*<sub>*whole*</sub>
+
+
+### Type, Real Number ###
+
+A *real number* type is a numeric type that represents real numbers.
+* **real** *T* if &forall; *r* &in; { *T* | *r* &in; &#8477; }
+
+The set of all real number types is denoted *T*<sub>*real*</sub>.
+* &forall; **real** *T*, *T* &in; *T*<sub>*real*</sub>
 
 
 ### Value Count ###
