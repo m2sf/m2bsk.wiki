@@ -1545,8 +1545,7 @@ Constant `MaxProcNestLevel` defines a whole number value with the maximum nestin
 
 ### Allocation Size ###
 
-The *allocation size* of a type is the size of the memory required to allocate an instance of the type. It is measured in units of 8 bits called octets. Its definition is
-* **tsize** *T* = `TSIZE(T)`
+The *allocation size* of a type *T* is the size of the memory required to allocate an instance of *T*, denoted as **tsize** *T*. It is measured in units of 8 bits called octets.
 
 
 ### Capacity ###
