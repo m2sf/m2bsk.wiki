@@ -1608,7 +1608,7 @@ The *entier* value of a real number *x* is the largest integer less than *x*. It
 ### Length ###
 
 The *length* of a character string *s* is the number of characters stored in *s* excluding its NUL terminator. Its definition is
-* **length** *s* = **min** *n* for *n* &in; { &#8469; | *s*<sub>*n*</sub> = ASCII.NUL }
+* **length** *s* = **min** *n* for *n* &in; { &#8469;&#8320; | *s*<sub>*n*</sub> = ASCII.NUL }
 
 
 ### Odd Value ###
