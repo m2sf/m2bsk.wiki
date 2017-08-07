@@ -1573,7 +1573,7 @@ A capacity limit of zero indicates that the collection type does not impose any 
 
 In mathematics, the *cardinality* of a set *A* is a measure of the number of elements in *A*, denoted as |*A*| or **card** *A*. In this specification, the definition is extended to include collections, open array parameters and variadic argument lists.
 * the cardinality of a collection *c* is the number of components stored in *c*
-* the cardinality of an open array parameter *p* is the number of items passed to *p*
+* the cardinality of an open array parameter *p* is that of of the collection passed in *p*
 * the cardinality of a variadic argument list *v* is the number of arguments passed in *v*
 
 
