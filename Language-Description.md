@@ -1670,6 +1670,24 @@ The set of all real number types is denoted *T*<sub>*real*</sub>.
 * &forall; **real** *T*, *T* &in; *T*<sub>*real*</sub>
 
 
+### Type, Cardinal ###
+
+A *cardinal* type is a numeric type that represents unsigned whole numbers.
+* **cardinal** *T* if **unsigned** *T* &and; **whole** *T*
+
+The set of all cardinal types is denoted *T*<sub>*cardinal*</sub>.
+* &forall; **cardinal** *T*, *T* &in; *T*<sub>*cardinal*</sub>
+
+
+### Type, Integer ###
+
+An *integer* type is a numeric type that represents signed whole numbers.
+* **integer** *T* if **signed** *T* &and; **whole** *T*
+
+The set of all integer types is denoted *T*<sub>*integer*</sub>.
+* &forall; **integer** *T*, *T* &in; *T*<sub>*integer*</sub>
+
+
 ### Value Count ###
 
 The *value count* of an entity *e* is synonym with the [[cardinality|Language-Description#cardinality]] of *e*. Its definition is
