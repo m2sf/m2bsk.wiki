@@ -1058,7 +1058,7 @@ The argument may be of any signed number type. The return type is the argument t
 
 ### SGN ###
 
-Function `SGN` returns the [signum value](https://github.com/m2sf/m2bsk/wiki/Language-Description#signum-value)
+Function `SGN` returns the [[signum value|Language-Description#signum-value]]
 of its argument. Its definition is
 
 ```Modula-2
@@ -1113,7 +1113,7 @@ The argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type i
 
 ### ENTIER ###
 
-Function `ENTIER` returns the value of its argument rounded towards negative infinity. Its definition is
+Function `ENTIER` returns the [[largest integer|Language-Description#largest-integer-or-entier]] less than its real number argument. Its definition is
 
 ```Modula-2
 PROCEDURE ENTIER ( value : RealNumberType ) : ArgType;
@@ -1143,7 +1143,7 @@ The argument may be of any enumeration type. The return type is the argument typ
 
 ### CAPACITY ###
 
-Function `CAPACITY` returns the capacity of its argument. Its definition is
+Function `CAPACITY` returns the [[capacity|Language-Description#capacity]] of its argument. Its definition is
 
 ```Modula-2
 PROCEDURE CAPACITY ( collection : CollectionType ) : LONGCARD;
@@ -1153,7 +1153,7 @@ The argument must be an instance of a collection type or the identifier of an op
 
 ### COUNT ###
 
-Function `COUNT` returns the [[value count|value-count]] (aka cardinality)
+Function `COUNT` returns the cardinality or [[value count|value-count]]
 of the collection denoted by its argument. Its definition is
 
 ```Modula-2
@@ -1166,7 +1166,7 @@ For arguments of opaque types, the function acts as a Wirthian macro. An invocat
 
 ### LENGTH ###
 
-Function `LENGTH` returns the length of a character string denoted by its argument. Its definition is
+Function `LENGTH` returns the [[length|Language-Description#length] of a character string denoted by its argument. Its definition is
 
 ```Modula-2
 PROCEDURE LENGTH ( chars : CharacterArray ) : LONGCARD;
@@ -1211,14 +1211,14 @@ The argument must be the identifier of a type.
 
 ### TLIMIT ###
 
-An invocation of macro `TLIMIT` is replaced by the [capacity limit](https://github.com/m2sf/m2bsk/wiki/Language-Description#capacity-limit) of the collection type denoted by its argument. Its pseudo-definition is
+An invocation of macro `TLIMIT` is replaced by the [[capacity limit|Language-Description#capacity-limit]] of the collection type denoted by its argument. Its pseudo-definition is
 
 ```Modula-2
 (*MACRO*) PROCEDURE TLIMIT ( typeIdent ) : LONGCARD;
 ```
 The argument must be the identifier of a collection type.
 
-For arguments of opaque types, macro `TLIMIT` acts as a [Wirthian macro](https://github.com/m2sf/m2bsk/wiki/Language-Description#value-count).
+For arguments of opaque types, macro `TLIMIT` acts as a [[Wirthian macro|Language-Description#wirthian-macro]].
 An invocation with an argument of an opaque type is replaced with a library constant `CapacityLimit` qualified with the type identifier of the opaque type.
 
 
