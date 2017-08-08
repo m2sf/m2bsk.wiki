@@ -788,9 +788,9 @@ The bifix operator `(` ... `)` denotes sub-expression precedence. In an expressi
 
 The postfix operator `[` ... `]` denotes subscript addressing. It consists of a subscript value enclosed in square brackets. An expression of the form `a[i]` designates the component of `a` with subscript `i`. The operand must be an instance of an array type. Its subscript must be of a whole number type.
 
-Zero and positive subscripts represent offsets from the index of the first array component. An expression of the form `a[n]` for *n* &in; { *T*<sub>*whole*</sub> | *n* &ge; 0 &and; *n* &lt; **count** *a* } designates the component of array `a` with index `n :: LONGCARD`.
+Zero and positive subscripts represent offsets from the index of the first array component. An expression of the form `a[n]` for *n* &in; { *T*<sub>*whole*</sub> | *n* &ge; 0 &and; *n* &lt; **count** *a* } designates that component of array `a` whose index is `n :: LONGCARD`.
 
-Negative subscripts represent offsets from the index of the last array component plus one. An expression of the form `a[i]` for *i* &in; { *T*<sub>*whole*</sub> | *i* &lt; 0 &and; **abs** *i* &lt; **count** *a* } designates the component of array `a` with index `COUNT(a) - ABS(i) :: LONGCARD`.
+Negative subscripts represent offsets from the index of the last array component plus one. An expression of the form `a[i]` for *i* &in; { *T*<sub>*whole*</sub> | *i* &lt; 0 &and; **abs** *i* &lt; **count** *a* } designates that component of array `a` whose index is `COUNT(a) - ABS(i) :: LONGCARD`.
 
 
 ### Pointer Dereference ###
