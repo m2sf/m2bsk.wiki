@@ -812,12 +812,17 @@ The postfix operator `[` ... `]` denotes subscript addressing.
 
 ### Pointer Dereference ###
 
-The unary postfix operator `^` denotes pointer dereference. An expression of the form `p^` returns the entity that pointer `p` references or *"points to"*. The operand must be of a pointer type.
+The unary postfix operator `^` denotes pointer dereference. An expression of the form `p^` designates the entity that pointer `p` references. The operand must be of a pointer type.
 
 
 ### Field Selection ###
 
-The infix operator `.` denotes field selection.
+The binary infix operator `.` denotes record field selection when the left operand is an instance of a record type. An expression of the form `a.b` designates field `b` of record `a`.
+
+
+### Name Selection ###
+
+The binary infix operator `.` denotes name selection when the left operand is a qualifier of a qualified identifier. An expression of the form `a.b` designates qualified name `b` of qualifier `a`.
 
 
 # Predefined Identifiers #
