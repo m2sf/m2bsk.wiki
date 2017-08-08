@@ -822,7 +822,7 @@ The binary infix operator `.` denotes record field selection when the left opera
 
 ### Name Selection ###
 
-The binary infix operator `.` denotes name selection when the left operand is a qualifier of a qualified identifier. An expression of the form `a.b` designates qualified name `b` of qualifier `a`.
+The binary infix operator `.` denotes name selection when the left operand is a qualifier of a qualified identifier. An expression of the form `a.b` designates name `b` of qualifier `a`.
 
 
 # Predefined Identifiers #
