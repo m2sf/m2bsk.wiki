@@ -788,9 +788,9 @@ The bifix operator `(` ... `)` denotes sub-expression precedence. In an expressi
 
 The postfix operator `[` ... `]` denotes subscript addressing. The operator encloses a subscript or a range of subscripts. The operand must be the designator of an array. Subscripts must be of a whole number type.
 
-A sole subscript designates a single component. An expression of the form `a[i]` designates the component of `a` with subscript `i`.
+A sole subscript addresses a single component. An expression of the form `a[i]` designates the component of `a` with subscript `i`.
 
-A subscript range designates one or more components, called a slice. An expression of the form `a[i..j]` designates the components of `a` from subscript `i` to subscript `j`.
+A subscript range addresses one or more components, called a slice. An expression of the form `a[i..j]` designates the components of `a` from subscript `i` to subscript `j`.
 
 Zero and positive subscripts represent offsets from the index of the first array component. An expression of the form `a[n]` for *n* &in; { *T*<sub>*whole*</sub> | *n* &ge; 0 &and; *n* &lt; **count** *a* } designates that component of array `a` whose index is `n :: LONGCARD`.
 
@@ -810,12 +810,6 @@ The binary infix operator `.` denotes record field selection when the left opera
 ### Name Selection ###
 
 The binary infix operator `.` denotes name selection when the left operand is a qualifier of a qualified identifier. An expression of the form `a.b` designates name `b` of qualifier `a`.
-
-
-### Array Slices ###
-
-An array slice designator addresses a slice of an array by its first and last ordinal index within the array. The designator consists of an array designator followed by an index range enclosed in square brackets `[` and `]`. An index range consists of the ordinal index of the first component followed by `..` followed by the ordinal index.
-
 
 
 # Predefined Identifiers #
