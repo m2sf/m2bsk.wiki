@@ -1357,20 +1357,22 @@ The first argument must be a type identifier. The second argument may be any con
 
 Function `SHL` returns the value of its first argument bit-shifted to the left by the number of positions passed in its second argument. Its definition is
 ```Modula-2
-PROCEDURE SHL
-  ( value : BuiltinType; shiftFactor : UnsignedWholeNumberType ) : ArgType;
+PROCEDURE SHL ( value : T1; shiftFactor : T2 ) : T3;
 ```
-The first argument may be of any predefined type, `BYTE`, `WORD` or `ADDRESS`. The second argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type is the same as the type of the first argument. 
+where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
+&and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
+&and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
 
 
 ### SHR ###
 
 Function `SHR` returns the value of its first argument bit-shifted to the right by the number of positions passed in its second argument. Its definition is
 ```Modula-2
-PROCEDURE SHR
-  ( value : BuiltinType; shiftFactor : UnsignedWholeNumberType ) : ArgType;
+PROCEDURE SHR ( value : T1; shiftFactor : T2 ) : T3;
 ```
-The first argument may be of any predefined type, `BYTE`, `WORD` or `ADDRESS`. The second argument may be of type `OCTET`, `CARDINAL` or `LONGCARD`. The return type is the same as the type of the first argument. 
+where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
+&and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
+&and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
 
 Bits that are shifted out to the right are simply discarded and will not cause overflow.
 
@@ -1379,27 +1381,27 @@ Bits that are shifted out to the right are simply discarded and will not cause o
 
 Function `BWAND` returns the bitwise AND of its arguments. Its definition is
 ```Modula-2
-PROCEDURE BWAND ( left, right : BuiltinType ) : ArgType;
+PROCEDURE BWAND ( left, right : T1 ) : T2;
 ```
-The arguments may be of any built-in type. Both arguments must be of the same type. The return type is the argument type.
+where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>
 
 
 ### BWOR ###
 
 Function `BWOR` returns the bitwise OR of its arguments. Its definition is
 ```Modula-2
-PROCEDURE BWOR ( left, right : BuiltinType ) : ArgType;
+PROCEDURE BWOR ( left, right : T1 ) : T2;
 ```
-The arguments may be of any built-in type. Both arguments must be of the same type. The return type is the argument type.
+where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>
 
 
 ### BWNOT ###
 
 Function `BWNOT` returns the bitwise NOT of its argument. Its definition is
 ```Modula-2
-PROCEDURE BWNOT ( value : BuiltinType ) : ArgType;
+PROCEDURE BWNOT ( value : T1 ) : T2;
 ```
-The argument may be of any built-in type. The return type is the argument type.
+where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>
 
 
 # Implementation Specific Information #
@@ -1546,6 +1548,13 @@ The *signum* or ***sgn*** value of a signed number *x* indicates the sign of *x*
 * **sgn** *x* = 1 for *x* &in; { &#8477; | *x* > 0 }
 * **sgn** *x* = 0 for *x* &in; { &#8477; | *x* = 0 }
 * **sgn** *x* = -1 for *x* &in; { &#8477; | *x* < 0 }
+
+
+### Type, Builtin ###
+
+A *builtin type* is a type that is built into the language, that is, either a predefined type or a type provided by builtin module `UNSAFE`.
+
+The set of all builtin types is denoted *T*<sub>*builtin*</sub>.
 
 
 ### Type, Countable ###
