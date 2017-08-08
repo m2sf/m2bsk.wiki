@@ -608,8 +608,11 @@ The properties of operators are given in the table below:
 |         |             |       |         |                  |            |
 | `NOT`   |&not;        |unary  |prefix   |non-associative   |4           |
 |         |             |       |         |                  |            |
-| `::`    |             |binary |infix    |non-associative   |5 (highest) |
-
+| `::`    |             |binary |infix    |non-associative   |5           |
+|         |             |       |         |                  |            |
+| `[]`    |*a*<sub>*i*</sub> |unary  |postfix  |left-associative  |6 (highest) |
+| `^`     |             |unary  |postfix  |left-associative  |6 (highest) |
+| `.`     |             |unary  |postfix  |left-associative  |6 (highest) |
 
 ## Relational Operations ##
 
