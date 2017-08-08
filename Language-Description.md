@@ -1,5 +1,7 @@
 [[Lexical Entities|Language-Description#lexical-entities]] |
 [[Syntactic Entities|Language-Description#syntactic-entities]] |
+[[Operators|Language-Description#operators]] |
+[[Expressions|Language-Description#expressions]] |
 [[Predefined Entities|Language-Description#predefined-identifiers]] |
 [[Low Level Facilities|Language-Description#low-level-facilities]] |
 [[Implementation Info|Language-Description#implementation-specific-information]] |
@@ -550,33 +552,7 @@ TO DO
 TO DO
 
 
-## Designators ##
-
-### Array Subscripts ###
-
-An array subscript designator addresses a component of an array by subscript. The designator consists of an array designator followed by an index value enclosed in square brackets `[` and `]`. The bracket pair is left associative. The index of the first array component is always zero.
-
-Zero and positive indices represent offsets from the index of the first array component. An expression of the form `a[n]` for *n* &in; { *T*<sub>*whole*</sub> | *n* &ge; 0 &and; *n* &lt; **count** *a* } addresses the component of array `a` with the index `n :: LONGCARD`.
-
-Negative indices represent offsets from the index of the last array component plus one. An expression of the form `a[i]` for *i* &in; { *T*<sub>*whole*</sub> | *i* &lt; 0 &and; **abs** *i* &lt; **count** *a* } addresses the component of array `a` with the index `COUNT(a) - ABS(i) :: LONGCARD`.
-
-
-### Array Slices ###
-
-An array slice designator addresses a slice of an array by its first and last ordinal index within the array. The designator consists of an array designator followed by an index range enclosed in square brackets `[` and `]`. An index range consists of the ordinal index of the first component followed by `..` followed by the ordinal index.
-
-
-### Record Field Selectors ###
-
-TO DO
-
-
-### Pointer Dereference ###
-
-TO DO
-
-
-### Operator Precedence Levels ###
+# Operators #
 
 Expressions are evaluated according to the precedence level and associativity of the operators within the expression. Operators of higher precedence are evaluated before operators of lower precedence. Where operators have the same precedence, the associativity determines evaluation order. For left-associative operators of the same precedence the evaluation order is left to right.
 
@@ -614,6 +590,9 @@ The properties of operators are given in the table below:
 | `[]`    |*a*<sub>*i*</sub> |unary  |postfix  |left-associative  |6 (highest) |
 | `^`     |             |unary  |postfix  |left-associative  |6 (highest) |
 | `.`     |             |binary |infix    |left-associative  |6 (highest) |
+
+
+# Expressions #
 
 ## Relational Operations ##
 
@@ -807,7 +786,11 @@ The bifix operator `(` ... `)` denotes sub-expression precedence. In an expressi
 
 ### Subscript Addressing ###
 
-The postfix operator `[` ... `]` denotes subscript addressing.
+The postfix operator `[` ... `]` denotes subscript addressing. It consists of a subscript value enclosed in square brackets. Its preceding operand must be an instance of an array type. Its subscript must be of a whole number type.
+
+Zero and positive indices represent offsets from the index of the first array component. An expression of the form `a[n]` for *n* &in; { *T*<sub>*whole*</sub> | *n* &ge; 0 &and; *n* &lt; **count** *a* } designates the component of array `a` with the index `n :: LONGCARD`.
+
+Negative indices represent offsets from the index of the last array component plus one. An expression of the form `a[i]` for *i* &in; { *T*<sub>*whole*</sub> | *i* &lt; 0 &and; **abs** *i* &lt; **count** *a* } designates the component of array `a` with the index `COUNT(a) - ABS(i) :: LONGCARD`.
 
 
 ### Pointer Dereference ###
@@ -823,6 +806,12 @@ The binary infix operator `.` denotes record field selection when the left opera
 ### Name Selection ###
 
 The binary infix operator `.` denotes name selection when the left operand is a qualifier of a qualified identifier. An expression of the form `a.b` designates name `b` of qualifier `a`.
+
+
+### Array Slices ###
+
+An array slice designator addresses a slice of an array by its first and last ordinal index within the array. The designator consists of an array designator followed by an index range enclosed in square brackets `[` and `]`. An index range consists of the ordinal index of the first component followed by `..` followed by the ordinal index.
+
 
 
 # Predefined Identifiers #
