@@ -1328,7 +1328,7 @@ PROCEDURE HALT ( exitValue : T );
 ```
 where *T* &in; *T*<sub>*whole*</sub>
 
-On platforms that do not support an exit value, the exit value is simply discarded. On platforms that support an exit value, the interpretation of the exit value is platform dependent.
+On platforms that do not support an exit value, the exit value is discarded. On platforms that support an exit value, the interpretation of the value is platform dependent.
 
 
 ## FUNCTIONS ##
