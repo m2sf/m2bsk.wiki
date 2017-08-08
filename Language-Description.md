@@ -756,7 +756,7 @@ The binary infix operator `/` denotes symmetric set difference when its operands
 
 ### Insertion ###
 
-The postfix operator `[` ... `..]` denotes insertion. An assignment statement of the form `a[i..] := v` inserts value `v` into array `a` at subscript `i`. The operand must be of an array type. The insertion designator may only appear as an L-value on the left side of an assignment.
+The postfix operator `[` ... `..]` denotes insertion. An assignment of the form `a[i..] := v` inserts value `v` into array `a` at subscript `i`. The operand must be of an array type. The insertion designator may only appear as an L-value on the left side of an assignment.
 
 
 ### Concatenation ###
