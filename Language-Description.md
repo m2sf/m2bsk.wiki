@@ -1140,7 +1140,7 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*cardinal*</sub>
 
 ### ENTIER ###
 
-Function `ENTIER` returns the [[largest integer|Language-Description#largest-integer-or-entier]] less than its real number argument. Its definition is
+Function `ENTIER` returns the [[largest integer|Language-Description#largest-integer-or-entier]] or **entier** of its argument. Its definition is
 
 ```Modula-2
 PROCEDURE ENTIER ( r : T1 ) : T2;
