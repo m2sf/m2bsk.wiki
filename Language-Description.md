@@ -786,7 +786,9 @@ The bifix operator `(` ... `)` denotes sub-expression precedence. In an expressi
 
 ### Subscript Addressing ###
 
-The postfix operator `[` ... `]` denotes subscript addressing. It consists of a subscript value enclosed in square brackets. An expression of the form `a[i]` designates the component of `a` with subscript `i`. The operand must be an instance of an array type. Its subscript must be of a whole number type.
+The postfix operator `[` ... `]` denotes subscript addressing. The operator encloses a subscript value or a range of subscripts. A single subscript designates a single component of the operand. A subscript range designates one or more components of the operand, called a slice. The operand must be an instance of an array type. Subscripts must be of a whole number type.
+
+An expression of the form `a[i]` designates a single component of `a` whose subscript is `i`. An expression of the form `a[i..j]` designates a slice that includes all components of `a` from subscript `i` to subscript `j`.
 
 Zero and positive subscripts represent offsets from the index of the first array component. An expression of the form `a[n]` for *n* &in; { *T*<sub>*whole*</sub> | *n* &ge; 0 &and; *n* &lt; **count** *a* } designates that component of array `a` whose index is `n :: LONGCARD`.
 
