@@ -554,9 +554,11 @@ TO DO
 
 ### Array Subscripts ###
 
-An array subscript designator addresses a component of an array by subscript. The designator consists of an array designator followed by an index value enclosed in square brackets `[` and `]`. The index of the first array component is always zero. Positive indices represent offsets from the index of the first array component. Negative indices represent offsets from the index of the last array component plus one.
+An array subscript designator addresses a component of an array by subscript. The designator consists of an array designator followed by an index value enclosed in square brackets `[` and `]`. The index of the first array component is always zero.
 
-An expression of the form `a[n]` for `n` &in; { *T*<sub>*whole*</sub> | *n* &ge; 0 } addresses the component of array `a` with the index `n :: LONGCARD` for . An expression of the form `a[i]` for `i` &in; { *T*<sub>*whole*</sub> | *i* &lt; 0 } addresses the component of array `a` with the index `COUNT(a) - ABS(i) :: LONGCARD`.
+Zero and positive indices represent offsets from the index of the first array component. An expression of the form `a[n]` for *n* &in; { *T*<sub>*whole*</sub> | *n* &ge; 0 &and; *n* &lt; **count** *a* } addresses the component of array `a` with the index `n :: LONGCARD`.
+
+Negative indices represent offsets from the index of the last array component plus one. An expression of the form `a[i]` for `i` &in; { *T*<sub>*whole*</sub> | *i* &lt; 0 &and; **abs** *i* &lt; **count** *a* } addresses the component of array `a` with the index `COUNT(a) - ABS(i) :: LONGCARD`.
 
 
 ### Array Slices ###
