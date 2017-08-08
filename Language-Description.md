@@ -1,7 +1,6 @@
 [[Lexical Entities|Language-Description#lexical-entities]] |
 [[Syntactic Entities|Language-Description#syntactic-entities]] |
-[[Operators|Language-Description#operators]] |
-[[Expressions|Language-Description#expressions]] |
+[[Expressions|Language-Description#operators-and-expressions]] |
 [[Predefined Entities|Language-Description#predefined-identifiers]] |
 [[Low Level Facilities|Language-Description#low-level-facilities]] |
 [[Implementation Info|Language-Description#implementation-specific-information]] |
@@ -552,7 +551,9 @@ TO DO
 TO DO
 
 
-# Operators #
+# Operators and Expressions #
+
+## Operator Precedence and Associativity ##
 
 Expressions are evaluated according to the precedence level and associativity of the operators within the expression. Operators of higher precedence are evaluated before operators of lower precedence. Where operators have the same precedence, the associativity determines evaluation order. For left-associative operators of the same precedence the evaluation order is left to right.
 
@@ -591,8 +592,6 @@ The properties of operators are given in the table below:
 | `^`     |             |unary  |postfix  |left-associative  |6 (highest) |
 | `.`     |             |binary |infix    |left-associative  |6 (highest) |
 
-
-# Expressions #
 
 ## Relational Operations ##
 
