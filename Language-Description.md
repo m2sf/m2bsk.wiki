@@ -610,6 +610,7 @@ The properties of operators are given in the table below:
 |         |             |       |         |                  |            |
 | `::`    |             |binary |infix    |non-associative   |5           |
 |         |             |       |         |                  |            |
+| `()`    |             |unary  |bifix    |non-associative   |6 (highest) |
 | `[]`    |*a*<sub>*i*</sub> |unary  |postfix  |left-associative  |6 (highest) |
 | `^`     |             |unary  |postfix  |left-associative  |6 (highest) |
 | `.`     |             |binary |infix    |left-associative  |6 (highest) |
