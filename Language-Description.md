@@ -792,9 +792,9 @@ A sole subscript addresses a single component. An expression of the form `a[i]` 
 
 A subscript range addresses one or more components, called a slice. An expression of the form `a[i..j]` designates the components of `a` from subscript `i` to subscript `j`.
 
-Zero and positive subscripts represent offsets from the index of the first array component. A subscript *n* &in; { *T*<sub>*whole*</sub> | *n* &ge; 0 &and; *n* &lt; **count** *a* } represents index `n :: LONGCARD`.
+Non-negative subscripts represent positions relative to the first array component, zero representing the first. A subscript *n* &in; { *T*<sub>*whole*</sub> | *n* &ge; 0 &and; *n* &lt; **count** *a* } represents index `n :: LONGCARD`.
 
-Negative subscripts represent offsets from the index of the last array component plus one. A subscript *n* &in; { *T*<sub>*whole*</sub> | *i* &lt; 0 &and; **abs** *i* &lt; **count** *a* } represents index `COUNT(a) - ABS(i) :: LONGCARD`.
+Negative subscripts represent positions relative to the last array component, (-1) representing the last. A subscript *n* &in; { *T*<sub>*whole*</sub> | *i* &lt; 0 &and; **abs** *i* &lt; **count** *a* } represents index `COUNT(a) - ABS(i) :: LONGCARD`.
 
 
 ### Pointer Dereference ###
