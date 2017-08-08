@@ -612,7 +612,7 @@ The properties of operators are given in the table below:
 |         |             |       |         |                  |            |
 | `[]`    |*a*<sub>*i*</sub> |unary  |postfix  |left-associative  |6 (highest) |
 | `^`     |             |unary  |postfix  |left-associative  |6 (highest) |
-| `.`     |             |unary  |postfix  |left-associative  |6 (highest) |
+| `.`     |             |binary |infix    |left-associative  |6 (highest) |
 
 ## Relational Operations ##
 
