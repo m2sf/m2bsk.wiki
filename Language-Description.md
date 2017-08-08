@@ -796,7 +796,7 @@ Non-negative subscripts represent positions relative to the position of the firs
 * **index** *i* = `i :: LONGCARD` &forall; *i* &in; { *T*<sub>*whole*</sub> | 0 &le; *i* &le; **count** *a* &and; *i* &lt; **capacity** *a* }
 * **index** *i* = `COUNT(a) - ABS(i) :: LONGCARD` &forall; *n* &in; { *T*<sub>*whole*</sub> | *i* &lt; 0 &and; **abs** *i* &lt; **count** *a* }
 
-where *a* is the array operand.
+where *a* is the array operand and *i* a subscript value.
 
 ### Pointer Dereference ###
 
