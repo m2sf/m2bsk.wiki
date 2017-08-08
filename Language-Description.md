@@ -774,12 +774,24 @@ The binary infix operator `*` denotes set intersection when its operands are of 
 The binary infix operator `/` denotes symmetric set difference when its operands are of a set type. An expression of the form `a / b` returns the symmetric set difference `a` &#9651; `b`. Both operands must be of a set type. The component types of the operands must be of the same type.
 
 
-## Miscellaneous Operations ##
+## Collection Operations ##
+
+### Insertion ###
+
+The postfix operator `[` ... `..]` denotes insertion.
+
+
+### Removal ###
+
+An assignment of `EMPTY` to an array subscript or slice denotes removal.
+
 
 ### Concatenation ###
 
 The binary infix operator `&` denotes concatenation. An expression of the form `a & b` returns the concatenation product of `a` and `b`. Both operands must be of a collection type. The component types of the operands must be of the same type.
 
+
+## Miscellaneous Operations ##
 
 ### Type Conversion ###
 
@@ -788,23 +800,24 @@ The binary infix operator `::` denotes type conversion. An expression of the for
 
 ### Sub-Expression Precedence ###
 
+The bifix operator `(` ... `)` denotes sub-expression precedence.
 
 
 ## Designation Operations ##
 
 ### Array Subscript ###
 
-TO DO
+The postfix operator `[` ... `]` denotes subscript addressing.
 
 
 ### Pointer Dereference ###
 
-TO DO
+The postfix operator `^` denotes pointer dereference.
 
 
 ### Field Selection ###
 
-TO DO
+The infix operator `.` denotes field selection.
 
 
 # Predefined Identifiers #
