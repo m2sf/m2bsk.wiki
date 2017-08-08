@@ -805,14 +805,14 @@ The bifix operator `(` ... `)` denotes sub-expression precedence. In an expressi
 
 ## Designation Operations ##
 
-### Array Subscript ###
+### Subscript Addressing ###
 
 The postfix operator `[` ... `]` denotes subscript addressing.
 
 
 ### Pointer Dereference ###
 
-The postfix operator `^` denotes pointer dereference.
+The unary postfix operator `^` denotes pointer dereference. An expression of the form `p^` returns the entity that pointer `p` references or *"points to"*. The operand must be of a pointer type.
 
 
 ### Field Selection ###
