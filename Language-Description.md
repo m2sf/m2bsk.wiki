@@ -800,7 +800,7 @@ The binary infix operator `::` denotes type conversion. An expression of the for
 
 ### Sub-Expression Precedence ###
 
-The bifix operator `(` ... `)` denotes sub-expression precedence. A sub-expression of the form `(a ○ b)` within an expression `e` raises the precedence of `s` to the highest precedence level, regardless of the precedence level of operator `○`.
+The bifix operator `(` ... `)` denotes sub-expression precedence. In an expression of the form `a ◻ (b ○ c)`, sub-expression `(b ○ c)` takes precedence for any arbitrary operators `◻` and `○` regardless of their precedence levels.
 
 
 ## Designation Operations ##
