@@ -1281,7 +1281,7 @@ Constant `BitsPerAddress` represents the bit width of addresses of the target ar
 
 ## Types ##
 
-Operations on values of types provided by module `UNSAFE` follow modular arithmetic. Their values will *"wrap around"* upon overflow.
+Arithmetic operations on values of types provided by module `UNSAFE` follow modular arithmetic. Their values will *"wrap around"* upon overflow.
 
 
 ### BYTE ###
@@ -1363,10 +1363,12 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
 &and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
 &and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
 
+Bits that are shifted out to the left are discarded and will not cause underflow.
+
 
 ### SHR ###
 
-Function `SHR` returns the value of its first argument bit-shifted to the right by the number of positions passed in its second argument. Its definition is
+Function `SHR` returns the value of its first argument bit-shifted logically to the right by the number of positions passed in its second argument. Its definition is
 ```Modula-2
 PROCEDURE SHR ( value : T1; shiftFactor : T2 ) : T3;
 ```
@@ -1374,7 +1376,7 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
 &and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
 &and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
 
-Bits that are shifted out to the right are simply discarded and will not cause overflow.
+Bits that are shifted out to the right are discarded and will not cause overflow.
 
 
 ### BWAND ###
