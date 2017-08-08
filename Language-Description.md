@@ -792,10 +792,13 @@ A sole subscript addresses a single component. An expression of the form `a[i]` 
 
 A subscript range addresses one or more components, called a slice. An expression of the form `a[i..j]` designates the components of `a` from subscript `i` to subscript `j`.
 
-Non-negative subscripts represent positions relative to the position of the first array component.
-* &forall; *n* &in; { *T*<sub>*whole*</sub> | 0 &le; *n* &le; **count** *a* } : **index** *n* = `n :: LONGCARD`
+Non-negative subscripts represent positions relative to the position of the first array component. Subscript *n* &in; { *T*<sub>*whole*</sub> | 0 &le; *n* &le; **count** *a* } represents index `n :: LONGCARD`.
 
-Negative subscripts represent positions relative to the position after last array component. A subscript *n* &in; { *T*<sub>*whole*</sub> | *i* &lt; 0 &and; **abs** *i* &lt; **count** *a* } represents index `COUNT(a) - ABS(i) :: LONGCARD`.
+Negative subscripts represent positions relative to the position after last array component. Subscript *n* &in; { *T*<sub>*whole*</sub> | *i* &lt; 0 &and; **abs** *i* &lt; **count** *a* } represents index `COUNT(a) - ABS(i) :: LONGCARD`.
+
+Non-negative subscripts represent positions relative to the position of the first array component. Negative subscripts represent positions relative to the position after last array component.
+* &forall; *n* &in; { *T*<sub>*whole*</sub> | 0 &le; *n* &le; **count** *a* } : **index** *n* = `n :: LONGCARD`
+* &forall; *n* &in; { *T*<sub>*whole*</sub> | *i* &lt; 0 &and; **abs** *i* &lt; **count** *a* } : **index** *n* = `COUNT(a) - ABS(i) :: LONGCARD`
 
 
 ### Pointer Dereference ###
