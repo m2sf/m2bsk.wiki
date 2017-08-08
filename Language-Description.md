@@ -759,11 +759,6 @@ The binary infix operator `/` denotes symmetric set difference when its operands
 The postfix operator `[` ... `..]` denotes insertion.
 
 
-### Removal ###
-
-An assignment of `EMPTY` to an array subscript or slice denotes removal.
-
-
 ### Concatenation ###
 
 The binary infix operator `&` denotes concatenation. An expression of the form `a & b` returns the concatenation product of `a` and `b`. Both operands must be of a collection type. The component types of the operands must be of the same type.
