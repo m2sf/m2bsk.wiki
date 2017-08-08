@@ -1324,8 +1324,10 @@ Whole number literals are compatible with type `ADDRESS`. Depending on the targe
 Procedure `HALT` terminates the running program and passes an exit value to its host environment. Its definition is
 
 ```Modula-2
-PROCEDURE HALT ( exitValue : BuiltInWholeNumberType );
+PROCEDURE HALT ( exitValue : T );
 ```
+where *T* &in; *T*<sub>*whole*</sub>
+
 On platforms that do not support an exit value, the exit value is simply discarded. On platforms that support an exit value, the interpretation of the exit value is platform dependent.
 
 
