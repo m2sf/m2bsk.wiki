@@ -1406,7 +1406,7 @@ Each implementation is required to supply an informational module `Implementatio
 
 Module `Implementation` must provide the following constants:
 
-### Language Processor Identity ###
+### Implementation Identity ###
 
 |Constant         |Type           | Meaning                                     |
 |-----------------|---------------|---------------------------------------------|
@@ -1416,7 +1416,7 @@ Module `Implementation` must provide the following constants:
 |VersionMinor     |Whole number   |minor version of the language processor      |
 |HostEnvironment  |String literal |name of host environment or operating system |
 
-### Language Processor Capability Flags ###
+### Implementation Capability Flags ###
 
 |Boolean Constant           |indicates whether language processor supports ...  |
 |---------------------------|---------------------------------------------------|
@@ -1446,14 +1446,14 @@ Module `Implementation` must provide the following constants:
 |SupportsJVMFFI             |Java Virtual Machine FFI and `FFI="JVM"` pragma    |
 |SupportsTCE                |Tail call elimination                              |
 
-### Language Processor Target Flags ###
+### Implementation Target Flags ###
 
 |Boolean Constant       |indicates whether language processor ...               |
 |-----------------------|-------------------------------------------------------|
 |TargetsC               |generates C source, may not support TCE                |
 |TargetsLegacyM2        |generates legacy Modula-2 source, may not support TCE  |
 
-### Language Processor Limits ###
+### Implementation Limits ###
 
 |Whole Number Constant    |indicates ...                                        |
 |-------------------------|-----------------------------------------------------|
