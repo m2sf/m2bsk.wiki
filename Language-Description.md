@@ -1460,7 +1460,7 @@ It represents the smallest addressable storage unit of the target architecture.
 
 Its bit width is defined by constant `BitsPerByte`.
 
-Its value range is `[0..POW2(BitsPerByte)]`.
+Its value range is `[0..POW2(BitsPerByte)-1]`.
 
 Whole number literals are compatible with type `BYTE`.
 
@@ -1473,7 +1473,7 @@ It represents a storage unit equivalent to the size of a machine register of the
 
 Its bit width is defined by constant `BytesPerWord`.
 
-Its value range is `[0..POW2(BitsPerByte*BytesPerWord)]`.
+Its value range is `[0..POW2(BitsPerByte*BytesPerWord)-1]`.
 
 Whole number literals are compatible with type `WORD`.
 
@@ -1486,7 +1486,7 @@ It represents a storage unit equivalent to the size of the largest machine regis
 
 Its bit width is defined by constant `BytesPerLongWord`.
 
-Its value range is `[0..POW2(BitsPerByte*BytesPerLongWord)]`.
+Its value range is `[0..POW2(BitsPerByte*BytesPerLongWord)-1]`.
 
 Whole number literals are compatible with type `LONGWORD`.
 
@@ -1497,7 +1497,7 @@ Type `ADDRESS` represents addresses of the target architecture.
 
 Its bit width is defined by constant `BitsPerAddress`.
 
-Its value range is `[0..POW2(BitsPerAddress)]`.
+Its value range is `[0..POW2(BitsPerAddress)-1]`.
 
 Whole number literals are compatible with type `ADDRESS`. Depending on the target architecture, the address space may not be contiguous, and all addresses may be odd or all addresses may be even. Not every whole number value within the value range may therefore represent a valid address of the target architecture.
 
