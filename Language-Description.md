@@ -669,6 +669,10 @@ WRITE @file : "Price: ", ["5;2", price], "incl. VAT\n";
 ```
 writes three values to channel `file` applying format specifier `"5;2"` to value `price`.
 
+#### I/O Library Mapping ####
+
+The `WRITE` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each output value in a `WRITE` statement, the language processor generates an appropriate I/O library call for the value.
+
 
 # Operators and Expressions #
 
@@ -1108,34 +1112,6 @@ Real number literals are compatible with type `LONGREAL`.
 
 
 ## Predefined Procedures ##
-
-Procedures `WRITE` and `WRITEF` are Wirthian macros. A Wirthian macro is a built-in procedure whose invocation is replaced by the compiler with an appropriate library call, possibly filling in extra arguments. Classic examples are `NEW` and `DISPOSE` in earlier versions of Modula-2. Wirthian Macros make a facility such as memory management or I/O&nbsp;appear to be built into the language even though it is actually provided by a library.
-
-
-### WRITE ###
-
-An invocation of procedure `WRITE` is mapped to an I/O library call for the appropriate type. It writes the value passed in its second argument to the communications channel passed in its first argument. The first argument may be omitted in which case the compiler fills in the default output channel. It has two alternative definitions
-
-```Modula-2
-PROCEDURE WRITE ( value : AnyType );
-```
-```Modula-2
-PROCEDURE WRITE ( chan : Channel; value : AnyType );
-```
-
-### WRITEF ###
-
-An invocation of procedure `WRITEF` is mapped to an I/O library call for the appropriate type. It writes one or more values passed as a variadic argument list in its third argument to the communications channel passed in its first argument, applying formatting indicated by a format string passed in its second argument. The first argument may be omitted in which case the compiler fills in the default output channel. It has two alternative definitions
-
-```Modula-2
-PROCEDURE WRITEF ( fmt : ARRAY OF CHAR; values : ARGLIST OF AnyType );
-```
-```Modula-2
-PROCEDURE WRITEF
-  ( chan : Channel; fmt : ARRAY OF CHAR; values : ARGLIST OF AnyType );
-```
-Values to be written must all be of the same type.
-
 
 ### INSERT ###
 
@@ -1816,4 +1792,4 @@ The *value count* of an entity *e* is synonym with the [[cardinality|Language-De
 
 ### Wirthian Macro ###
 
-A *Wirthian macro* is a built-in procedure or function whose invocation is replaced by the compiler with an appropriate library call, possibly filling in extra arguments. Classic examples of Wirthian macros are procedures `NEW` and `DISPOSE` in earlier versions of Modula-2.
+A *Wirthian macro* is a built-in syntactic entity whose occurrence is replaced with an appropriate library call, possibly filling in omitted arguments. The syntactic entity may be a statement or a built-in procedure of function. Wirthian macros make a facility such as memory management or I/O&nbsp;appear to be built into the language even though it is actually provided by a library. Classic examples of Wirthian macros are procedures `NEW` and `DISPOSE` in earlier versions of Modula-2.
