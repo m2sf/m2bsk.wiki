@@ -551,6 +551,44 @@ TO DO
 TO DO
 
 
+### The READ Statement ###
+
+The `READ` statement reads one or more values from a communications channel and transfers the values in a non-empty variadic list of designators. The communications channel may be omitted in which case the language processor fills in the default input channel. Its syntax is
+
+```antlr
+readStmt :=
+  READ ( '@' chan ':' )?
+  NEW? designator ( ',' designator )*
+  ;
+```
+where `chan` is the designator of a communications channel.
+
+The list of designators may be prefixed by reserved word `NEW` to allocate new memory for each value read. In this case every designator must designate a value of a pointer type and its value must be `NIL`.
+
+A statement of the form
+```Modula-2
+READ foo;
+```
+reads a single value from the default input channel and passes it in variable `foo`.
+
+A statement of the form
+```Modula-2
+READ @file : foo, bar, baz;
+```
+reads three values from channel `file` and passes them in variables `foo`, `bar` and `baz`.
+
+A statement of the form
+```Modula-2
+READ @file : NEW ptr;
+```
+reads a value from channel `file`, allocates a new instance of the target type of `ptr` and passes the read value in `ptr^`. 
+
+
+### The WRITE Statement ###
+
+TO DO
+
+
 # Operators and Expressions #
 
 ## Operator Precedence and Associativity ##
