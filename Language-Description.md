@@ -590,7 +590,7 @@ reads a value from channel `file`, allocates a new instance of `ptr` and passes 
 
 The `READ` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each designator in a `READ` statement, the language processor generates an appropriate I/O library call for the designator.
 
-Each designator `d` in a plain designator list of a `READ` statement generates a library call to procedure `Read` qualified by the identifier of the I/O library of the type of&nbsp;`d`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
+Each designator `d` in a plain designator list of a `READ` statement generates a library call to procedure `Read` qualified by the identifier of the I/O library of type&nbsp;`d`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
 
 Given the declarations
 ```Modula-2
