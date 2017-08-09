@@ -583,9 +583,40 @@ A statement of the form
 ```Modula-2
 READ @file : NEW ptr;
 ```
-reads a value from channel `file`, allocates a new instance of the target type of `ptr` and passes the read value in `ptr^`. 
+reads a value from channel `file`, allocates a new instance of `ptr` and passes the read value in `ptr^`. 
 
+The `READ` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each designator in a `READ` statement, the language processor generates a library call to the appropriate I/O procedure for the designator.
 
+For each designator `d` in a plain designator list of a `READ` statement the language processor generates a call to procedure `Read` qualified by the type identifier of `d`.
+
+Given the declarations
+```Modula-2
+VAR foo : Foo; bar : Bar; baz : Baz;
+```
+a statement of the form
+```Modula-2
+READ foo, bar, baz;
+```
+is replaced by the I/O following library calls:
+```Modula-2
+Foo.Read(foo); Bar.Read(bar); Baz.Read(baz); 
+```
+
+For each designator `p` in a designator list prefixed by `NEW` the language processor generates a call to procedure `ReadNew` qualified by the type identifier of the target type of `p`.
+
+Given the declarations
+```Modula-2
+TYPE FooPtr : POINTER TO Foo; BarPtr : POINTER TO Bar; BazPtr : POINTER TO Baz;
+VAR fooPtr : FooPtr; barPtr : BarPtr; bazPtr : BazPtr;
+```
+a statement of the form
+```Modula-2
+READ NEW fooPtr, barPtr, bazPtr;
+```
+is replaced by the I/O following library calls:
+```Modula-2
+Foo.ReadNew(fooPtr); Bar.ReadNew(barPtr); Baz.ReadNew(bazPtr); 
+```
 
 ### The WRITE Statement ###
 
@@ -1031,18 +1062,7 @@ Real number literals are compatible with type `LONGREAL`.
 
 ## Predefined Procedures ##
 
-Procedures `READ`, `WRITE` and `WRITEF` are Wirthian macros. A Wirthian macro is a built-in procedure whose invocation is replaced by the compiler with an appropriate library call, possibly filling in extra arguments. Classic examples are `NEW` and `DISPOSE` in earlier versions of Modula-2. Wirthian Macros make a facility such as memory management or I/O&nbsp;appear to be built into the language even though it is actually provided by a library.
-
-### READ ###
-
-An invocation of procedure `READ` is mapped to an I/O library call for the appropriate type. It reads a value from the communications channel passed in its first argument and passes it back in its second argument. The first argument may be omitted in which case the compiler fills in the default input channel. It has two alternative definitions
-
-```Modula-2
-PROCEDURE READ ( VAR value : AnyType );
-```
-```Modula-2
-PROCEDURE READ ( chan : Channel; VAR value : AnyType );
-```
+Procedures `WRITE` and `WRITEF` are Wirthian macros. A Wirthian macro is a built-in procedure whose invocation is replaced by the compiler with an appropriate library call, possibly filling in extra arguments. Classic examples are `NEW` and `DISPOSE` in earlier versions of Modula-2. Wirthian Macros make a facility such as memory management or I/O&nbsp;appear to be built into the language even though it is actually provided by a library.
 
 
 ### WRITE ###
