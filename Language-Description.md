@@ -1634,7 +1634,7 @@ Module `Implementation` must provide the following constants:
 |SupportsVolatilePragma     |`VOLATILE` pragma                                  |
 |SupportsDeprecationPragma  |`DEPRECATED` pragma                                |
 |SupportsGenTimestampPragma |`GENERATED` pragma                                 |
-|SupportsGenAddrPragma      |`ADDR` pragma                                      |
+|SupportsAddrPragma         |`ADDR` pragma                                      |
 |SupportsCFFI               |C foreign function interface and `FFI="C"` pragma  |
 |SupportsFortranFFI         |Fortran FFI and `FFI="Fortran"` pragma             |
 |SupportsCLRFFI             |Microsoft CLR FFI and `FFI="CLR"` pragma           |
