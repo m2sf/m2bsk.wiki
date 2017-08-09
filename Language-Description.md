@@ -1473,7 +1473,7 @@ Type `WORD` is a machine type.
 
 It represents a storage unit equivalent to the size of a machine register of the target architecture.
 
-Its bit width is defined by constant `BytesPerWord`.
+Its bit width is defined by constants `BitsPerByte` and `BytesPerWord`.
 
 Its value range is `[0..POW2(BitsPerByte*BytesPerWord)-1]`.
 
@@ -1486,7 +1486,7 @@ Type `LONGWORD` is a machine type.
 
 It represents a storage unit equivalent to the size of the largest machine register of the target architecture.
 
-Its bit width is defined by constant `BytesPerLongWord`.
+Its bit width is defined by constants `BitsPerByte` and `BytesPerLongWord`.
 
 Its value range is `[0..POW2(BitsPerByte*BytesPerLongWord)-1]`.
 
