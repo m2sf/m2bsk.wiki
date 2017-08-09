@@ -703,7 +703,7 @@ WRITE @file : foo, [">10", bar];
 is replaced by the following I/O library calls:
 ```Modula-2
 FooIO.Write(file, foo);
-BazIO.WriteF(file, ">10", bar);
+BarIO.WriteF(file, ">10", bar);
 ```
 
 Consecutive formatted output values of the same type that share a format specifier are passed in a single call to procedure `WriteF` for the type.
@@ -719,7 +719,7 @@ WRITE @file : foo1, [">10", foo2, foo3];
 is replaced by the following I/O library calls:
 ```Modula-2
 FooIO.Write(file, foo1);
-BazIO.WriteF(file, ">10", foo2, foo3);
+FooIO.WriteF(file, ">10", foo2, foo3);
 ```
 
 
