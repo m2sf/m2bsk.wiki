@@ -1430,9 +1430,16 @@ Constant `BitsPerByte` represents the bit width of the smallest addressable mach
 
 ### BytesPerWord ###
 
-Constant `BytesPerWord` represents the number of bytes that fit into a machine register of the target architecture. Its value is therefore target architecture dependent. For target architectures with machine registers of different sizes, the value is dependent on the memory model of the language processor.
+Constant `BytesPerWord` represents the number of bytes that fit into a machine register of the target architecture smaller than the largest machine register. Its value is target architecture dependent. If the target architecture does not support machine registers of different sizes, the value of BytesPerWord equals that of BytesPerLongWord.
 
-The memory model may be implementation defined or it may be user selectable by compiler option or by implementation defined pragma.
+The availability of machine registers may be dependent on the memory model of the language processor. The memory model may be implementation defined or it may be user selectable by compiler option or by implementation defined pragma.
+
+
+### BytesPerLongWord ###
+
+Constant `BytesPerWord` represents the number of bytes that fit into the largest machine register of the target architecture. Its value is target architecture dependent. If the target architecture does not support machine registers of different sizes, the value of BytesPerLongWord equals that of BytesPerWord.
+
+The availability of machine registers may be dependent on the memory model of the language processor. The memory model may be implementation defined or it may be user selectable by compiler option or by implementation defined pragma.
 
 
 ### BitsPerAddress ###
@@ -1447,7 +1454,9 @@ Arithmetic operations on values of types provided by module `UNSAFE` follow modu
 
 ### BYTE ###
 
-Type `BYTE` represents the smallest addressable machine unit of the target architecture.
+Type `BYTE` is a machine type.
+
+It represents the smallest addressable storage unit of the target architecture.
 
 Its bit width is defined by constant `BitsPerByte`.
 
@@ -1458,13 +1467,28 @@ Whole number literals are compatible with type `BYTE`.
 
 ### WORD ###
 
-Type `WORD` represents a machine register sized unit of the target architecture.
+Type `WORD` is a machine type.
+
+It represents a storage unit equivalent to the size of a machine register of the target architecture.
 
 Its bit width is defined by constant `BytesPerWord`.
 
 Its value range is `[0..POW2(BitsPerByte*BytesPerWord)]`.
 
 Whole number literals are compatible with type `WORD`.
+
+
+### LONGWORD ###
+
+Type `LONGWORD` is a machine type.
+
+It represents a storage unit equivalent to the size of the largest machine register of the target architecture.
+
+Its bit width is defined by constant `BytesPerLongWord`.
+
+Its value range is `[0..POW2(BitsPerByte*BytesPerLongWord)]`.
+
+Whole number literals are compatible with type `LONGWORD`.
 
 
 ### ADDRESS ###
