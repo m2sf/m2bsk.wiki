@@ -598,13 +598,13 @@ VAR foo : Foo; bar : Bar; baz : Baz;
 ```
 a statement of the form
 ```Modula-2
-READ foo, bar, baz;
+READ @file : foo, bar, baz;
 ```
 is replaced by the following I/O library calls:
 ```Modula-2
-FooIO.Read(StdIn, foo);
-BarIO.Read(StdIn, bar);
-BazIO.Read(StdIn, baz);
+FooIO.Read(file, foo);
+BarIO.Read(file, bar);
+BazIO.Read(file, baz);
 ```
 
 Each designator `p` in a designator list prefixed by `NEW` generates a library call to procedure `ReadNew` qualified by the identifier of the I/O library of the target type of&nbsp;`p`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
@@ -616,13 +616,11 @@ VAR fooPtr : FooPtr; barPtr : BarPtr; bazPtr : BazPtr;
 ```
 a statement of the form
 ```Modula-2
-READ NEW fooPtr, barPtr, bazPtr;
+READ @file : NEW fooPtr, barPtr, bazPtr;
 ```
 is replaced by the following I/O library calls:
 ```Modula-2
-FooIO.ReadNew(StdIn, fooPtr);
-BarIO.ReadNew(StdIn, barPtr);
-BazIO.ReadNew(StdIn, bazPtr); 
+FooIO.ReadNew(file, fooPtr); BarIO.ReadNew(file, barPtr); BazIO.ReadNew(file, bazPtr); 
 ```
 
 ### The WRITE Statement ###
