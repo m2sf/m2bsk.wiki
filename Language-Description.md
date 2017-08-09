@@ -631,7 +631,7 @@ The `WRITE` statement writes one or more values in a non-empty variadic expressi
 
 ```antlr
 writeStmt :=
-  WRITE ( chan ':' )?
+  WRITE ( '@' chan ':' )?
   outputArgs ( ',' outputArgs )*
   ;
 
