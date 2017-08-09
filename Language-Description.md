@@ -673,6 +673,23 @@ writes three values to channel `file` applying format specifier `"5;2"` to value
 
 The `WRITE` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each output value in a `WRITE` statement, the language processor generates an appropriate I/O library call for the value.
 
+Each unformatted output value `v` in a `WRITE` statement generates a library call to procedure `Write`, qualified by the identifier of the I/O library of the type of&nbsp;`v`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
+
+Given the declarations
+```Modula-2
+VAR foo : Foo; bar : Bar; baz : Baz;
+```
+a statement of the form
+```Modula-2
+WRITE @file : foo, bar, baz;
+```
+is replaced by the following I/O library calls:
+```Modula-2
+FooIO.Write(file, foo);
+BarIO.Write(file, bar);
+BazIO.Write(file, baz);
+```
+
 
 # Operators and Expressions #
 
