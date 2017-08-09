@@ -1842,6 +1842,6 @@ The *value count* of an entity *e* is synonym with the [[cardinality|Language-De
 
 ### Wirthian Macro ###
 
-A *Wirthian macro* is a built-in syntactic entity whose occurrence is replaced with an appropriate library call, possibly filling in omitted arguments. The syntactic entity may be a statement or a built-in procedure of function.
+A *Wirthian macro* is a built-in syntactic entity whose occurrence is replaced with an appropriate library call, possibly filling in omitted arguments. The macro may be a statement or a built-in procedure of function.
 
 Wirthian macros allow more convenient syntax than ordinary library calls and make a facility such as memory management or I/O&nbsp;appear to be built into the language even though it is actually provided by a library. Classic examples of Wirthian macros are procedures `NEW` and `DISPOSE` in earlier versions of Modula-2.
