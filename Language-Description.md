@@ -1427,7 +1427,7 @@ Low-level facilities are provided by special module `UNSAFE`. It appears like a 
 
 Constant `BitsPerByte` represents the bit width of the smallest addressable machine unit of the target architecture measured in bits. Its value is therefore target architecture dependent. For the overwhelming majority of platforms in use this value will be eight.
 
-**Note** All memory allocation in Modula-2 is strictly in units of eight bits. On platforms where the smallest addressable unit is not eight bits, the mapping of type `OCTET` to machine bytes is implementation defined.
+**Note** All memory allocation in Modula-2 is strictly in units of eight bits and multiples thereof. On platforms where the smallest addressable unit is not eight bits, the mapping of type `OCTET` to machine bytes is implementation defined.
 
 
 ### BytesPerWord ###
