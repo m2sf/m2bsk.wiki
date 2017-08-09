@@ -569,7 +569,7 @@ READ @file : foo, bar, baz;
 ```
 reads three values from channel `file` and passes them in variables `foo`, `bar` and `baz`.
 
-The communications channel may be omitted in which case a default input channel is used. The default input channel is defined by the I/O library.
+The communications channel may be omitted in which case a default input channel is used.
 
 A statement of the form
 ```Modula-2
@@ -588,7 +588,7 @@ reads a value from channel `file`, allocates a new instance of `ptr` and passes 
 
 #### I/O Library Mapping ####
 
-The `READ` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each designator in a `READ` statement, the language processor generates an appropriate I/O library call for the designator.
+The `READ` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each designator in a `READ` statement, the language processor generates an appropriate I/O library call for the designator. Read procedures and default input channels are defined by the I/O library.
 
 Each designator `d` in a plain designator list of a `READ` statement generates a library call to procedure `Read` qualified by the identifier of the I/O library of the type of&nbsp;`d`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
 
@@ -653,7 +653,7 @@ WRITE @file : foo, bar, baz;
 ```
 writes the values `foo`, `bar` and `baz` to channel `file`.
 
-The communications channel may be omitted in which case a default output channel is used. The default output channel is defined by the I/O library.
+The communications channel may be omitted in which case a default output channel is used.
 
 A statement of the form
 ```Modula-2
@@ -661,7 +661,7 @@ WRITE foo;
 ```
 writes the value of `foo` to the default output channel.
 
-The list of output values may include formatted and unformatted values. A formatted value or value list is enclosed in square brackets and preceded by a format specifier. The syntax of format specifiers is defined by the I/O library.
+The list of output values may include formatted and unformatted values. A formatted value or value list is enclosed in square brackets and preceded by a format specifier.
 
 A statement of the form
 ```Modula-2
@@ -671,7 +671,7 @@ writes three values to channel `file` applying format specifier `"5;2"` to value
 
 #### I/O Library Mapping ####
 
-The `WRITE` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each output value in a `WRITE` statement, the language processor generates an appropriate I/O library call for the value.
+The `WRITE` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each output value in a `WRITE` statement, the language processor generates an appropriate I/O library call for the value. Write procedures, default output channels and the syntax of format specifiers are defined by the I/O library.
 
 Each unformatted output value `v` in a `WRITE` statement generates a library call to procedure `Write`, qualified by the identifier of the I/O library of the type of&nbsp;`v`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
 
