@@ -607,7 +607,7 @@ BarIO.Read(file, bar);
 BazIO.Read(file, baz);
 ```
 
-Each designator `p` in a designator list prefixed by `NEW` generates a library call to procedure `ReadNew` qualified by the identifier of the I/O library of the target type of&nbsp;`p`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
+Each designator `p` in a designator list prefixed by `NEW` generates a library call to procedure `ReadNew` qualified by the identifier of the I/O library of the target type of&nbsp;`p`.
 
 Given the declarations
 ```Modula-2
@@ -690,7 +690,7 @@ BarIO.Write(file, bar);
 BazIO.Write(file, baz);
 ```
 
-Each formatted output value `v` in a `WRITE` statement generates a library call to procedure `WriteF`, qualified by the identifier of the I/O library of the type of&nbsp;`v`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
+Each formatted output value `v` in a `WRITE` statement generates a library call to procedure `WriteF`, qualified by the identifier of the I/O library of the type of&nbsp;`v`.
 
 Given the declarations
 ```Modula-2
