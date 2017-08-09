@@ -569,7 +569,7 @@ READ @file : foo, bar, baz;
 ```
 reads three values from channel `file` and passes them in variables `foo`, `bar` and `baz`.
 
-The communications channel may be omitted in which case a default input channel is used. 
+The communications channel may be omitted in which case a default input channel is used. The default input channel is defined by the I/O library.
 
 A statement of the form
 ```Modula-2
@@ -653,7 +653,7 @@ WRITE @file : foo, bar, baz;
 ```
 writes the values `foo`, `bar` and `baz` to channel `file`.
 
-The communications channel may be omitted in which case a default output channel is used. 
+The communications channel may be omitted in which case a default output channel is used. The default output channel is defined by the I/O library.
 
 A statement of the form
 ```Modula-2
@@ -661,7 +661,7 @@ WRITE foo;
 ```
 writes the value of `foo` to the default output channel.
 
-The list of output values may include formatted and unformatted values. A formatted value or value list is enclosed in square brackets and preceded by a format specifier. 
+The list of output values may include formatted and unformatted values. A formatted value or value list is enclosed in square brackets and preceded by a format specifier. The syntax of format specifiers is defined by the I/O library.
 
 A statement of the form
 ```Modula-2
