@@ -620,7 +620,9 @@ READ @file : NEW fooPtr, barPtr, bazPtr;
 ```
 is replaced by the following I/O library calls:
 ```Modula-2
-FooIO.ReadNew(file, fooPtr); BarIO.ReadNew(file, barPtr); BazIO.ReadNew(file, bazPtr); 
+FooIO.ReadNew(file, fooPtr);
+BarIO.ReadNew(file, barPtr);
+BazIO.ReadNew(file, bazPtr); 
 ```
 
 ### The WRITE Statement ###
