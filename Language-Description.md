@@ -627,7 +627,39 @@ BazIO.ReadNew(file, bazPtr);
 
 ### The WRITE Statement ###
 
-TO DO
+The `WRITE` statement writes one or more values in a non-empty variadic expression list to a communications channel. Its syntax is
+
+```antlr
+writeStmt :=
+  WRITE ( chan ':' )?
+  outputArgs ( ',' outputArgs )*
+  ;
+
+outputArgs :=
+  formattedArgs | unformattedArgs
+  ;
+
+formattedArgs :=
+  '[' fmtStr, unformattedArgs ']'
+  ;
+
+alias unformattedArgs = expressionList;
+```
+where `chan` is the designator of a communications channel and `fmtStr` is a format specifier string.
+
+A statement of the form
+```Modula-2
+WRITE @file : foo, bar, baz;
+```
+writes the values `foo`, `bar` and `baz` to channel `file`.
+
+The communications channel may be omitted in which case a default output channel is used. 
+
+A statement of the form
+```Modula-2
+WRITE foo;
+```
+writes the value of `foo` to the default output channel.
 
 
 # Operators and Expressions #
