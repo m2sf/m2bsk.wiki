@@ -1722,7 +1722,7 @@ The set of all builtin types is denoted *T*<sub>*builtin*</sub>.
 
 ### Type, Countable ###
 
-A *countable type* is a type that represents a set of values with a 1:1 correspondence to a subset of the ordinal numbers.
+A *countable type* is a type that represents a set of values with a 1:1 correspondence to a subset of the ordinal numbers &#8469;&#8320;.
 * **countable** *T* if &exist; *f* : *T* &rarr; &#8469;&#8320;
 
 The set of all countable types is denoted *T*<sub>*countable*</sub>.
@@ -1740,7 +1740,7 @@ The set of all enumerated types is denoted *T*<sub>*enum*</sub>.
 
 ### Type, Signed ###
 
-A *signed type* is a numeric type that represents both positive and negative numbers.
+A *signed type* is a numeric type that represents both positive and negative scalar numeric values..
 * **signed** *T* if &exist; *x*, *y* &in; { *T* | *x* < 0 &and; *y* > 0 }
 
 The set of all signed types is denoted *T*<sub>*signed*</sub>.
@@ -1749,7 +1749,7 @@ The set of all signed types is denoted *T*<sub>*signed*</sub>.
 
 ### Type, Unsigned ###
 
-An *unsigned type* is a numeric type that represents only positive numbers and zero.
+An *unsigned type* is a numeric type that represents non-negative scalar numeric values.
 * **unsigned** *T* if &forall; *x* &in; { *T* | *x* &ge; 0 }
 
 The set of all unsigned types is denoted *T*<sub>*unsigned*</sub>.
@@ -1758,7 +1758,7 @@ The set of all unsigned types is denoted *T*<sub>*unsigned*</sub>.
 
 ### Type, Whole Number ###
 
-A *whole number type* is a numeric type that represents whole numbers.
+A *whole number type* is a numeric type that represents a subset of the set of integers &#8484;.
 * **whole** *T* if &forall; *n* &in; { *T* | *n* &in; &#8484; }
 
 The set of all whole number types is denoted *T*<sub>*whole*</sub>.
@@ -1767,7 +1767,7 @@ The set of all whole number types is denoted *T*<sub>*whole*</sub>.
 
 ### Type, Real Number ###
 
-A *real number type* is a numeric type that represents real numbers.
+A *real number type* is a numeric type that represents a subset of the set of real numbers &#8477;.
 * **real** *T* if &forall; *r* &in; { *T* | *r* &in; &#8477; }
 
 The set of all real number types is denoted *T*<sub>*real*</sub>.
@@ -1776,7 +1776,7 @@ The set of all real number types is denoted *T*<sub>*real*</sub>.
 
 ### Type, Cardinal ###
 
-A *cardinal type* is a numeric type that represents unsigned whole numbers.
+A *cardinal type* is a numeric type that represents a subset of the unsigned whole numbers &#8484;&#8314;.
 * **cardinal** *T* if **unsigned** *T* &and; **whole** *T*
 
 The set of all cardinal types is denoted *T*<sub>*cardinal*</sub>.
@@ -1785,7 +1785,7 @@ The set of all cardinal types is denoted *T*<sub>*cardinal*</sub>.
 
 ### Type, Integer ###
 
-An *integer type* is a numeric type that represents signed whole numbers.
+An *integer type* is a numeric type that represents a subset of the signed whole numbers &#8484;.
 * **integer** *T* if **signed** *T* &and; **whole** *T*
 
 The set of all integer types is denoted *T*<sub>*integer*</sub>.
@@ -1801,28 +1801,27 @@ The set of all scalar types is denoted *T*<sub>*scalar*</sub>.
 
 ### Type, Collection ###
 
-A *collection type* represents n-tuples of an arbitrary component type, where *n* is its cardinality.
+A *collection type* represents n-tuples of an arbitrary component type, where *n* is bounded by its capacity.
 
 The set of all collection types is denoted *T*<sub>*collection*</sub>.
 
 
 ### Type, Array ###
 
-An *array type* is an indexed collection type whose components are identified by an ordinal index.
+An *array type* is a collection type whose components are well ordered and mapped to a subset of the ordinal numbers &#8469;&#8320;.
 
 The set of all array types is denoted *T*<sub>*array*</sub>.
 
 
 ### Type, String ###
 
-An *string type* is an indexed collection type whose components are characters, identified by an ordinal index.
-
+An *string type* is a collection type whose components are characters, well ordered and mapped to a subset of the ordinal numbers &#8469;&#8320;.
 The set of all string types is denoted *T*<sub>*string*</sub>.
 
 
 ### Type, Open Array ###
 
-An *open array type* is a formal array type whose cardinality is indeterminate at compile time.
+An *open array type* is a formal array type whose capacity is indeterminate at compile time.
 
 The set of all open array types is denoted *T*<sub>*openarray*</sub>.
 
