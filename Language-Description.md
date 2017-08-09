@@ -1427,19 +1427,21 @@ Low-level facilities are provided by special module `UNSAFE`. It appears like a 
 
 Constant `BitsPerByte` represents the bit width of the smallest addressable machine unit of the target architecture measured in bits. Its value is therefore target architecture dependent. For the overwhelming majority of platforms in use this value will be eight.
 
+**Note** All memory allocation in Modula-2 is strictly in units of eight bits. On platforms where the smallest addressable unit is not eight bits, the mapping of type `OCTET` to machine bytes is implementation defined.
+
 
 ### BytesPerWord ###
 
 Constant `BytesPerWord` represents the number of bytes that fit into a machine register of the target architecture smaller than the largest machine register. Its value is target architecture dependent. If the target architecture does not support machine registers of different sizes, the value of `BytesPerWord` equals that of `BytesPerLongWord`.
 
-The availability of machine registers may be dependent on the memory model of the language processor. The memory model may be implementation defined or it may be user selectable by compiler option or by implementation defined pragma.
+**Note** The availability of machine registers may be dependent on the memory model of the language processor. The memory model may be implementation defined or it may be user selectable by compiler option or by implementation defined pragma.
 
 
 ### BytesPerLongWord ###
 
 Constant `BytesPerLongWord` represents the number of bytes that fit into the largest machine register of the target architecture. Its value is target architecture dependent. If the target architecture does not support machine registers of different sizes, the value of `BytesPerLongWord` equals that of `BytesPerWord`.
 
-The availability of machine registers may be dependent on the memory model of the language processor. The memory model may be implementation defined or it may be user selectable by compiler option or by implementation defined pragma.
+**Note** The availability of machine registers may be dependent on the memory model of the language processor. The memory model may be implementation defined or it may be user selectable by compiler option or by implementation defined pragma.
 
 
 ### BitsPerAddress ###
@@ -1499,7 +1501,9 @@ Its bit width is defined by constant `BitsPerAddress`.
 
 Its value range is `[0..POW2(BitsPerAddress)-1]`.
 
-Whole number literals are compatible with type `ADDRESS`. Depending on the target architecture, the address space may not be contiguous, and all addresses may be odd or all addresses may be even. Not every whole number value within the value range may therefore represent a valid address of the target architecture.
+Whole number literals are compatible with type `ADDRESS`.
+
+**Note** Depending on the target architecture, the address space may not be contiguous, and all addresses may be odd or all addresses may be even. Not every whole number value within the value range may therefore represent a valid address of the target architecture.
 
 
 ## PROCEDURES ##
