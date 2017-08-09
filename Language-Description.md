@@ -585,9 +585,10 @@ READ @file : NEW ptr;
 ```
 reads a value from channel `file`, allocates a new instance of `ptr` and passes the read value in `ptr^`. 
 
+
 #### I/O Library Mapping ####
 
-The `READ` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each designator in a `READ` statement, the language processor generates an I/O library call to the appropriate procedure for the designator.
+The `READ` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each designator in a `READ` statement, the language processor generates an appropriate I/O library call for the designator.
 
 Each designator `d` in a plain designator list of a `READ` statement generates a library call to procedure `Read` qualified by the identifier of the I/O library of the type of&nbsp;`d`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
 
@@ -601,7 +602,9 @@ READ foo, bar, baz;
 ```
 is replaced by the following I/O library calls:
 ```Modula-2
-FooIO.Read(StdIn, foo); BarIO.Read(StdIn, bar); BazIO.Read(StdIn, baz);
+FooIO.Read(StdIn, foo);
+BarIO.Read(StdIn, bar);
+BazIO.Read(StdIn, baz);
 ```
 
 Each designator `p` in a designator list prefixed by `NEW` generates a library call to procedure `ReadNew` qualified by the identifier of the I/O library of the target type of&nbsp;`p`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
@@ -617,7 +620,9 @@ READ NEW fooPtr, barPtr, bazPtr;
 ```
 is replaced by the following I/O library calls:
 ```Modula-2
-FooIO.ReadNew(StdIn, fooPtr); BarIO.ReadNew(StdIn, barPtr); BazIO.ReadNew(StdIn, bazPtr); 
+FooIO.ReadNew(StdIn, fooPtr);
+BarIO.ReadNew(StdIn, barPtr);
+BazIO.ReadNew(StdIn, bazPtr); 
 ```
 
 ### The WRITE Statement ###
