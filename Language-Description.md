@@ -601,7 +601,7 @@ READ foo, bar, baz;
 ```
 is replaced by the following I/O library calls:
 ```Modula-2
-FooIO.Read(foo); BarIO.Read(bar); BazIO.Read(baz); 
+FooIO.Read(StdIn, foo); BarIO.Read(StdIn, bar); BazIO.Read(StdIn, baz);
 ```
 
 Each designator `p` in a designator list prefixed by `NEW` generates a library call to procedure `ReadNew` qualified by the identifier of the I/O library of the target type of&nbsp;`p`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
@@ -617,7 +617,7 @@ READ NEW fooPtr, barPtr, bazPtr;
 ```
 is replaced by the following I/O library calls:
 ```Modula-2
-FooIO.ReadNew(fooPtr); BarIO.ReadNew(barPtr); BazIO.ReadNew(bazPtr); 
+FooIO.ReadNew(StdIn, fooPtr); BarIO.ReadNew(StdIn, barPtr); BazIO.ReadNew(StdIn, bazPtr); 
 ```
 
 ### The WRITE Statement ###
