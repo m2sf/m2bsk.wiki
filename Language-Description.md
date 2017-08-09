@@ -585,9 +585,11 @@ READ @file : NEW ptr;
 ```
 reads a value from channel `file`, allocates a new instance of `ptr` and passes the read value in `ptr^`. 
 
+#### I/O Library Mapping ####
+
 The `READ` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each designator in a `READ` statement, the language processor generates a library call to the appropriate I/O procedure for the designator.
 
-For each designator `d` in a plain designator list of a `READ` statement the language processor generates a call to procedure `Read` qualified by the type identifier of&nbsp;`d`.
+Each designator `d` in a plain designator list of a `READ` statement generates an I/O library call to procedure `Read` qualified by the type identifier of&nbsp;`d`.
 
 Given the declarations
 ```Modula-2
@@ -602,7 +604,7 @@ is replaced by the following I/O library calls:
 Foo.Read(foo); Bar.Read(bar); Baz.Read(baz); 
 ```
 
-For each designator `p` in a designator list prefixed by `NEW` the language processor generates a call to procedure `ReadNew` qualified by the type identifier of the target type of&nbsp;`p`.
+Each designator `p` in a designator list prefixed by `NEW` generates an I/O library call to procedure `ReadNew` qualified by the type identifier of the target type of&nbsp;`p`.
 
 Given the declarations
 ```Modula-2
