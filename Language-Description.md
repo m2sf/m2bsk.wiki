@@ -1430,14 +1430,14 @@ Constant `BitsPerByte` represents the bit width of the smallest addressable mach
 
 ### BytesPerWord ###
 
-Constant `BytesPerWord` represents the number of bytes that fit into a machine register of the target architecture smaller than the largest machine register. Its value is target architecture dependent. If the target architecture does not support machine registers of different sizes, the value of BytesPerWord equals that of BytesPerLongWord.
+Constant `BytesPerWord` represents the number of bytes that fit into a machine register of the target architecture smaller than the largest machine register. Its value is target architecture dependent. If the target architecture does not support machine registers of different sizes, the value of `BytesPerWord` equals that of `BytesPerLongWord`.
 
 The availability of machine registers may be dependent on the memory model of the language processor. The memory model may be implementation defined or it may be user selectable by compiler option or by implementation defined pragma.
 
 
 ### BytesPerLongWord ###
 
-Constant `BytesPerWord` represents the number of bytes that fit into the largest machine register of the target architecture. Its value is target architecture dependent. If the target architecture does not support machine registers of different sizes, the value of BytesPerLongWord equals that of BytesPerWord.
+Constant `BytesPerLongWord` represents the number of bytes that fit into the largest machine register of the target architecture. Its value is target architecture dependent. If the target architecture does not support machine registers of different sizes, the value of `BytesPerLongWord` equals that of `BytesPerWord`.
 
 The availability of machine registers may be dependent on the memory model of the language processor. The memory model may be implementation defined or it may be user selectable by compiler option or by implementation defined pragma.
 
