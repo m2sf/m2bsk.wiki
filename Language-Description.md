@@ -860,7 +860,7 @@ The binary infix operator `AND` denotes logical conjunction. An expression of th
 
 ### Logical Negation ###
 
-The unary prefix operator `NOT` denotes logical negation. An expression of the form `NOT a` returns the logical inverse &not;`a`. The operand must be of type BOOLEAN.
+The unary prefix operator `NOT` denotes logical negation. An expression of the form `NOT a` returns the logical inverse &not;`a`. The operand must be of type `BOOLEAN`.
 
 
 ## Arithmetic Operations ##
