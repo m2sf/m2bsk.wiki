@@ -951,13 +951,6 @@ Identifier `NIL` represents an invalid pointer or address value.
 It is per definition compatible with any pointer type, including all opaque pointer types and all procedure types.
 
 
-### EMPTY ###
-
-Identifier `EMPTY` represents an empty collection value.
-
-It is a synonym for expressions `{}` and `""` depending on context.
-
-
 ## Predefined Types ##
 
 ### BOOLEAN ###
@@ -1323,6 +1316,13 @@ For arguments of opaque types, function `LENGTH` acts as a Wirthian macro. An in
 
 
 ## Built-in Macros ##
+
+### EMPTY ###
+
+Macro `EMPTY` represents an empty collection value.
+
+An occurrence of `EMPTY` is replaced by `{}` or `""` depending on context.
+
 
 ### TMIN ###
 
