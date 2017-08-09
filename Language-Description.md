@@ -690,6 +690,38 @@ BarIO.Write(file, bar);
 BazIO.Write(file, baz);
 ```
 
+Each formatted output value `v` in a `WRITE` statement generates a library call to procedure `WriteF`, qualified by the identifier of the I/O library of the type of&nbsp;`v`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
+
+Given the declarations
+```Modula-2
+VAR foo : Foo; bar : Bar;
+```
+a statement of the form
+```Modula-2
+WRITE @file : foo, [">10", bar];
+```
+is replaced by the following I/O library calls:
+```Modula-2
+FooIO.Write(file, foo);
+BazIO.WriteF(file, ">10", bar);
+```
+
+Consecutive formatted output values of the same type that share a format specifier are passed in a single call to procedure `WriteF` for the type.
+
+Given the declarations
+```Modula-2
+VAR foo1, foo2, foo3 : Foo;
+```
+a statement of the form
+```Modula-2
+WRITE @file : foo1, [">10", foo2, foo3];
+```
+is replaced by the following I/O library calls:
+```Modula-2
+FooIO.Write(file, foo1);
+BazIO.WriteF(file, ">10", foo2, foo3);
+```
+
 
 # Operators and Expressions #
 
