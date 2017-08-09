@@ -1319,9 +1319,10 @@ For arguments of opaque types, function `LENGTH` acts as a Wirthian macro. An in
 
 ### EMPTY ###
 
-Macro `EMPTY` represents an empty collection value.
+Macro `EMPTY` represents an empty collection value within an expression.
 
-An occurrence of `EMPTY` is replaced by `{}` or `""` depending on context.
+* if the target type is an array or set, `EMPTY` is replaced by `{}`
+* if the target type is a character string, `EMPTY` is replaced by `""`
 
 
 ### TMIN ###
