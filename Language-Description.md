@@ -572,19 +572,43 @@ The `FOR` statement is a flow-control statement that iterates over an iterable e
 forStatement :=
   FOR forLoopVariants IN iterableExpr DO statementSequence END
   ;
+```
 
+#### The Loop Variants ####
+
+The loop variant section contains one or two identifiers through which accessors and values of the iterable expression are referenced within the loop. Its syntax is
+
+```antlr
 forLoopVariants :=
   accessor ascOrDesc? ( ',' value )?
-  ;
 
+alias accessor, value = ident ;
+```
+
+During the first iteration cycle the loop variant or variants reference that accessor, value or accessor/value pair which is first for the prevailing iteration order. Before each subsequent iteration cycle the loop variant or variants are advanced to its current successor for the prevailing iteration order. Iteration continues until all accessors and/or values have been visited. Loop variant identifiers are only in scope within the loop header and body. Once a `FOR` loop has terminated, its loop variants are no longer in scope.
+
+The composition of the loop variant section depends on the iterable expression. If it is an ordinal type or subrange, the loop variant section may only contain a single variant and it is always immutable within the loop body. If the iterable is a collection instance, the loop variant section may contain one or two loop variants representing the collection's accessor, its value or both. If the accessor is to be omitted, the loop variant must be prefixed with VALUE. An accessor is always immutable within the loop body. A value is mutable within the loop body if the iterable is mutable, otherwise immutable.
+
+#### The Iteration Order ####
+
+The prevailing iteration order may be imposed by an ascender or descender following the first loop variant. An ascender imposes ascending order and is denoted by the `++` symbol. A descender imposes descending order and is denoted by the `--` symbol. When no ascender nor descender is given, the prevailing iteration order is ascending. 
+
+```antlr
+ ascOrDesc :=
+  '++' | '--' ;
+  ;
+```
+
+#### The Iterable Expression ####
+
+The iterable expression &mdash; or iterable in short &mdash; is denoted by a designator if an instance of a collection type or by an identifier of an ordinal type or subrange, an anonymous subrange of an ordinal type. An ordinal type or subrange iterable is always immutable. A collection iterable may be either mutable or immutable.
+
+```antlr
 iterableExpr :=
   ordinalRange OF ordinalType | designator
   ;
-
-alias accessor, value = ident ;
-
-ascOrDesc := '++' | '--' ;
 ```
+
 
 ### The READ Statement ###
 
