@@ -587,9 +587,9 @@ alias indexOrSoleValue, value = ident ;
 
 The loop variant identifiers are declared by the loop header and they are only in scope within the header and body. Once a `FOR` loop has terminated, its loop variants are no longer in scope. The number of possible loop variants depends on the loop's iterable expression.
 
-If the iterable expression is an ordinal type, a subrange of an ordinal type or the designator of a set, the loop variant section contains a sole loop variant which is always immutable within the loop body.
+If the iterable expression is an ordinal type, a subrange of an ordinal type or the designator of a set, the loop variant section contains a sole loop variant, immutable within the loop body.
 
-If it is the designator of an array `a`, the loop variant section contains a loop variant representing the iteration index `i` and an optional second loop variant `v` representing the array component `a[i]`. Index `i` is always immutable within the loop body. Value `v` is mutable if array `a` is mutable, otherwise it is immutable.
+If the iterable expression is the designator of an array `a`, the loop variant section contains a loop variant representing the iteration index `i` and an optional second loop variant `v` representing the array component `a[i]`. Index `i` is immutable within the loop body. Value `v` is mutable if array `a` is mutable, otherwise it is immutable.
 
 During the first iteration cycle the loop variant section references that index, value or index/value pair which is first for the prevailing iteration order. Before each subsequent iteration cycle the loop variant section is advanced to its successor for the prevailing iteration order. Iteration continues until all indices, values or index/value pairs have been visited. 
 
