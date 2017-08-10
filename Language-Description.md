@@ -606,7 +606,7 @@ The prevailing iteration order may be specified by an ascender or descender foll
 
 #### The Iterable Expression ####
 
-The iterable expression &mdash; or iterable in short &mdash; is denoted by (1) the identifier or an ordinal or subrange type, (2) an anonymous subrange of an ordinal type or (3) the designator of a set or array.
+The iterable expression &mdash; or iterable in short &mdash; is denoted by (1) the identifier or an ordinal or subrange type, (2) an anonymous subrange of an ordinal type or (3) the designator of a set, array or array slice.
 
 ```antlr
 iterableExpr :=
@@ -658,7 +658,7 @@ END; (* IF *)
 ```
 iterates over all elements stored in `set`.
 
-If the iterable is the designator of an array or array slice, one or two loop variant may be given. The first loop variant is immutable and it is of type `CARDINAL`. The optional second loop variant is mutable if the array is mutable, otherwise immutable, its type is the element type of the array. The loop iterates over all components stored in the array.
+If the iterable is the designator of an array or array slice, one or two loop variants may be given. The first loop variant is immutable and it is of type `CARDINAL`. The optional second loop variant is mutable if the array is mutable, otherwise immutable, its type is the element type of the array. The loop iterates over all components stored in the array.
 
 A statement of the form
 ```Modula-2
