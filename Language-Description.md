@@ -640,10 +640,11 @@ iterates over all enumerated values of type `Colour`.
 
 A statement of the form
 ```Modula-2
-FOR value-- IN OCTET DO
+FOR value-- IN [0..99] OF CARDINAL DO
   WRITE value, " bottles of beer, take one down and pass it around."
 END; (* IF *)
 ```
+iterates over subrange `[0..99]` of type `CARDINAL` in descending order.
 
 
 
