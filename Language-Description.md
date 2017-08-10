@@ -528,7 +528,25 @@ TO DO
 
 ### The CASE Statement ###
 
-TO DO
+The `CASE` statement is a flow-control statement that passes control to one of a number of labeled statements or statement sequences depending on the value of an ordinal expression. Its syntax is
+
+```antlr
+caseStatement :=
+  CASE expression OF ( '|' case )+ ( ELSE statementSequece )? END
+  ;
+
+case :=
+  caseLabels ( ',' caseLabels )* : StatementSequence
+  ;
+
+/* Case Labels */
+
+caseLabels :=
+  constExpression ( .. constExpression )?
+  ;
+```
+
+Control is passed to the first statement following the case label that matches the ordinal expression. If no label matches, control is passed to the `ELSE` block.
 
 
 ### The LOOP Statement ###
