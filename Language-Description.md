@@ -614,7 +614,7 @@ iterableExpr :=
   ;
 ```
 
-#### Iterating Over Ordinal Types ####
+#### Iterating over Ordinal Types ####
 
 If the iterable is an ordinal type or a subrange thereof, only one loop variant may be given. The loop variant is immutable. Its type is the ordinal type or subrange given as iterable and the loop iterates over all values of the given iterable.
 
@@ -633,7 +633,7 @@ TYPE Colour = ( Red, Green, Blue );
 a statement of the form
 ```Modula-2
 FOR colour IN Colour DO
-  WRITE nameOfColour(colour)
+  WRITE nameOfColour(colour), "\n"
 END; (* IF *)
 ```
 iterates over all enumerated values of type `Colour`.
@@ -641,11 +641,32 @@ iterates over all enumerated values of type `Colour`.
 A statement of the form
 ```Modula-2
 FOR value-- IN [1..99] OF CARDINAL DO
-  WRITE value, " bottles of beer, take one down and pass it around."
+  WRITE value, " bottles of beer, take one down and pass it around.\n"
 END; (* IF *)
 ```
 iterates over subrange `[1..99]` of type `CARDINAL` in descending order.
 
+#### Iterating over Collections ####
+
+If the iterable is the designator of a set, only one loop variant may be given. The loop variant is immutable. Its type is the element type of the set and the loop iterates over all values in the set.
+
+A statement of the form
+```Modula-2
+FOR elem IN set DO
+  WRITE nameOfElem(elem), "\n"
+END; (* IF *)
+```
+iterates over all elements stored in `set`.
+
+If the iterable is the designator of an array, one or two loop variant may be given. The first loop variant is immutable and it is of type `CARDINAL`. The optional second loop variant is mutable if the array is mutable, otherwise immutable, its type is the element type of the array. The loop iterates over all components stored in the array.
+
+A statement of the form
+```Modula-2
+FOR index, value IN source DO
+  target[index] := value
+END; (* IF *)
+```
+iterates over all components of array `source`.
 
 
 ### The READ Statement ###
