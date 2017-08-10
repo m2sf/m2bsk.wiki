@@ -546,7 +546,7 @@ caseLabels :=
 
 Control is passed to the first statement following the case label that matches the ordinal expression. Case labels must be unique. There is no *"fall through"*. At the end of a label, control is passed to the statement after the `CASE` statement.
 
-If no label matches, control is passed to the `ELSE` block. If there is no `ELSE` block, control is passed to the first statement after the `CASE` statement.
+If no label matches, control is passed to the `ELSE` block, or, if there is no `ELSE` block, to the first statement after the `CASE` statement.
 
 
 ### The LOOP Statement ###
