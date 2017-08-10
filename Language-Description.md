@@ -658,7 +658,7 @@ END; (* IF *)
 ```
 iterates over all elements stored in `set`.
 
-If the iterable is the designator of an array, one or two loop variant may be given. The first loop variant is immutable and it is of type `CARDINAL`. The optional second loop variant is mutable if the array is mutable, otherwise immutable, its type is the element type of the array. The loop iterates over all components stored in the array.
+If the iterable is the designator of an array or array slice, one or two loop variant may be given. The first loop variant is immutable and it is of type `CARDINAL`. The optional second loop variant is mutable if the array is mutable, otherwise immutable, its type is the element type of the array. The loop iterates over all components stored in the array.
 
 A statement of the form
 ```Modula-2
@@ -667,6 +667,19 @@ FOR index, value IN source DO
 END; (* IF *)
 ```
 iterates over all components of array `source`.
+
+A statement of the form
+```Modula-2
+FOR index, value IN source[n..m] DO
+  WRITE "source[", index, "] = ", value, "\n"
+END; (* IF *)
+```
+iterates over all components in array slice `source[n..m]`.
+
+
+### The EXIT Statement ###
+
+The `EXIT` statement is a control-flow statement used within the body of a `WHILE`, `REPEAT`, `LOOP` or `FOR` statement to terminate execution of the loop body and transfer control to the first statement after the loop body. The `EXIT` statement may only occur within the body of loop statements. Non-compliance shall cause a compile time error.
 
 
 ### The READ Statement ###
