@@ -486,12 +486,12 @@ TO DO
 
 ### Pointer Types ###
 
-TO DO
+*Same as PIM. Description to do.*
 
 
 ### Procedure Types ###
 
-TO DO
+*Same as PIM. Description to do.*
 
 
 ## Statements ##
