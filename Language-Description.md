@@ -539,14 +539,12 @@ case :=
   caseLabels ( ',' caseLabels )* : StatementSequence
   ;
 
-/* Case Labels */
-
 caseLabels :=
   constExpression ( .. constExpression )?
   ;
 ```
 
-Control is passed to the first statement following the case label that matches the ordinal expression. If no label matches, control is passed to the `ELSE` block.
+Control is passed to the first statement following the case label that matches the ordinal expression. If no label matches, control is passed to the `ELSE` block. If there is no `ELSE` block, control is passed to the first statement after the `CASE` statement.
 
 
 ### The LOOP Statement ###
