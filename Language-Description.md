@@ -503,12 +503,12 @@ TO DO
 
 ### Procedure Calls ###
 
-TO DO
+*Same as PIM. Description to do.*
 
 
 ### The RETURN Statement ###
 
-TO DO
+*Same as PIM. Description to do.*
 
 
 ### The NEW Statement ###
@@ -523,7 +523,7 @@ TO DO
 
 ### The IF Statement ###
 
-TO DO
+*Same as PIM. Description to do.*
 
 
 ### The CASE Statement ###
@@ -533,17 +533,17 @@ TO DO
 
 ### The LOOP Statement ###
 
-TO DO
+*Same as PIM. Description to do.*
 
 
 ### The WHILE Statement ###
 
-TO DO
+*Same as PIM. Description to do.*
 
 
 ### The REPEAT Statement ###
 
-TO DO
+*Same as PIM. Description to do.*
 
 
 ### The FOR Statement ###
