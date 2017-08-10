@@ -576,22 +576,27 @@ forStatement :=
 
 #### The Loop Variants ####
 
-The loop variant section contains one or two identifiers through which accessors and values of the iterable expression are referenced within the loop. Its syntax is
+The loop variant section contains one or two identifiers through which indices and values of the iterable expression are referenced within the loop. Its syntax is
 
 ```antlr
 forLoopVariants :=
-  accessor ascOrDesc? ( ',' value )?
+  indexOrSoleValue ascOrDesc? ( ',' value )?
 
-alias accessor, value = ident ;
+alias indexOrSoleValue, value = ident ;
 ```
 
-During the first iteration cycle the loop variant or variants reference that accessor, value or accessor/value pair which is first for the prevailing iteration order. Before each subsequent iteration cycle the loop variant or variants are advanced to its current successor for the prevailing iteration order. Iteration continues until all accessors and/or values have been visited. Loop variant identifiers are only in scope within the loop header and body. Once a `FOR` loop has terminated, its loop variants are no longer in scope.
+The loop variant identifiers are declared by the loop header and they are only in scope within the header and body. Once a `FOR` loop has terminated, its loop variants are no longer in scope. The number of possible loop variants depends on the loop's iterable expression.
 
-The composition of the loop variant section depends on the iterable expression. If it is an ordinal type or subrange, the loop variant section may only contain a single variant and it is always immutable within the loop body. If the iterable is a collection instance, the loop variant section may contain one or two loop variants representing the collection's accessor, its value or both. If the accessor is to be omitted, the loop variant must be prefixed with VALUE. An accessor is always immutable within the loop body. A value is mutable within the loop body if the iterable is mutable, otherwise immutable.
+If the iterable expression is an ordinal type, a subrange of an ordinal type or the designator of a set, the loop variant section contains a sole loop variant which is always immutable within the loop body.
+
+If it is the designator of an array `a`, the loop variant section contains a loop variant representing the iteration index `i` and an optional second loop variant `v` representing the array component `a[i]`. Index `i` is always immutable within the loop body. Value `v` is mutable if array `a` is mutable, otherwise it is immutable.
+
+During the first iteration cycle the loop variant section references that index, value or index/value pair which is first for the prevailing iteration order. Before each subsequent iteration cycle the loop variant section is advanced to its successor for the prevailing iteration order. Iteration continues until all indices, values or index/value pairs have been visited. 
+
 
 #### The Iteration Order ####
 
-The prevailing iteration order may be imposed by an ascender or descender following the first loop variant. An ascender imposes ascending order and is denoted by the `++` symbol. A descender imposes descending order and is denoted by the `--` symbol. When no ascender nor descender is given, the prevailing iteration order is ascending. 
+The prevailing iteration order may be specified by an ascender or descender following the first loop variant. An ascender imposes ascending order and is denoted by the `++` symbol. A descender imposes descending order and is denoted by the `--` symbol. When no ascender nor descender is given, the prevailing iteration order is ascending. 
 
 ```antlr
  ascOrDesc :=
