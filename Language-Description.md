@@ -679,7 +679,7 @@ iterates over all components in array slice `source[n..m]`.
 
 ### The EXIT Statement ###
 
-The `EXIT` statement is a control-flow statement used within the body of a `LOOP`, `WHILE`, `REPEAT` or `FOR` statement to terminate execution of the loop body and transfer control to the first statement after the loop body. The `EXIT` statement may only occur within the body of loop statements. Non-compliance shall cause a compile time error.
+The `EXIT` statement is a control-flow statement used within the body of a `LOOP`, `WHILE`, `REPEAT` or `FOR` statement to terminate execution of the loop and transfer control to the first statement after the loop body. The `EXIT` statement may only occur within the body of loop statements. Non-compliance shall cause a compile time error.
 
 
 ### The READ Statement ###
