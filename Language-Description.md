@@ -577,6 +577,10 @@ forLoopVariants :=
   accessor ascOrDesc? ( ',' value )?
   ;
 
+iterableExpr :=
+  ordinalRange OF ordinalType | designator
+  ;
+
 alias accessor, value = ident ;
 
 ascOrDesc := '++' | '--' ;
