@@ -566,8 +566,21 @@ If no label matches, control is passed to the `ELSE` block. If there is no `ELSE
 
 ### The FOR Statement ###
 
-TO DO
+The `FOR` statement is a flow-control statement that iterates over an iterable entity and execute a statement or statement sequence during each iteration cycle. It consists of a loop header and a loop body. The loop header consists of one or two loop variants, an optional iteration order, and the iterable expression. The loop body consists of a statement or statement sequence. Its syntax is
 
+```antlr
+forStatement :=
+  FOR forLoopVariants IN iterableExpr DO statementSequence END
+  ;
+
+forLoopVariants :=
+  accessor ascOrDesc? ( ',' value )?
+  ;
+
+alias accessor, value = ident ;
+
+ascOrDesc := '++' | '--' ;
+```
 
 ### The READ Statement ###
 
