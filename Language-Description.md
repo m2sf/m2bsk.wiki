@@ -591,7 +591,7 @@ If the iterable expression is an ordinal type, a subrange of an ordinal type or 
 
 If the iterable expression is the designator of an array `a`, the header contains a loop variant representing the iteration index `i` and an optional second loop variant `v` representing the array component `a[i]`. Index `i` is immutable within the loop body. Value `v` is mutable if array `a` is mutable, otherwise `v` is immutable.
 
-During the first iteration cycle the loop variant section references that index, value or index/value pair which is first for the prevailing iteration order. Before each subsequent iteration cycle the loop variant section is advanced to its successor for the prevailing iteration order. Iteration continues until all indices, values or index/value pairs have been visited. 
+During the first iteration cycle the loop variant section references that index, value or index/value pair which is first for the prevailing iteration order. Before each subsequent iteration cycle the loop variant section is advanced to its successor for the prevailing iteration order. Iteration continues until all indices, values or pairs have been visited. 
 
 
 #### The Iteration Order ####
