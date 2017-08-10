@@ -606,13 +606,45 @@ The prevailing iteration order may be specified by an ascender or descender foll
 
 #### The Iterable Expression ####
 
-The iterable expression &mdash; or iterable in short &mdash; is denoted by a designator if an instance of a collection type or by an identifier of an ordinal type or subrange, an anonymous subrange of an ordinal type. An ordinal type or subrange iterable is always immutable. A collection iterable may be either mutable or immutable.
+The iterable expression &mdash; or iterable in short &mdash; is denoted by (1) the identifier or an ordinal or subrange type, (2) an anonymous subrange of an ordinal type or (3) the designator of a set or array.
 
 ```antlr
 iterableExpr :=
   ordinalRange OF ordinalType | designator
   ;
 ```
+
+#### Iterating Over Ordinal Types ####
+
+If the iterable is an ordinal type or a subrange thereof, only one loop variant may be given. The loop variant is immutable. Its type is the ordinal type or subrange given as iterable and the loop iterates over all values of the given iterable.
+
+A statement of the form
+```Modula-2
+FOR char IN CHAR DO
+  WRITE char
+END; (* IF *)
+```
+iterates over all values of type `CHAR`.
+
+Given the declaration
+```Modula-2
+TYPE Colour = ( Red, Green, Blue );
+````
+a statement of the form
+```Modula-2
+FOR colour IN Colour DO
+  WRITE nameOfColour(colour)
+END; (* IF *)
+```
+iterates over all enumerated values of type `Colour`.
+
+A statement of the form
+```Modula-2
+FOR value-- IN OCTET DO
+  WRITE value, " bottles of beer, take one down and pass it around."
+END; (* IF *)
+```
+
 
 
 ### The READ Statement ###
