@@ -1782,7 +1782,7 @@ PROCEDURE BWAND ( value : T1; mask : T2 ) : T3;
 ```
 where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
 &and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
-&and; **tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*2*</sub>
+&and; **tsize** *T*<sub>*2*</sub> = **tsize** *T*<sub>*1*</sub>
 &and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
 
 
@@ -1794,7 +1794,7 @@ PROCEDURE BWOR ( value : T1; mask : T2 ) : T3;
 ```
 where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
 &and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
-&and; **tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*2*</sub>
+&and; **tsize** *T*<sub>*2*</sub> = **tsize** *T*<sub>*1*</sub>
 &and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
 
 
