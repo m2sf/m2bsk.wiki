@@ -1692,12 +1692,12 @@ On platforms that do not support an exit value, the exit value is discarded. On 
 
 ### SETBIT ###
 
-PROCEDURE `SETBIT` sets the bit at position `bitIndex` in value `target` to value `bit`. `FALSE` represents zero and `TRUE` represents one. Its definition is
+Procedure `SETBIT` sets the bit at position `bitIndex` in value `target` to value `bit`. `FALSE` represents zero and `TRUE` represents one. Its definition is
 
 ```Modula-2
 PROCEDURE SETBIT ( VAR target : T; bitIndex : CARDINAL; bit : BOOLEAN );
 ```
-where *T* may be any type.
+where *T* &in; *T*<sub>*builtin*</sub>
 
 
 ## FUNCTIONS ##
