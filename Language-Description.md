@@ -10,7 +10,7 @@
 # Lexical Entities #
 
 ## Reserved Words ##
-`ALIAS`, `AND`, `ARGLIST`, `ARRAY`, `BARE`, `BEGIN`, `CASE`, `CONST`, `DEFINITION`, `DIV`, `DO`,
+`ALIAS`,`AND`,`ARGLIST`, `ARRAY`, `BARE`, `BEGIN`, `CASE`, `CONST`, `DEFINITION`, `DIV`, `DO`,
 `ELSE`, `ELSIF`, `END`, `EXIT`, `FOR`, `IF`, `IMPLEMENTATION`, `IMPORT`, `IN`, `LOOP`, `MOD`,
 `MODULE`, `NEW`, `NOT`, `OF`, `OPAQUE`, `OR`, `POINTER`, `PROCEDURE`, `READ`, `RECORD`, `RELEASE`,
 `REPEAT`, `RETURN`, `SET`, `THEN`, `TO`, `TYPE`, `UNTIL`, `VAR`, `WHILE`, `WRITE`;
@@ -1116,10 +1116,41 @@ Predefined identifiers are language defined and built-in. They are pervasive, th
 
 The following identifiers are predefined:
 
-`FALSE`, `TRUE`, `NIL`,  `BOOLEAN`, `OCTET`, `CHAR`, `UNICHAR`,
-`CARDINAL`, `LONGCARD`, `INTEGER`, `LONGINT`, `REAL`, `LONGREAL`, `INSERT`, `REMOVE`, `CHR`, `ORD`, `ODD`,
-`ABS`, `SGN`, `MIN`, `MAX`, `LOG2`, `POW2`, `ENTIER`, `PRED`, `SUCC`, `CAPACITY`, `COUNT`, `LENGTH`,
-`EMPTY`, `TMIN`, `TMAX`, `TSIZE`, `TLIMIT`;
+[[`FALSE`|Language-Description#false-and-true]],
+[[`TRUE`|Language-Description#false-and-true]],
+[[`NIL`|Language-Description#nil]],
+[[`BOOLEAN`|Language-Description#boolean]],
+[[`OCTET`|Language-Description#octet]],
+[[`CHAR`|Language-Description#char]],
+[[`UNICHAR`|Language-Description#unichar]],
+[[`CARDINAL`|Language-Description#cardinal]],
+[`LONGCARD`|Language-Description#longcard]],
+[[`INTEGER`|Language-Description#integer]],
+[[`LONGINT`|Language-Description#longint]],
+[[`REAL`|Language-Description#real]],
+[[`LONGREAL`|Language-Description#longreal]],
+[[`INSERT`|Language-Description#insert]],
+[[`REMOVE`|Language-Description#remove]],
+[[`CHR`|Language-Description#chr]],
+[[`ORD`|Language-Description#ord]],
+[[`ODD`|Language-Description#odd]],
+[[`ABS`|Language-Description#abs]],
+[[`SGN`|Language-Description#sgn]],
+[[`MIN`|Language-Description#min]],
+[[`MAX`|Language-Description#max]],
+[[`LOG2`|Language-Description#log2]],
+[[`POW2`|Language-Description#pow2]],
+[[`ENTIER`|Language-Description#entier]],
+[[`PRED`|Language-Description#pred]],
+[[`SUCC`|Language-Description#succ]],
+[[`CAPACITY`|Language-Description#capacity]],
+[[`COUNT`|Language-Description#count]],
+[[`LENGTH`|Language-Description#length]],
+[[`EMPTY`|Language-Description#empty]],
+[[`TMIN`|Language-Description#tmin]],
+[[`TMAX`|Language-Description#tmax]],
+[[`TSIZE`|Language-Description#tsize]],
+[[`TLIMIT`|Language-Description#tlimit]];
 
 
 ## Predefined Constants ##
