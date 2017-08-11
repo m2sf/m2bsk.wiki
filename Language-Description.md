@@ -1116,15 +1116,15 @@ Predefined identifiers are language defined and built-in. They are pervasive, th
 
 The following identifiers are predefined:
 
-[[`FALSE`|Language-Description#false-and-true]],
-[[`TRUE`|Language-Description#false-and-true]],
+[[```FALSE```|Language-Description#false-and-true]],
+[[```TRUE```|Language-Description#false-and-true]],
 [[`NIL`|Language-Description#nil]],
 [[`BOOLEAN`|Language-Description#boolean]],
 [[`OCTET`|Language-Description#octet]],
 [[`CHAR`|Language-Description#char]],
 [[`UNICHAR`|Language-Description#unichar]],
 [[`CARDINAL`|Language-Description#cardinal]],
-[`LONGCARD`|Language-Description#longcard]],
+[[`LONGCARD`|Language-Description#longcard]],
 [[`INTEGER`|Language-Description#integer]],
 [[`LONGINT`|Language-Description#longint]],
 [[`REAL`|Language-Description#real]],
