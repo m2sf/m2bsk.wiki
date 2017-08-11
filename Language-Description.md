@@ -526,12 +526,12 @@ In every procedure call, the types of actual and formal parameters must match. I
 
 ### The NEW Statement ###
 
-TO DO
+The `NEW` statement is a memory management statement. It allocates storage for a new instance of the target type referenced by the type of its argument.
 
 
 ### The RELEASE Statement ###
 
-TO DO
+The `RELEASE` statement is a memory management statement. It deallocates the target referenced by its argument.
 
 
 ### The IF Statement ###
