@@ -502,6 +502,16 @@ TO DO
 The assignment statement is used to assign a value to a mutable value. It consists of a designator followed by the assignment symbol `:=`, followed by an expression. The designator is called the L-value, the expression is called the R-value. The L-value must be mutable and the types of L-value and R-value must be assignment compatible. If these conditions are not met, a compile time error shall occur.
 
 
+### The Increment Statement ###
+
+The increment statement is used to increment the current value of an instance of a whole number type by one. It consists of a designator followed by the postfix increment symbol `++`. The designator is an L-value. It must be mutable and of a whole number type. If these conditions are not met, a compile time error shall occur.
+
+
+### The Decrement Statement ###
+
+The decrement statement is used to decrement the current value of an instance of a whole number type by one. It consists of a designator followed by the postfix decrement symbol `--`. The designator is an L-value. It must be mutable and of a whole number type. If these conditions are not met, a compile time error shall occur.
+
+
 ### The Procedure Call Statement ###
 
 A procedure call statement is used to invoke a procedure. It consists of a designator that designates the called procedure, optionally followed by a list of parameters enclosed in parentheses to be passed to the procedure. Parameters passed are called arguments or actual parameters, those defined in the procedure's header are called formal parameters.
