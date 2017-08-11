@@ -691,8 +691,6 @@ END; (* IF *)
 ```
 iterates over all components in array slice `source[n..m]`.
 
-An `EXIT` statement within the body of a `FOR` statement terminates the statement and passes control to the first statement after the `FOR` statement.
-
 
 ### The EXIT Statement ###
 
