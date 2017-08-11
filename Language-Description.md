@@ -496,14 +496,14 @@ TO DO
 
 ## Statements ##
 
-### Assignments ###
+The Assignment Statement
 
-TO DO
+The assignment statement is used to assign a value to a mutable value. It consists of a designator followed by the assignment symbol `:=`, followed by an expression. The designator is called the L-value, the expression is called the R-value. The L-value must be mutable and the types of L-value and R-value must be assignment compatible. If these conditions are not met, a compile time error shall occur.
 
 
 ### The Procedure Call Statement ###
 
-A procedure call statement is used to invoke a procedure. It consists of the procedure's identifier, optionally followed by a list of parameters enclosed in parentheses to be passed to the called procedure. Parameters passed are called arguments or actual parameters, those defined in the procedure's header are called formal parameters.
+A procedure call statement is used to invoke a procedure. It consists of a designator that designates the called procedure, optionally followed by a list of parameters enclosed in parentheses to be passed to the procedure. Parameters passed are called arguments or actual parameters, those defined in the procedure's header are called formal parameters.
 
 In every procedure call, the types of actual and formal parameters must match. If they don't, a compile time error shall occur. Procedure calls may be recursive, that is, a procedure may call itself within its body. Recursive calls shall be optimised by tail call elimination (TCE), except when generating source code in a language that does not support TCE.
 
