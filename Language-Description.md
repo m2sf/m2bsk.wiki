@@ -1765,24 +1765,6 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
 Bits that are shifted out to the right are discarded and will not cause overflow.
 
 
-### BWAND ###
-
-Function `BWAND` returns the bitwise AND of its arguments. Its definition is
-```Modula-2
-PROCEDURE BWAND ( left, right : T1 ) : T2;
-```
-where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>
-
-
-### BWOR ###
-
-Function `BWOR` returns the bitwise OR of its arguments. Its definition is
-```Modula-2
-PROCEDURE BWOR ( left, right : T1 ) : T2;
-```
-where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>
-
-
 ### BWNOT ###
 
 Function `BWNOT` returns the bitwise NOT of its argument. Its definition is
@@ -1790,6 +1772,30 @@ Function `BWNOT` returns the bitwise NOT of its argument. Its definition is
 PROCEDURE BWNOT ( value : T1 ) : T2;
 ```
 where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>
+
+
+### BWAND ###
+
+Function `BWAND` returns the bitwise AND of its first argument and a mask given by its second argument. Its definition is
+```Modula-2
+PROCEDURE BWAND ( value : T1; mask : T2 ) : T3;
+```
+where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
+&and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
+&and; **tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*2*</sub>
+&and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
+
+
+### BWOR ###
+
+Function `BWOR` returns the bitwise OR of its first argument and a mask given by its second argument. Its definition is
+```Modula-2
+PROCEDURE BWOR ( value : T1; mask : T2 ) : T3;
+```
+where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
+&and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
+&and; **tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*2*</sub>
+&and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
 
 
 # Implementation Specific Information #
