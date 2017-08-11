@@ -571,12 +571,12 @@ The `LOOP` statement is a control-flow statement used to repeat a statement or s
 
 ### The WHILE Statement ###
 
-The `WHILE` statement is a control-flow statement used to repeat a statement or statement sequence depending on a condition in form of a boolean expression. The expression is evaluated each time before the `DO` block is executed. The `DO` block is repeated as long as the expression evaluates to `TRUE`. An `EXIT` statement within the body of a `WHILE` statement terminates the statement and passes control to the first statement after the `WHILE` statement.
+The `WHILE` statement is a control-flow statement used to repeat a statement or statement sequence depending on a condition in form of a boolean expression. The expression is evaluated each time before the `DO` block is executed. The `DO` block is repeated as long as the expression evaluates to `TRUE` unless the statement is explicitly terminated by an `EXIT` statement within its body.
 
 
 ### The REPEAT Statement ###
 
-The `REPEAT` statement is is a control-flow statement used to repeat a statement or statement sequence depending on a condition in form of a boolean expression. The expression is evaluated each time after the `REPEAT` block has executed. The `REPEAT` block is repeated as long as the expression evaluates to `TRUE`. An `EXIT` statement within the body of a `REPEAT` statement terminates the statement and passes control to the first statement after the `REPEAT` statement.
+The `REPEAT` statement is is a control-flow statement used to repeat a statement or statement sequence depending on a condition in form of a boolean expression. The expression is evaluated each time after the `REPEAT` block has executed. The `REPEAT` block is repeated as long as the expression evaluates to `TRUE` unless the statement is explicitly terminated by an `EXIT` statement within its body.
 
 
 ### The FOR Statement ###
@@ -606,7 +606,7 @@ If the iterable expression is an ordinal type, a subrange of an ordinal type or 
 
 If the iterable expression is the designator of an array `a`, the header contains a loop variant representing the iteration index `i` and an optional second loop variant `v` representing the array component `a[i]`. Index `i` is immutable within the loop body. Value `v` is mutable if array `a` is mutable, otherwise `v` is immutable.
 
-During the first iteration cycle the loop variant section references that index, value or index/value pair which is first for the prevailing iteration order. Before each subsequent iteration cycle the loop variant section is advanced to its successor for the prevailing iteration order. Iteration continues until all indices, values or pairs have been visited. 
+During the first iteration cycle the loop variant section references that index, value or index/value pair which is first for the prevailing iteration order. Before each subsequent iteration cycle the loop variant section is advanced to its successor for the prevailing iteration order. Iteration continues until all indices, values or pairs have been visited unless the `FOR` statement is explicitly terminated by an `EXIT` statement within its body.
 
 
 #### The Iteration Order ####
