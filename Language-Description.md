@@ -1692,15 +1692,16 @@ On platforms that do not support an exit value, the exit value is discarded. On 
 
 ### SETBIT ###
 
-Procedure `SETBIT` sets the bit at position `bitIndex` in value `target` to value `bit`. Its definition is
+Procedure `SETBIT` sets the bit at the zero-based index given by its second argument of the value given by its first argument to the bit value given by its third argument. Its definition is
 
 ```Modula-2
-PROCEDURE SETBIT ( VAR target : T; bitIndex : CARDINAL; bit : BOOLEAN );
+PROCEDURE SETBIT ( VAR target : T1; bitIndex : T2; bit : BOOLEAN );
 ```
-where *T* &in; *T*<sub>*builtin*</sub> &and;
-0 &le; *bitIndex* &lt; 8 &middot; **tsize** *T*
+where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
+&and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
+&and; 0 &le; *bitIndex* &lt; 8 &middot; **tsize** *T*
 
-A `bitIndex` value of zero always represents the least significant bit. A `bit` value of `FALSE` represents zero, a value of `TRUE` represents one.
+The bit index of the least significant bit is always zero. A `bit` value of `FALSE` represents zero, a value of `TRUE` represents one.
 
 
 ## FUNCTIONS ##
@@ -1723,6 +1724,19 @@ Function `CAST` represents an unsafe type transfer operation. It returns the val
 PROCEDURE CAST ( targetTypeIdent; value : AnyType ) : TargetType;
 ```
 The first argument must be a type identifier. The second argument may be any constant or variable of any type. The return type is the type indicated by the first argument. If the allocation size of the second argument is smaller than the allocation size of the target type, the higher bits will be filled with zeroes up to the bit width of the target type.
+
+
+### BIT ###
+
+Function `BIT` returns `TRUE` if the bit at the zero-based index given by its second argument of the value given by its first argument is set, otherwise `FALSE`. Its definition is
+
+```Modula-2
+PROCEDURE BIT ( value : T1; bitIndex : T2 ) : BOOLEAN;
+```
+where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
+&and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
+
+The bit index of the least significant bit is always zero.
 
 
 ### SHL ###
