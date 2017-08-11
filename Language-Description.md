@@ -1870,8 +1870,8 @@ Module `Implementation` must provide the following constants:
 
 |Boolean Constant       |indicates whether language processor ...               |
 |-----------------------|-------------------------------------------------------|
-|TargetsC               |generates C source, may not support TCE                |
-|TargetsLegacyM2        |generates legacy Modula-2 source, may not support TCE  |
+|TargetsC               |generates C source, may or may not support TCE         |
+|TargetsLegacyM2        |generates legacy Modula-2 source, may or may not support TCE |
 
 ### Implementation Limits ###
 
