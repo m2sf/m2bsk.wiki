@@ -538,7 +538,7 @@ The `RELEASE` statement is a memory management statement. It deallocates the tar
 
 ### The IF Statement ###
 
-*Same as PIM. Description to do.*
+The `IF` statement is a flow-control statement that passes control to one of a number of blocks within its body depending on the value of a boolean expression. It evaluates a condition in form of a boolean expression. If the condition is `TRUE` then program control passes to its `THEN` block. If the condition is `FALSE` and an `ELSIF` branch follows, then program control passes to the `ELSIF` branch to evaluate that branch's condition. Again, if the condition is `TRUE` then program control passes to the `THEN` block of the `ELSIF` branch. If there are no `ELSIF` branches, or if the conditions of all `ELSIF` branches are `FALSE`, and if an `ELSE` branch follows, then program control passes to the `ELSE` block. At most one block in the statement is executed. `IF`-statements must always be terminated with an `END`.
 
 
 ### The CASE Statement ###
