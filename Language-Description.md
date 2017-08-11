@@ -1591,6 +1591,28 @@ An invocation with an argument of an opaque type is replaced with a library cons
 
 Low-level facilities are provided by special module `UNSAFE`. It appears like a library but is built into the language. Its facilities are potentially unsafe, that is to say the use of the facilities may bypass the type regime of the language and they must therefore be used with caution. Although built-in, the module must be imported before its facilities can be used.
 
+The following identifiers are provided:
+
+[`BitsPerByte`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bitsperbyte),
+[`BytesPerWord`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bytesperword),
+[`BytesPerLongWord`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bytesperlongword),
+[`BitsPerAddress`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bitsperaddress),
+[`BYTE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#byte),
+[`WORD`](https://github.com/m2sf/m2bsk/wiki/Language-Description#word),
+[`LONGWORD`](https://github.com/m2sf/m2bsk/wiki/Language-Description#longword),
+[`ADDRESS`](https://github.com/m2sf/m2bsk/wiki/Language-Description#address),
+[`HALT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#halt),
+[`SETBIT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#setbit),
+[`ADR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#adr),
+[`CAST`](https://github.com/m2sf/m2bsk/wiki/Language-Description#cast),
+[`BIT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bit),
+[`SHL`](https://github.com/m2sf/m2bsk/wiki/Language-Description#shl),
+[`SHR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#shr),
+[`BWNOT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwnot),
+[`BWAND`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwand),
+[`BWOR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwor);
+
+
 ## Constants ##
 
 ### BitsPerByte ###
