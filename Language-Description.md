@@ -566,17 +566,17 @@ If no case label matches, control is passed to the `ELSE` block, or, if there is
 
 ### The LOOP Statement ###
 
-*Same as PIM. Description to do.*
+The `LOOP` statement is a control-flow statement used to repeat a statement or statement sequence indefinitely unless explicitly terminated by an `EXIT` statement within its body.
 
 
 ### The WHILE Statement ###
 
-*Same as PIM. Description to do.*
+The `WHILE` statement is a control-flow statement used to repeat a statement or statement sequence depending on a condition in form of a boolean expression. The expression is evaluated each time before the `DO` block is executed. The `DO` block is repeated as long as the expression evaluates to `TRUE`.
 
 
 ### The REPEAT Statement ###
 
-*Same as PIM. Description to do.*
+The `REPEAT` statement is is a control-flow statement used to repeat a statement or statement sequence depending on a condition in form of a boolean expression. The expression is evaluated each time after the `REPEAT` block has executed. The `REPEAT` block is repeated as long as the expression evaluates to `TRUE`.
 
 
 ### The FOR Statement ###
