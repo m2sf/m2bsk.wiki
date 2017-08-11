@@ -1114,7 +1114,9 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 
 Predefined identifiers are language defined and built-in. They are pervasive, that is, they are visible in every scope without import. Pervasive identifiers do not have qualified names and are always referenced unqualified. Unlike earlier versions of Modula-2, pervasive identifiers are now reserved and may not be redefined.
 
-The following identifiers are predefined: `FALSE`, `TRUE`, `NIL`,  `BOOLEAN`, `OCTET`, `CHAR`, `UNICHAR`,
+The following identifiers are predefined:
+
+`FALSE`, `TRUE`, `NIL`,  `BOOLEAN`, `OCTET`, `CHAR`, `UNICHAR`,
 `CARDINAL`, `LONGCARD`, `INTEGER`, `LONGINT`, `REAL`, `LONGREAL`, `INSERT`, `REMOVE`, `CHR`, `ORD`, `ODD`,
 `ABS`, `SGN`, `MIN`, `MAX`, `LOG2`, `POW2`, `ENTIER`, `PRED`, `SUCC`, `CAPACITY`, `COUNT`, `LENGTH`,
 `EMPTY`, `TMIN`, `TMAX`, `TSIZE`, `TLIMIT`;
