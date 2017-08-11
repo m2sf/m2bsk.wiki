@@ -497,7 +497,7 @@ TO DO
 
 ## Statements ##
 
-The Assignment Statement
+### The Assignment Statement ###
 
 The assignment statement is used to assign a value to a mutable value. It consists of a designator followed by the assignment symbol `:=`, followed by an expression. The designator is called the L-value, the expression is called the R-value. The L-value must be mutable and the types of L-value and R-value must be assignment compatible. If these conditions are not met, a compile time error shall occur.
 
