@@ -212,7 +212,7 @@ Modula-2 programs and libraries consist of one or more compilation units called 
 
 
 ## Identifier Visibility ##
-There are two kinds of identifiers, predefined and user defined. Predefined identifiers are defined in the language and built-in. They are visible in every scope. User defined identifiers are defined within compilation units and are visible only within the scope in which they are defined.
+There are two kinds of identifiers, predefined and user defined. Predefined identifiers are defined by the language and built-in. They are visible in every scope. User defined identifiers are defined within compilation units and are visible only within the scope in which they are defined.
 
 
 ## Import and Export ##
@@ -244,25 +244,25 @@ BEGIN
 END Local;
 ```
 
+## Institution ##
 
-## Definition ##
+The introduction of a name along with an associated specification of an entity is called institution. There are two kinds:
+* definition
+* declaration
 
-A definition is a declaration within a definition module. Identifiers are defined by a definition clause of which there are four kinds:
-* constant definitions
-* type definitions
-* variable definitions
-* procedure/function definitions
+A *definition* is an institution of interface of an entity, a *declaration* is an institution of implementation. However, in the case of constants, variables and types other than opaque pointer types and ADTs, interface and implementation are inseparable. For this reason, by convention, any institution within the definition part of a library module is called a definition and any institution within the implementation part of a library module is called a declaration.
 
-### Constant Definition ###
 
-A constant is defined by a constant definition clause of the form:
+### Constants ###
+
+A constant is an identifier that represents an immutable value determined at compile time. Its value is specified by a constant expression in its institution clause. A constant may be instituted within definition, implementation and program modules. The syntax of a constant institution clause is
 
 ```antlr
 constDefinition :=
   CONST ident '=' constExpression
   ;
 ```
-The expression that defines the constant must be a [constant expression](https://github.com/m2sf/m2bsk/wiki/Language-Description#constant-expression).
+The expression that specifies the value of the constant must be a [constant expression](https://github.com/m2sf/m2bsk/wiki/Language-Description#constant-expression) and it may not be a module or type identifier.
 
 
 ### Type Definition ###
