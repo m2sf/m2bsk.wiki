@@ -67,7 +67,6 @@ The method itself is realised as an ordinary procedure. In order to be able to a
 
 ```Modula-2
 PROCEDURE Draw ( self : Point );
-END;
 ```
 
 ## Instantiating Objects ##
