@@ -212,10 +212,12 @@ Modula-2 programs and libraries consist of one or more compilation units called 
 
 
 ## Identifier Visibility ##
-There are two kinds of identifiers, predefined and user defined. Predefined identifiers are defined by the language and built-in. They are visible in every scope. User defined identifiers are defined within compilation units and are visible only within the scope in which they are defined.
+
+Identifiers that are predefined by the language are pervasive, that is, they are visible in every scope without import. Identifiers provided by a special built-in module are visible only within a scope into which they are explicitly imported. Identifiers defined within a definition module are visible within the definition module in which they are defined, within the corresponding implementation module and any scope into which they are explicitly imported. Identifiers declared within an implementation or program module are visible only within the scope in which they are declared.
 
 
 ## Import and Export ##
+
 Identifiers defined within a definition module are automatically exported for import and use by client modules. By contrast, program and implementation modules do not export any identifiers. An `IMPORT` directive may be used within any kind of module to explicitly import the identifiers exported by definition modules. A definition module does not implicitly re-export imported identifiers.
 
 ```modula-2
