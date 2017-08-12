@@ -289,8 +289,8 @@ In the above example, instances of type `DrawMsg` and `SetColourMsg` are both pa
 PROCEDURE Dispatch ( self : Point; CONST msg : Message );
 BEGIN
   CASE msg OF
-  | DrawMsgID : msg.draw(self)
-  | SetColourMsgID : msg.setColour(self, msg.colour)
+  | DrawMsg : msg.draw(self)
+  | SetColourMsg : msg.setColour(self, msg.colour)
   END;
 END Dispatch;
 ```
