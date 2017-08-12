@@ -291,6 +291,8 @@ A constant is an identifier that represents an immutable value determined at com
 constDefinition :=
   CONST ident '=' constExpression
   ;
+
+alias constDeclaration = constDefinition ;
 ```
 The expression that specifies the value of the constant must be a [constant expression](https://github.com/m2sf/m2bsk/wiki/Language-Description#constant-expression) and it may not be a module or type identifier.
 
