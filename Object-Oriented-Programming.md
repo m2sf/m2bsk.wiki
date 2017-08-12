@@ -314,3 +314,22 @@ msg := { SetColour, Colour.green };
 (* sending the message *)
 cPoint^.sendMsg(cPoint, msg);
 ```
+
+### Shorthand Syntax for Message Dispatch ###
+
+In most OOP languages the syntax used for message dispatch omits the first parameter of the method in the argument list and uses it instead as a qualifier.
+
+```
+firstArg.message(remainingArgs)
+```
+
+Modula-2 provides shorthand syntax that follows this form.
+
+A message dispatch of the form
+```Modula-2
+instance^.method(instance, arg2, arg3, ...);
+```
+may be abbreviated and is equivalent to
+```Modula-2
+instance.method(arg2, arg3, ...);
+```
