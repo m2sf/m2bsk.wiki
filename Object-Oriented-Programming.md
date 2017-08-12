@@ -317,7 +317,7 @@ BEGIN
   END (* CASE *)
 END NewDispatch;
 ...
-cPoint^.sndMessage := NewDispatch;
+cPoint^.sendMsg := NewDispatch;
 ```
 
 Under static message dispatch sending a message is a simple thing to do because it is identical to the actual procedure call. By contrast, under dynamic message dispatch a message must first be set up before it can be sent.
@@ -329,7 +329,7 @@ VAR msg : SetColourMsg;
 msg := { SetColour, Colour.green };
 
 (* sending the message *)
-cPoint^.sndMessage(cPoint, msg);
+cPoint^.sendMsg(cPoint, msg);
 ```
 
 ## Shorthand Syntax for Method Invocation ##
