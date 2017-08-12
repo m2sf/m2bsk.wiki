@@ -57,7 +57,7 @@ In the example above, a new extensible record type `ColourPoint` is defined as a
 In Modula-2 a method slot is realised as a field of a procedure type.
 
 ```Modula-2
-TYPE Point = RECORD ( NONE )
+TYPE Point = RECORD ( NIL )
   x, y : REAL;
   draw : PROCEDURE ( Point )
 END;
@@ -121,7 +121,7 @@ To allocate a record dynamically a pointer type whose target is the record type 
 ```Modula-2
 TYPE Point : POINTER TO PointDescriptor;
 
-TYPE PointDescriptor = RECORD ( NONE )
+TYPE PointDescriptor = RECORD ( NIL )
   x, y : REAL;
   draw : PROCEDURE ( Point )
 END;
@@ -138,7 +138,7 @@ Because the size of a pointer is always the same, a pointer whose target type is
 ```Modula-2
 TYPE Point : POINTER TO PointDescriptor;
 
-TYPE PointDescriptor = RECORD ( NONE )
+TYPE PointDescriptor = RECORD ( NIL )
   x, y : REAL;
   draw : PROCEDURE ( Point )
 END;
@@ -228,7 +228,7 @@ The `draw` field in base type `Point` is an example of static message dispatch.
 ```Modula-2
 TYPE Point : POINTER TO PointDescriptor;
 
-TYPE PointDescriptor = RECORD ( NONE )
+TYPE PointDescriptor = RECORD ( NIL )
   x, y : REAL;
   draw : PROCEDURE ( Point )
 END;
@@ -247,7 +247,7 @@ Dynamic message dispatch is the ability to remove, add and modify messages at ru
 ```Modula-2
 TYPE Point : POINTER TO PointDescriptor;
 
-TYPE PointDescriptor = RECORD ( NONE )
+TYPE PointDescriptor = RECORD ( NIL )
   x, y : REAL;
   sendMsg : PROCEDURE ( Point, Message )
 END;
@@ -258,7 +258,7 @@ PROCEDURE Dispatch ( self : Point; CONST msg : Message );
 To make the dispatch procedure generic requires it to accept different types of messages without changing its signature. This can be achieved by encoding each message's procedure pointer and parameters in a record type extension of a single base type that represents all messages.
 
 ```Modula-2
-TYPE Message = RECORD ( NONE ) END;
+TYPE Message = RECORD ( NIL ) END;
 
 TYPE DrawMsg = RECORD ( Message )
   draw : PROCEDURE ( Point )
@@ -303,6 +303,23 @@ BEGIN
   msg.draw(self) (* compile time error: undefined field draw *)
 ```
 
+When new messages are added to a type, a new dispatch procedure needs to be added that will dispatch them but call the previous dispatch procedure for all other messages. The type's dispatch method slot then needs to be initialised with the new dispatch procedure.
+
+```Modula-2
+PROCEDURE NewDispatch ( self : Point; CONST msg : Message );
+BEGIN
+  CASE msg OF
+  | NewMessage1 : msg.newMsg1(self, args ...)
+  | NewMessage2 : msg.newMsg2(self, args ...)
+  ...
+  ELSE
+    Dispatch(self, msg)
+  END (* CASE *)
+END NewDispatch;
+...
+cPoint^.sndMessage := NewDispatch;
+```
+
 Under static message dispatch sending a message is a simple thing to do because it is identical to the actual procedure call. By contrast, under dynamic message dispatch a message must first be set up before it can be sent.
 
 ```Modula-2
@@ -312,7 +329,7 @@ VAR msg : SetColourMsg;
 msg := { SetColour, Colour.green };
 
 (* sending the message *)
-cPoint^.Dispatch(cPoint, msg);
+cPoint^.sndMessage(cPoint, msg);
 ```
 
 ## Shorthand Syntax for Method Invocation ##
