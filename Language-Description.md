@@ -236,15 +236,12 @@ person.friend := Rubbles.Barney;
 person.friend.spouse := Rubbles.Betty;
 ```
 
-For brevity and convenience, an `ALIAS` declaration may be used within program and implementation modules to declare an unqualified alias for a qualified identifier within the scope in which the declaration is made. The alias name must match the unqualified identifier it represents. This facility replaces unqualified import in earlier versions of Modula&#8209;2.
+For brevity and convenience, an `ALIAS` declaration may be used within program and implementation modules to declare an unqualified alias for a qualified identifier. This facility replaces unqualified import in earlier versions of Modula&#8209;2.
 
 ```modula-2
-PROCEDURE Local;
 ALIAS Fred = Flintstones.Fred;
-BEGIN
-  ...
-  person := Fred; (* unqualified alias *)
-END Local;
+...
+person := Fred; (* unqualified alias *)
 ```
 
 ## Institution ##
@@ -257,13 +254,19 @@ A *definition* is an institution of interface of an entity, a *declaration* is a
 
 ### Aliases ###
 
-An alias represents the unqualified name of a qualified identifier. An alias may be instituted only within implementation and program modules. An alias is visible only within the scope in which it is declared. The syntax of an alias declaration clause is
+An alias represents the unqualified name of a qualified identifier. The unqualified name is called alias and the qualified identifier it represents is called its translation. An alias may be instituted within implementation and program modules only. It is visible only within the scope in which it is declared. There are two ways to declare aliases, explicitly by name or implicitly by wildcard.
 
 ```antlr
 aliasDeclaration :=
   namedAliasDecl | wildcardAliasDecl
   ;
+```
 
+#### Named Alias Declaration ####
+
+A named alias declaration specifies one or more aliases to be declared explicitly by their name. An alias declaration for a single alias specifies its translation explicitly. The alias must match the unqualified identifier of its translation. An alias declaration for multiple aliases specifies their translations implicitly by qualified wildcard.
+
+```antlr
 namedAliasDecl :=
   aliasName ( '=' qualifiedName | ( ',' aliasName )* '=' qualifiedWildcard )
   ;
@@ -275,12 +278,27 @@ alias qualifiedName = qualident ;
 qualifiedWildcard :=
   qualident '.*'
   ;
+```
 
+A declaration of the form
+```Modula-2
+ALIAS Fred = Flintstone.Fred;
+```
+declares a single alias `Fred` to represent the qualified identifier `Flintstone.Fred`.
+
+A declaration of the form
+```Modula-2
+ALIAS Fred, Wilma = Flintstone.*;
+```
+declares two aliases `Fred` and `Wilma` to represent `Flintstone.Fred` and `Flintstone.Wilma` respectively.
+
+#### Wildcard Alias Declaration ####
+
+```antlr
 wildcardAliasDecl :=
   '*' '=' qualifiedWildcard
   ;
 ```
-The alias name must match the unqualified identifier it represents. Any violation shall cause a compile time fault.
 
 
 ### Constants ###
