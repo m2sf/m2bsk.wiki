@@ -312,7 +312,7 @@ VAR msg : SetColourMsg;
 msg := { SetColour, Colour.green };
 
 (* sending the message *)
-cPoint^.sendMsg(cPoint, msg);
+cPoint^.Dispatch(cPoint, msg);
 ```
 
 ## Shorthand Syntax for Method Invocation ##
@@ -320,7 +320,7 @@ cPoint^.sendMsg(cPoint, msg);
 In most OOP languages the syntax used for method invocation omits the first parameter of the method in the argument list and uses it instead as a qualifier.
 
 ```
-firstArg.message(remainingArgs)
+firstArg.method(remainingArgs)
 ```
 
 Modula-2 provides shorthand syntax that follows this form.
