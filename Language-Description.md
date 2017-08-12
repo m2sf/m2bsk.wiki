@@ -192,6 +192,7 @@ alias ForeignIdentifier = QuotedLiteral ;
 
 
 ### Implementation Defined Pragmas ###
+
 Implementation defined pragmas are specific to a language processor and should therefore be ignored by other language processors. An implementation defined pragma may be preceded with an implementation specific prefix in order to distinguish it from other implementation defined pragmas for other processors that may use the same pragma symbol. When a processor does not understand an implementation defined pragma it will emit an informational, warning, error or fatal error message depending on the pragma's message mode suffix.
 
 ```antlr
@@ -253,6 +254,33 @@ The introduction of a name along with an associated specification of an entity i
 * declaration
 
 A *definition* is an institution of interface of an entity, a *declaration* is an institution of implementation. However, in the case of constants, variables and types other than opaque pointer types and ADTs, interface and implementation are inseparable. For this reason, by convention, any institution within the definition part of a library module is called a definition and any institution within the implementation part of a library module is called a declaration.
+
+### Aliases ###
+
+An alias represents the unqualified name of a qualified identifier. An alias may be instituted only within implementation and program modules. An alias is visible only within the scope in which it is declared. The syntax of an alias declaration clause is
+
+```antlr
+aliasDeclaration :=
+  namedAliasDecl | wildcardAliasDecl
+  ;
+
+namedAliasDecl :=
+  aliasName ( '=' qualifiedName | ( ',' aliasName )* '=' qualifiedWildcard )
+  ;
+
+alias aliasName = StdIdent ;
+
+alias qualifiedName = qualident ;
+
+qualifiedWildcard :=
+  qualident '.*'
+  ;
+
+wildcardAliasDecl :=
+  '*' '=' qualifiedWildcard
+  ;
+```
+The alias name must match the unqualified identifier it represents. Any violation shall cause a compile time fault.
 
 
 ### Constants ###
