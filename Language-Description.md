@@ -497,6 +497,28 @@ TO DO
 
 ## Statements ##
 
+A statement is an action that can be executed to cause a transformation of the computational state of a program. Statements are used for their effects only, they do not return values and they may not occur within expressions. 
+
+The following statements are available:
+
+[`Assignment`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-assignment-statement),
+[`Increment`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-increment-statement),
+[`Decrement`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-decrement-statement),
+[`Procedure Call`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-procedure-call-statement),
+[`RETURN`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-return-statement),
+[`NEW`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-new-statement),
+[`RELEASE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-release-statement),
+[`IF`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-if-statement),
+[`CASE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-case-statement),
+[`LOOP`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-loop-statement),
+[`WHILE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-while-statement),
+[`REPEAT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-repeat-statement),
+[`FOR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-for-statement),
+[`EXIT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-exit-statement),
+[`READ`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-read-statement),
+[`WRITE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-write-statement);
+
+
 ### The Assignment Statement ###
 
 The assignment statement is used to assign a value to a mutable value. It consists of a designator followed by the assignment symbol `:=`, followed by an expression. The designator is called the L-value, the expression is called the R-value. The L-value must be mutable and the types of L-value and R-value must be assignment compatible. If these conditions are not met, a compile time error shall occur.
