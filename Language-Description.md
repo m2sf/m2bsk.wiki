@@ -236,7 +236,7 @@ person.friend := Rubbles.Barney;
 person.friend.spouse := Rubbles.Betty;
 ```
 
-For brevity and convenience, an `ALIAS` declaration may be used to declare an unqualified alias for a qualified identifier. This facility replaces unqualified import in earlier versions of Modula&#8209;2.
+For brevity, an `ALIAS` declaration may be used to declare an unqualified alias for a qualified identifier. This facility replaces unqualified import in earlier versions of Modula&#8209;2.
 
 ```modula-2
 ALIAS Fred = Flintstones.Fred;
