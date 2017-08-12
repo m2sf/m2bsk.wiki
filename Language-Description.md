@@ -497,7 +497,7 @@ TO DO
 
 ## Statements ##
 
-A statement is an action that can be executed to cause a transformation of the computational state of a program. Statements are used for their effects only, they do not return values and they may not occur within expressions. 
+A statement represents an action that can be executed to cause a transformation of the computational state of a program. Statements are used for their effects only, they do not return values and they may not occur within expressions. 
 
 The following statements are available:
 
