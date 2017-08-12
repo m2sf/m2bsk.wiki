@@ -10,7 +10,7 @@ This objective notwithstanding, the facility of extensible record types is suffi
 
 The Oberon style OOP is rather spartan without much syntactic sugar nor automatisms that save the programmer mundane tasks such as initialisation of method slots. But the absence of such features also offers choices that are otherwise precluded by such features. Most notably, the ability to implement dynamic dispatch makes the Oberon style more powerful than OOP languages that only support static dispatch.
 
-Unlike Oberon, Modula-2 R10 does not provide any type test operator, nor special type guard syntax. Instead, the `CASE` statement is used to test the type of an extensible record and act as a type guard.
+Unlike Oberon, Modula-2 R10 does not provide any type test operator, nor special type guard syntax. Instead, the `CASE` statement is used to test the type of an instance of an extensible record type and act as a type guard.
 
 ## Terminology ##
 
