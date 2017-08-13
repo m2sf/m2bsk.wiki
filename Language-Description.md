@@ -420,7 +420,7 @@ typeDeclaration :=
 
 #### Opaque Types ###
 
-An opaque type is a pointer types whose name is public but whose target type is hidden. Its definition is placed in a definition module.  
+An opaque type is a pointer type whose name is public but whose target type is hidden. Its definition is placed in a definition module. It has the following syntax
 
 ```antlr
 opaqueTypeDefinition :=
@@ -428,7 +428,7 @@ opaqueTypeDefinition :=
   ;
 ```
 
-A corresponding declaration with the target type must be placed in the corresponding implementation module.
+A corresponding declaration with the target type must be placed in the corresponding implementation module. It has the following syntax
 
 ```antlr
 opaqueTypeCompletion :=
