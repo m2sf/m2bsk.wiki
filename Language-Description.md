@@ -347,7 +347,9 @@ The expression that specifies the value of the constant must be a [constant expr
 
 ### Variables ###
 
-A variable is a named reference to a mutable value. It is always associated with a type and may only hold values of its type. The type is specified in its institution clause and is immutable. A variable may be instituted within definition, implementation and program modules. The syntax of variable institution differs depending on whether it is a definition or declaration.
+A variable is a named reference to a mutable value. It is always associated with a type and may only hold values of its type. The type is specified in its institution clause and is immutable. A variable may be instituted within definition, implementation and program modules. The syntax of variable definition and declaration differs slightly.
+
+#### Variable Definition ####
 
 A variable definition may define variables of named types only.
 
@@ -357,6 +359,9 @@ varDefinition :=
   ;
 ```
 Variables defined in a definition module are always exported immutable. Such a variable is mutable within the corresponding implementation module but immutable within any module that imports the module that defines it.
+
+
+#### Variable Declaration ####
 
 A variable declaration may declare variables of named or anonymous types.
 
