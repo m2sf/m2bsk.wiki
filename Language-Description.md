@@ -304,15 +304,20 @@ wildcardAliasDecl :=
 
 A wildcard alias declaration within the context and of the form
 ```Modula-2
-TYPE Colour = ( Red, Green, Blue );
+TYPE MsgType = ( Info, Warning, Error, Fatal );
 
-PROCEDURE Draw ( x, y : REAL; c : Colour );
-ALIAS * = Colour.*;
+PROCEDURE EmitMsg ( type : MsgType; text : ARRAY OF CHAR );
+ALIAS * = MsgType.*;
 BEGIN
-
-END Draw;
+  CASE type OF
+  | Info : ...
+  | Warning : ...
+  | Error : ...
+  | Fatal : ...
+  END (* CASE *)
+END EmitMsg;
 ```
-declares aliases `Red`, `Green` and `Blue` visible within the scope of procedure `Draw` to represent `Colour.Red`, `Colour.Green` and `Colour.Blue` respectively.
+declares aliases `Info`, `Warn`, `Error` and `Fatal` visible within the scope of procedure `EmitMsg` to represent `MsgType.Info`, `MsgType.Warn`, `MsgType.Error` and `MsgType.Fatal` respectively.
 
 
 ### Constants ###
