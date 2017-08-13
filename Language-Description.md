@@ -317,7 +317,7 @@ BEGIN
   END (* CASE *)
 END EmitMsg;
 ```
-declares aliases `Info`, `Warn`, `Error` and `Fatal` visible within the scope of procedure `EmitMsg` to represent `MsgType.Info`, `MsgType.Warn`, `MsgType.Error` and `MsgType.Fatal` respectively.
+declares aliases `Info`, `Warn`, `Error` and `Fatal` within the scope of procedure `EmitMsg` to represent `MsgType.Info`, `MsgType.Warn`, `MsgType.Error` and `MsgType.Fatal` respectively.
 
 
 ### Constants ###
