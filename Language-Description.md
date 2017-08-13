@@ -294,11 +294,25 @@ declares two aliases `Fred` and `Wilma` to represent `Flintstone.Fred` and `Flin
 
 #### Wildcard Alias Declaration ####
 
+A wildcard alias declaration clause declares all aliases that match a qualified wildcard. The qualifying part of the qualified wildcard must match the qualified identifier of an enumeration type.
+
 ```antlr
 wildcardAliasDecl :=
   '*' '=' qualifiedWildcard
   ;
 ```
+
+A wildcard alias declaration within the context and of the form
+```Modula-2
+TYPE Colour = ( Red, Green, Blue );
+
+PROCEDURE Draw ( x, y : REAL; c : Colour );
+ALIAS * = Colour.*;
+BEGIN
+
+END Draw;
+```
+declares aliases `Red`, `Green` and `Blue` visible within the scope of procedure `Draw` to represent `Colour.Red`, `Colour.Green` and `Colour.Blue` respectively.
 
 
 ### Constants ###
