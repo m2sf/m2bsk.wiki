@@ -356,6 +356,7 @@ varDefinition :=
   VAR ( identList ':' typeIdent ';' )+
   ;
 ```
+Variables defined in a definition module are always exported immutable. Such a variable is mutable within the corresponding implementation module but immutable within any module that imports the module that defines it.
 
 A variable declaration may declare variables of named or anonymous types.
 
@@ -370,8 +371,6 @@ anonType :=
 ```
 
 Variables of pointer types are automatically intialised to hold the invalid pointer value `NIL`. The value of a variable of any other type is undetermined when it is allocated. A value may be assigned at runtime.
-
-Variables defined in a definition module are always exported immutable. Such a variable is mutable within the corresponding implementation module but immutable within any module that imports the module that defines it.
 
 
 ### Type Definition ###
