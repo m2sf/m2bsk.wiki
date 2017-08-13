@@ -312,7 +312,7 @@ declares aliases for every enumerated value in enumeration type `MsgType`. The r
 
 #### Visibility of Aliases ####
 
-Unlike unqualified names brought into scope by unqualified import in earlier versions of Modula-2, unqualified names declared by an alias declaration have local scope. They are only visible within the scope in which they are declared. This reduces the likelihood of name collision when using unqualified names.
+Unlike unqualified names brought into scope by unqualified import in earlier versions of Modula-2, unqualified names declared by an alias declaration have local scope. They are only visible within the scope in which they are declared, reducing the likelihood of name collision when using unqualified names.
 
 An alias declaration within the context and of the form
 ```Modula-2
