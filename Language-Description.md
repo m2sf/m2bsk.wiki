@@ -428,7 +428,7 @@ opaqueTypeDefinition :=
   ;
 ```
 
-A corresponding declaration with the target type must be placed in the corresponding implementation module. It has the following syntax
+A matching declaration specifying the target type must be placed in the corresponding implementation module. It has the following syntax
 
 ```antlr
 opaqueTypeCompletion :=
