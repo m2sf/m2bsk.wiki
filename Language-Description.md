@@ -304,11 +304,11 @@ wildcardAliasDecl :=
 
 A wildcard alias declaration within the context and of the form
 ```Modula-2
-TYPE MsgType = ( Info, Warning, Error, Fatal );
+TYPE Colour = ( Red, Green, Blue );
 ...
-ALIAS * = MsgType.*;
+ALIAS * = Colour.*;
 ```
-declares aliases for every enumerated value in enumeration type `MsgType`. The resulting aliases are `Info`, `Warn`, `Error` and `Fatal` representing `MsgType.Info`, `MsgType.Warn`, `MsgType.Error` and `MsgType.Fatal` respectively.
+declares aliases for every enumerated value in enumeration type `Colour`. The resulting aliases are `Red`, `Green` and `Blue` representing `Colour.Red`, `Colour.Green` and `Colour.Blue` respectively.
 
 #### Visibility of Aliases ####
 
