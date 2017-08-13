@@ -294,7 +294,7 @@ declares two aliases `Fred` and `Wilma` to represent `Flintstone.Fred` and `Flin
 
 #### Wildcard Alias Declaration ####
 
-A wildcard alias declaration clause declares all aliases that match a qualified wildcard. The qualifying part of the qualified wildcard must match the qualified identifier of an enumeration type.
+A wildcard alias declaration clause declares all aliases matching a qualified wildcard. The qualifying part of the qualified wildcard must reference an enumeration type.
 
 ```antlr
 wildcardAliasDecl :=
@@ -305,19 +305,30 @@ wildcardAliasDecl :=
 A wildcard alias declaration within the context and of the form
 ```Modula-2
 TYPE MsgType = ( Info, Warning, Error, Fatal );
+...
+ALIAS * = MsgType.*;
+```
+declares aliases for every enumerated value in enumeration type `MsgType`. The resulting aliases are `Info`, `Warn`, `Error` and `Fatal` representing `MsgType.Info`, `MsgType.Warn`, `MsgType.Error` and `MsgType.Fatal` respectively.
+
+#### Visibility of Aliases ####
+
+Unlike unqualified names brought into scope by unqualified import in earlier versions of Modula-2, unqualified names declared by an alias declaration have local scope. They are only visible within the scope in which they are declared. This reduces the likelihood of name collision when using unqualified names.
+
+An alias declaration of the form
+```Modula-2
+TYPE MsgType = ( Info, Warning, Error, Fatal );
+
+(* aliases for MsgType values are not in scope here *)
 
 PROCEDURE EmitMsg ( type : MsgType; CONST text : ARRAY OF CHAR );
 ALIAS * = MsgType.*;
 BEGIN
-  CASE type OF
-  | Info : ...
-  | Warning : ...
-  | Error : ...
-  | Fatal : ...
-  END (* CASE *)
+  (* aliases for MsgType values are in scope here *)
 END EmitMsg;
+
+(* aliases for MsgType values are no longer in scope here *)
 ```
-declares aliases `Info`, `Warn`, `Error` and `Fatal` within the scope of procedure `EmitMsg` to represent `MsgType.Info`, `MsgType.Warn`, `MsgType.Error` and `MsgType.Fatal` respectively.
+declares aliases `Info`, `Warning`, `Error` and `Fatal` within the local scope of procedure `EmitMsg`. The aliases are visible only within the scope of procedure `EmitMsg`.
 
 
 ### Constants ###
