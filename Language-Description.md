@@ -306,7 +306,7 @@ A wildcard alias declaration within the context and of the form
 ```Modula-2
 TYPE MsgType = ( Info, Warning, Error, Fatal );
 
-PROCEDURE EmitMsg ( type : MsgType; text : ARRAY OF CHAR );
+PROCEDURE EmitMsg ( type : MsgType; CONST text : ARRAY OF CHAR );
 ALIAS * = MsgType.*;
 BEGIN
   CASE type OF
