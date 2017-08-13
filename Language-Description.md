@@ -236,7 +236,7 @@ person.friend := Rubbles.Barney;
 person.friend.spouse := Rubbles.Betty;
 ```
 
-For brevity, an `ALIAS` declaration may be used to declare an unqualified alias for a qualified identifier. This facility replaces unqualified import in earlier versions of Modula&#8209;2.
+For brevity, an `ALIAS` declaration may be used to declare an unqualified alias name for a qualified identifier. This facility replaces unqualified import in earlier versions of Modula&#8209;2.
 
 ```modula-2
 ALIAS Fred = Flintstones.Fred;
@@ -254,7 +254,7 @@ A *definition* is an institution of interface of an entity, a *declaration* is a
 
 ### Aliases ###
 
-An alias represents the unqualified name of a qualified identifier. The unqualified name is called alias and the qualified identifier it represents is called its translation. An alias may be instituted within implementation and program modules only. It is visible only within the scope in which it is declared. There are two ways to declare aliases, explicitly by name or implicitly by wildcard.
+An alias represents the unqualified name of a qualified identifier. The unqualified name is called alias and the qualified identifier it represents is called its translation. An alias may be instituted within implementation and program modules only. It is visible only within the scope in which it is declared. The translation must be visible in the scope where the alias is declared and in every scope where the alias is used. There are two ways to declare aliases, explicitly by name or implicitly by wildcard.
 
 ```antlr
 aliasDeclaration :=
