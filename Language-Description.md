@@ -375,7 +375,9 @@ anonType :=
   ;
 ```
 
-Variables of pointer types are automatically intialised to hold the invalid pointer value `NIL`. The value of a variable of any other type is undetermined when it is allocated. A value may be assigned at runtime.
+#### Variable Initialisation ####
+
+Variables of pointer types are automatically intialised to hold the invalid pointer value `NIL`. Variables of other types are not initialised. Their values are undetermined after allocation and must be explicitly initialised by assignment at runtime.
 
 
 ### Type Definition ###
