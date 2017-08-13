@@ -386,7 +386,7 @@ A type is a classification of units of data that determines storage representati
 
 #### Type Definition ####
 
-A type definition may specify any type constructor except the indeterminate record type constructor.
+A type definition may specify any type constructor except the indeterminate type constructor.
 
 ```antlr
 typeDefClause :=
