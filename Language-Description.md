@@ -347,7 +347,7 @@ The expression that specifies the value of the constant must be a [constant expr
 
 ### Variables ###
 
-A variable is a named reference to a mutable value. It is always associated with a type and may only hold values of its type. The type is specified in its institution clause and is immutable. A variable may be instituted within definition, implementation and program modules. The syntax of variable definition and declaration differs slightly.
+A variable is a named reference to a mutable value. It is always associated with a type and may only hold values of its type. The type is specified in its institution clause and is immutable. A variable may be instituted within definition, implementation and program modules. The syntax of variable definition and declaration clauses differs slightly.
 
 #### Variable Definition ####
 
@@ -380,19 +380,42 @@ anonType :=
 Variables of pointer types are automatically intialised to hold the invalid pointer value `NIL`. Variables of other types are not initialised. Their values are undetermined after allocation and must be explicitly initialised by assignment at runtime.
 
 
-### Type Definition ###
+### Types ###
 
-A type is defined by a type definition clause of which there are 10 kinds:
-* opaque type defintion
-* alias type definition
-* derived type definition
-* subrange type definition
-* enumeration type definition
-* set type definition
-* array type definition
-* record type definition
-* pointer type definition
-* procedure type definition
+A type is a classification of units of data that determines storage representation, value range and semantics. A type may be instituted within definition, implementation and program modules. The syntax of type definition and declaration clauses differs slightly.
+
+#### Type Definition ####
+
+A type definition may specify any type constructor except the indeterminate record type constructor.
+
+```antlr
+typeDefClause :=
+  TYPE ( typeDefinition ';' )+
+  ;
+
+typeDefinition :=
+  ident '=' ( OPAQUE | type )
+  ;
+
+type :=
+  aliasType | derivedType | subrangeType | enumType | setType |
+  arrayType | recordType | pointerType | procedureType
+  ;
+```
+
+#### Type Declaration ####
+
+A type declaration may specify any type constructor except the `OPAQUE` type constructor.
+
+```antlr
+typeDeclClause :=
+  TYPE ( typeDeclaration ';' )+
+  ;
+
+typeDeclaration :=
+  ident '=' ( indeterminateType | type )
+  ;
+```
 
 
 #### Opaque Type Definition ###
