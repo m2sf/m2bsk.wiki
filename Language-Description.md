@@ -358,7 +358,7 @@ varDefinition :=
   VAR ( identList ':' typeIdent ';' )+
   ;
 ```
-Variables defined in a definition module are always exported immutable. Such a variable is mutable within the corresponding implementation module but immutable within any module that imports the module that defines it.
+Variables defined in a definition module are always exported immutable. They are mutable only within the corresponding implementation module and immutable within any other scope.
 
 
 #### Variable Declaration ####
