@@ -365,8 +365,7 @@ varOrFieldDeclaration :=
   ;
 
 anonType :=
-  ARRAY valueCount OF typeIdent |
-  subrangeType | procedureType
+  ARRAY valueCount OF typeIdent | subrangeType | procedureType
   ;
 ```
 
