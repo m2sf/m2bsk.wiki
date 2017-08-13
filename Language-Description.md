@@ -347,11 +347,26 @@ The expression that specifies the value of the constant must be a [constant expr
 
 ### Variables ###
 
-A variable is a named reference to a mutable value. It is always associated with a type and may only hold values of its type. The type is specified in its institution clause and is immutable. A variable may be instituted within definition, implementation and program modules. The syntax of a variable institution clause is
+A variable is a named reference to a mutable value. It is always associated with a type and may only hold values of its type. The type is specified in its institution clause and is immutable. A variable may be instituted within definition, implementation and program modules. The syntax of variable institution differs depending on whether it is a definition or declaration.
+
+A variable definition may define variables of named types only.
 
 ```antlr
 varDefinition :=
   VAR ( identList ':' typeIdent ';' )+
+  ;
+```
+
+A variable declaration may declare variables of named or anonymous types.
+
+```antlr
+varOrFieldDeclaration :=
+  identList ':' ( typeIdent | anonType )
+  ;
+
+anonType :=
+  ARRAY valueCount OF typeIdent |
+  subrangeType | procedureType
   ;
 ```
 
