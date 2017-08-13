@@ -418,17 +418,23 @@ typeDeclaration :=
 ```
 
 
-#### Opaque Type Definition ###
+#### Opaque Types ###
 
-An opaque type is defined by an opaque type definition clause of the form:
+An opaque type is a pointer types whose name is public but whose target type is hidden. Its definition is placed in a definition module.  
+
 ```antlr
 opaqueTypeDefinition :=
   TYPE ident '=' OPAQUE
   ;
 ```
-An opaque type definition defines only the type identifier but not the structure of the type. In this sense, an opaque type definition is incomplete and must be completed by a corresponding type declaration in the corresponding implementation module.
 
-Opaque types are always pointer types.
+A corresponding declaration with the target type must be placed in the corresponding implementation module.
+
+```antlr
+opaqueTypeCompletion :=
+  TYPE ident '=' POINTER TO targetTypeIdent
+  ;
+```
 
 
 #### Alias Type Definition ###
