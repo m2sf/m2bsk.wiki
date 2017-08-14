@@ -551,6 +551,7 @@ recordTypeInstitution :=
   ;
 
 alias recTypeToExtend = recordTypeIdent ;
+
 alias fieldList = varOrFieldDeclaration ;
 ```
 A record type may be extensible or non-extensible.
