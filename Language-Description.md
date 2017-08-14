@@ -418,7 +418,7 @@ typeDeclaration :=
 ```
 
 
-#### Opaque Types ###
+#### Opaque Types ####
 
 An opaque type is a pointer type whose name is public but whose target type is hidden. Its definition is placed in a definition module. It has the following syntax
 
@@ -437,7 +437,7 @@ opaqueTypeCompletion :=
 ```
 
 
-#### Alias Types ###
+#### Alias Types ####
 
 An alias type is a synonym for another type. The type for which it is a synonym is called its base type. The syntax for its institution is 
 
@@ -461,7 +461,7 @@ derivedTypeInstitution :=
 The type obtains its properties from its base type, except for its identifier. A derived type and its base type are different types and the two are **not** interchangeable.
 
 
-#### Subrange Types ###
+#### Subrange Types ####
 
 A subrange type is a subtype of an ordinal type. The type of which it is a subtype is called its base type. A subrange type obtains its properties from its base type, except for its identifier and its value range. The value range of a subrange type is a subset, but not necessarily a strict subset of the value range of its base type. The syntax for its institution is
 
@@ -474,26 +474,44 @@ alias lowerBound, upperBound = constExpression;
 
 alias ordinalType = typeIdent;
 ```
-A subrange type is always upwards compatible with its base type, but a base type is not downwards compatible with its subtypes.
+A subrange type is always upwards compatible with its base type, but a base type is not downwards compatible with its subtypes. This restriction exists because any value of a subrange type is always a legal value of its base type but a value of a base type is not necessarily a legal value of its subrange type.
 
 
-#### Enumeration Type Definition ###
+#### Enumeration Types ####
 
-An enumeration type is defined by an enumeration type definition clause of the form:
+An enumeration type is an ordinal type whose legal values are determined by an identifier list given in its institution clause.
+
 ```antlr
-enumTypeDefinition :=
+enumTypeInstitution :=
   TYPE ident '=' '(' ( '+' enumTypeToExtend ',' )? identList ')'
   ;
 
 alias enumTypeToExtend = typeIdent;
 ```
-An enumeration type definition defines an ordinal type with the values given in its type definition. The first value always has the ordinal value zero. The ordinal value of any following value is the ordinal value of its predecessor incremented by one.
 
-The definition of an enumeration type may reference the identifier of another enumeration type before the value list prefixed by a plus. This has the effect of copy-pasting the values of the referenced enumeration type into the type definition. A type so defined is called a type extension of the referenced type.
+The identifier list is automatically enumerated, that is, each identifier is assigned an ordinal value. The ordinal value assigned to the leftmost identifier is always zero. The ordinal value assigned to any following identifier is the ordinal value of its predecessor incremented by one.
 
-An enumeration type is always downwards compatible with any of its type extensions, but an enumeration type extension is not upwards compatible with its base type.
+A type institution clause of the form
+```Modula-2
+TYPE Colour = ( Red, Green, Blue );
+```
+institutes an enumeration type `Colour` with three enumerated values `Red`, `Green` and `Blue` whose ordinal values are 0, 1 and 2 respectively.
 
-The maximum number of values in an enumeration type that an implementation supports must be at least 4096.
+
+#### Enumeration Type Extension ####
+
+An enumeration type may be instituted as an extension of another enumeration type. Such a type is called a type extension and the type it extends is called its base type. To institute a type extension of an enumeration type, the identifier list within the institution clause is preceded with the identifier of the base type preceded by the `+` symbol. An extension type inherits all the enumerated values of its base type with their ordinal values.
+
+A type institution clause of the form
+```Modula-2
+TYPE MoreColour = ( +Colour, Orange, Magenta, Cyan );
+```
+institutes an enumeration type `MoreColour` as an extension of enumeration type `Colour` with six enumerated values `Red`, `Green`, `Blue`, `Orange`, `Magenta` and `Cyan` whose ordinal values are 0 to 5 respectively.
+
+
+An enumeration type is always downwards compatible with any of its type extensions, but an enumeration type extension is not upwards compatible with its base type. This restriction exists because any value of a base type is always a legal value of its extension type but a value of an extension type is not necessarily a legal value of its base type.
+
+The maximum number of values in an enumeration type is implementation defined but must be at least 4096.
  
 
 #### Set Type Definition ###
