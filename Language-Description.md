@@ -540,18 +540,22 @@ arrayTypeInstitution :=
 The capacity limit determines the maximum number of components that can be stored in an instance of the array type. The component type determines the type of the values that can be stored. The index type is always `LONGCARD`. The index of the first component of an instance of an array type is always zero.
 
 
-#### Record Type Definition ###
+#### Record Types ####
 
-A record type is defined by a record type definition clause of the form:
+A record type is a compound type whose components are of arbitrary types. The components are called fields. The number of fields is arbitrary. The syntax for its institution is
+
 ```antlr
-recordTypeDefinition :=
+recordTypeInstitution :=
   TYPE ident '=' RECORD ( '(' recTypeToExtend ')' )?
   fieldList ( ';' fieldList )* END
   ;
-```
-A record type definition defines a compound type with an arbitrary number of fields. Fields are specified in its definition with a field identifier and a field type. A record type may be extensible or non-extensible.
 
-An extensible record type is defined by specifying a base type enclosed in parentheses following reserved word `RECORD` in the type definition. A record type whose definition lacks a base type specification is non-extensible.
+alias recTypeToExtend = recordTypeIdent ;
+alias fieldList = varOrFieldDeclaration ;
+```
+A record type may be extensible or non-extensible.
+
+An extensible record type is instituted by specifying a base type enclosed in parentheses following reserved word `RECORD` in the institution clause. A record type whose definition lacks a base type specification is non-extensible.
 
 An extensible record type that specifies `NIL` as its base type is a root type. Any extensible record type inherits all the fields from its base type, including any fields the base type may have inherited. A type so defined is also called a type extension of the base type.
 
