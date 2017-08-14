@@ -528,7 +528,7 @@ The component type determines the finite values of the set type. Each value may 
 The maximum number of elements in a set type is implementation defined but must be at least 128.
 
 
-#### Array Type Definition ###
+#### Array Types ####
 
 An array type is an indexed collection type with a capacity limit and a component type. Capacity limit and component type are specified in its institution clause.
 
