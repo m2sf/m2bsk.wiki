@@ -489,24 +489,24 @@ enumTypeInstitution :=
 alias enumTypeToExtend = typeIdent;
 ```
 
-The identifier list is automatically enumerated, that is, each identifier is assigned an ordinal value. The ordinal value assigned to the leftmost identifier is always zero. The ordinal value assigned to any following identifier is the ordinal value of its predecessor incremented by one.
+The identifier list is automatically enumerated, that is, each identifier is assigned an enumeration value. The enumeration value assigned to the leftmost identifier is always zero. The enumeration value assigned to any following identifier is the enumeration value of its predecessor incremented by one.
 
 A type institution clause of the form
 ```Modula-2
 TYPE Colour = ( Red, Green, Blue );
 ```
-institutes an enumeration type `Colour` with three enumerated values `Red`, `Green` and `Blue` whose ordinal values are 0, 1 and 2 respectively.
+institutes an enumeration type `Colour` with three enumerated values `Red`, `Green` and `Blue` whose enumeration values are 0, 1 and 2 respectively.
 
 
 #### Enumeration Type Extension ####
 
-An enumeration type may be instituted as an extension of another enumeration type. Such a type is called a type extension and the type it extends is called its base type. To institute a type extension of an enumeration type, the identifier list within the institution clause is preceded with the identifier of the base type preceded by the `+` symbol. An extension type inherits all the enumerated values of its base type with their ordinal values.
+An enumeration type may be instituted as an extension of another enumeration type. Such a type is called a type extension and the type it extends is called its base type. To institute a type extension of an enumeration type, the identifier list within the institution clause is preceded with the identifier of the base type preceded by the `+` symbol. An extension type inherits all the enumerated values of its base type along with their enumeration values.
 
 A type institution clause of the form
 ```Modula-2
 TYPE MoreColour = ( +Colour, Orange, Magenta, Cyan );
 ```
-institutes an enumeration type `MoreColour` as an extension of enumeration type `Colour` with six enumerated values `Red`, `Green`, `Blue`, `Orange`, `Magenta` and `Cyan` whose ordinal values are 0 to 5 respectively.
+institutes an enumeration type `MoreColour` as an extension of enumeration type `Colour` with six enumerated values `Red`, `Green`, `Blue`, `Orange`, `Magenta` and `Cyan` whose enumeration values are 0 to 5 respectively.
 
 
 An enumeration type is always downwards compatible with any of its type extensions, but an enumeration type extension is not upwards compatible with its base type. This restriction exists because any value of a base type is always a legal value of its extension type but a value of an extension type is not necessarily a legal value of its base type.
