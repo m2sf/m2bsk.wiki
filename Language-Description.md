@@ -514,17 +514,18 @@ An enumeration type is always downwards compatible with any of its type extensio
 The maximum number of values in an enumeration type is implementation defined but must be at least 4096.
  
 
-#### Set Type Definition ###
+#### Set Types ####
 
-A set type is defined by a set type definition clause of the form:
+A set type is a collection type that represents a mathematical set of unique finite values and whose component type is an enumeration type. The syntax for its institution is
+
 ```antlr
-setTypeDefinition :=
-  TYPE ident '=' SET OF typeIdent
+setTypeInstitution :=
+  TYPE ident '=' SET OF enumTypeIdent
   ;
 ```
-A set type definition defines a collection type representing a mathematical set of finite values. A set type is always based on an enumeration type, which is called its component type. The component type determines the finite values of the set type. Each value may be stored in the set at most once.
+The component type determines the finite values of the set type. Each value may be stored in the set at most once.
 
-The maximum number of values in a set type that an implementation supports but must be at least 128.
+The maximum number of elements in a set type is implementation defined but must be at least 128.
 
 
 #### Array Type Definition ###
