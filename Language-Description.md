@@ -530,13 +530,14 @@ The maximum number of elements in a set type is implementation defined but must 
 
 #### Array Type Definition ###
 
-An array type is defined by an array type definition clause of the form:
+An array type is an indexed collection type with a capacity limit and a component type. Capacity limit and component type are specified in its institution clause.
+
 ```antlr
-arrayTypeDefinition :=
-  TYPE ident '=' ARRAY valueCount OF typeIdent
+arrayTypeInstitution :=
+  TYPE ident '=' ARRAY capacityLimit OF typeIdent
   ;
 ```
-An array type definition defines an indexed collection type with a component type and a capacity limit. Capacity limit and component type are given in its definition. The capacity limit determines the maximum number of values that can be stored in an instance of the array type. The component type determines the type of the values that can be stored.
+The capacity limit determines the maximum number of components that can be stored in an instance of the array type. The component type determines the type of the values that can be stored. The index type is always `LONGCARD`. The index of the first component of an instance of an array type is always zero.
 
 
 #### Record Type Definition ###
