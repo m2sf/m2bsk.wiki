@@ -542,7 +542,7 @@ The capacity limit determines the maximum number of components that can be store
 
 #### Record Types ####
 
-A record type is a compound type whose components are of arbitrary types. The components are called fields. The number of fields is arbitrary. The syntax for its institution is
+A record type is a compound type whose components are of arbitrary types. Components are called fields. The number of fields is arbitrary. The syntax for its institution is
 
 ```antlr
 recordTypeInstitution :=
