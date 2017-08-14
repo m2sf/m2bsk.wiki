@@ -442,11 +442,9 @@ opaqueTypeCompletion :=
 An alias type is a synonym for another type. The type for which it is a synonym is called its base type. The syntax for its institution is 
 
 ```antlr
-aliasTypeDefinition :=
+aliasTypeInstitution :=
   TYPE ident '=' ALIAS OF typeIdent
   ;
-
-alias aliasTypeDeclaration = aliasTypeDefinition ;
 ```
 An alias type and its base type are identical and thus interchangeable.
 
@@ -456,20 +454,19 @@ An alias type and its base type are identical and thus interchangeable.
 A derived type is a derivative of another type. The type from which it is derived is called its base type. The syntax for its institution is 
 
 ```antlr
-derivedTypeDefinition :=
+derivedTypeInstitution :=
   TYPE ident '=' typeIdent
   ;
-
-alias derivedTypeDeclaration = derivedTypeDefinition ;
 ```
 The type obtains its properties from its base type, except for its identifier. A derived type and its base type are different types and the two are **not** interchangeable.
 
 
-#### Subrange Type Definition ###
+#### Subrange Types ###
 
-A subrange type is defined by a subrange type definition clause of the form:
+A subrange type is a subtype of an ordinal type. The type of which it is a subtype is called its base type. A subrange type obtains its properties from its base type, except for its identifier and its value range. The value range of a subrange type is a subset, but not necessarily a strict subset of the value range of its base type. The syntax for its institution is
+
 ```antlr
-subrangeTypeDefinition :=
+subrangeTypeInstitution :=
   TYPE ident '=' '[' lowerBound '..' upperBound ']' OF ordinalType
   ;
 
@@ -477,7 +474,7 @@ alias lowerBound, upperBound = constExpression;
 
 alias ordinalType = typeIdent;
 ```
-A subrange type definition defines a new ordinal type as a subset of another ordinal type. A subrange type is always upwards compatible with its base type, but a base type is not downwards compatible with its subtypes.
+A subrange type is always upwards compatible with its base type, but a base type is not downwards compatible with its subtypes.
 
 
 #### Enumeration Type Definition ###
