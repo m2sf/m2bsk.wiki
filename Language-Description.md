@@ -437,26 +437,32 @@ opaqueTypeCompletion :=
 ```
 
 
-#### Alias Type Definition ###
+#### Alias Types ###
 
-An alias type is defined by an alias type definition clause of the form:
+An alias type is a synonym for another type. The type for which it is a synonym is called its base type. The syntax for its institution is 
+
 ```antlr
 aliasTypeDefinition :=
   TYPE ident '=' ALIAS OF typeIdent
   ;
+
+alias aliasTypeDeclaration = aliasTypeDefinition ;
 ```
-An alias type definition defines an alias name for an existing type. Both the alias name and the original name represent the same type and one may be used in place of the other.
+An alias type and its base type are identical and thus interchangeable.
 
 
-#### Derived Type Definition ###
+#### Derived Types ####
 
-A derived type is defined by a derived type definition clause of the form:
+A derived type is a derivative of another type. The type from which it is derived is called its base type. The syntax for its institution is 
+
 ```antlr
 derivedTypeDefinition :=
   TYPE ident '=' typeIdent
   ;
+
+alias derivedTypeDeclaration = derivedTypeDefinition ;
 ```
-A derived type definition defines a new type derived from an another type. A derived type and its original type are different types and one may not be used in place of the other.
+The type obtains its properties from its base type, except for its identifier. A derived type and its base type are different types and the two are **not** interchangeable.
 
 
 #### Subrange Type Definition ###
