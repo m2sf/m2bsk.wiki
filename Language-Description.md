@@ -2254,7 +2254,7 @@ The set of all collection types is denoted *T*<sub>*collection*</sub>.
 
 ### Type, Array ###
 
-An *array type* is a collection type whose components are well ordered and mapped to a subset of the ordinal numbers &#8469;&#8320; = { 0, 1, 2, 3 ... }.
+An *array type* is a collection type whose components are well ordered and mapped to the set of the first *m* ordinal numbers &#8469;&#8320; = { 0, 1, 2, 3 ... } where *m* is the [[capacity limit|Language-Description#capacity-limit]] of the array type.
 
 The set of all array types is denoted *T*<sub>*array*</sub>.
 
