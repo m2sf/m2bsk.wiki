@@ -1334,6 +1334,22 @@ Subtype equivalence is transitive.
 
 ## Enumeration Type Compatibility ##
 
+Enumeration types follow strict name equivalence.
+
+* any two enumeration values are fully compatible only if their types are fully compatible
+* any two enumeration types are fully compatible only if they are identical types
+
+Enumeration subrange types follow limited uni-directional subtype equivalence.
+
+Given two enumeration types `T1` and `T2` where `T2` is a subrange of `T1`,
+* an R-value of type `T1` may **not** be assigned to an L-value of type `T2`
+* an R-value of type `T2` may be assigned to an L-value of type `T1`
+* a value of type `T1` may **not** be passed to any parameter of type `T2`
+* a value of type `T2` may be passed to any parameter of type `T1`
+
+Subtype equivalence is transitive.
+
+
 ## Set Type Compatibility ##
 
 Set types follow component type equivalence.
