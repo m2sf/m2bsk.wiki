@@ -2161,6 +2161,15 @@ The *length* of a character string *s* is the number of characters stored in *s*
 * **length** *s* = **min** *n* for *n* &in; { &#8469;&#8320; | *s*<sub>*n*</sub> = ASCII.NUL }
 
 
+### Number Sets ###
+
+In this specification number sets are defined as follows:
+* the set of the natural numbers ℕ = { 0, 1, 2, 3, ... &infin; }
+* the set of the ordinal numbers 𝕆 = { 0, 1, 2, 3, ..., ω, ω+1, ω+2, ... }
+* the set of the whole numbers ℤ = { 0, 1, -1, 2, -2, 3, -3, ... }
+* the set of the real numbers ℝ = { *r* &in; ℝ | &forall; *r* = **sgn** *r* &middot; *n* **radix** *r*<sup>**exp* *r*</sup> } where *n* &in; ℕ
+
+
 ### Odd Value ###
 
 The *odd* value of a whole number *i* indicates whether *i* is odd. Its definition is
