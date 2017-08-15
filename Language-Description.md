@@ -2158,7 +2158,7 @@ The *entier* value of a real number *x* is the largest integer less than *x*. It
 ### Length ###
 
 The *length* of a character string *s* is the number of characters stored in *s* excluding its NUL terminator. Its definition is
-* **length** *s* = **min** *n* for *n* &in; { &#8469;&#8320; | *s*<sub>*n*</sub> = ASCII.NUL }
+* **length** *s* = **min** *n* for *n* &in; { &#8469; | *s*<sub>*n*</sub> = ASCII.NUL }
 
 
 ### Number Sets ###
@@ -2186,7 +2186,7 @@ The *signum* or ***sgn*** value of a signed number *x* indicates the sign of *x*
 
 ### Type, Any ###
 
-A type is a classification of storage units defined by a set of three properties: storage representation, value range and semantics.
+A *type* is a classification of storage units defined by a set of three properties: storage representation, value range and semantics.
 
 The set of all types is denoted *T*<sub>*any*</sub>.
 
@@ -2201,7 +2201,7 @@ The set of all builtin types is denoted *T*<sub>*builtin*</sub>.
 ### Type, Countable ###
 
 A *countable type* is a type that represents a set of values with a 1:1 correspondence to a subset of the ordinal numbers &#8469;&#8320;.
-* **countable** *T* if &exist; *f* : *T* &rarr; &#8469;&#8320;
+* **countable** *T* if &exist; *f* : *T* &rarr; &#8469;
 
 The set of all countable types is denoted *T*<sub>*countable*</sub>.
 * &forall; **countable** *T*, *T* &in; *T*<sub>*countable*</sub>
@@ -2210,7 +2210,7 @@ The set of all countable types is denoted *T*<sub>*countable*</sub>.
 ### Type, Enumerated ###
 
 An *enumerated type* is a type that represents a finite ordered set of identifiers.
-* **enumerated** *T* if &forall; *e* &in; { *T* | **identifier** *e* } &and; &exist; *f* : *T* &rarr; &#8469;&#8320;
+* **enumerated** *T* if &forall; *e* &in; { *T* | **identifier** *e* } &and; &exist; *f* : *T* &rarr; &#8469;
 
 The set of all enumerated types is denoted *T*<sub>*enum*</sub>.
 * &forall; **enumerated** *T*, *T* &in; *T*<sub>*enum*</sub>
@@ -2218,7 +2218,7 @@ The set of all enumerated types is denoted *T*<sub>*enum*</sub>.
 
 ### Type, Machine ###
 
-A machine type is a type that represents storage units that precisely match the storage units of the target architecture and have modular arithmetic semantics.
+A *machine type* is a type that represents storage units that precisely match the storage units of the target architecture and have modular arithmetic semantics.
 
 The set of all machine types is denoted *T*<sub>*machine*</sub>.
 
@@ -2293,7 +2293,7 @@ The set of all collection types is denoted *T*<sub>*collection*</sub>.
 
 ### Type, Array ###
 
-An *array type* is an ordered collection type whose components are mapped to the set of the first *m* ordinal numbers &#8469;&#8320; = { 0, 1, 2, 3 ... } where *m* is the [[capacity limit|Language-Description#capacity-limit]] of the array type.
+An *array type* is an ordered collection type whose components are mapped to the set of the first *m* ordinal numbers 𝕆 where *m* is the [[capacity limit|Language-Description#capacity-limit]] of the array type.
 
 The set of all array types is denoted *T*<sub>*array*</sub>.
 
