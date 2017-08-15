@@ -1336,7 +1336,21 @@ Subtype equivalence is transitive.
 
 ## Set Type Compatibility ##
 
+Set types follow component type equivalence.
+
+
 ## Array Type Compatibility ##
+
+Array types follow component type equivalence.
+
+* any two array values are compatible if their types are compatible
+* any two array types are compatible if their component types are compatible
+
+Between array types and bare array types, limited uni-directional subtype equivalence applies.
+
+Given two types `T1` and `T2` where `T1` is a bare array type, `T2` is an array type and the component types of both are compatible,
+* a value of type `T1` may **not** be passed to any parameter of type `T2`
+* a value of type `T2` may be passed to any parameter of type `T1`
 
 
 ## Record Type Compatibility ##
