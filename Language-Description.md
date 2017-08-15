@@ -1345,7 +1345,11 @@ Array types follow component type equivalence.
 
 * any two array values are compatible if their types are compatible
 * any two array types are compatible if their component types are compatible
-* any two bare array types are compatible if their component types are compatible
+
+Bare array types follow structural equivalence.
+
+* any two bare array values are compatible if their types are compatible
+* any two bare array types are compatible if they have the same capacity limit and their component types are compatible
 
 Between array types and bare array types, limited uni-directional subtype equivalence applies.
 
