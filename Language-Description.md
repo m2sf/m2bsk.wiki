@@ -1352,7 +1352,7 @@ Given two record types `T1` and `T2` where `T2` is an extension of `T1`,
 * a value of type `T1` may **not** be passed to any parameter of type `T2`
 * a value of type `T2` may be passed to a by-reference parameter of type `T1`
 
-Given two pointer types `T1` and `T2` where the target of `T2` is an extension of the target `T1`,
+Given two pointer types `T1` and `T2` where the target of `T1` is a record type and the target of `T2` is an extension thereof,
 * an R-value of type `T1` may **not** be assigned to an L-value of type `T2`
 * an R-value of type `T2` may be assigned to an L-value of type `T1`
 * a value of type `T1` may **not** be passed to any parameter of type `T2`
