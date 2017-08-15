@@ -2175,6 +2175,13 @@ The *signum* or ***sgn*** value of a signed number *x* indicates the sign of *x*
 * **sgn** *x* = -1 for *x* &in; { &#8477; | *x* < 0 }
 
 
+### Type, Any ###
+
+A type is a classification of storage units defined by a set of three properties: storage representation, value range and semantics.
+
+The set of all types is denoted *T*<sub>*any*</sub>.
+
+
 ### Type, Builtin ###
 
 A *builtin type* is a type that is built into the language, that is, either a predefined type or a type provided by builtin module `UNSAFE`.
@@ -2198,6 +2205,13 @@ An *enumerated type* is a type that represents a finite ordered set of identifie
 
 The set of all enumerated types is denoted *T*<sub>*enum*</sub>.
 * &forall; **enumerated** *T*, *T* &in; *T*<sub>*enum*</sub>
+
+
+### Type, Machine ###
+
+A machine type is a storage type for units of data that match the internal representation of the target architecture and have modular arithmetic semantics.
+
+The set of all machine types is denoted *T*<sub>*machine*</sub>.
 
 
 ### Type, Signed ###
