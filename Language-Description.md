@@ -1316,6 +1316,22 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 
 ## Numeric Type Compatibility ##
 
+Numeric types follow strict name equivalence.
+
+* any two numeric values are fully compatible only if their types are fully compatible
+* any two numeric types are fully compatible only if they are identical types
+
+Numeric subrange types follow limited uni-directional subtype equivalence.
+
+Given two numeric types `T1` and `T2` where `T2` is a subrange of `T1`,
+* an R-value of type `T1` may **not** be assigned to an L-value of type `T2`
+* an R-value of type `T2` may be assigned to an L-value of type `T1`
+* a value of type `T1` may **not** be passed to any parameter of type `T2`
+* a value of type `T2` may be passed to any parameter of type `T1`
+
+Subtype equivalence is transitive.
+
+
 ## Enumeration Type Compatibility ##
 
 ## Set Type Compatibility ##
@@ -1327,20 +1343,22 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 
 Record types follow strict name equivalence.
 
-* a record `r1` is fully compatible with record `r2` if their types are fully compatible
-* a record type `T1` is fully compatible with record type `T2` if they are identical types
+* any two record values are fully compatible if their types are fully compatible
+* any two record types are fully compatible only if they are identical types
 
 Extensible record types follow limited uni-directional subtype equivalence.
 
 Given two record types `T1` and `T2` where `T2` is an extension of `T1`,
-* a value `r1` of type `T1` may **not** be passed to any parameter `p2` of type `T2`
-* a value `r2` of type `T2` may be passed to a by-reference parameter `p1` of type `T1`
+* a value of type `T1` may **not** be passed to any parameter of type `T2`
+* a value of type `T2` may be passed to a by-reference parameter of type `T1`
 
-Given two pointer types `T1` and `T2` where the target of `T2` is an extension of `T1`,
-* a value `r1` of type `T1` may **not** be passed to any parameter `p2` of type `T2`
-* a value `r2` of type `T2` may be passed to any parameter `p1` of type `T1`
-* an R-value `p1` of type `T1` may **not** be assigned to an L-value `p2` of type `T2`
-* an R-value `p2` of type `T2` may be assigned to an L-value `p1` of type `T1`
+Given two pointer types `T1` and `T2` where the target of `T2` is an extension of the target `T1`,
+* an R-value of type `T1` may **not** be assigned to an L-value of type `T2`
+* an R-value of type `T2` may be assigned to an L-value of type `T1`
+* a value of type `T1` may **not** be passed to any parameter of type `T2`
+* a value of type `T2` may be passed to any parameter of type `T1`
+
+Subtype equivalence is transitive.
 
 
 ## Pointer Type Compatibility ##
