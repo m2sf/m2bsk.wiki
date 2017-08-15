@@ -2167,7 +2167,7 @@ In this specification number sets are defined as follows:
 * the set of the natural numbers ℕ = { 0, 1, 2, 3, ... &infin; }
 * the set of the ordinal numbers 𝕆 = { 0, 1, 2, 3, ..., ω, ω+1, ω+2, ... }
 * the set of the whole numbers ℤ = { -&infin; ... -3, -2, -1, 0, 1, 2, 3, ... &infin; }
-* the set of the real numbers ℝ = { *r* &in; ℝ | &forall; *r* = *n* &middot; *b* <sup>*m*</sup> } where *b* &in; ℕ &and; *b* &gt; 0 &and; *n*, *m* &in; ℤ
+* the set of the real numbers ℝ = { *r* &in; ℝ | &forall; *r* = *n* &middot; *b* <sup>*m*</sup> } where *b*, *n*, *m* &in; ℤ &and; *b* &gt; 0
 
 
 ### Odd Value ###
