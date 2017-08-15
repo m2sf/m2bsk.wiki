@@ -2218,7 +2218,7 @@ The set of all enumerated types is denoted *T*<sub>*enum*</sub>.
 
 ### Type, Machine ###
 
-A machine type is a storage type for units of data that match the internal representation of the target architecture and have modular arithmetic semantics.
+A machine type is a storage type for units of data that match the size and internal representation of a storage unit of the target architecture and have modular arithmetic semantics.
 
 The set of all machine types is denoted *T*<sub>*machine*</sub>.
 
