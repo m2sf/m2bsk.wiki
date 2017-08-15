@@ -1309,6 +1309,55 @@ The binary infix operator `.` denotes record field selection when the left opera
 The binary infix operator `.` denotes name selection when the left operand is a qualifier of a qualified identifier. An expression of the form `a.b` designates name `b` of qualifier `a`.
 
 
+# Type Compatibility #
+
+## Machine Type Compatibility ##
+
+## Numeric Type Compatibility ##
+
+## Enumeration Type Compatibility ##
+
+## Set Type Compatibility ##
+
+## Array Type Compatibility ##
+
+
+## Record Type Compatibility ##
+
+Record types follow strict name equivalence.
+
+* a record `r1` is fully compatible with record `r2` if their types are fully compatible
+* a record type `T1` is fully compatible with record type `T2` if they are identical types
+
+Extensible record types follow limited uni-directional subtype equivalence.
+
+Given two record types `T1` and `T2` where `T2` is an extension of `T1`,
+* a value `r1` of type `T1` may **not** be passed to any parameter `p2` of type `T2`
+* a value `r2` of type `T2` may be passed to a by-reference parameter `p1` of type `T1`
+
+Given two pointer types `T1` and `T2` where the target of `T2` is an extension of `T1`,
+* a value `r1` of type `T1` may **not** be passed to any parameter `p2` of type `T2`
+* a value `r2` of type `T2` may be passed to any parameter `p1` of type `T1`
+* an R-value `p1` of type `T1` may **not** be assigned to an L-value `p2` of type `T2`
+* an R-value `p2` of type `T2` may be assigned to an L-value `p1` of type `T1`
+
+
+## Pointer Type Compatibility ##
+
+Procedure types follow target type equivalence.
+
+* a pointer value `p1` is compatible with pointer value `p2` if their types are compatible
+* a pointer type `T1` is compatible with pointer type `T2` if their target types are compatible
+
+
+## Procedure Type Compatibility ##
+
+Procedure types follow structural equivalence.
+
+* A procedure value `p1` is compatible with procedure value `p2` if their types are compatible
+* A procedure type `T1` is compatible with procedure type `T2` if their signatures match
+
+
 # Predefined Identifiers #
 
 Predefined identifiers are language defined and built-in. They are pervasive, that is, they are visible in every scope without import. Pervasive identifiers do not have qualified names and are always referenced unqualified. Unlike earlier versions of Modula-2, pervasive identifiers are now reserved and may not be redefined.
