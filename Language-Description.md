@@ -1822,7 +1822,7 @@ The following identifiers are provided:
 [`BWOR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwor);
 
 
-## Constants ##
+## Low-Level Constants ##
 
 ### BitsPerByte ###
 
@@ -1850,7 +1850,7 @@ Constant `BytesPerLongWord` represents the number of bytes that fit into the lar
 Constant `BitsPerAddress` represents the bit width of addresses of the target architecture.
 
 
-## Types ##
+## Low-Level Types ##
 
 Arithmetic operations on values of types provided by module `UNSAFE` follow modular arithmetic. Their values will *"wrap around"* upon overflow.
 
@@ -1907,7 +1907,7 @@ Whole number literals are compatible with type `ADDRESS`.
 **Note** Depending on the target architecture, the address space may not be contiguous, and all addresses may be odd or all addresses may be even. Not every whole number value within the value range may therefore represent a valid address of the target architecture.
 
 
-## PROCEDURES ##
+## Low-Level Procedures ##
 
 ### HALT ###
 
@@ -1935,7 +1935,7 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
 The bit index of the least significant bit is always zero. A `bit` value of `FALSE` represents zero, a value of `TRUE` represents one.
 
 
-## FUNCTIONS ##
+## Low-Level Functions ##
 
 ### ADR ###
 
