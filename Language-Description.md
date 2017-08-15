@@ -1355,19 +1355,18 @@ The following identifiers are predefined:
 
 ## Predefined Constants ##
 
-### FALSE and TRUE ###
-
-Identifiers `FALSE` and `TRUE` represent the values of type `BOOLEAN`. They are defined as
-
-* `ALIAS FALSE = BOOLEAN.FALSE`
-* `ALIAS TRUE = BOOLEAN.TRUE`
-
-
 ### NIL ###
 
 Identifier `NIL` represents an invalid pointer or address value.
 
 It is per definition compatible with any pointer type, including all opaque pointer types and all procedure types.
+
+
+### TRUE and FALSE ###
+
+Identifiers `TRUE` and `FALSE` represent the values of type `BOOLEAN`. They are defined as
+
+* `ALIAS * = BOOLEAN.*`
 
 
 ## Predefined Types ##
@@ -1379,7 +1378,7 @@ Type `BOOLEAN` is an [[enumerated type|Language-Description#type-enumerated]]. I
 ```Modula-2
 TYPE BOOLEAN = ( FALSE, TRUE );
 ```
-The order is significant. `ORD(FALSE)` is always zero, `ORD(TRUE)` is always one.
+The order is significant. `ORD(BOOLEAN.FALSE)` is always zero, `ORD(BOOLEAN.TRUE)` is always one.
 
 
 ### OCTET ###
