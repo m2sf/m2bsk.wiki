@@ -1315,9 +1315,9 @@ Predefined identifiers are language defined and built-in. They are pervasive, th
 
 The following identifiers are predefined:
 
-[`FALSE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#false-and-true),
-[`TRUE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#false-and-true),
 [`NIL`](https://github.com/m2sf/m2bsk/wiki/Language-Description#nil),
+[`TRUE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#false-and-true),
+[`FALSE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#false-and-true),
 [`BOOLEAN`](https://github.com/m2sf/m2bsk/wiki/Language-Description#boolean),
 [`OCTET`](https://github.com/m2sf/m2bsk/wiki/Language-Description#octet),
 [`CHAR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#char),
@@ -1366,7 +1366,7 @@ It is per definition compatible with any pointer type, including all opaque poin
 
 Identifiers `TRUE` and `FALSE` represent the values of type `BOOLEAN`. They are defined as
 
-* `ALIAS * = BOOLEAN.*`
+* `ALIAS TRUE, FALSE = BOOLEAN.*`
 
 
 ## Predefined Types ##
@@ -1378,7 +1378,7 @@ Type `BOOLEAN` is an [[enumerated type|Language-Description#type-enumerated]]. I
 ```Modula-2
 TYPE BOOLEAN = ( FALSE, TRUE );
 ```
-The order is significant. `ORD(BOOLEAN.FALSE)` is always zero, `ORD(BOOLEAN.TRUE)` is always one.
+The order is significant. `ORD(FALSE)` is always zero, `ORD(TRUE)` is always one.
 
 
 ### OCTET ###
