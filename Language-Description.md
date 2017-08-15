@@ -1342,6 +1342,7 @@ The following identifiers are predefined:
 [`ENTIER`](https://github.com/m2sf/m2bsk/wiki/Language-Description#entier),
 [`PRED`](https://github.com/m2sf/m2bsk/wiki/Language-Description#pred),
 [`SUCC`](https://github.com/m2sf/m2bsk/wiki/Language-Description#succ),
+[`PTR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#ptr),
 [`CAPACITY`](https://github.com/m2sf/m2bsk/wiki/Language-Description#capacity),
 [`COUNT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#count),
 [`LENGTH`](https://github.com/m2sf/m2bsk/wiki/Language-Description#length),
