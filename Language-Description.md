@@ -1697,9 +1697,10 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*enum*</sub>
 
 Function `PTR` returns a pointer to its argument. Its definition is
 ```Modula-2
-PROCEDURE PTR ( value : T ) : POINTER TO T;
+PROCEDURE PTR ( value : T1 ) : POINTER TO T2;
 ```
-where *T* may be of any type.
+where *T*<sub>*1*</sub> &in; *T*<sub>*any*</sub>
+&and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>
 
 
 ### CAPACITY ###
