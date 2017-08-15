@@ -1341,7 +1341,7 @@ Enumeration types follow strict name equivalence.
 
 Enumeration subrange types follow limited uni-directional subtype equivalence.
 
-Given two enumeration types `T1` and `T2` where `T2` is a subrange of `T1`,
+Given two enumeration types `T1` and `T2` where `T1` is an extension of `T2` or `T2` is a subrange of `T1`,
 * an R-value of type `T1` may **not** be assigned to an L-value of type `T2`
 * an R-value of type `T2` may be assigned to an L-value of type `T1`
 * a value of type `T1` may **not** be passed to any parameter of type `T2`
