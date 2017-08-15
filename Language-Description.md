@@ -1345,12 +1345,16 @@ Array types follow component type equivalence.
 
 * any two array values are compatible if their types are compatible
 * any two array types are compatible if their component types are compatible
+* any two bare array types are compatible if their component types are compatible
 
 Between array types and bare array types, limited uni-directional subtype equivalence applies.
 
 Given two types `T1` and `T2` where `T1` is a bare array type, `T2` is an array type and the component types of both are compatible,
+* an R-value of type `T1` may be copied to an L-value of type `T2`
+* an R-value of type `T2` may be copied to an L-value of type `T1`
 * a value of type `T1` may **not** be passed to any parameter of type `T2`
 * a value of type `T2` may be passed to any parameter of type `T1`
+as long as the value count of the source does not exceed the capacity of the target.
 
 
 ## Record Type Compatibility ##
