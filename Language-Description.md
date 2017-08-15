@@ -1354,6 +1354,7 @@ Given two types `T1` and `T2` where `T1` is a bare array type, `T2` is an array 
 * an R-value of type `T2` may be copied to an L-value of type `T1`
 * a value of type `T1` may **not** be passed to any parameter of type `T2`
 * a value of type `T2` may be passed to any parameter of type `T1`
+
 as long as the value count of the source does not exceed the capacity of the target.
 
 
