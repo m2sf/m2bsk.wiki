@@ -1692,6 +1692,15 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*enum*</sub>
 &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
+### PTR ###
+
+Function `PTR` returns a pointer to its argument. Its definition is
+```Modula-2
+PROCEDURE PTR ( value : T ) : POINTER TO T;
+```
+where *T* may be of any type.
+
+
 ### CAPACITY ###
 
 Function `CAPACITY` returns the [[capacity|Language-Description#capacity]] of its argument. Its definition is
