@@ -2,6 +2,7 @@
 [[Syntactic Entities|Language-Description#syntactic-entities]] |
 [[Statements|Language-Description#statements]] |
 [[Expressions|Language-Description#operators-and-expressions]] |
+[[Type Compatibility|Language-Description#type-compatibility]] |
 [[Predefined Entities|Language-Description#predefined-identifiers]] |
 [[Low Level Facilities|Language-Description#low-level-facilities]] |
 [[Implementation Info|Language-Description#implementation-specific-information]] |
@@ -1344,18 +1345,18 @@ Given two pointer types `T1` and `T2` where the target of `T2` is an extension o
 
 ## Pointer Type Compatibility ##
 
-Procedure types follow target type equivalence.
+Pointer types follow target type equivalence.
 
-* a pointer value `p1` is compatible with pointer value `p2` if their types are compatible
-* a pointer type `T1` is compatible with pointer type `T2` if their target types are compatible
+* any two pointer values are compatible if their types are compatible
+* any two pointer types are compatible if their target types are compatible
 
 
 ## Procedure Type Compatibility ##
 
 Procedure types follow structural equivalence.
 
-* A procedure value `p1` is compatible with procedure value `p2` if their types are compatible
-* A procedure type `T1` is compatible with procedure type `T2` if their signatures match
+* any two procedure values are compatible if their types are compatible
+* any two procedure types are compatible if their signatures match exactly
 
 
 # Predefined Identifiers #
