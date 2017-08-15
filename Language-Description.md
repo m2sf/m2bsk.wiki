@@ -2200,8 +2200,8 @@ The set of all builtin types is denoted *T*<sub>*builtin*</sub>.
 
 ### Type, Countable ###
 
-A *countable type* is a type that represents a set of values with a 1:1 correspondence to a subset of the ordinal numbers &#8469;.
-* **countable** *T* if &exist; *f* : *T* &rarr; &#8469;
+A *countable type* is a type that represents a set of values with a 1:1 correspondence to the first *m* ordinal numbers 𝕆 where *m* &in; 𝕆.
+* **countable** *T* if &exist; *f* : *T* &rarr; 𝕆;
 
 The set of all countable types is denoted *T*<sub>*countable*</sub>.
 * &forall; **countable** *T*, *T* &in; *T*<sub>*countable*</sub>
