@@ -1325,8 +1325,8 @@ A literal value *L* is fully compatible with type *T*
 * if *L* is a non-empty structured literal and structurally equivalent to *T*
 
 An empty structured literal *L* is compatible with type *T*
-* if *L* is the empty collection `{}` and *T* is a collection type that supports empty values
-* if *L* is the empty string `""` and *T* is an array type whose component type is a character type
+* if *L* is the empty string `""` and *T* is a character array type
+* if *L* is the empty collection `{}` and *T* is a set type or a flex array type but not a character array type
 
 
 ## Machine Type Compatibility ##
