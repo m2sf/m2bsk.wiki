@@ -1422,6 +1422,8 @@ Record types follow strict name equivalence.
 Extensible record types follow limited uni-directional subtype equivalence.
 
 Given two extensible record types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*2*</sub> is an extension of *T*<sub>*1*</sub>
+* *T*<sub>*2*</sub> is by-reference passing compatible to *T*<sub>*1*</sub> but *T*<sub>*1*</sub> is not passing compatible to *T*<sub>*2*</sub>
+
 * a value of type *T*<sub>*1*</sub> may **not** be passed to any parameter of type *T*<sub>*2*</sub>
 * a value of type *T*<sub>*2*</sub> may be passed to a by-reference parameter of type *T*<sub>*1*</sub>
 
