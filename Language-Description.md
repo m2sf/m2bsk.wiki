@@ -1312,7 +1312,7 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 
 # Type Compatibility #
 
-Type compatibility depends on a type's class. Type equivalence is always transitive, but not necessarily commutative.
+Type compatibility depends on a type's classification. Type equivalence is always transitive, but not necessarily commutative.
 
 ## Literal Compatibility ##
 
@@ -1322,13 +1322,11 @@ A literal value *L* is fully compatible with type *T*
 * if *L* is a character code literal and *T* is a character type
 * if *L* is a whole number literal and *T* is a machine type, cardinal type or integer type
 * if *L* is a real number literal and *T* is a real number type
+* if *L* is a non-empty structured literal and structurally equivalent to *T*
 
-A structured literal *S* is assignment, copy and by-value passing compatible to and expression compatible with type *T*
-* if *S* is structurally equivalent to *T*
-* if *S* is an empty value and *T* is a collection type that supports empty values
-
-A structured literal *S* is passing compatible to a formal `CONST` parameter of type *T*
-* if *S* is non-empty and structurally equivalent to *T*
+An empty structured literal *L* is compatible with type *T*
+* if *L* is the empty string `""` and *T* is an array of a character type
+* if *L* is the empty collection `{}` and *T* is a collection type that supports empty values
 
 
 ## Machine Type Compatibility ##
