@@ -2239,42 +2239,42 @@ In mathematics, the *cardinality* of a set *A*, denoted as |*A*| or **card** *A*
 
 *Compatibility* is a property that determines whether one entity may be assigned to, copied to, passed to or used in an expression with another entity.
 
-* a literal is *fully compatible* with type `T` if it is assignment, copy, by-value and by-reference passing compatible to and expression compatible with type `T`
-* type `T1` is *fully compatible* with type `T2` if it is assignment, copy, by-value and by-reference passing compatible to and expression compatible with type `T2`
+* a literal is *fully compatible* with type `T` if it is assignment, copy, by&#8209;value and by&#8209;reference passing compatible to and expression compatible with type&nbsp;`T`
+* type `T1` is *fully compatible* with type `T2` if it is assignment, copy, by&#8209;value and by&#8209;reference passing compatible to and expression compatible with type&nbsp;`T2`
 
 
 ### Compatibility, Assignment ###
 
 *Assignment compatibility* is a property that determines whether one entity may be assigned to another entity.
 
-* a literal is *assignment compatible* to type `T` if it may be assigned to a value of type `T`
-* type `T1` is *assignment compatible* to type `T2` if an R-value of type `T1` may be assigned to an L-value of type `T2`
+* a literal is *assignment compatible* to type `T` if it may be assigned to a value of type&nbsp;`T`
+* type `T1` is *assignment compatible* to type `T2` if an R&#8209;value of type&nbsp;`T1` may be assigned to an L&#8209;value of type&nbsp;`T2`
 
 
 ### Compatibility, Copy ###
 
 *Copy compatibility* is a property that determines whether one entity may be copied to another entity.
 
-* a literal is *copy compatible* to type `T` if it may be copied to a value of type `T`
-* type `T1` is *copy compatible* to type `T2` if an R-value of type `T1` may be copied to an L-value of type `T2`
+* a literal is *copy compatible* to type `T` if it may be copied to a value of type&nbsp;`T`
+* type `T1` is *copy compatible* to type `T2` if an R&#8209;value of type&nbsp;`T1` may be copied to an L&#8209;value of type&nbsp;`T2`
 
 
 ### Compatibility, Passing ###
 
 Parameter *passing compatibility* is a property that determines whether an entity may be passed to a formal parameter.
 
-* a literal is *by-value passing compatible* to type `T` if it may be passed to a formal by-value parameter of type `T`
-* a literal is *by-reference passing compatible* to type `T` if it may be passed to a formal `CONST` parameter of type `T`
-* type `T1` is *by-value passing compatible* to type `T2` if a value of type `T1` may be passed to a formal by-value parameter of type `T2`
-* type `T1` is *by-reference passing compatible* to type `T2` if a value of type `T1` may be passed to a formal by-reference parameter of type `T2`
+* a literal is *by-value passing compatible* to type `T` if it may be passed to a formal by&#8209;value parameter of type&nbsp;`T`
+* a literal is *by-reference passing compatible* to type `T` if it may be passed to a formal `CONST`&nbsp;parameter of type `T`
+* type `T1` is *by-value passing compatible* to type `T2` if a value of type&nbsp;`T1` may be passed to a formal by&#8209;value parameter of type&nbsp;`T2`
+* type `T1` is *by-reference passing compatible* to type `T2` if a value of type&nbsp;`T1` may be passed to a formal by&#8209;reference parameter of type&nbsp;`T2`
 
 
 ### Compatibility, Expression ###
 
 *Expression compatibility* is a property that determines whether an entity may be used together with another entity as operands in a binary expression.
 
-* a literal is *expression compatible* to type `T` in respect of operation `M` if it may be used with a value of type `T` as the operands in a binary expression with any operator representing operation `M`
-* types `T1` and `T2` are *expression compatible* in respect of operation `M` if a value of type `T1` and a value of type `T2` may be used as the operands in a binary expression with any operator representing operation `M`
+* a literal is *expression compatible* to type `T` in respect of operation&nbsp;`M` if it may be used with a value of type&nbsp;`T` as the operands in a binary expression with any operator representing operation&nbsp;`M`
+* types `T1` and `T2` are *expression compatible* in respect of operation&nbsp;`M` if a value of type&nbsp;`T1` and a value of type&nbsp;`T2` may be used as the operands in a binary expression with any operator representing operation&nbsp;`M`
 
 
 ### Constant Expression ###
