@@ -1314,6 +1314,19 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 
 Type compatibility depends on a type's class. Type equivalence is always transitive, but not necessarily commutative.
 
+## Literal Type Compatibility ##
+
+Literals are not associated with any specific type. A language processor must not assign any type to a literal value until the value is assigned, copied, passed or used in an expression when the intended type can be inferred from context.
+
+A literal value *L* is assignment, copy and passing compatible to and expression compatible with type *T*
+* if *T* is a character type and *L* is a character code literal
+* if *T* is a machine type, cardinal type or integer type and *L* is a whole number literal
+* if *T* is a real number type and *L* is a real number literal
+
+A structured literal *S* is assignment, copy, by-value and `CONST` passing compatible to and expression compatible with type *T*
+* if the components of *S* are compatible with the component types of *T*
+* if *S* is an empty value and *T* is a collection type that supports empty values
+
 
 ## Machine Type Compatibility ##
 
