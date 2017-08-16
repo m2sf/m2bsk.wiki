@@ -1390,7 +1390,7 @@ Given flex array type *T*<sub>*1*</sub> and bare array type *T*<sub>*2*</sub>,
 
 Given flex array type *T*<sub>*1*</sub> and formal open bare array type *T*<sub>*2*</sub>,
 * *T*<sub>*1*</sub> is by-value passing compatible to *T*<sub>*2*</sub> if the component type of *T*<sub>*1*</sub> is copy compatible to the component type of *T*<sub>*2*</sub>
-* *T*<sub>*1*</sub> is `CONST` passing compatible to *T*<sub>*2*</sub> if the component type of *T*<sub>*1*</sub> is assignment compatible to the component type of *T*<sub>*2*</sub>
+* *T*<sub>*1*</sub> is by-reference passing compatible to *T*<sub>*2*</sub> if the component type of *T*<sub>*1*</sub> is assignment compatible to the component type of *T*<sub>*2*</sub>
 
 
 ## Record Type Compatibility ##
