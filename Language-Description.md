@@ -1324,11 +1324,11 @@ A literal value *L* is assignment, copy and passing compatible to and expression
 * if *L* is a real number literal and *T* is a real number type
 
 A structured literal *S* is assignment, copy, by-value passing compatible to and expression compatible with type *T*
-* if the structure and components of *S* match the structure of and are compatible with the component types of *T*
+* if *S* is structurally equivalent to *T*
 * if *S* is an empty value and *T* is a collection type that supports empty values
 
-A structured literal *S* is by-reference passing compatible to a formal `CONST` parameter of type *T*
-* if the structure and components of *S* match the structure of and are compatible with the component types of *T*
+A structured literal *S* is passing compatible to a formal `CONST` parameter of type *T*
+* if *S* is structurally equivalent to *T*
 
 
 ## Machine Type Compatibility ##
