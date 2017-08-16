@@ -1428,13 +1428,6 @@ Given two pointer types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where the target
 * *T*<sub>*2*</sub> is assignment compatible to *T*<sub>*1*</sub> but *T*<sub>*1*</sub> is **not** assignment compatible to *T*<sub>*2*</sub>
 * *T*<sub>*2*</sub> is passing compatible to *T*<sub>*1*</sub> but *T*<sub>*1*</sub> is **not** passing compatible to *T*<sub>*2*</sub>
 
-* an R-value of type *T*<sub>*1*</sub> may **not** be assigned to an L-value of type *T*<sub>*2*</sub>
-* an R-value of type *T*<sub>*2*</sub> may be assigned to an L-value of type *T*<sub>*1*</sub>
-* a value of type *T*<sub>*1*</sub> may **not** be passed to any parameter of type *T*<sub>*2*</sub>
-* a value of type *T*<sub>*2*</sub> may be passed to any parameter of type *T*<sub>*1*</sub>
-
-Subtype equivalence is transitive.
-
 
 ## Pointer Type Compatibility ##
 
