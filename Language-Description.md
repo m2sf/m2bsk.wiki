@@ -1312,7 +1312,13 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 
 # Type Compatibility #
 
+Type compatibility depends on a type's class. Type equivalence is always transitive, but not necessarily commutative.
+
+
 ## Machine Type Compatibility ##
+
+TO DO
+
 
 ## Numeric Type Compatibility ##
 
@@ -1323,13 +1329,12 @@ Numeric types follow strict name equivalence.
 
 Numeric subrange types follow limited uni-directional subtype equivalence.
 
-Given two numeric types `T1` and `T2` where `T2` is a subrange of `T1`,
-* an R-value of type `T1` may **not** be assigned to an L-value of type `T2`
-* an R-value of type `T2` may be assigned to an L-value of type `T1`
-* a value of type `T1` may **not** be passed to any parameter of type `T2`
-* a value of type `T2` may be passed to any parameter of type `T1`
-
-Subtype equivalence is transitive.
+Given two numeric types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*2*</sub> is a subrange of *T*<sub>*1*</sub>,
+* *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub>
+* *T*<sub>*2*</sub> is **not** assignment compatible to *T*<sub>*1*</sub>
+* *T*<sub>*1*</sub> is passing compatible to *T*<sub>*2*</sub>
+* *T*<sub>*2*</sub> is **not** passing compatible to *T*<sub>*1*</sub>
+* *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are expression compatible
 
 
 ## Enumeration Type Compatibility ##
@@ -1341,13 +1346,12 @@ Enumeration types follow strict name equivalence.
 
 Enumeration subrange types follow limited uni-directional subtype equivalence.
 
-Given two enumeration types `T1` and `T2` where `T1` is an extension of `T2` or `T2` is a subrange of `T1`,
-* an R-value of type `T1` may **not** be assigned to an L-value of type `T2`
-* an R-value of type `T2` may be assigned to an L-value of type `T1`
-* a value of type `T1` may **not** be passed to any parameter of type `T2`
-* a value of type `T2` may be passed to any parameter of type `T1`
-
-Subtype equivalence is transitive.
+Given two enumeration types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*1*</sub> is an extension of *T*<sub>*2*</sub> or *T*<sub>*2*</sub> is a subrange of *T*<sub>*1*</sub>,
+* *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub>
+* *T*<sub>*2*</sub> is **not** assignment compatible to *T*<sub>*1*</sub>
+* *T*<sub>*1*</sub> is passing compatible to *T*<sub>*2*</sub>
+* *T*<sub>*2*</sub> is **not** passing compatible to *T*<sub>*1*</sub>
+* *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are expression compatible
 
 
 ## Set Type Compatibility ##
@@ -1357,25 +1361,40 @@ Set types follow component type equivalence.
 
 ## Array Type Compatibility ##
 
-Array types follow component type equivalence.
+### Compatibility of Flex Arrays ###
 
-* any two array values are compatible if their types are compatible
-* any two array types are compatible if their component types are compatible
+Flex array types follow component type equivalence.
 
-Bare array types follow structural equivalence.
+Flex array values are compatible if their types are compatible.
 
-* any two bare array values are compatible if their types are compatible
-* any two bare array types are compatible if they have the same capacity limit and their component types are compatible
+Given flex array types *T*<sub>*1*</sub> and *T*<sub>*2*</sub>,
+* *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub> if the component type of *T*<sub>*1*</sub> is assignment compatible to the component type of *T*<sub>*2*</sub>
+* *T*<sub>*1*</sub> is copy compatible to *T*<sub>*2*</sub> if the component type of *T*<sub>*1*</sub> is copy compatible to *T*<sub>*2*</sub>
+* *T*<sub>*1*</sub> is by-value passing compatible to *T*<sub>*2*</sub> if *T*<sub>*1*</sub> is copy compatible to *T*<sub>*2*</sub>
+* *T*<sub>*1*</sub> is by-reference passing compatible to *T*<sub>*2*</sub> if *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub>
+* *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are expression compatible in respect of concatenation if the component types of *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are copy compatible with the component type of the concatenation result
 
-Between array types and bare array types, limited uni-directional subtype equivalence applies.
 
-Given two types `T1` and `T2` where `T1` is a bare array type, `T2` is an array type and the component types of both are compatible,
-* an R-value of type `T1` may be copied to an L-value of type `T2`
-* an R-value of type `T2` may be copied to an L-value of type `T1`
-* a value of type `T1` may **not** be passed to any parameter of type `T2`
-* a value of type `T2` may be passed to any parameter of type `T1`
+### Compatibility of Bare Arrays ###
 
-as long as the value count of the source does not exceed the capacity of the target.
+Bare array types follow strict name equivalence.
+
+Bare array values are assignment, copy and passing compatible if their types are identical.
+
+Given bare array types *T*<sub>*1*</sub> and *T*<sub>*2*</sub>,
+* *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are expression compatible in respect of concatenation if the component types of *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are copy compatible with the component type of the concatenation result
+
+
+### Compatibility between Flex and Bare Arrays ###
+
+Limited compatibility exists between flex and bare arrays.
+
+Given flex array type *T*<sub>*1*</sub> and bare array type *T*<sub>*2*</sub>,
+* *T*<sub>*2*</sub> is copy compatible to *T*<sub>*1*</sub> if the component type of *T*<sub>*2*</sub> is copy compatible to the component type of *T*<sub>*1*</sub>
+
+Given flex array type *T*<sub>*1*</sub> and formal open bare array type *T*<sub>*2*</sub>,
+* *T*<sub>*1*</sub> is by-value passing compatible to *T*<sub>*2*</sub> if the component type of *T*<sub>*1*</sub> is copy compatible to the component type of *T*<sub>*2*</sub>
+* *T*<sub>*1*</sub> is `CONST` passing compatible to *T*<sub>*2*</sub> if the component type of *T*<sub>*1*</sub> is assignment compatible to the component type of *T*<sub>*2*</sub>
 
 
 ## Record Type Compatibility ##
