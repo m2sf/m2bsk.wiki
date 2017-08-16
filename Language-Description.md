@@ -1333,7 +1333,7 @@ An empty structured literal *L* is compatible with type *T*
 
 Machine types follow subtype equivalence.
 
-Given two machine types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where **tsize** *T*<sub>*1*</sub> &lt; **tsize** *T*<sub>*2*</sub>
+Given two machine types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where **tsize** *T*<sub>*1*</sub> &le; **tsize** *T*<sub>*2*</sub>
 * *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** assignment compatible to *T*<sub>*1*</sub>
 * *T*<sub>*1*</sub> is passing compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** passing compatible to *T*<sub>*1*</sub>
 * *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are expression compatible
@@ -1346,7 +1346,7 @@ Numeric types follow strict name equivalence.
 * any two numeric values are fully compatible only if their types are fully compatible
 * any two numeric types are fully compatible only if they are identical types
 
-Numeric subrange types follow limited uni-directional subtype equivalence.
+Numeric subrange types follow limited subtype equivalence.
 
 Given two numeric types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*2*</sub> is a subrange of *T*<sub>*1*</sub>
 * *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** assignment compatible to *T*<sub>*1*</sub>
@@ -1361,7 +1361,7 @@ Enumeration types follow strict name equivalence.
 * any two enumeration values are fully compatible only if their types are fully compatible
 * any two enumeration types are fully compatible only if they are identical types
 
-Enumeration subrange types follow limited uni-directional subtype equivalence.
+Enumeration subrange types follow limited subtype equivalence.
 
 Given two enumeration types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*1*</sub> is a a type extension of *T*<sub>*2*</sub> or *T*<sub>*2*</sub> is a subrange of *T*<sub>*1*</sub>
 * *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** assignment compatible to *T*<sub>*1*</sub>
@@ -1419,12 +1419,12 @@ Record types follow strict name equivalence.
 * any two record values are fully compatible if their types are fully compatible
 * any two record types are fully compatible only if they are identical types
 
-Extensible record types follow limited uni-directional subtype equivalence.
+Extensible record types follow limited subtype equivalence.
 
-Given two extensible record types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*2*</sub> is a type extension of *T*<sub>*1*</sub>
-* *T*<sub>*2*</sub> is by-reference passing compatible to *T*<sub>*1*</sub> but *T*<sub>*1*</sub> is not passing compatible to *T*<sub>*2*</sub>
+Given extensible record types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*2*</sub> is a type extension of *T*<sub>*1*</sub>
+* *T*<sub>*2*</sub> is by-reference passing compatible to *T*<sub>*1*</sub> but *T*<sub>*1*</sub> is **not** passing compatible to *T*<sub>*2*</sub>
 
-Given two pointer types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where the target of *T*<sub>*1*</sub> is an extensible record type and the target of *T*<sub>*2*</sub> is a type extension thereof
+Given pointer types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where the target of *T*<sub>*1*</sub> is an extensible record type and the target of *T*<sub>*2*</sub> is a type extension thereof
 * *T*<sub>*2*</sub> is assignment compatible to *T*<sub>*1*</sub> but *T*<sub>*1*</sub> is **not** assignment compatible to *T*<sub>*2*</sub>
 * *T*<sub>*2*</sub> is passing compatible to *T*<sub>*1*</sub> but *T*<sub>*1*</sub> is **not** passing compatible to *T*<sub>*2*</sub>
 
