@@ -1317,7 +1317,12 @@ Type compatibility depends on a type's class. Type equivalence is always transit
 
 ## Machine Type Compatibility ##
 
-TO DO
+Machine types follow subtype equivalence.
+
+Given two machine types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where **tsize** *T*<sub>*1*</sub> &lt; **tsize** *T*<sub>*2*</sub>
+* *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** assignment compatible to *T*<sub>*1*</sub>
+* *T*<sub>*1*</sub> is passing compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** passing compatible to *T*<sub>*1*</sub>
+* *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are expression compatible
 
 
 ## Numeric Type Compatibility ##
