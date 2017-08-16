@@ -2235,26 +2235,45 @@ In mathematics, the *cardinality* of a set *A*, denoted as |*A*| or **card** *A*
 * the cardinality of a variadic argument list *v* is the number of arguments passed in *v*
 
 
+### Compatibility ###
+
+*Compatibility* is a property that determines whether one entity may be assigned to, copied to, passed to or used in an expression with another entity.
+
+* a literal `v` is called *fully compatible* with type `T` if it is assignment, copy, by-value and by-reference passing compatible to and expression compatible with type `T`
+* a type `T1` is called *fully compatible* with type `T2` if it is assignment, copy, by-value and by-reference passing compatible to and expression compatible with type `T2`
+
+
 ### Compatibility, Assignment ###
 
-A type `T1` is called *assignment compatible* to type `T2` if and only if an R-value of type `T1` may be assigned to an L-value of type `T2`.
+*Assignment compatibility* is a property that determines whether one entity may be assigned to another entity.
+
+* a literal `v` is called *assignment compatible* to type `T` if it may be assigned to an L-value of type `T`
+* a type `T1` is called *assignment compatible* to type `T2` if an R-value of type `T1` may be assigned to an L-value of type `T2`
 
 
 ### Compatibility, Copy ###
 
-A type `T1` is called *copy compatible* to type `T2` if and only if an R-value of type `T1` may be copied to an L-value of type `T2`.
+*Copy compatibility* is a property that determines whether one entity may be copied to another entity.
+
+* a literal `v` is called *copy compatible* to type `T` if it may be copied to an L-value of type `T`
+* a type `T1` is called *copy compatible* to type `T2` if an R-value of type `T1` may be copied to an L-value of type `T2`
 
 
 ### Compatibility, Passing ###
 
-A type `T1` is called *by-value passing compatible* to type `T2` if and only if a value of type `T1` may be passed to a formal by-value parameter of type `T2`.
+Parameter *passing compatibility* is a property that determines whether an entity may be passed to a formal parameter.
 
-A type `T1` is called *by-reference passing compatible* to type `T2` if and only if a value of type `T1` may be passed to a formal by-reference parameter of type `T2`.
+* a literal `v` is called *passing compatible* to type `T` if it may be passed to a formal parameter of type `T`
+* a type `T1` is called *by-value passing compatible* to type `T2` if a value of type `T1` may be passed to a formal by-value parameter of type `T2`
+* a type `T1` is called *by-reference passing compatible* to type `T2` if a value of type `T1` may be passed to a formal by-reference parameter of type `T2`
 
 
 ### Compatibility, Expression ###
 
-Two types `T1` and `T2` are called *expression compatible* in respect of operation `M` if and only if a value of type `T1` and a value of type `T2` may be used as the two operands in a binary expression with any operator representing operation `M`.
+*Expression compatibility* is a property that determines whether an entity may be used together with another entity as operands in a binary expression.
+
+* a literal `v` is *expression compatible* to type `T` in respect of operation `M` if it may be used with a value of type `T` as the operands in a binary expression with any operator representing operation `M`
+* two types `T1` and `T2` are called *expression compatible* in respect of operation `M` if a value of type `T1` and a value of type `T2` may be used as the operands in a binary expression with any operator representing operation `M`
 
 
 ### Constant Expression ###
