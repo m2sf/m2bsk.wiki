@@ -1328,7 +1328,7 @@ A structured literal *S* is assignment, copy and by-value passing compatible to 
 * if *S* is an empty value and *T* is a collection type that supports empty values
 
 A structured literal *S* is passing compatible to a formal `CONST` parameter of type *T*
-* if *S* is structurally equivalent to *T*
+* if *S* is non-empty and structurally equivalent to *T*
 
 
 ## Machine Type Compatibility ##
