@@ -1348,7 +1348,7 @@ Numeric types follow strict name equivalence.
 
 Numeric subrange types follow limited uni-directional subtype equivalence.
 
-Given two numeric types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*2*</sub> is a subrange of *T*<sub>*1*</sub>,
+Given two numeric types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*2*</sub> is a subrange of *T*<sub>*1*</sub>
 * *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** assignment compatible to *T*<sub>*1*</sub>
 * *T*<sub>*1*</sub> is passing compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** passing compatible to *T*<sub>*1*</sub>
 * *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are expression compatible
@@ -1363,7 +1363,7 @@ Enumeration types follow strict name equivalence.
 
 Enumeration subrange types follow limited uni-directional subtype equivalence.
 
-Given two enumeration types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*1*</sub> is a a type extension of *T*<sub>*2*</sub> or *T*<sub>*2*</sub> is a subrange of *T*<sub>*1*</sub>,
+Given two enumeration types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*1*</sub> is a a type extension of *T*<sub>*2*</sub> or *T*<sub>*2*</sub> is a subrange of *T*<sub>*1*</sub>
 * *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** assignment compatible to *T*<sub>*1*</sub>
 * *T*<sub>*1*</sub> is passing compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** passing compatible to *T*<sub>*1*</sub>
 * *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are expression compatible
@@ -1382,7 +1382,7 @@ Flex array types follow component type equivalence.
 
 Flex array values are compatible if their types are compatible.
 
-Given flex array types *T*<sub>*1*</sub> and *T*<sub>*2*</sub>,
+Given flex array types *T*<sub>*1*</sub> and *T*<sub>*2*</sub>
 * *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub> if the component type of *T*<sub>*1*</sub> is assignment compatible to the component type of *T*<sub>*2*</sub>
 * *T*<sub>*1*</sub> is copy compatible to *T*<sub>*2*</sub> if the component type of *T*<sub>*1*</sub> is copy compatible to *T*<sub>*2*</sub>
 * *T*<sub>*1*</sub> is by-value passing compatible to *T*<sub>*2*</sub> if *T*<sub>*1*</sub> is copy compatible to *T*<sub>*2*</sub>
@@ -1396,7 +1396,7 @@ Bare array types follow strict name equivalence.
 
 Bare array values are assignment, copy and passing compatible if their types are identical.
 
-Given bare array types *T*<sub>*1*</sub> and *T*<sub>*2*</sub>,
+Given bare array types *T*<sub>*1*</sub> and *T*<sub>*2*</sub>
 * *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are expression compatible in respect of concatenation if the component types of *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are copy compatible with the component type of the concatenation result
 
 
@@ -1404,10 +1404,10 @@ Given bare array types *T*<sub>*1*</sub> and *T*<sub>*2*</sub>,
 
 Limited compatibility exists between flex and bare arrays.
 
-Given flex array type *T*<sub>*1*</sub> and bare array type *T*<sub>*2*</sub>,
+Given flex array type *T*<sub>*1*</sub> and bare array type *T*<sub>*2*</sub>
 * *T*<sub>*2*</sub> is copy compatible to *T*<sub>*1*</sub> if the component type of *T*<sub>*2*</sub> is copy compatible to the component type of *T*<sub>*1*</sub>
 
-Given flex array type *T*<sub>*1*</sub> and formal open bare array type *T*<sub>*2*</sub>,
+Given flex array type *T*<sub>*1*</sub> and formal open bare array type *T*<sub>*2*</sub>
 * *T*<sub>*1*</sub> is by-value passing compatible to *T*<sub>*2*</sub> if the component type of *T*<sub>*1*</sub> is copy compatible to the component type of *T*<sub>*2*</sub>
 * *T*<sub>*1*</sub> is by-reference passing compatible to *T*<sub>*2*</sub> if the component type of *T*<sub>*1*</sub> is assignment compatible to the component type of *T*<sub>*2*</sub>
 
@@ -1421,15 +1421,15 @@ Record types follow strict name equivalence.
 
 Extensible record types follow limited uni-directional subtype equivalence.
 
-Given two extensible record types `T1` and `T2` where `T2` is an extension of `T1`,
-* a value of type `T1` may **not** be passed to any parameter of type `T2`
-* a value of type `T2` may be passed to a by-reference parameter of type `T1`
+Given two extensible record types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*2*</sub> is an extension of *T*<sub>*1*</sub>
+* a value of type *T*<sub>*1*</sub> may **not** be passed to any parameter of type *T*<sub>*2*</sub>
+* a value of type *T*<sub>*2*</sub> may be passed to a by-reference parameter of type *T*<sub>*1*</sub>
 
-Given two pointer types `T1` and `T2` where the target of `T1` is an extensible record type and the target of `T2` is an extension thereof,
-* an R-value of type `T1` may **not** be assigned to an L-value of type `T2`
-* an R-value of type `T2` may be assigned to an L-value of type `T1`
-* a value of type `T1` may **not** be passed to any parameter of type `T2`
-* a value of type `T2` may be passed to any parameter of type `T1`
+Given two pointer types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where the target of *T*<sub>*1*</sub> is an extensible record type and the target of *T*<sub>*2*</sub> is a type extension thereof
+* an R-value of type *T*<sub>*1*</sub> may **not** be assigned to an L-value of type *T*<sub>*2*</sub>
+* an R-value of type *T*<sub>*2*</sub> may be assigned to an L-value of type *T*<sub>*1*</sub>
+* a value of type *T*<sub>*1*</sub> may **not** be passed to any parameter of type *T*<sub>*2*</sub>
+* a value of type *T*<sub>*2*</sub> may be passed to any parameter of type *T*<sub>*1*</sub>
 
 Subtype equivalence is transitive.
 
