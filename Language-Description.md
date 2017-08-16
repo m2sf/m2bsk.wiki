@@ -2235,6 +2235,28 @@ In mathematics, the *cardinality* of a set *A*, denoted as |*A*| or **card** *A*
 * the cardinality of a variadic argument list *v* is the number of arguments passed in *v*
 
 
+### Compatibility, Assignment ###
+
+A type `T1` is called *assignment compatible* to type `T2` if and only if an R-value of type `T1` may be assigned to an L-value of type `T2`.
+
+
+### Compatibility, Copy ###
+
+A type `T1` is called *copy compatible* to type `T2` if and only if an R-value of type `T1` may be copied to an L-value of type `T2`.
+
+
+### Compatibility, Passing ###
+
+A type `T1` is called *by-value passing compatible* to type `T2` if and only if a value of type `T1` may be passed to a formal by-value parameter of type `T2`.
+
+A type `T1` is called *by-reference passing compatible* to type `T2` if and only if a value of type `T1` may be passed to a formal by-reference parameter of type `T2`.
+
+
+### Compatibility, Expression ###
+
+Two types `T1` and `T2` are called *expression compatible* in respect of operation `M` if and only if a value of type `T1` and a value of type `T2` may be used as the two operands in a binary expression with any operator representing operation `M`.
+
+
 ### Constant Expression ###
 
 A constant expression is an expression that is computable at compile time. A constant expression does not reference any variables nor invoke any library functions.
@@ -2270,11 +2292,10 @@ The *length* of a character string *s* is the number of characters stored in *s*
 
 ### Number Sets ###
 
-In this specification number sets are defined as follows:
+In this specification abstract number sets are defined as follows:
 * the set of the natural numbers ℕ = { 0, 1, 2, 3, ... &infin; }
 * the set of the ordinal numbers 𝕆 = { 0, 1, 2, 3, ..., ω, ω+1, ω+2, ... }
 * the set of the whole numbers ℤ = { -&infin; ... -3, -2, -1, 0, 1, 2, 3, ... &infin; }
-* the set of the real numbers ℝ = { *r* &in; ℝ | &forall; *r* = *n* &middot; *b* <sup>*m*</sup> } where *b*, *n*, *m* &in; ℤ &and; *b* &gt; 0
 
 
 ### Odd Value ###
