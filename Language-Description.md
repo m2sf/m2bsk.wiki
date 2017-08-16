@@ -2247,7 +2247,7 @@ In mathematics, the *cardinality* of a set *A*, denoted as |*A*| or **card** *A*
 
 *Assignment compatibility* is a property that determines whether one entity may be assigned to another entity.
 
-* a literal is *assignment compatible* to type `T` if it may be assigned to an L-value of type `T`
+* a literal is *assignment compatible* to type `T` if it may be assigned to a value of type `T`
 * type `T1` is *assignment compatible* to type `T2` if an R-value of type `T1` may be assigned to an L-value of type `T2`
 
 
@@ -2255,7 +2255,7 @@ In mathematics, the *cardinality* of a set *A*, denoted as |*A*| or **card** *A*
 
 *Copy compatibility* is a property that determines whether one entity may be copied to another entity.
 
-* a literal is *copy compatible* to type `T` if it may be copied to an L-value of type `T`
+* a literal is *copy compatible* to type `T` if it may be copied to a value of type `T`
 * type `T1` is *copy compatible* to type `T2` if an R-value of type `T1` may be copied to an L-value of type `T2`
 
 
@@ -2263,7 +2263,8 @@ In mathematics, the *cardinality* of a set *A*, denoted as |*A*| or **card** *A*
 
 Parameter *passing compatibility* is a property that determines whether an entity may be passed to a formal parameter.
 
-* a literal is *passing compatible* to type `T` if it may be passed to a formal parameter of type `T`
+* a literal is *by-value passing compatible* to type `T` if it may be passed to a formal by-value parameter of type `T`
+* a literal is *by-reference passing compatible* to type `T` if it may be passed to a formal `CONST` parameter of type `T`
 * type `T1` is *by-value passing compatible* to type `T2` if a value of type `T1` may be passed to a formal by-value parameter of type `T2`
 * type `T1` is *by-reference passing compatible* to type `T2` if a value of type `T1` may be passed to a formal by-reference parameter of type `T2`
 
@@ -2314,7 +2315,7 @@ The *length* of a character string *s* is the number of characters stored in *s*
 In this specification abstract number sets are defined as follows:
 * the set of the natural numbers ℕ = { 0, 1, 2, 3, ... &infin; }
 * the set of the ordinal numbers 𝕆 = { 0, 1, 2, 3, ..., ω, ω+1, ω+2, ... }
-* the set of the whole numbers ℤ = { -&infin; ... -3, -2, -1, 0, 1, 2, 3, ... &infin; }
+* the set of the whole numbers ℤ = { -&infin; ... -3, -2, -1, 0, 1, 2, 3, ... +&infin; }
 
 
 ### Odd Value ###
