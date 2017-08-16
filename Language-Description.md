@@ -2349,9 +2349,9 @@ The *length* of a character string *s* is the number of characters stored in *s*
 ### Number Sets ###
 
 In this specification abstract number sets are defined as follows:
-* the set of the natural numbers ℕ = { 0, 1, 2, 3, ... &infin; }
-* the set of the ordinal numbers 𝕆 = { 0, 1, 2, 3, ..., ω, ω+1, ω+2, ... }
-* the set of the whole numbers ℤ = { -&infin; ... -3, -2, -1, 0, 1, 2, 3, ... +&infin; }
+* the set of the abstract natural numbers ℕ = { 0, 1, 2, 3, ... &infin; }
+* the set of the abstract ordinal numbers 𝕆 = { 0, 1, 2, 3, ..., ω, ω+1, ω+2, ... }
+* the set of the abstract whole numbers ℤ = { -&infin; ... -3, -2, -1, 0, 1, 2, 3, ... +&infin; }
 
 
 ### Odd Value ###
