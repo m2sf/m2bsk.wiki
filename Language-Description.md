@@ -1330,10 +1330,8 @@ Numeric types follow strict name equivalence.
 Numeric subrange types follow limited uni-directional subtype equivalence.
 
 Given two numeric types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*2*</sub> is a subrange of *T*<sub>*1*</sub>,
-* *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub>
-* *T*<sub>*2*</sub> is **not** assignment compatible to *T*<sub>*1*</sub>
-* *T*<sub>*1*</sub> is passing compatible to *T*<sub>*2*</sub>
-* *T*<sub>*2*</sub> is **not** passing compatible to *T*<sub>*1*</sub>
+* *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** assignment compatible to *T*<sub>*1*</sub>
+* *T*<sub>*1*</sub> is passing compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** passing compatible to *T*<sub>*1*</sub>
 * *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are expression compatible
 
 
@@ -1346,11 +1344,9 @@ Enumeration types follow strict name equivalence.
 
 Enumeration subrange types follow limited uni-directional subtype equivalence.
 
-Given two enumeration types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*1*</sub> is an extension of *T*<sub>*2*</sub> or *T*<sub>*2*</sub> is a subrange of *T*<sub>*1*</sub>,
-* *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub>
-* *T*<sub>*2*</sub> is **not** assignment compatible to *T*<sub>*1*</sub>
-* *T*<sub>*1*</sub> is passing compatible to *T*<sub>*2*</sub>
-* *T*<sub>*2*</sub> is **not** passing compatible to *T*<sub>*1*</sub>
+Given two enumeration types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*1*</sub> is a a type extension of *T*<sub>*2*</sub> or *T*<sub>*2*</sub> is a subrange of *T*<sub>*1*</sub>,
+* *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** assignment compatible to *T*<sub>*1*</sub>
+* *T*<sub>*1*</sub> is passing compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** passing compatible to *T*<sub>*1*</sub>
 * *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are expression compatible
 
 
