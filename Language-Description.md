@@ -1323,16 +1323,16 @@ Type compatibility thus determines the compatibility of two entities by their as
 
 Assignment compatibility is a relation between two entities *e*<sub>*1*</sub> and *e*<sub>*2*</sub> that determines whether *e*<sub>*1*</sub> may be assigned to *e*<sub>*2*</sub>. It is denoted by the `=:` symbol.
 
-* *e*<sub>*1*</sub> =: *e*<sub>*2*</sub>
+* *e*<sub>*1*</sub> =: *e*<sub>*2*</sub> &mdash; *e*<sub>*1*</sub> is assignment compatible to *e*<sub>*2*</sub>
 
 
 #### Copy Compatibility ####
 
 Copy compatibility is a relation between two entities *e*<sub>*1*</sub> and *e*<sub>*2*</sub> that determines whether *e*<sub>*1*</sub> may be copied to *e*<sub>*2*</sub>. It is denoted by the  `>:` symbol.
 
-* *e*<sub>*1*</sub> >: *e*<sub>*2*</sub>
+* *e*<sub>*1*</sub> >: *e*<sub>*2*</sub> &mdash; *e*<sub>*1*</sub> is copy compatible to *e*<sub>*2*</sub>
 
-Copy compatibility is always implied by assignment compatibility but the reverse is not the case.
+Copy compatibility is implied by assignment compatibility but the reverse is not true.
 
 * *e*<sub>*1*</sub> =: *e*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> >: *e*<sub>*2*</sub>
 
@@ -1343,15 +1343,17 @@ Passing compatibility is a relation between two entities *e*<sub>*1*</sub> and *
 
 *By-value passing compatibility* determines whether *e*<sub>*1*</sub> may be passed to *e*<sub>*2*</sub> where *e*<sub>*2*</sub> is a formal ***by-value*** parameter. It is denoted by the `$:` symbol.
 
-* *e*<sub>*1*</sub> $: *e*<sub>*2*</sub>
+* *e*<sub>*1*</sub> <small>$</small>: *e*<sub>*2*</sub> &mdash; *e*<sub>*1*</sub> is by-value passing compatible to *e*<sub>*2*</sub>
 
-By-value passing compatibility is always implied by copy compatibility but the reverse is not the case.
+By-value passing compatibility is implied by copy compatibility but the reverse is not true.
 
 * *e*<sub>*1*</sub> >: *e*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> $: *e*<sub>*2*</sub>
 
 *By-reference passing compatibility* determines whether *e*<sub>*1*</sub> may be passed to *e*<sub>*2*</sub> where *e*<sub>*2*</sub> is a formal ***by-reference*** parameter. It is denoted by the `^:` symbol.
 
-By-reference passing compatibility is always implied by assignment compatibility but the reverse is not the case.
+* *e*<sub>*1*</sub> <small>^</small>: *e*<sub>*2*</sub> &mdash; *e*<sub>*1*</sub> is by-reference passing compatible to *e*<sub>*2*</sub>
+
+By-reference passing compatibility is implied by assignment compatibility but the reverse is not true.
 
 * *e*<sub>*1*</sub> =: *e*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> ^: *e*<sub>*2*</sub>
 
@@ -1362,7 +1364,7 @@ Expression compatibility is a relation between two entities *e*<sub>*1*</sub> an
 
 * *e*<sub>*1*</sub> ○ *e*<sub>*2*</sub>
 
-Expression compatibility is always implied by any other compatibility relation but the reverse is not the case.
+Expression compatibility is implied by any other compatibility relation but the reverse is not true.
 
 There are two kinds, *general* and *in respect of* a specific operation.
 
