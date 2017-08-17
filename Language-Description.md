@@ -1335,9 +1335,9 @@ Type compatibility thus determines the compatibility of two entities by their as
 
 #### By-Value Passing Compatibility ####
 
-*By-value passing compatibility* is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether an entity *e*<sub>*1*</sub> of type&nbsp;*T*<sub>*1*</sub> may be passed to a formal by-value parameter *e*<sub>*2*</sub> of type&nbsp;*T*<sub>*2*</sub>. The relation is denoted by the `~:`&nbsp;symbol, pronounced *"by-value passing compatible to"*.
+*By-value passing compatibility* is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether an entity *e*<sub>*1*</sub> of type&nbsp;*T*<sub>*1*</sub> may be passed to a formal by-value parameter *e*<sub>*2*</sub> of type&nbsp;*T*<sub>*2*</sub>. The relation is denoted by the `≈:`&nbsp;symbol, pronounced *"by-value passing compatible to"*.
 
-* *T*<sub>*1*</sub> ~: *T*<sub>*2*</sub> &and; *e*<sub>*1*</sub> &in; *T*<sub>*1*</sub> &and; *e*<sub>*2*</sub> &in; *T*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> ~: *e*<sub>*2*</sub>
+* *T*<sub>*1*</sub> ≈: *T*<sub>*2*</sub> &and; *e*<sub>*1*</sub> &in; *T*<sub>*1*</sub> &and; *e*<sub>*2*</sub> &in; *T*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> ≈: *e*<sub>*2*</sub>
 
 
 #### By-Reference Passing Compatibility ####
@@ -1358,7 +1358,7 @@ Type compatibility thus determines the compatibility of two entities by their as
 
 Assignment compatibility implies all other compatibility relations. Copy compatibility implies by-value passing compatibility. Passing compatibility implies expression compatibility.
 
-* *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> >: *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> ~: *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> ○ *T*<sub>*2*</sub>
+* *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> >: *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> ≈: *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> ○ *T*<sub>*2*</sub>
 * *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> ^: *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> ○ *T*<sub>*2*</sub>
 
 
