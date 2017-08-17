@@ -1413,7 +1413,7 @@ The type regime varies by classification.
 
 ## Literal Compatibility ##
 
-The compatibility of a literal value cannot be determined by its type because literals are strictly not associated with any specific type. Literal compatibility is defined as follows:
+The compatibility of a literal value cannot be determined by type because literals are not associated with any specific type. Instead, literal compatibility is defined as follows:
 
 A literal value *L* is compatible with type *T*
 * if *L* is a character code literal and *T* is a character type
@@ -1430,15 +1430,13 @@ An empty structured literal *L* is compatible with type *T*
 
 ## Machine Type Compatibility ##
 
+Machine types follow structural equivalence.
+
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> |**tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+
 Machine types follow subtype equivalence.
 
-Given two machine types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where **tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*2*</sub>
-* *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are fully compatible
-
-Given two machine types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where **tsize** *T*<sub>*1*</sub> &lt; **tsize** *T*<sub>*2*</sub>
-* *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** assignment compatible to *T*<sub>*1*</sub>
-* *T*<sub>*1*</sub> is passing compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** passing compatible to *T*<sub>*1*</sub>
-* *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are expression compatible
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> |**tsize** *T*<sub>*1*</sub> < **tsize** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
 
 ## Numeric Type Compatibility ##
