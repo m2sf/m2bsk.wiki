@@ -1381,11 +1381,19 @@ Under super-type equivalence, a type is upwards compatible with its super-type, 
 
 * *T*<sub>*1*</sub> **is-subtype-of** *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
+
 #### Value Type Equivalence ####
 
 Under value type equivalence, collection types are copy compatible if their value types are compatible.
 
 * *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; *T*<sub>*collection*</sub> &and; **value-type** *T*<sub>*1*</sub> =: **value-type** *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> >: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> >: *T*<sub>*1*</sub>
+
+
+#### Target Type Equivalence ####
+
+Under target type equivalence, pointer types are copy compatible if their target types are compatible.
+
+* *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; *T*<sub>*pointer*</sub> &and; **target-type** *T*<sub>*1*</sub> =: **target-type** *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> =: *T*<sub>*2*</sub>
 
 
 #### Structural Equivalence ####
