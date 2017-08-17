@@ -1321,11 +1321,9 @@ Type compatibility thus determines the compatibility of two entities by their as
 
 #### Assignment Compatibility ####
 
-Assignment compatibility is a relation between two entities *e*<sub>*1*</sub> and *e*<sub>*2*</sub> that determines whether *e*<sub>*1*</sub> may be assigned to *e*<sub>*2*</sub>. It is denoted by the `=:` symbol.
+Assignment compatibility is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether an entity *e*<sub>*1*</sub> of type *T*<sub>*1*</sub> may be assigned to an entity *e*<sub>*2*</sub> of type *T*<sub>*2*</sub>. It is denoted by the `=:` symbol, pronounced *"assignment compatible to"*.
 
-* *e*<sub>*1*</sub> =: *e*<sub>*2*</sub>
-
-pronounced *e*<sub>*1*</sub> is assignment compatible to *e*<sub>*2*</sub>
+* *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *e*<sub>*1*</sub> &in; *T*<sub>*1*</sub> &and; *e*<sub>*2*</sub> &in; *T*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> =: *e*<sub>*2*</sub>
 
 
 #### Copy Compatibility ####
