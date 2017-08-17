@@ -1430,7 +1430,7 @@ An empty structured literal *L* is compatible with type *T*
 
 ## Machine Type Compatibility ##
 
-Machine types follow strict name equivalence.
+By default, machine types follow strict name equivalence.
 
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
@@ -1443,15 +1443,11 @@ Machine types follow super-type equivalence where `BYTE` ⊂ `WORD` ⊂ `LONGWOR
 
 Numeric types follow strict name equivalence.
 
-* any two numeric values are fully compatible only if their types are fully compatible
-* any two numeric types are fully compatible only if they are identical types
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*scalar*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
-Numeric subrange types follow limited subtype equivalence.
+Numeric subrange types follow super-type equivalence.
 
-Given two numeric types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*1*</sub> is a subrange of *T*<sub>*2*</sub>
-* *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** assignment compatible to *T*<sub>*1*</sub>
-* *T*<sub>*1*</sub> is passing compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** passing compatible to *T*<sub>*1*</sub>
-* *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are expression compatible
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*scalar*</sub> | *T*<sub>*1*</sub> **is-subtype-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
 
 ## Enumeration Type Compatibility ##
