@@ -1392,6 +1392,9 @@ Under value type equivalence, collection types are copy compatible if their valu
 
 Under structural equivalence, types are compatible if they have identical structure.
 
+* *T*<sub>*1*</sub> &#8792; *T*<sub>*2*</sub> => *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+
+
 #### Limited Equivalence ####
 
 A type regime is limited if it only applies to a subset of all compatibility relations.
