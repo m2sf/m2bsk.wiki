@@ -1413,7 +1413,7 @@ The type regime varies by classification.
 
 ## Literal Compatibility ##
 
-The compatibility of a literal value cannot be determined by its type because literals are strictly not associated with any specific type. Literal compatibility is thus defined explicitly as follows:
+The compatibility of a literal value cannot be determined by its type because literals are strictly not associated with any specific type. Literal compatibility is defined as follows:
 
 A literal value *L* is compatible with type *T*
 * if *L* is a character code literal and *T* is a character type
