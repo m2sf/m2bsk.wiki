@@ -1434,9 +1434,9 @@ Machine types follow structural equivalence, whereby two machine types of equal 
 
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> | **tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
-Machine types follow super-type equivalence whereby a machine type of smaller allocation size is considered a subtype of any machine type of larger allocation size.
+Machine types follow super-type equivalence where `BYTE` is a subtype of `WORD` and `WORD` is a subtype of `LONGWORD`.
 
-* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> | **tsize** *T*<sub>*1*</sub> < **tsize** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> | *T*<sub>*1*</sub> **is-subtype-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
 
 ## Numeric Type Compatibility ##
