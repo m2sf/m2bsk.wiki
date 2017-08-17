@@ -1315,41 +1315,41 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 
 # Type Compatibility #
 
-*Type compatibility* is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether an entity *e*<sub>*1*</sub> of type *T*<sub>*1*</sub> may be assigned to, copied to, passed to or used together in an expression with an entity *e*<sub>*2*</sub> of type *T*<sub>*2*</sub>.
+*Type compatibility* is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether an entity *e*<sub>*1*</sub> of type&nbsp;*T*<sub>*1*</sub> may be assigned to, copied to, passed to or used together in an expression with an entity *e*<sub>*2*</sub> of type&nbsp;*T*<sub>*2*</sub>.
 
 Type compatibility thus determines the compatibility of two entities by their associated types. The compatibility relation between any two entities is congruent to the compatibility relation of their types. Any compatibility relation is always transitive, but not necessarily commutative. There are five compatibility relations.
 
 #### Assignment Compatibility ####
 
-*Assignment compatibility* is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether an entity *e*<sub>*1*</sub> of type *T*<sub>*1*</sub> may be assigned to an entity *e*<sub>*2*</sub> of type *T*<sub>*2*</sub>. The relation is denoted by the `=:` symbol, pronounced *"assignment compatible to"*.
+*Assignment compatibility* is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether an entity *e*<sub>*1*</sub> of type&nbsp;*T*<sub>*1*</sub> may be assigned to an entity *e*<sub>*2*</sub> of type&nbsp;*T*<sub>*2*</sub>. The relation is denoted by the `=:`&nbsp;symbol, pronounced *"assignment compatible to"*.
 
 * *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *e*<sub>*1*</sub> &in; *T*<sub>*1*</sub> &and; *e*<sub>*2*</sub> &in; *T*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> =: *e*<sub>*2*</sub>
 
 
 #### Copy Compatibility ####
 
-*Copy compatibility* is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether an entity *e*<sub>*1*</sub> of type *T*<sub>*1*</sub> may be copied to an entity *e*<sub>*2*</sub> of type *T*<sub>*2*</sub>. The relation is denoted by the `>:` symbol, pronounced *"copy compatible to"*.
+*Copy compatibility* is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether an entity *e*<sub>*1*</sub> of type&nbsp;*T*<sub>*1*</sub> may be copied to an entity *e*<sub>*2*</sub> of type&nbsp;*T*<sub>*2*</sub>. The relation is denoted by the `>:`&nbsp;symbol, pronounced *"copy compatible to"*.
 
 * *T*<sub>*1*</sub> >: *T*<sub>*2*</sub> &and; *e*<sub>*1*</sub> &in; *T*<sub>*1*</sub> &and; *e*<sub>*2*</sub> &in; *T*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> >: *e*<sub>*2*</sub>
 
 
 #### By-Value Passing Compatibility ####
 
-*By-value compatibility* is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether an entity *e*<sub>*1*</sub> of type *T*<sub>*1*</sub> may be passed to a formal by-value parameter *e*<sub>*2*</sub> of type *T*<sub>*2*</sub>. The relation is denoted by the `~:` symbol, pronounced *"by-value passing compatible to"*.
+*By-value compatibility* is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether an entity *e*<sub>*1*</sub> of type&nbsp;*T*<sub>*1*</sub> may be passed to a formal by-value parameter *e*<sub>*2*</sub> of type&nbsp;*T*<sub>*2*</sub>. The relation is denoted by the `~:`&nbsp;symbol, pronounced *"by-value passing compatible to"*.
 
 * *T*<sub>*1*</sub> ~: *T*<sub>*2*</sub> &and; *e*<sub>*1*</sub> &in; *T*<sub>*1*</sub> &and; *e*<sub>*2*</sub> &in; *T*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> ~: *e*<sub>*2*</sub>
 
 
 #### By-Reference Passing Compatibility ####
 
-*By-reference compatibility* is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether an entity *e*<sub>*1*</sub> of type *T*<sub>*1*</sub> may be passed to a formal by-reference parameter *e*<sub>*2*</sub> of type *T*<sub>*2*</sub>. The relation is denoted by the `^:` symbol, pronounced *"by-reference passing compatible to"*.
+*By-reference compatibility* is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether an entity *e*<sub>*1*</sub> of type&nbsp;*T*<sub>*1*</sub> may be passed to a formal by-reference parameter *e*<sub>*2*</sub> of type&nbsp;*T*<sub>*2*</sub>. The relation is denoted by the `^:`&nbsp;symbol, pronounced *"by-reference passing compatible to"*.
 
 * *T*<sub>*1*</sub> ^: *T*<sub>*2*</sub> &and; *e*<sub>*1*</sub> &in; *T*<sub>*1*</sub> &and; *e*<sub>*2*</sub> &in; *T*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> ^: *e*<sub>*2*</sub>
 
 
 #### Expression Compatibility ####
 
-*Expression compatibility* is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether two entities *e*<sub>*1*</sub> of type *T*<sub>*1*</sub> and *e*<sub>*2*</sub> of type *T*<sub>*2*</sub> may be used together in a binary expression. The relation is commutative. It is denoted by the `○` symbol, pronounced *"expression compatible with"*.
+*Expression compatibility* is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether two entities *e*<sub>*1*</sub> of type&nbsp;*T*<sub>*1*</sub> and *e*<sub>*2*</sub> of type&nbsp;*T*<sub>*2*</sub> may be used together in a binary expression. The relation is commutative. It is denoted by the `○`&nbsp;symbol, pronounced *"expression compatible with"*.
 
 * *T*<sub>*1*</sub> ○ *T*<sub>*2*</sub> &and; *e*<sub>*1*</sub> &in; *T*<sub>*1*</sub> &and; *e*<sub>*2*</sub> &in; *T*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> ○ *e*<sub>*2*</sub>
 
