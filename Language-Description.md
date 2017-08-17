@@ -1470,6 +1470,7 @@ Set types follow strict name equivalence.
 Set types further follow value type equivalence.
 
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*set*</sub> | **value-type** *T*<sub>*1*</sub> = **value-type** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> >: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> >: *T*<sub>*1*</sub>
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*set*</sub> | **value-type** *T*<sub>*1*</sub> ⊂ **value-type** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> >: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> >: *T*<sub>*1*</sub>
 
 
 ## Array Type Compatibility ##
