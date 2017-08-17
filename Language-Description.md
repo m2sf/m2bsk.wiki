@@ -1324,21 +1324,21 @@ There are four kinds of compatibility relations.
 
 #### Assignment Compatibility ####
 
-Assignment compatibility is a relation between two entities *e*<sub>*1*</sub> and *e*<sub>*2*</sub> that determines if *e*<sub>*1*</sub> may be assigned to *e*<sub>*2*</sub>. Assignment compatibility always implies copy compatibility, but the reverse is not the case.
+Assignment compatibility is a relation between two entities *e*<sub>*1*</sub> and *e*<sub>*2*</sub> that determines whether *e*<sub>*1*</sub> may be assigned to *e*<sub>*2*</sub>.
 
 #### Copy Compatibility ####
 
-Copy compatibility is a relation between two entities *e*<sub>*1*</sub> and *e*<sub>*2*</sub> that determines if *e*<sub>*1*</sub> may be copied to *e*<sub>*2*</sub>.
+Copy compatibility is a relation between two entities *e*<sub>*1*</sub> and *e*<sub>*2*</sub> that determines whether *e*<sub>*1*</sub> may be copied to *e*<sub>*2*</sub>. Copy compatibility is always implied by assignment compatibility but the reverse is not the case.
 
 #### Passing Compatibility ####
 
-Passing compatibility is a relation between two entities *e*<sub>*1*</sub> and *e*<sub>*2*</sub> that determines if *e*<sub>*1*</sub> may be passed to *e*<sub>*2*</sub> where *e*<sub>*2*</sub> is a formal parameter.
+Passing compatibility is a relation between two entities *e*<sub>*1*</sub> and *e*<sub>*2*</sub> that determines whether *e*<sub>*1*</sub> may be passed to *e*<sub>*2*</sub> where *e*<sub>*2*</sub> is a formal parameter.
 
-There are two kinds, *by-value* and *by-reference* passing compatibility.
+There are two kinds, *by-value* and *by-reference* passing compatibility. By-value passing compatibility is always implied by copy compatibility but the reverse is not the case. By-reference passing compatibility is always implied by assignment compatibility but the reverse is not the case.
 
 #### Expression Compatibility ####
 
-Expression compatibility is a relation between two entities *e*<sub>*1*</sub> and *e*<sub>*2*</sub> that determines whether *e*<sub>*1*</sub> and *e*<sub>*2*</sub> may be used together as operands in a binary expression.
+Expression compatibility is a relation between two entities *e*<sub>*1*</sub> and *e*<sub>*2*</sub> that determines whether *e*<sub>*1*</sub> and *e*<sub>*2*</sub> may be used together as operands in a binary expression. Expression compatibility is always implied by any other compatibility relation but the reverse is not the case.
 
 There are two kinds, *general* and *in respect of* a specific operation.
 
@@ -1347,25 +1347,26 @@ There are two kinds, *general* and *in respect of* a specific operation.
 
 The compatibility of types varies by classification. The following type regimes are in use
 
-### Strict Name Equivalence ###
+#### Strict Name Equivalence ####
 
 Under strict name equivalence, types are equivalent if they are identical types.
 
-### Super-Type Equivalence ###
+#### Super-Type Equivalence ####
 
 Under super-type equivalence, a type is upwards compatible with its super-type, but a super-type is not downwards compatible with its subtype.
 
-### Component Type Equivalence ###
+#### Component Type Equivalence ####
 
 Under component type equivalence, types are compatible if their component types are compatible.
 
-### Structural Equivalence ###
+#### Structural Equivalence ####
 
 Under structural equivalence, types are compatible if they have identical structure.
 
-### Limited Equivalence ###
+#### Limited Equivalence ####
 
-A type regime is called limited if it only applies to a certain type of compatibility
+A type regime is limited if it only applies to a subset of all compatibility relations.
+
 
 ## Literal Compatibility ##
 
