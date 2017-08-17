@@ -1356,26 +1356,10 @@ Type compatibility thus determines the compatibility of two entities by their as
 
 #### Hierarchy of Compatibility Relations ####
 
-Assignment compatibility implies all other compatibility relations.
+Assignment compatibility implies all other compatibility relations. Copy compatibility implies by-value passing compatibility. Passing compatibility implies expression compatibility.
 
-* *e*<sub>*1*</sub> =: *e*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> >: *e*<sub>*2*</sub>
-* *e*<sub>*1*</sub> =: *e*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> ~: *e*<sub>*2*</sub>
-* *e*<sub>*1*</sub> =: *e*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> ^: *e*<sub>*2*</sub>
-* *e*<sub>*1*</sub> =: *e*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> ○ *e*<sub>*2*</sub>
-
-Copy compatibility implies by-value passing compatibility and expression compatibility.
-
-* *e*<sub>*1*</sub> >: *e*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> ~: *e*<sub>*2*</sub>
-* *e*<sub>*1*</sub> >: *e*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> ○ *e*<sub>*2*</sub>
-
-
-By-value passing compatibility implies expression compatibility.
-
-* *e*<sub>*1*</sub> ~: *e*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> ○ *e*<sub>*2*</sub>
-
-By-reference passing compatibility implies expression compatibility.
-
-* *e*<sub>*1*</sub> ^: *e*<sub>*2*</sub> &#8658; *e*<sub>*1*</sub> ○ *e*<sub>*2*</sub>
+* *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> >: *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> ~: *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> ○ *T*<sub>*2*</sub>
+* *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> ^: *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> ○ *T*<sub>*2*</sub>
 
 
 ### Type Regimes ###
