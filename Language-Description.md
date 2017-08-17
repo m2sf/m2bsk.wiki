@@ -1430,13 +1430,13 @@ An empty structured literal *L* is compatible with type *T*
 
 ## Machine Type Compatibility ##
 
-Machine types follow structural equivalence.
+Machine types follow structural equivalence, whereby two machine types of equal allocation size are considered structurally equivalent.
 
-* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> |**tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> | **tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
-Machine types follow subtype equivalence.
+Machine types follow super-type equivalence whereby a machine type of smaller allocation size is considered a subtype of any machine type of larger allocation size.
 
-* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> |**tsize** *T*<sub>*1*</sub> < **tsize** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> | **tsize** *T*<sub>*1*</sub> < **tsize** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
 
 ## Numeric Type Compatibility ##
