@@ -1413,7 +1413,7 @@ The type regime varies by classification.
 
 ## Literal Compatibility ##
 
-Literals are not associated with any specific type. Their type compatibility is defined as follows:
+The compatibility of a literal value cannot be determined by its type because literals are strictly not associated with any specific type. Literal compatibility is thus defined explicitly as follows:
 
 A literal value *L* is compatible with type *T*
 * if *L* is a character code literal and *T* is a character type
@@ -1425,7 +1425,7 @@ An empty structured literal *L* is compatible with type *T*
 * if *L* is the empty string `""` and *T* &in; *T*<sub>*string*</sub>
 * if *L* is the empty collection `{}` and *T* &in; *T*<sub>*set*</sub> &cup; *T*<sub>*array*</sub> &#8726; *T*<sub>*string*</sub>
 
-**Note** A language processor must not assign any type to a literal value until the value is assigned, copied, passed or used in an expression when the intended type can be inferred from context.
+**Note** A language processor must not assign any type to a literal value until the value is assigned, copied, passed or used in an expression when the target type is known.
 
 
 ## Machine Type Compatibility ##
