@@ -1385,7 +1385,7 @@ Under super-type equivalence, a type is upwards compatible with its super-type, 
 
 Under value type equivalence, collection types are copy compatible if their value types are compatible.
 
-* *V*<sub>*1*</sub> =: *V*<sub>*1*</sub> where *V*<sub>*1*</sub> **is-value-type-of** *T*<sub>*1*</sub> &and; *V*<sub>*2*</sub> **is-value-type-of** *T*<sub>*2*</sub> &and; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; *T*<sub>*collection*</sub> &#8658; *T*<sub>*1*</sub> >: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> >: *T*<sub>*1*</sub>
+* *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; *T*<sub>*collection*</sub> &and; **value-type** *T*<sub>*1*</sub> =: **value-type** *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> >: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> >: *T*<sub>*1*</sub>
 
 
 #### Structural Equivalence ####
