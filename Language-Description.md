@@ -1379,7 +1379,7 @@ Under strict name equivalence, types are equivalent if they are identical types.
 
 Under super-type equivalence, a type is upwards compatible with its super-type, but a super-type is not downwards compatible with its subtype.
 
-* *T*<sub>*1*</sub> &in; { *T* | **is-subtype-of** *T*<sub>*2*</sub> } &#8658; *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+* *T*<sub>*1*</sub> &in; { *T* | **is-subtype-of** *T*<sub>*2*</sub> } &#8658; *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
 #### Component Type Equivalence ####
 
