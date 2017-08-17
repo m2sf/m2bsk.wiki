@@ -1434,7 +1434,7 @@ By default, machine types follow strict name equivalence.
 
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
-Machine types follow super-type equivalence where `BYTE` ⊂ `WORD` ⊂ `LONGWORD`.
+Machine types further follow super-type equivalence where `BYTE` ⊂ `WORD` ⊂ `LONGWORD`.
 
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> | *T*<sub>*1*</sub> **is-subtype-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
@@ -1454,15 +1454,11 @@ Numeric subrange types follow super-type equivalence.
 
 Enumeration types follow strict name equivalence.
 
-* any two enumeration values are fully compatible only if their types are fully compatible
-* any two enumeration types are fully compatible only if they are identical types
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*enum*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
-Enumeration subrange types follow limited subtype equivalence.
+Enumeration subrange types follow super-type equivalence.
 
-Given two enumeration types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*2*</sub> is a a type extension of *T*<sub>*1*</sub> or *T*<sub>*1*</sub> is a subrange of *T*<sub>*2*</sub>
-* *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** assignment compatible to *T*<sub>*1*</sub>
-* *T*<sub>*1*</sub> is passing compatible to *T*<sub>*2*</sub> but *T*<sub>*2*</sub> is **not** passing compatible to *T*<sub>*1*</sub>
-* *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are expression compatible
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*enum*</sub> | *T*<sub>*1*</sub> **is-subtype-of** *T*<sub>*2*</sub> &or; *T*<sub>*2*</sub> **is-extension-of** *T*<sub>*1*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
 
 ## Set Type Compatibility ##
