@@ -1391,7 +1391,7 @@ Under value type equivalence, collection types are copy compatible if their valu
 
 #### Target Type Equivalence ####
 
-Under target type equivalence, pointer types are copy compatible if their target types are compatible.
+Under target type equivalence, pointer types are compatible if their target types are compatible.
 
 * *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; *T*<sub>*pointer*</sub> &and; **target-type** *T*<sub>*1*</sub> =: **target-type** *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> =: *T*<sub>*2*</sub>
 
