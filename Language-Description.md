@@ -1456,14 +1456,20 @@ Enumeration types follow strict name equivalence.
 
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*enum*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
-Enumeration subrange types follow super-type equivalence.
+Enumeration types further follow super-type equivalence.
 
-* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*enum*</sub> | *T*<sub>*1*</sub> **is-subtype-of** *T*<sub>*2*</sub> &or; *T*<sub>*2*</sub> **is-extension-of** *T*<sub>*1*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*enum*</sub> | *T*<sub>*2*</sub> **is-extension-of** *T*<sub>*1*</sub> &or; *T*<sub>*1*</sub> **is-subtype-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
 
 ## Set Type Compatibility ##
 
-Set types follow component type equivalence.
+Set types follow strict name equivalence.
+
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*set*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+
+Set types further follow value type equivalence.
+
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*set*</sub> | **value-type** *T*<sub>*1*</sub> = **value-type** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> >: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> >: *T*<sub>*1*</sub>
 
 
 ## Array Type Compatibility ##
