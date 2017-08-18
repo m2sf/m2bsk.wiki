@@ -1508,12 +1508,15 @@ Other pointer types follow target type name equivalence.
 
 Extensible record pointer types follow super-type equivalence.
 
-* *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*recptr*</sub> | *T*<sub>*1*</sub> **is-extension-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub>
+* *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*recptr*</sub> | *T*<sub>*1*</sub> **is-extension-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
 Given pointer types *T*<sub>*1*</sub> and *T*<sub>*2*</sub>, *T*<sub>*1*</sub> is a type extension of *T*<sub>*2*</sub> if the target type of *T*<sub>*1*</sub> is a type extension of the target type of *T*<sub>*2*</sub>.
 
-* *T*<sub>*1*</sub> **is-extension-of** *T*<sub>*2*</sub> if *T*<sub>*3*</sub> = **target-type** *T*<sub>*1*</sub> &and; *T*<sub>*4*</sub> = **target-type** *T*<sub>*3*</sub> &and; *T*<sub>*3*</sub> **is-extension-of** *T*<sub>*4*</sub>
+* *T*<sub>*1*</sub> **is-extension-of** *T*<sub>*2*</sub> if *T'*<sub>*1*</sub> **is-extension-of** *T'*<sub>*2*</sub>
 
+where *T'*<sub>*1*</sub> = **target-type** *T*<sub>*1*</sub> &and; *T'*<sub>*2*</sub> = **target-type** *T*<sub>*2*</sub>
+
+----
 
 * **let** *T*<sub>*recptr*</sub> = { *T* &in; *T*<sub>*pointer*</sub> &#8726; *T*<sub>*opaque*</sub> | **target-type** *T* &in; *T*<sub>*extrec*</sub> }
 
