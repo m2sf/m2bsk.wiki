@@ -1489,13 +1489,11 @@ Array types further follow value-type equivalence.
 
 Record types follow strict name equivalence.
 
-* any two record values are fully compatible if their types are fully compatible
-* any two record types are fully compatible only if they are identical types
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*record*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
-Extensible record types follow limited base type equivalence.
+Extensible record types further follow super-type equivalence.
 
-Given extensible record types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where *T*<sub>*2*</sub> is a type extension of *T*<sub>*1*</sub>
-* *T*<sub>*2*</sub> is by-reference passing compatible to *T*<sub>*1*</sub> but *T*<sub>*1*</sub> is **not** passing compatible to *T*<sub>*2*</sub>
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*extrec*</sub> | *T*<sub>*2*</sub> **is-extension-of** *T*<sub>*1*</sub> } : *T*<sub>*2*</sub> ^: *T*<sub>*1*</sub> &and; &not; *T*<sub>*1*</sub> ^: *T*<sub>*2*</sub>
 
 
 ## Pointer Type Compatibility ##
