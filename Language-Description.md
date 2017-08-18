@@ -1310,9 +1310,6 @@ The binary infix operator `.` denotes record field selection when the left opera
 The binary infix operator `.` denotes name selection when the left operand is a qualifier of a qualified identifier. An expression of the form `a.b` designates name `b` of qualifier `a`.
 
 
-* any two entities are compatible if their types are identical
-
-
 # Type Compatibility #
 
 *Type compatibility* is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether an entity *e*<sub>*1*</sub> of type&nbsp;*T*<sub>*1*</sub> may be assigned to, copied to, passed to or used together in an expression with an entity *e*<sub>*2*</sub> of type&nbsp;*T*<sub>*2*</sub>.
@@ -1514,20 +1511,17 @@ Given pointer types *T*<sub>*1*</sub> and *T*<sub>*2*</sub>, *T*<sub>*1*</sub> i
 
 * *T*<sub>*1*</sub> **is-extension-of** *T*<sub>*2*</sub> if *T*<sub>*1*</sub>&prime; **is-extension-of** *T*<sub>*2*</sub>&prime; <br> where *T*<sub>*1*</sub>&prime; = **target-type** *T*<sub>*1*</sub> &and; *T*<sub>*2*</sub>&prime; = **target-type** *T*<sub>*2*</sub>
 
-----
-
-* **let** *T*<sub>*recptr*</sub> = { *T* &in; *T*<sub>*pointer*</sub> &#8726; *T*<sub>*opaque*</sub> | **target-type** *T* &in; *T*<sub>*extrec*</sub> }
-
-* *T*<sub>*2*</sub> is assignment compatible to *T*<sub>*1*</sub> but *T*<sub>*1*</sub> is **not** assignment compatible to *T*<sub>*2*</sub>
-* *T*<sub>*2*</sub> is passing compatible to *T*<sub>*1*</sub> but *T*<sub>*1*</sub> is **not** passing compatible to *T*<sub>*2*</sub>
-
 
 ## Procedure Type Compatibility ##
 
 Procedure types follow structural equivalence.
 
-* any two procedure values are compatible if their types are compatible
-* any two procedure types are compatible if their signatures match exactly
+* any two procedure types are compatible if their signatures match
+* the type of a procedure is the anonymous procedure type that matches its signature
+
+----
+move to terms of reference:
+* *T*<sub>*recptr*</sub> = { *T* &in; *T*<sub>*pointer*</sub> &#8726; *T*<sub>*opaque*</sub> | **target-type** *T* &in; *T*<sub>*extrec*</sub> }
 
 
 # Predefined Identifiers #
