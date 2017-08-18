@@ -1408,7 +1408,7 @@ A type regime is limited if it only applies to a subset of all compatibility rel
 
 The type regime varies by classification.
 
-## Literal Compatibility ##
+### Literal Compatibility ###
 
 The compatibility of a literal value cannot be determined by type because literals are not associated with any specific type. Instead, literal compatibility is defined as follows:
 
@@ -1425,7 +1425,7 @@ An empty structured literal *L* is compatible with type *T*
 **Note** A language processor must not assign any type to a literal value until the value is assigned, copied, passed or used in an expression when the target type is known.
 
 
-## Machine Type Compatibility ##
+### Machine Type Compatibility ###
 
 By default, machine types follow strict name equivalence.
 
@@ -1436,7 +1436,7 @@ Machine types further follow super-type equivalence where `BYTE` ⊂ `WORD` ⊂ 
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> | *T*<sub>*1*</sub> **is-subtype-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
 
-## Numeric Type Compatibility ##
+### Numeric Type Compatibility ###
 
 Numeric types follow strict name equivalence.
 
@@ -1447,7 +1447,7 @@ Numeric subrange types follow super-type equivalence.
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*scalar*</sub> | *T*<sub>*1*</sub> **is-subtype-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
 
-## Enumeration Type Compatibility ##
+### Enumeration Type Compatibility ###
 
 Enumeration types follow strict name equivalence.
 
@@ -1458,7 +1458,7 @@ Enumeration types further follow super-type equivalence.
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*enum*</sub> | *T*<sub>*2*</sub> **is-extension-of** *T*<sub>*1*</sub> &or; *T*<sub>*1*</sub> **is-subtype-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
 
-## Set Type Compatibility ##
+### Set Type Compatibility ###
 
 Set types follow strict name equivalence.
 
@@ -1470,7 +1470,7 @@ Set types further follow value type equivalence.
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*set*</sub> | **value-type** *T*<sub>*1*</sub> ⊂ **value-type** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> >: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> >: *T*<sub>*1*</sub>
 
 
-## Array Type Compatibility ##
+### Array Type Compatibility ###
 
 Array types follow strict name equivalence.
 
@@ -1482,7 +1482,7 @@ Array types further follow value-type equivalence.
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*array*</sub> | **value-type** *T*<sub>*1*</sub> ⊂ **value-type** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> >: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> >: *T*<sub>*1*</sub>
 
 
-## Record Type Compatibility ##
+### Record Type Compatibility ###
 
 Record types follow strict name equivalence.
 
@@ -1493,7 +1493,7 @@ Extensible record types further follow limited super-type equivalence.
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*extrec*</sub> | *T*<sub>*2*</sub> **is-extension-of** *T*<sub>*1*</sub> } : *T*<sub>*2*</sub> ^: *T*<sub>*1*</sub> &and; &not; *T*<sub>*1*</sub> ^: *T*<sub>*2*</sub>
 
 
-## Pointer Type Compatibility ##
+### Pointer Type Compatibility ###
 
 Opaque pointer types follow strict name equivalence.
 
@@ -1512,16 +1512,12 @@ Given pointer types *T*<sub>*1*</sub> and *T*<sub>*2*</sub>, *T*<sub>*1*</sub> i
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; *T*<sub>*recptr*</sub> : *T*<sub>*1*</sub> **is-extension-of** *T*<sub>*2*</sub> if *T*<sub>*1*</sub>&prime; **is-extension-of** *T*<sub>*2*</sub>&prime; <br> where *T*<sub>*1*</sub>&prime; = **target-type** *T*<sub>*1*</sub> &and; *T*<sub>*2*</sub>&prime; = **target-type** *T*<sub>*2*</sub>
 
 
-## Procedure Type Compatibility ##
+### Procedure Type Compatibility ###
 
 Procedure types follow structural equivalence.
 
 * any two procedure types are compatible if their signatures match
 * the type of a procedure is the anonymous procedure type that matches its signature
-
-----
-move to terms of reference:
-* *T*<sub>*recptr*</sub> = { *T* &in; *T*<sub>*pointer*</sub> &#8726; *T*<sub>*opaque*</sub> | **target-type** *T* &in; *T*<sub>*extrec*</sub> }
 
 
 # Predefined Identifiers #
@@ -2559,6 +2555,23 @@ The set of all array types is denoted *T*<sub>*array*</sub>.
 An *string type* is an array type whose components are characters.
 
 The set of all string types is denoted *T*<sub>*string*</sub>.
+
+
+### Type, Record ###
+
+The set of all record types is denoted *T*<sub>*record*</sub>.
+
+
+### Type, Extensible Record ###
+
+The set of all extensible record types is denoted *T*<sub>*extrec*</sub>.
+
+
+### Type, Extensible Record Pointer ###
+
+The set of all record types is denoted *T*<sub>*recptr*</sub>.
+
+* *T*<sub>*recptr*</sub> = { *T* &in; *T*<sub>*pointer*</sub> &#8726; *T*<sub>*opaque*</sub> | **target-type** *T* &in; *T*<sub>*extrec*</sub> }
 
 
 ### Type, Open Array ###
