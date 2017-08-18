@@ -1509,8 +1509,8 @@ Other pointer types follow target type name equivalence.
 
 Extensible record pointer types follow limited super-type equivalence.
 
-* *let* *T*<sub>*recptr*</sub> = { *T* &in; *T*<sub>*pointer*</sub> &#8726; *T*<sub>*opaque*</sub> | **target-type** *T* &in; *T*<sub>*extrec*</sub> }
-* *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*recptr*</sub> | **target-type** *T*<sub>*1*</sub> **is-extension-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub>
+* **let** *T*<sub>*recptr*</sub> = { *T* &in; *T*<sub>*pointer*</sub> &#8726; *T*<sub>*opaque*</sub> | **target-type** *T* &in; *T*<sub>*extrec*</sub> }
+* *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*recptr*</sub> | **target-type** *T*<sub>*1*</sub> **is-extension-of** **target-type** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub>
 
 Given pointer types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where the target of *T*<sub>*1*</sub> is an extensible record type and the target of *T*<sub>*2*</sub> is a type extension thereof
 * *T*<sub>*2*</sub> is assignment compatible to *T*<sub>*1*</sub> but *T*<sub>*1*</sub> is **not** assignment compatible to *T*<sub>*2*</sub>
