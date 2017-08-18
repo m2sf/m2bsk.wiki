@@ -1475,40 +1475,14 @@ Set types further follow value type equivalence.
 
 ## Array Type Compatibility ##
 
-### Compatibility of Flex Arrays ###
+Array types follow strict name equivalence.
 
-Flex array types follow component type equivalence.
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*array*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
-Flex array values are compatible if their types are compatible.
+Array types further follow value-type equivalence.
 
-Given flex array types *T*<sub>*1*</sub> and *T*<sub>*2*</sub>
-* *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub> if the component type of *T*<sub>*1*</sub> is assignment compatible to the component type of *T*<sub>*2*</sub>
-* *T*<sub>*1*</sub> is copy compatible to *T*<sub>*2*</sub> if the component type of *T*<sub>*1*</sub> is copy compatible to *T*<sub>*2*</sub>
-* *T*<sub>*1*</sub> is by-value passing compatible to *T*<sub>*2*</sub> if *T*<sub>*1*</sub> is copy compatible to *T*<sub>*2*</sub>
-* *T*<sub>*1*</sub> is by-reference passing compatible to *T*<sub>*2*</sub> if *T*<sub>*1*</sub> is assignment compatible to *T*<sub>*2*</sub>
-* *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are expression compatible in respect of concatenation if the component types of *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are copy compatible with the component type of the concatenation result
-
-
-### Compatibility of Bare Arrays ###
-
-Bare array types follow strict name equivalence.
-
-Bare array values are assignment, copy and passing compatible if their types are identical.
-
-Given bare array types *T*<sub>*1*</sub> and *T*<sub>*2*</sub>
-* *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are expression compatible in respect of concatenation if the component types of *T*<sub>*1*</sub> and *T*<sub>*2*</sub> are copy compatible with the component type of the concatenation result
-
-
-### Compatibility between Flex and Bare Arrays ###
-
-Limited compatibility exists between flex and bare arrays.
-
-Given flex array type *T*<sub>*1*</sub> and bare array type *T*<sub>*2*</sub>
-* *T*<sub>*2*</sub> is copy compatible to *T*<sub>*1*</sub> if the component type of *T*<sub>*2*</sub> is copy compatible to the component type of *T*<sub>*1*</sub>
-
-Given flex array type *T*<sub>*1*</sub> and formal open bare array type *T*<sub>*2*</sub>
-* *T*<sub>*1*</sub> is by-value passing compatible to *T*<sub>*2*</sub> if the component type of *T*<sub>*1*</sub> is copy compatible to the component type of *T*<sub>*2*</sub>
-* *T*<sub>*1*</sub> is by-reference passing compatible to *T*<sub>*2*</sub> if the component type of *T*<sub>*1*</sub> is assignment compatible to the component type of *T*<sub>*2*</sub>
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*array*</sub> | **value-type** *T*<sub>*1*</sub> = **value-type** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> >: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> >: *T*<sub>*1*</sub>
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*array*</sub> | **value-type** *T*<sub>*1*</sub> ⊂ **value-type** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> >: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> >: *T*<sub>*1*</sub>
 
 
 ## Record Type Compatibility ##
