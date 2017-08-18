@@ -1491,7 +1491,7 @@ Record types follow strict name equivalence.
 
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*record*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
-Extensible record types further follow super-type equivalence.
+Extensible record types further follow limited super-type equivalence.
 
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*extrec*</sub> | *T*<sub>*2*</sub> **is-extension-of** *T*<sub>*1*</sub> } : *T*<sub>*2*</sub> ^: *T*<sub>*1*</sub> &and; &not; *T*<sub>*1*</sub> ^: *T*<sub>*2*</sub>
 
@@ -1500,20 +1500,18 @@ Extensible record types further follow super-type equivalence.
 
 Opaque pointer types follow strict name equivalence.
 
-* two opaque pointer values are compatible if their types are compatible
-* any two opaque pointer types are compatible only if they are identical
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*opaque*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
 Other pointer types follow target type name equivalence.
 
 * two pointer values are compatible if their types are compatible
 * two pointer types are compatible if their target types are identical
 
-Extensible record pointer types follow limited base type equivalence.
+Extensible record pointer types follow limited super-type equivalence.
 
 Given pointer types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where the target of *T*<sub>*1*</sub> is an extensible record type and the target of *T*<sub>*2*</sub> is a type extension thereof
 * *T*<sub>*2*</sub> is assignment compatible to *T*<sub>*1*</sub> but *T*<sub>*1*</sub> is **not** assignment compatible to *T*<sub>*2*</sub>
 * *T*<sub>*2*</sub> is passing compatible to *T*<sub>*1*</sub> but *T*<sub>*1*</sub> is **not** passing compatible to *T*<sub>*2*</sub>
-
 
 
 ## Procedure Type Compatibility ##
