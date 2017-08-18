@@ -1506,16 +1506,20 @@ Other pointer types follow target type name equivalence.
 
 * *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*pointer*</sub> &#8726; *T*<sub>*opaque*</sub> | **target-type** *T*<sub>*1*</sub> = **target-type** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
+Extensible record pointer types follow super-type equivalence.
 
-Extensible record pointer types follow limited super-type equivalence.
+* *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*recptr*</sub> | *T*<sub>*1*</sub> **is-extension-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub>
 
-* **let** *T*<sub>*recptr*</sub> = { *T* &in; *T*<sub>*pointer*</sub> &#8726; *T*<sub>*opaque*</sub> | **target-type** *T* &in; *T*<sub>*extrec*</sub> }
-* *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*recptr*</sub> | **target-type** *T*<sub>*1*</sub> **is-extension-of** **target-type** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub>
+A pointer type *T*<sub>*1*</sub> is an extension of another *T*<sub>*2*</sub> if the target type of *T*<sub>*1*</sub> is a type extension of the target type of *T*<sub>*2*</sub>.
+
+* *T*<sub>*1*</sub> **is-extension-of** *T*<sub>*2*</sub> if *T*<sub>*3*</sub> = **target-type** *T*<sub>*1*</sub> &and; *T*<sub>*4*</sub> = **target-type** *T*<sub>*3*</sub> &and; *T*<sub>*3*</sub> **is-extension-of** *T*<sub>*4*</sub>
+
 
 Given pointer types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> where the target of *T*<sub>*1*</sub> is an extensible record type and the target of *T*<sub>*2*</sub> is a type extension thereof, then *T*<sub>*2*</sub> is called an extension of *T*<sub>*1*</sub>.
 
 * *T*<sub>*1*</sub> **is-extension-of** *T*<sub>*2*</sub> if *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; *T*<sub>*recptr*</sub> &and; *T*<sub>*3*</sub> = **target-type** *T*<sub>*1*</sub> &and; *T*<sub>*4*</sub> = **target-type** *T*<sub>*2*</sub> &and; *T*<sub>*3*</sub> **is-extension-of** *T*<sub>*3*</sub>
 
+* **let** *T*<sub>*recptr*</sub> = { *T* &in; *T*<sub>*pointer*</sub> &#8726; *T*<sub>*opaque*</sub> | **target-type** *T* &in; *T*<sub>*extrec*</sub> }
 
 * *T*<sub>*2*</sub> is assignment compatible to *T*<sub>*1*</sub> but *T*<sub>*1*</sub> is **not** assignment compatible to *T*<sub>*2*</sub>
 * *T*<sub>*2*</sub> is passing compatible to *T*<sub>*1*</sub> but *T*<sub>*1*</sub> is **not** passing compatible to *T*<sub>*2*</sub>
