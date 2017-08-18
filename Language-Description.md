@@ -1504,8 +1504,8 @@ Opaque pointer types follow strict name equivalence.
 
 Other pointer types follow target type name equivalence.
 
-* two pointer values are compatible if their types are compatible
-* two pointer types are compatible if their target types are identical
+* *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*pointer*</sub> &#8726; *T*<sub>*opaque*</sub> | **target-type** *T*<sub>*1*</sub> = **target-type** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+
 
 Extensible record pointer types follow limited super-type equivalence.
 
