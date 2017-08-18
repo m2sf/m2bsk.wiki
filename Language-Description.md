@@ -2569,9 +2569,14 @@ The set of all extensible record types is denoted *T*<sub>*extrec*</sub>.
 
 ### Type, Extensible Record Pointer ###
 
-The set of all record types is denoted *T*<sub>*recptr*</sub>.
+The set of all extensible record pointer types is denoted *T*<sub>*recptr*</sub>.
 
 * *T*<sub>*recptr*</sub> = { *T* &in; *T*<sub>*pointer*</sub> &#8726; *T*<sub>*opaque*</sub> | **target-type** *T* &in; *T*<sub>*extrec*</sub> }
+
+
+### Type, Opaque ###
+
+The set of all opaque types is denoted *T*<sub>*opaque*</sub>.
 
 
 ### Type, Open Array ###
