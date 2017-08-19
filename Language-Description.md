@@ -1402,49 +1402,30 @@ Under structural equivalence, types are compatible if they have identical struct
 
 #### Limited Equivalence ####
 
-A type regime is limited if it only applies to a subset of all compatibility relations.
+A type regime is limited if it only applies to a subset of compatibility relations.
 
 
+## Compatibility by Type Classification ##
 
-The type regime varies by classification.
+Except for indeterminate types, all types follow strict name equivalence by default.
 
-### Literal Compatibility ###
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*any*</sub> &#8726; *T*<sub>*indeterminate*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
-The compatibility of a literal value cannot be determined by type because literals are not associated with any specific type. Instead, literal compatibility is defined as follows:
-
-A literal value *L* is compatible with type *T*
-* if *L* is a character code literal and *T* is a character type
-* if *L* is a whole number literal and *T* is a machine type, cardinal type or integer type
-* if *L* is a real number literal and *T* is a real number type
-* if *L* is a non-empty structured literal and structurally equivalent to *T*
-
-An empty structured literal *L* is compatible with type *T*
-* if *L* is the empty string `""` and *T* &in; *T*<sub>*string*</sub>
-* if *L* is the empty collection `{}` and *T* &in; *T*<sub>*set*</sub> &cup; *T*<sub>*array*</sub> &#8726; *T*<sub>*string*</sub>
-
-**Note** A language processor must not assign any type to a literal value until the value is assigned, copied, passed or used in an expression when the target type is known.
+The type regime may further be relaxed depending on the classification of the type.
 
 
-### Machine Type Compatibility ###
+### Alias Type Compatibility ###
 
-By default, machine types follow strict name equivalence.
+An alias type is always identical to the type of which it is an alias.
 
-* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
-
-Machine types further follow super-type equivalence where `BYTE` ⊂ `WORD` ⊂ `LONGWORD`.
-
-* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> | *T*<sub>*1*</sub> **is-subtype-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*any*</sub> | *T*<sub>*1*</sub> **is-alias-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> &equiv; *T*<sub>*2*</sub>
 
 
-### Numeric Type Compatibility ###
+### Derived Type Compatibility ###
 
-Numeric types follow strict name equivalence.
+A derived type is not identical to the type from which it is derived.
 
-* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*scalar*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
-
-Numeric subrange types follow super-type equivalence.
-
-* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*scalar*</sub> | *T*<sub>*1*</sub> **is-subtype-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*any*</sub> | *T*<sub>*1*</sub> **is-derivative-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> &ne; *T*<sub>*2*</sub>
 
 
 ### Enumeration Type Compatibility ###
@@ -1518,6 +1499,45 @@ Procedure types follow structural equivalence.
 
 * any two procedure types are compatible if their signatures match
 * the type of a procedure is the anonymous procedure type that matches its signature
+
+
+### Numeric Type Compatibility ###
+
+Numeric types follow strict name equivalence.
+
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*scalar*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+
+Numeric subrange types follow super-type equivalence.
+
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*scalar*</sub> | *T*<sub>*1*</sub> **is-subtype-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+
+
+### Machine Type Compatibility ###
+
+By default, machine types follow strict name equivalence.
+
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+
+Machine types further follow super-type equivalence where `BYTE` ⊂ `WORD` ⊂ `LONGWORD`.
+
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> | *T*<sub>*1*</sub> **is-subtype-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+
+
+### Literal Compatibility ###
+
+The compatibility of a literal value cannot be determined by type because literals are not associated with any specific type. Instead, literal compatibility is defined as follows:
+
+A literal value *L* is compatible with type *T*
+* if *L* is a character code literal and *T* is a character type
+* if *L* is a whole number literal and *T* is a machine type, cardinal type or integer type
+* if *L* is a real number literal and *T* is a real number type
+* if *L* is a non-empty structured literal and structurally equivalent to *T*
+
+An empty structured literal *L* is compatible with type *T*
+* if *L* is the empty string `""` and *T* &in; *T*<sub>*string*</sub>
+* if *L* is the empty collection `{}` and *T* &in; *T*<sub>*set*</sub> &cup; *T*<sub>*array*</sub> &#8726; *T*<sub>*string*</sub>
+
+**Note** A language processor must not assign any type to a literal value until the value is assigned, copied, passed or used in an expression when the target type is known.
 
 
 # Predefined Identifiers #
