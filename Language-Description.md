@@ -1423,7 +1423,7 @@ An alias type is always identical to the type of which it is an alias.
 
 ### Derived Type Compatibility ###
 
-A derived type is not identical to the type from which it is derived.
+A derived type is not equal to the type from which it is derived.
 
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*any*</sub> | *T*<sub>*1*</sub> **is-derivative-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> &ne; *T*<sub>*2*</sub>
 
