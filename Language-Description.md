@@ -1369,7 +1369,7 @@ The following type regimes are in use
 
 Under strict name equivalence, types are equivalent if they are identical types.
 
-* *T*<sub>*1*</sub> = *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> =: *T*<sub>*2*</sub>
+* *T*<sub>*1*</sub> = *T*<sub>*2*</sub> &#8658; *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
 
 #### Super-Type Equivalence ####
