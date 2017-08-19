@@ -12,10 +12,10 @@
 # Lexical Entities #
 
 ## Reserved Words ##
-`ALIAS`, `AND`, `ARGLIST`, `ARRAY`, `BEGIN`, `CASE`, `CONST`, `DEFINITION`, `DIV`, `DO`, `ELSE`,
-`ELSIF`, `END`, `EXIT`, `FOR`, `IF`, `IMPLEMENTATION`, `IMPORT`, `IN`, `LOOP`, `MOD`, `MODULE`,
-`NEW`, `NOT`, `OF`, `OPAQUE`, `OR`, `POINTER`, `PROCEDURE`, `READ`, `RECORD`, `RELEASE`,
-`REPEAT`, `RETURN`, `SET`, `THEN`, `TO`, `TYPE`, `UNTIL`, `VAR`, `WHILE`, `WRITE`;
+`ALIAS`, `AND`, `ARGLIST`, `ARRAY`, `BEGIN`, `CASE`, `CONST`, `COPY`, `DEFINITION`, `DIV`, `DO`,
+`ELSE`, `ELSIF`, `END`, `EXIT`, `FOR`, `IF`, `IMPLEMENTATION`, `IMPORT`, `IN`, `LOOP`, `MOD`,
+`MODULE`, `NEW`, `NOT`, `OF`, `OPAQUE`, `OR`, `POINTER`, `PROCEDURE`, `READ`, `RECORD`,
+`RELEASE`, `REPEAT`, `RETURN`, `SET`, `THEN`, `TO`, `TYPE`, `UNTIL`, `VAR`, `WHILE`, `WRITE`;
 
 ## Special Symbols ##
 
@@ -668,6 +668,7 @@ The following statements are available:
 [`Increment`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-increment-statement),
 [`Decrement`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-decrement-statement),
 [`Procedure Call`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-procedure-call-statement),
+[`COPY`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-copy-statement),
 [`RETURN`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-return-statement),
 [`NEW`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-new-statement),
 [`RELEASE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-release-statement),
@@ -701,7 +702,12 @@ The decrement statement is used to decrement the current value of an instance of
 
 A procedure call statement is used to invoke a procedure. It consists of a designator that designates the called procedure, optionally followed by a list of parameters enclosed in parentheses to be passed to the procedure. Parameters passed are called arguments or actual parameters, those defined in the procedure's header are called formal parameters.
 
-In every procedure call, the types of actual and formal parameters must match. If they don't, a compile time error shall occur. Procedure calls may be recursive, that is, a procedure may call itself within its body. Recursive calls shall be optimised by tail call elimination (TCE), except when generating source code in a language that does not support TCE.
+In every procedure call, the types of actual and formal parameters must match. If they don't, a compile time error shall occur. Procedure calls may be recursive, that is, a procedure may call itself within its body. Recursive calls shall be optimised by tail call elimination (TCE), except when generating source code in a target language that does not support TCE.
+
+
+### The COPY Statement ###
+
+The `COPY` statement is used to copy a collection to a mutable collection. It consists of the `COPY` symbol followed by a designator followed by the assignment symbol `:=`, followed by an expression. The designator is called the L-value, the expression is called the R-value. Both L-value and R-value must be collections. The L-value must be mutable. The type of the R-value must be copy compatible to the type of the L-value. If these conditions are not met, a compile time error shall occur.
 
 
 ### The RETURN Statement ###
