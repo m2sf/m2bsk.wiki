@@ -1423,9 +1423,16 @@ An alias type is always identical to the type of which it is an alias.
 
 ### Derived Type Compatibility ###
 
-A derived type is not equal to the type from which it is derived.
+A derived type is by definition incompatible with the type from which it is derived.
 
-* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*any*</sub> | *T*<sub>*1*</sub> **is-derivative-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> &ne; *T*<sub>*2*</sub>
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*any*</sub> | *T*<sub>*1*</sub> **is-derivative-of** *T*<sub>*2*</sub> } : &not; *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+
+
+### Anonymous Type Compatibility ###
+
+Anonymous types with the same canonical type definition or declaration are identical.
+
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*anon*</sub> | *T*<sub>*1*</sub> **is-canonically-equal-to** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> &equiv; *T*<sub>*2*</sub>
 
 
 ### Enumeration Type Compatibility ###
