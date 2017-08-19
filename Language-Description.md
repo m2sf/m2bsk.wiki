@@ -711,8 +711,9 @@ The `COPY` statement is used to copy non-elementary types such as collections an
 
 Given the declarations
 ```Modula-2
-TYPE BaseColour = ( Red, Green, Blue ); BaseColourSet = SET OF BaseColour;
-TYPE MoreColour = ( +BaseColour, Orange, Magenta, Cyan ); MoreColourSet = SET OF MoreColour;
+TYPE BaseColour = ( Red, Green, Blue );
+TYPE MoreColour = ( +BaseColour, Orange, Magenta, Cyan ); 
+TYPE BaseColourSet = SET OF BaseColour; MoreColourSet = SET OF MoreColour;
 VAR baseColours : BaseColourSet; moreColours : MoreColourSet;
 ```
 an assignment
@@ -721,11 +722,11 @@ moreColours := baseColours; (* illegal assignment *)
 ```
 is illegal because types `BaseColourSet` and `MoreColourSet` are not assignment compatible.
 
-Instead, the values may be copied
+However, the values of `baseColours` may be copied to `moreColours`
 ```Modula-2
 COPY moreColours := baseColours;
 ```
-because `MoreColourSet` is copy compatible to `BaseColourSet`.
+because `BaseColourSet` is copy compatible to `MoreColourSet`.
  
 
 ### The RETURN Statement ###
