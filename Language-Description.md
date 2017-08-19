@@ -707,8 +707,26 @@ In every procedure call, the types of actual and formal parameters must match. I
 
 ### The COPY Statement ###
 
-The `COPY` statement is used to copy a collection to a mutable collection. It consists of the `COPY` symbol followed by a designator followed by the assignment symbol `:=`, followed by an expression. The designator is called the L-value, the expression is called the R-value. Both L-value and R-value must be collections. The L-value must be mutable. The type of the R-value must be copy compatible to the type of the L-value. If these conditions are not met, a compile time error shall occur.
+The `COPY` statement is used to copy non-elementary types such as collections and extensible records. It consists of the `COPY` symbol followed by a designator followed by the assignment symbol `:=`, followed by an expression. The designator is called the L-value, the expression is called the R-value. L-value and R-value must not be elementary types. The L-value must be mutable. The R-value must be copy compatible to the L-value. If these conditions are not met, a compile time error shall occur.
 
+Given the declarations
+```Modula-2
+TYPE BaseColour = ( Red, Green, Blue ); BaseColourSet = SET OF BaseColour;
+TYPE MoreColour = ( +BaseColour, Orange, Magenta, Cyan ); MoreColourSet = SET OF MoreColour;
+VAR baseColours : BaseColourSet; moreColours : MoreColourSet;
+```
+an assignment
+```Modula-2
+moreColours := baseColours; (* illegal assignment *)
+```
+is illegal because types `BaseColourSet` and `MoreColourSet` are not assignment compatible.
+
+Instead, the values may be copied
+```Modula-2
+COPY moreColours := baseColours;
+```
+because `MoreColourSet` is copy compatible to `BaseColourSet`.
+ 
 
 ### The RETURN Statement ###
 
