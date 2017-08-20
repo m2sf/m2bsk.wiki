@@ -752,7 +752,7 @@ copies array `arrayB` to array `arrayA`.
 
 #### Copying Between Sets and Arrays ####
 
-Variables of array types and set types are not assignment compatible with each other but they are copy compatible if their value types match or one is an extension or subtype of the other.
+Variables of array and set types are not assignment compatible with each other but they are copy compatible if their value types match or one is an extension or subtype of the other.
 
 Given the declarations
 ```Modula-2
