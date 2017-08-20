@@ -691,7 +691,7 @@ assignment :=
   designator ':=' expression
   ;
 ```
-The designator is called the L-value, the expression is called the R-value. The L-value must be mutable and the L-value must be assignment compatible to the R-value. If these conditions are not met, a compile time error shall occur.
+The designator is called the L-value, the expression is called the R-value. The L-value must be mutable and the R-value must be assignment compatible to the L-value. If these conditions are not met, a compile time error shall occur.
 
 
 ### The Increment Statement ###
