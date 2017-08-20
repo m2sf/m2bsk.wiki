@@ -707,7 +707,7 @@ In every procedure call, the types of actual and formal parameters must match. I
 
 ### The COPY Statement ###
 
-The `COPY` statement is used to copy values of non-elementary types. Its syntax is
+The `COPY` statement is used to copy values across type boundaries where assignment is not possible but where types have a common or compatible value type. Its syntax is
 ```antlr
 copyStatement :=
   COPY designator ':=' expression
