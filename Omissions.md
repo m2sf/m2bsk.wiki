@@ -3,6 +3,7 @@ The Bootstrap Kernel (BSK) subset omits the following features:
 * re-export suffix in import directive
 * `GENLIB` directive to invoke external template engine
 * Immutable Type definition/declaration
+* multi-dimensional array type definition/declaration
 * Opaque fields in record type definition
 * Coroutine types and coroutine support
 * initialisation for immutable instances in `NEW` statement
