@@ -707,27 +707,71 @@ In every procedure call, the types of actual and formal parameters must match. I
 
 ### The COPY Statement ###
 
-The `COPY` statement is used to copy non-elementary types such as collections and extensible records. It consists of the `COPY` symbol followed by a designator followed by the assignment symbol `:=`, followed by an expression. The designator is called the L-value, the expression is called the R-value. L-value and R-value must not be elementary types. The L-value must be mutable. The R-value must be copy compatible to the L-value. If these conditions are not met, a compile time error shall occur.
+The `COPY` statement is used to copy non-elementary types such as collections and extensible records. Its syntax is
+```antlr
+copyStatement :=
+  COPY designator ':=' expression
+  ;
+```
+The designator is called the L-value, the expression is called the R-value. L-value and R-value must not be elementary types. The L-value must be mutable. The R-value must be copy compatible to the L-value. If these conditions are not met, a compile time error shall occur.
+
+#### Copying Sets ####
+
+Variables of different set types are not assignment compatible but they are copy compatible if their value types match or one is an extension or subtype of the other.
 
 Given the declarations
 ```Modula-2
 TYPE BaseColour = ( Red, Green, Blue );
-TYPE MoreColour = ( +BaseColour, Orange, Magenta, Cyan ); 
-TYPE BaseColourSet = SET OF BaseColour; MoreColourSet = SET OF MoreColour;
-VAR baseColours : BaseColourSet; moreColours : MoreColourSet;
+TYPE ExtColour = ( +BaseColour, Orange, Magenta, Cyan ); 
+TYPE BaseColours = SET OF BaseColour; ExtColours = SET OF ExtColour;
+VAR baseColours : BaseColours; extColours : ExtColours;
 ```
-an assignment
+a statement of the form
 ```Modula-2
-moreColours := baseColours; (* illegal assignment *)
+COPY extColours := baseColours;
 ```
-is illegal because types `BaseColourSet` and `MoreColourSet` are not assignment compatible.
+copies set `baseColours` to set `extColours`.
 
-However, the values of `baseColours` may be copied to `moreColours`
+
+#### Copying Arrays ####
+
+Variables of different array types are not assignment compatible but they are copy compatible if their value types match or one is an extension or subtype of the other.
+
+Given the declarations
 ```Modula-2
-COPY moreColours := baseColours;
+TYPE PosInt = [0..TMAX(INTEGER)] OF INTEGER;
+TYPE ArrayA = ARRAY 20 OF INTEGER; ArrayB = ARRAY 10 OF PosInt;
+VAR arrayA : ArrayA; arrayB : ArrayB;
 ```
-because `BaseColourSet` is copy compatible to `MoreColourSet`.
- 
+a statement of the form
+```Modula-2
+COPY arrayA := arrayB;
+```
+copies array `arrayB` to array `arrayA`.
+
+
+#### Copying Between Sets and Arrays ####
+
+Variables of an array type are not assignment compatible with variables of a set type but they are copy compatible if their value types match or one is an extension or subtype of the other.
+
+Given the declarations
+```Modula-2
+TYPE Token = ( Unknown, Alias, And, Arglist, Array, Begin ... );
+TYPE TokenSet = SET OF Token; TokenArray = ARRAY 100 OF Token;
+VAR set : TokenSet; array : TokenArray;
+```
+A statement of the form
+```Modula-2
+COPY set := array;
+```
+copies the `Token` values stored in `array` to `set`.
+
+A statement of the form
+```Modula-2
+COPY array := set;
+```
+copies the `Token` values stored in `set` to `array`.
+
 
 ### The RETURN Statement ###
 
