@@ -685,7 +685,13 @@ The following statements are available:
 
 ### The Assignment Statement ###
 
-The assignment statement is used to assign a value to a mutable value. It consists of a designator followed by the assignment symbol `:=`, followed by an expression. The designator is called the L-value, the expression is called the R-value. The L-value must be mutable and the types of L-value and R-value must be assignment compatible. If these conditions are not met, a compile time error shall occur.
+The assignment statement is a value-mutator statement. It assigns a given value to a mutable value. Its syntax is
+```antlr
+assignment :=
+  designator ':=' expression
+  ;
+```
+The designator is called the L-value, the expression is called the R-value. The L-value must be mutable and the L-value must be assignment compatible to the R-value. If these conditions are not met, a compile time error shall occur.
 
 
 ### The Increment Statement ###
