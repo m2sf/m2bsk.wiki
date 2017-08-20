@@ -707,13 +707,13 @@ In every procedure call, the types of actual and formal parameters must match. I
 
 ### The COPY Statement ###
 
-The `COPY` statement is used to copy non-elementary types such as collections and extensible records. Its syntax is
+The `COPY` statement is used to copy values of non-elementary types. Its syntax is
 ```antlr
 copyStatement :=
   COPY designator ':=' expression
   ;
 ```
-The designator is called the L-value, the expression is called the R-value. L-value and R-value must not be elementary types. The L-value must be mutable. The R-value must be copy compatible to the L-value. If these conditions are not met, a compile time error shall occur.
+The designator is called the L-value, the expression is called the R-value. The L-value must be mutable. The R-value must be copy compatible to the L-value. Both must be non-elementary types. If these conditions are not met, a compile time error shall occur.
 
 #### Copying Sets ####
 
