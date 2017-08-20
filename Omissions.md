@@ -13,4 +13,5 @@ The Bootstrap Kernel (BSK) subset omits the following features:
 * `BLUEPRINT` compilation unit
 * binding of library procedures to built-in syntax
 * various built-in entities used only in combination with binding
+* built-in module `ATOMIC` and various procedures in module `UNSAFE`
 * all language defined pragmas except foreign function interfacing
