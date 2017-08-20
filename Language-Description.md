@@ -690,12 +690,12 @@ The assignment statement is used to assign a value to a mutable value. It consis
 
 ### The Increment Statement ###
 
-The increment statement is used to increment the current value of an instance of a whole number type by one. It consists of a designator followed by postfix increment symbol `++`. The designator is an L-value. It must be mutable and of a whole number type. If these conditions are not met, a compile time error shall occur.
+The increment statement is a value-mutator statement. It increments the value of an instance of a whole number type by one. It consists of a designator followed by postfix increment symbol `++`. The designator is an L-value. It must be mutable and of a whole number type. If these conditions are not met, a compile time error shall occur.
 
 
 ### The Decrement Statement ###
 
-The decrement statement is used to decrement the current value of an instance of a whole number type by one. It consists of a designator followed by postfix decrement symbol `--`. The designator is an L-value. It must be mutable and of a whole number type. If these conditions are not met, a compile time error shall occur.
+The decrement statement is a value-mutator statement. It decrements the value of an instance of a whole number type by one. It consists of a designator followed by postfix decrement symbol `--`. The designator is an L-value. It must be mutable and of a whole number type. If these conditions are not met, a compile time error shall occur.
 
 
 ### The Procedure Call Statement ###
@@ -707,7 +707,7 @@ In every procedure call, the types of actual and formal parameters must match. I
 
 ### The COPY Statement ###
 
-The `COPY` statement is used to copy values across type boundaries where types have a common or compatible value type. Its syntax is
+The `COPY` statement is a value-mutator statement. It copies values across type boundaries where types have a common or compatible value type. Its syntax is
 ```antlr
 copyStatement :=
   COPY designator ':=' expression
