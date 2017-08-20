@@ -704,13 +704,6 @@ The increment statement is a value-mutator statement. It increments the value of
 The decrement statement is a value-mutator statement. It decrements the value of an instance of a whole number type by one. It consists of a designator followed by postfix decrement symbol `--`. The designator is an L-value. It must be mutable and of a whole number type. If these conditions are not met, a compile time error shall occur.
 
 
-### The Procedure Call Statement ###
-
-A procedure call statement is used to invoke a procedure. It consists of a designator that designates the called procedure, optionally followed by a list of parameters enclosed in parentheses to be passed to the procedure. Parameters passed are called arguments or actual parameters, those defined in the procedure's header are called formal parameters.
-
-In every procedure call, the types of actual and formal parameters must match. If they don't, a compile time error shall occur. Procedure calls may be recursive, that is, a procedure may call itself within its body. Recursive calls shall be optimised by tail call elimination (TCE), except when generating source code in a target language that does not support TCE.
-
-
 ### The COPY Statement ###
 
 The `COPY` statement is a value-mutator statement. It copies values across type boundaries where types have a common or compatible value type. Its syntax is
@@ -777,6 +770,13 @@ A statement of the form
 COPY array := set;
 ```
 copies the `Token` values stored in `set` to `array`.
+
+
+### The Procedure Call Statement ###
+
+A procedure call statement is used to invoke a procedure. It consists of a designator that designates the called procedure, optionally followed by a list of parameters enclosed in parentheses to be passed to the procedure. Parameters passed are called arguments or actual parameters, those defined in the procedure's header are called formal parameters.
+
+In every procedure call, the types of actual and formal parameters must match. If they don't, a compile time error shall occur. Procedure calls may be recursive, that is, a procedure may call itself within its body. Recursive calls shall be optimised by tail call elimination (TCE), except when generating source code in a target language that does not support TCE.
 
 
 ### The RETURN Statement ###
