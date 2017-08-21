@@ -103,23 +103,23 @@
 #### formalType ####
 ![Formal Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/formalType.png)
 
+#### nonAttrFormalType ####
+![Non-Attributed Formal Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/nonAttrFormalType.png)
+
 #### returnedType ####
 ![Formal Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/returnedType.png)
 
-#### nonAttrFormalType ####
-![Non-Attributed Formal Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/nonAttrFormalType.png)
+#### simpleFormalType ####
+![Simple Formal Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/simpleFormalType.png)
 
 #### castingFormalType ####
 ![Casting Formal Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/castingFormalType.png)
 
-#### addressTypeIdent ####
-![Address Type Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/addressTypeIdent.png)
+#### variadicFormalType ####
+![Variadic Formal Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/variadicFormalType.png)
 
-#### attributedFormalType ####
-![Attributed Formal Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/attributedFormalType.png)
-
-#### simpleVariadicFormalType ####
-![Simple Variadic Formal Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/simpleVariadicFormalType.png)
+#### formalCharArray ####
+![Formal Character Array](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/formalCharArray.png)
 
 #### procedureHeader ####
 ![Procedure Header](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/procedureHeader.png)
@@ -130,8 +130,6 @@
 #### formalParams ####
 ![Formal Parameters](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/formalParams.png)
 
-#### attributedFormalParams ####
-![Attributed Formal Parameters](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/attributedFormalParams.png)
 
 ### Implementation and Program Module Syntax ###
 
@@ -227,6 +225,27 @@
 
 #### returnStatement ####
 ![Return Statement](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/returnStatement.png)
+
+#### copyStatement ####
+![COPY Statement](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/copyStatement.png)
+
+#### readStatement ####
+![READ Statement](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/readStatement.png)
+
+#### writeStatement ####
+![WRITE Statement](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/writeStatement.png)
+
+#### outputArgs ####
+![Output Arguments](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/outputArgs.png)
+
+#### formattedArgs ####
+![Formatted Arguments](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/formattedArgs.png)
+
+#### fmtStr ####
+![Format String](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/fmtStr.png)
+
+#### unformattedArgs ####
+![Unformatted Arguments](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/unformattedArgs.png)
 
 #### ifStatement ####
 ![IF Statement](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ifStatement.png)
