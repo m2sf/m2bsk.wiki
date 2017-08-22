@@ -564,6 +564,24 @@ An extensible record type that specifies `NIL` as its base type is a root type. 
 A type extension is upwards compatible with its base type, but the base type is not downwards compatible with its type extensions.
 
 
+#### Indeterminate Types ####
+
+An indeterminate type is a record type that contains an indeterminate field. An indeterminate field is a field whose allocation size cannot be determined from its declaration. Instead its allocation size is determined by an allocation statement at runtime. The syntax for the declaration of an indeterminate type is
+```antlr
+indeterminateType :=
+  IN RECORD ( fieldDeclaration ';' )+ indeterminateField END
+  ;
+
+indeterminateField :=
+  '+' ident ':' '[' discriminantFieldIdent ']' OF typeIdent 
+  ;
+
+alias fieldDeclaration = varOrFieldDeclaration ;
+
+alias discriminantFieldIdent = ident ;
+```
+
+
 #### Pointer Type Definition ###
 
 A pointer type is defined by a pointer type definition clause of the form:
