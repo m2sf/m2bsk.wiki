@@ -566,7 +566,7 @@ A type extension is upwards compatible with its base type, but the base type is 
 
 #### Indeterminate Types ####
 
-An indeterminate type is a record type that contains an indeterminate field. An indeterminate field is a field whose allocation size cannot be determined from its declaration. Instead its allocation size is determined by an allocation statement at runtime. The syntax for the declaration of an indeterminate type is
+An indeterminate type is a record type that contains an indeterminate field. An indeterminate field is an open buffer field whose allocation size cannot be determined from its declaration. Instead its allocation size is determined by an allocation statement at runtime. The syntax for the declaration of an indeterminate type is
 ```antlr
 indeterminateType :=
   IN RECORD ( fieldDeclaration ';' )+ indeterminateField END
