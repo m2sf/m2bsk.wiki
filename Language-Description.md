@@ -566,7 +566,7 @@ A type extension is upwards compatible with its base type, but the base type is 
 
 #### Indeterminate Types ####
 
-An indeterminate type is a record type whose last field is an indeterminate field. An indeterminate field is an open buffer field whose allocation size cannot be determined from its declaration. Instead its allocation size is determined by an allocation statement at runtime. The syntax for the declaration of an indeterminate type is
+An indeterminate type is a record type whose last field is indeterminate. An indeterminate field is an open buffer field whose allocation size cannot be determined from its declaration. Instead its allocation size is determined by an allocation statement at runtime. The syntax for the declaration of an indeterminate type is
 ```antlr
 indeterminateType :=
   IN RECORD ( fieldDeclaration ';' )+ indeterminateField END
@@ -580,7 +580,7 @@ alias fieldDeclaration = varOrFieldDeclaration ;
 
 alias discriminantFieldIdent = ident ;
 ```
-The declaration of the indeterminate field must reference a discriminant field. The discriminant field stores the maximum number of values that the indeterminate field can hold at runtime. It must be declared in the type's field list. Its type must be a built-in cardinal type.
+The declaration of the indeterminate field must reference a discriminant field. A discriminant field stores the maximum number of values that the indeterminate field can hold at runtime. It must be declared in the type's field list. Its type must be a built-in cardinal type.
 
 
 #### Pointer Type Definition ###
