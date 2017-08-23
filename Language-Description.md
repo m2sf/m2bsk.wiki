@@ -1934,7 +1934,7 @@ where *T* &in; *T*<sub>*whole*</sub>.
 
 ### ABS ###
 
-Function `ABS` returns its argument with the sign removed. Its definition is
+Function `ABS` returns the absolute value of its scalar argument. Its definition is
 
 ```Modula-2
 PROCEDURE ABS ( x : T1 ) : T2;
