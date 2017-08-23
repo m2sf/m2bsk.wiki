@@ -580,7 +580,7 @@ alias fieldDeclaration = varOrFieldDeclaration ;
 
 alias discriminantFieldIdent = ident ;
 ```
-The declaration of the indeterminate field must reference a discriminant field. A discriminant field stores the maximum number of values that the indeterminate field can hold at runtime. It must be declared in the type's field list. Its type must be a built-in cardinal type.
+The declaration of the indeterminate field must reference a discriminant field. A discriminant field stores the [[capacity|Language-Description#capacity]] of the indeterminate field. It must be declared in the type's field list. Its type must be a built-in cardinal type.
 
 
 #### Pointer Type Definition ###
