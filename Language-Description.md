@@ -1658,6 +1658,7 @@ The following identifiers are predefined:
 [`LONGINT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#longint),
 [`REAL`](https://github.com/m2sf/m2bsk/wiki/Language-Description#real),
 [`LONGREAL`](https://github.com/m2sf/m2bsk/wiki/Language-Description#longreal),
+[`APPEND`](https://github.com/m2sf/m2bsk/wiki/Language-Description#append),
 [`INSERT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#insert),
 [`REMOVE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#remove),
 [`CHR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#chr),
@@ -1676,7 +1677,6 @@ The following identifiers are predefined:
 [`CAPACITY`](https://github.com/m2sf/m2bsk/wiki/Language-Description#capacity),
 [`COUNT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#count),
 [`LENGTH`](https://github.com/m2sf/m2bsk/wiki/Language-Description#length),
-[`EMPTY`](https://github.com/m2sf/m2bsk/wiki/Language-Description#empty),
 [`TMIN`](https://github.com/m2sf/m2bsk/wiki/Language-Description#tmin),
 [`TMAX`](https://github.com/m2sf/m2bsk/wiki/Language-Description#tmax),
 [`TSIZE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#tsize),
@@ -1853,6 +1853,17 @@ Real number literals are compatible with type `LONGREAL`.
 
 
 ## Predefined Procedures ##
+
+### APPEND ###
+
+Procedure `APPEND` appends one or more values to an indexed collection.
+
+```Modula-2
+PROCEDURE APPEND
+  ( c : IndexedCollection; values : ARGLIST OF ComponentType );
+```
+Values to be appended must be of the component type of the collection.
+
 
 ### INSERT ###
 
@@ -2074,14 +2085,6 @@ For arguments of opaque types, function `LENGTH` acts as a Wirthian macro. An in
 
 
 ## Built-in Macros ##
-
-### EMPTY ###
-
-Macro `EMPTY` represents an empty collection value. Its expansion depends on context.
-
-* if the target type is an array or set, `EMPTY` is replaced by `{}`
-* if the target type is a character string, `EMPTY` is replaced by `""`
-
 
 ### TMIN ###
 
