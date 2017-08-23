@@ -576,9 +576,9 @@ indeterminateField :=
   '+' ident ':' ARRAY OF typeIdent 
   ;
 ```
-An indeterminate type contains a hidden and immutable field to hold the capacity limit of the indeterminate field. The capacity field is initialised when an instance of an indeterminate type is allocated at runtime. Its value can be obtained using the `CAPACITY` function.
+An indeterminate type contains an immutable hidden field to hold the capacity limit of the indeterminate field. The capacity field is initialised when an instance of an indeterminate type is allocated at runtime. Its value can be obtained using the `CAPACITY` function.
 
-An indeterminate type is copy compatible, by-value and by-reference passing compatible with itself. It is **not** assignment compatible with **any** type, not even with itself.
+An indeterminate type is copy compatible, by-value and by-reference passing compatible only with itself. It is **not** assignment compatible with **any** type, not even with itself.
 
 
 #### Pointer Type Definition ###
@@ -602,8 +602,6 @@ procedureTypeDefinition :=
   ;
 ```
 A procedure type definition defines a special pointer type associated with a procedure signature. The procedure signature is specified within its definition. The instance of a procedure type may store references to procedures whose signature match the procedure signature associated with the procedure type.
-
-
 
 
 ### Procedure/Function Definition ###
