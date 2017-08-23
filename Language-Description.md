@@ -578,7 +578,7 @@ indeterminateField :=
 ```
 An indeterminate type contains a hidden and immutable field to hold the capacity limit of the indeterminate field. The capacity field is initialised when an instance of an indeterminate type is allocated at runtime. Its value can be obtained using the `CAPACITY` function.
 
-An indeterminate type is copy compatible with itself, but it is **not** assignment compatible with itself.
+An indeterminate type is copy compatible, by-value and by-reference passing compatible with itself. It is **not* assignment compatible with any type, not even with itself.
 
 
 #### Pointer Type Definition ###
