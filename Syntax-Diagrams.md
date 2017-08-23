@@ -118,9 +118,6 @@
 #### variadicFormalType ####
 ![Variadic Formal Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/variadicFormalType.png)
 
-#### formalCharArray ####
-![Formal Character Array](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/formalCharArray.png)
-
 #### procedureHeader ####
 ![Procedure Header](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/procedureHeader.png)
 
