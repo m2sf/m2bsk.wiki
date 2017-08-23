@@ -580,6 +580,8 @@ An indeterminate type contains an immutable hidden field to hold the capacity li
 
 An indeterminate type is copy compatible, by-value and by-reference passing compatible only with itself. It is **not** assignment compatible with **any** type, not even with itself.
 
+The indeterminate field of an indeterminate type is copy compatible, by-value and by-reference passing compatible with any array type if the value type of source and target are compatible. It may not be the L-value in an assignment, except if the R-value is the empty array `{}` or empty string `""`.
+
 
 #### Pointer Type Definition ###
 
