@@ -169,9 +169,6 @@
 #### indeterminateField ####
 ![Indeterminate Field](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/indeterminateField.png)
 
-#### discriminantFieldIdent ####
-![Discriminant Field Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/discriminantFieldIdent.png)
-
 #### varOrFieldDeclaration ####
 ![Variable Or Field Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/varOrFieldDeclaration.png)
 
