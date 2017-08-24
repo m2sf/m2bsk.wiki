@@ -605,6 +605,8 @@ procedureTypeInstitution :=
 ```
 The instance of a procedure type may store any reference to a procedure or function whose signature matches the procedure signature associated with the procedure type or `NIL`.
 
+A procedure's signature matches the signature of a procedure type if their respective formal types exactly match, that is, including any formal type attributes and including any return type.
+
 
 ### Procedures ###
 
