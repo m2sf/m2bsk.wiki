@@ -610,11 +610,9 @@ The instance of a procedure type may store any reference to a procedure or funct
 
 A procedure is a sequence of statements associated with an identifier and it may be invoked from any scope in which its identifier is visible. A procedure has its own local scope in which local entities may be declared. It may have zero or more associated parameters and it may return a result in its own name. A procedure that does not return a result in its own name is called a *regular* procedure. A procedure that does is called a *function* procedure, or simply a function. Collectively both are referred to as procedures.
 
-The syntax of procedure definition and declaration clauses differ.
-
 #### Procedure Definition ####
 
-A procedure definition specifies the procedure header only.
+A procedure definition specifies a procedure header only.
 ```antlr
 alias procedureDefinition = procedureHeader ;
 
@@ -630,7 +628,7 @@ procedureSignature :=
 
 #### Procedure Declaration ####
 
-A procedure declaration specifies the procedure header followed by the procedure body.
+A procedure declaration specifies a procedure header followed by a procedure body.
 ```antlr
 procedureDeclaration :=
   procedureHeader ';' block ident
