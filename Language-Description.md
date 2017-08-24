@@ -637,6 +637,16 @@ procedureDeclaration :=
   ;
 ```
 
+#### The Procedure Header ####
+
+A procedure header consists of a procedure's identifier, its formal parameters if any, and its return type if any.
+
+
+#### The Procedure Body ####
+
+A procedure body consists of a local block followed by the procedure's identifier.
+
+
 ## Type Semantics ##
 
 ### Alias Types ###
