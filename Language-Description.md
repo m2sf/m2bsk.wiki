@@ -585,25 +585,25 @@ An indeterminate field is copy compatible, by-value and by-reference passing com
 
 #### Pointer Types ###
 
-A pointer type is a reference type. It holds a single reference to another type. The type it references is called its target type. The target type is specified within its institution clause
+A pointer type is a reference type. Its legal values are references to instances of another type. The type it references is called its target type. The target type is specified within its institution clause
 ```antlr
 pointerTypeInstitution :=
   TYPE ident '=' POINTER TO typeIdent
   ;
 ```
-An instance of a pointer type may store any reference to a value of the target type.
+An instance of a pointer type may store any reference to a value of the target type or `NIL`.
 
 
 #### Procedure Types ###
 
-A procedure type is a reference type. It holds a single reference to a procedure or function that matches the signature associated with the type. The signature is specified in its institution clause
+A procedure type is a reference type. Its legal values are references to procedures or functions that match the signature associated with the type. The signature is specified in its institution clause
 ```antlr
 procedureTypeInstitution :=
   TYPE ident '=' PROCEDURE
     ( '(' formalType ( ',' formalType )* ')' )? ( ':' returnedType )?
   ;
 ```
-The instance of a procedure type may store any reference to a procedure or function whose signature matches the procedure signature associated with the procedure type.
+The instance of a procedure type may store any reference to a procedure or function whose signature matches the procedure signature associated with the procedure type or `NIL`.
 
 
 ### Procedure/Function Definition ###
