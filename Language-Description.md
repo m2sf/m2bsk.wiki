@@ -603,7 +603,7 @@ procedureTypeInstitution :=
     ( '(' formalType ( ',' formalType )* ')' )? ( ':' returnedType )?
   ;
 ```
-The instance of a procedure type may store references to procedures or functions whose signature match the procedure signature associated with the procedure type.
+The instance of a procedure type may store references to procedures or functions whose signatures match the procedure signature associated with the procedure type.
 
 
 ### Procedure/Function Definition ###
