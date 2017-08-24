@@ -596,7 +596,7 @@ An instance of a pointer type may store any reference to a value of the target t
 
 #### Procedure Types ###
 
-A procedure type is a specialised reference type. Its legal values are references to procedures or functions that match the signature associated with the type. The signature is specified in its institution clause
+A procedure type is a reference type whose legal values are references to procedures or functions that match the signature associated with the type. The signature is specified in its institution clause
 ```antlr
 procedureTypeInstitution :=
   TYPE ident '=' PROCEDURE
