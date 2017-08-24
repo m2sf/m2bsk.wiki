@@ -639,12 +639,12 @@ procedureDeclaration :=
 
 #### The Procedure Header ####
 
-A procedure header consists of a procedure's identifier, its formal parameters if any, and its return type if any.
+A procedure header consists of a procedure's identifier, its formal parameters if any, and its return type if any. The procedure header represents the interface of the procedure.
 
 
 #### The Procedure Body ####
 
-A procedure body consists of a local block followed by the procedure's identifier.
+A procedure body consists of a local block followed by the procedure's identifier. A procedure body represents the implementation of the procedure.
 
 
 ## Type Semantics ##
