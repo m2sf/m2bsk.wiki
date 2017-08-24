@@ -660,17 +660,34 @@ There are three parameter passing conventions.
 
 #### Pass By Value ####
 
-The default parameter passing convention is *pass by value*. It is used when no attribute is specified for a formal parameter or formal parameter list. Such a parameter is called a value parameter. When an argument is passed to a value parameter, a copy is passed to the procedure and the scope of the copy is the procedure's local scope.
+The default parameter passing convention is *pass by value*. It is used when no attribute is specified for a formal parameter or formal parameter list. Any such parameter is called a value parameter. When an argument is passed to a value parameter, a copy is passed to the procedure and the scope of the copy is the procedure's local scope.
 
 
 #### Pass By Reference &mdash; Mutable ####
 
-The *pass by mutable reference* convention is used when the `VAR` attribute is specified for a formal parameter or formal parameter list. Such a parameter is called a `VAR` parameter. When an argument is passed to a `VAR` parameter, a mutable reference to the argument is passed to the procedure. The procedure may or may not modify the argument. Immutable entities may therefore not be passed to `VAR` parameters.
+The *pass by mutable reference* convention is used when the `VAR` attribute is specified for a formal parameter or formal parameter list. Any such parameter is called a `VAR` parameter. When an argument is passed to a `VAR` parameter, a mutable reference to the argument is passed to the procedure. The procedure may or may not modify the argument. Immutable entities may therefore not be passed to `VAR` parameters.
 
 
 #### Pass By Reference &mdash; Immutable ####
 
-The *pass by immutable reference* convention is used when the `CONST` attribute is specified for a formal parameter or formal parameter list. Such a parameter is called a `CONST` parameter. When an argument is passed to a `CONST` parameter, an immutable reference to the argument is passed to the procedure. The procedure may not modify the argument. That is, within the scope of the procedure the `CONST` parameter is treated as if it was a constant. Both mutable and immutable entities may be passed to `CONST` parameters.
+The *pass by immutable reference* convention is used when the `CONST` attribute is specified for a formal parameter or formal parameter list. Any such parameter is called a `CONST` parameter. When an argument is passed to a `CONST` parameter, an immutable reference to the argument is passed to the procedure. The procedure may not modify the argument. That is, within the scope of the procedure the `CONST` parameter is treated as if it was a constant. Both mutable and immutable entities may be passed to `CONST` parameters.
+
+
+#### Formal Types ####
+
+to do
+
+#### Simple Formal Type ####
+
+to do
+
+#### Casting Formal Type ####
+
+to do
+
+#### Variadic Formal Type ####
+
+to do
 
 
 ## Type Semantics ##
