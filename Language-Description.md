@@ -591,7 +591,7 @@ pointerTypeInstitution :=
   TYPE ident '=' POINTER TO typeIdent
   ;
 ```
-An instance of a pointer type may store any references to values of the target type.
+An instance of a pointer type may store any reference to a value of the target type.
 
 
 #### Procedure Types ###
@@ -603,7 +603,7 @@ procedureTypeInstitution :=
     ( '(' formalType ( ',' formalType )* ')' )? ( ':' returnedType )?
   ;
 ```
-The instance of a procedure type may store references to procedures or functions whose signatures match the procedure signature associated with the procedure type.
+The instance of a procedure type may store any reference to a procedure or function whose signature matches the procedure signature associated with the procedure type.
 
 
 ### Procedure/Function Definition ###
