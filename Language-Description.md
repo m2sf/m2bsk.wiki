@@ -594,7 +594,7 @@ pointerTypeInstitution :=
 An instance of a pointer type may store any references to values of the target type.
 
 
-#### Procedure Type Definition ###
+#### Procedure Types ###
 
 A procedure type is a reference type. It holds a single reference to a procedure or function that matches the signature associated with the type. The signature is specified in its institution clause
 ```antlr
