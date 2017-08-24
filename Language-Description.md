@@ -583,27 +583,27 @@ An indeterminate type is copy compatible, by-value and by-reference passing comp
 An indeterminate field is copy compatible, by-value and by-reference passing compatible with any array type whose value type is compatible. It may not be the L-value in an assignment, except when the R-Value is an empty array `{}` or empty string `""`.
 
 
-#### Pointer Type Definition ###
+#### Pointer Types ###
 
-A pointer type is defined by a pointer type definition clause of the form:
+A pointer type is a reference type. It holds a single reference to another type. The type it references is called its target type. The target type is specified within its institution clause
 ```antlr
-pointerTypeDefinition :=
+pointerTypeInstitution :=
   TYPE ident '=' POINTER TO typeIdent
   ;
 ```
-A pointer type definition defines a reference type associated with a target type. The target type is specified within its definition. The instance of a pointer type may store any references to values of the target type.
+An instance of a pointer type may store any references to values of the target type.
 
 
 #### Procedure Type Definition ###
 
-A procedure type is defined by a procedure type definition clause of the form:
+A procedure type is a reference type. It holds a single reference to a procedure or function that matches the signature associated with the type. The signature is specified in its institution clause
 ```antlr
-procedureTypeDefinition :=
+procedureTypeInstitution :=
   TYPE ident '=' PROCEDURE
     ( '(' formalType ( ',' formalType )* ')' )? ( ':' returnedType )?
   ;
 ```
-A procedure type definition defines a special pointer type associated with a procedure signature. The procedure signature is specified within its definition. The instance of a procedure type may store references to procedures whose signature match the procedure signature associated with the procedure type.
+The instance of a procedure type may store references to procedures or functions whose signature match the procedure signature associated with the procedure type.
 
 
 ### Procedure/Function Definition ###
