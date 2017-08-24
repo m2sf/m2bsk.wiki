@@ -606,9 +606,9 @@ procedureTypeInstitution :=
 The instance of a procedure type may store any reference to a procedure or function whose signature matches the procedure signature associated with the procedure type or `NIL`.
 
 
-### Procedures and Functions ###
+### Procedures ###
 
-A procedure is a sequence of statements with its own local scope which may or may not institute local entities. A procedure is denoted by an identifier and may be invoked from any scope in which its identifier is visible. It may have zero or more associated parameters and it may or may not return a result in its own name. A procedure that does not return a result in its own name is called a *regular* procedure. A procedure that does is called a *function* procedure, or in short a function. Collectively both are referred to as procedures.
+A procedure is a sequence of statements associated with an identifier and it may be invoked from any scope in which its identifier is visible. A procedure has its own local scope in which local entities may be declared. It may have zero or more associated parameters and it may return a result in its own name. A procedure that does not return a result in its own name is called a *regular* procedure. A procedure that does is called a *function* procedure, or in short a function. Collectively both are referred to as procedures.
 
 The institution of a procedure consists of two parts:
 * a procedure header
