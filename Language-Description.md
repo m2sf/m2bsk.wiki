@@ -12,10 +12,13 @@
 # Lexical Entities #
 
 ## Reserved Words ##
-`ALIAS`, `AND`, `ARGLIST`, `ARRAY`, `BEGIN`, `CASE`, `CAST`, `CONST`, `COPY`, `DEFINITION`, `DIV`,
+`ALIAS`, `AND`, `ARGLIST`, `ARRAY`, `BEGIN`, `CASE`, `CAST`<sup>*</sup>, `CONST`, `COPY`, `DEFINITION`, `DIV`,
 `DO`, `ELSE`, `ELSIF`, `END`, `EXIT`, `FOR`, `IF`, `IMPLEMENTATION`, `IMPORT`, `IN`, `LOOP`, `MOD`,
 `MODULE`, `NEW`, `NOT`, `OF`, `OPAQUE`, `OR`, `POINTER`, `PROCEDURE`, `READ`, `RECORD`,
 `RELEASE`, `REPEAT`, `RETURN`, `SET`, `THEN`, `TO`, `TYPE`, `UNTIL`, `VAR`, `WHILE`, `WRITE`;
+
+&mdash;<br><sup>*</sup> Schroedinger's Token, may be reserved word or identifier.
+
 
 ## Special Symbols ##
 
