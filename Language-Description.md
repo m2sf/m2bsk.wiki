@@ -630,13 +630,13 @@ There are two casting formal types.
 
 ##### CAST ADDRESS #####
 
-Formal type `CAST ADDRESS` imposes an implicit cast to type `ADDRESS`. Only pointer types are passing compatible to formal type `CAST ADDRESS`.
+Formal type `CAST ADDRESS` imposes an implicit cast to type `ADDRESS` of module `UNSAFE`. Only pointer types are passing compatible to formal type `CAST ADDRESS`.
 
 ##### CAST OCTETSEQ ####
 
-Formal type `CAST OCTETSEQ` imposes an implicit cast to type `OCTETSEQ`. All types are passing compatible to formal type `CAST OCTETSEQ`.
+Formal type `CAST OCTETSEQ` imposes an implicit cast to type `OCTETSEQ` of module `UNSAFE`. All types are passing compatible to formal type `CAST OCTETSEQ`.
 
-**Note** `CAST OCTETSEQ` replaces `ARRAY OF BYTE`, `ARRAY OF WORD` and `ARRAY OF LOC` in earlier versions of Modula-2.
+**Note** This replaces `ARRAY OF BYTE`, `ARRAY OF WORD` and `ARRAY OF LOC` in earlier versions of Modula-2.
 
 
 ### Procedures ###
