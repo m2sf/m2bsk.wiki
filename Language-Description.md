@@ -2330,7 +2330,7 @@ No variables of type `OCTETSEQ` may be instituted and no instances may be alloca
 
 ### HALT ###
 
-Procedure `HALT` terminates the running program and passes an exit value to its host environment. Its definition is
+Procedure `HALT` aborts the running program and passes an exit value to its host environment. Its definition is
 
 ```Modula-2
 PROCEDURE HALT ( exitValue : T );
