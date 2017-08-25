@@ -2314,9 +2314,9 @@ Type `OCTETSEQ` is a formal indexed collection type.
 
 It represents a sequence of `OCTET` values of indeterminate length.
 
-It may only be used as a casting formal type. Any entity is always passing compatible to `OCTETSEQ`.
+It may only be used as a casting formal type.
 
-No variables of the type may be instituted and no instances may be allocated. The values of `TSIZE(OCTETSEQ)` and `TLIMIT(OCTETSEQ)` are always zero. 
+Any type and any value is passing compatible to `OCTETSEQ`. No variables of the type may be instituted and no instances may be allocated. The values of `TSIZE(OCTETSEQ)` and `TLIMIT(OCTETSEQ)` are always zero. 
 
 
 ## Low-Level Procedures ##
