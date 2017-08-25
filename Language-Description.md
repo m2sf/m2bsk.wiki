@@ -636,7 +636,7 @@ Formal type `CAST ADDRESS` imposes an implicit cast to type `ADDRESS` of module 
 
 Formal type `CAST OCTETSEQ` imposes an implicit cast to type `OCTETSEQ` of module `UNSAFE`. All types are passing compatible to formal type `CAST OCTETSEQ`.
 
-**Note** This facility replaces the implicit casting semantics of formal types `ARRAY OF BYTE` and `ARRAY OF WORD` in earlier versions of Modula-2.
+**Note** This facility replaces the implicit casting semantics of formal types `ARRAY OF BYTE`, `ARRAY OF WORD` and `ARRAY OF LOC` in earlier versions of Modula-2.
 
 
 ### Procedures ###
