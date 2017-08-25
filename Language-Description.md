@@ -2268,6 +2268,8 @@ Its value range is `[0..POW2(BitsPerByte)-1]`.
 
 Whole number literals are compatible with type `BYTE`.
 
+**Note** Unlike earlier versions of Modula-2, formal type `ARRAY OF BYTE` is **not** a casting formal type. Only arrays whose value type is `BYTE` are passing compatible to formal type `ARRAY OF BYTE`.
+
 
 ### WORD ###
 
@@ -2280,6 +2282,8 @@ Its bit width is defined by constants `BitsPerByte` and `BytesPerWord`.
 Its value range is `[0..POW2(BitsPerByte*BytesPerWord)-1]`.
 
 Whole number literals are compatible with type `WORD`.
+
+**Note** Unlike earlier versions of Modula-2, formal type `ARRAY OF WORD` is **not** a casting formal type. Only arrays whose value type is `WORD` are passing compatible to formal type `ARRAY OF BYTE`.
 
 
 ### LONGWORD ###
@@ -2319,8 +2323,6 @@ It may only be used as a casting formal type.
 Any type and any value is passing compatible to `OCTETSEQ`.
 
 No variables of type `OCTETSEQ` may be instituted and no instances may be allocated. The values of `TSIZE(OCTETSEQ)` and `TLIMIT(OCTETSEQ)` are always zero. 
-
-This facility replaces the implicit casting property of formal types `ARRAY` `OF` `BYTE` and `ARRAY` `OF` `WORD` in earlier versions of Modula-2.
 
 
 ## Low-Level Procedures ##
