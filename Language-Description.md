@@ -2269,7 +2269,7 @@ Its value range is `[0..POW2(BitsPerByte)-1]`.
 
 Whole number literals are compatible with type `BYTE`.
 
-**Note** Unlike in earlier versions of Modula-2, an `ARRAY OF BYTE` is **not** a casting formal type. Only arrays whose value type is `BYTE` are passing compatible to formal type `ARRAY OF BYTE`.
+**Note** Unlike in earlier versions of Modula-2, `ARRAY OF BYTE` is **not** a casting formal type. Only arrays whose value type is `BYTE` are passing compatible to formal type `ARRAY OF BYTE`.
 
 
 ### WORD ###
@@ -2284,7 +2284,7 @@ Its value range is `[0..POW2(BitsPerByte*BytesPerWord)-1]`.
 
 Whole number literals are compatible with type `WORD`.
 
-**Note** Unlike in earlier versions of Modula-2, an `ARRAY OF WORD` is **not** a casting formal type. Only arrays whose value type is `WORD` are passing compatible to formal type `ARRAY OF BYTE`.
+**Note** Unlike in earlier versions of Modula-2, `ARRAY OF WORD` is **not** a casting formal type. Only arrays whose value type is `WORD` are passing compatible to formal type `ARRAY OF BYTE`.
 
 
 ### LONGWORD ###
