@@ -611,6 +611,32 @@ The instance of a procedure type may store any reference to a procedure or funct
 The signatures of a procedure and a procedure type match if their respective formal types exactly match, that is, including any formal type attributes and including any return type.
 
 
+#### Formal Types ####
+
+A type specification for a procedure parameter is called a formal type. A formal type may be a type identifier, an open array type, a casting formal type or a variadic formal type.
+
+
+#### Formal Open Array Type ####
+
+A formal open array type is a formal type that is an open array type. An open array type is an array type whose capacity limit and value count are indeterminate at compile time. Instead, capacity and value count of a parameter of a formal open array type are determined at runtime when an argument is passed to it. Their values may be obtained using functions `CAPACITY` and `COUNT`.
+
+
+#### Casting Formal Type ####
+
+A casting formal array type is a formal type with implicit cast semantics. Arguments passed to a casting formal type are implicitly cast to the formal type regardless of their actual type. Module `UNSAFE` must be imported in any scope where a casting formal type is used.
+
+There are two casting formal types.
+
+
+##### CAST ADDRESS #####
+
+Formal type `CAST ADDRESS` implicitly casts any passed in argument to type `ADDRESS` provided by module `UNSAFE`. Only arguments of a pointer type are passing compatible to formal type `CAST ADDRESS`.
+
+##### CAST OCTETSEQ ####
+
+Formal type `CAST OCTETSEQ` implicitly casts any passed in argument to type `OCTETSEQ` provided by module `UNSAFE`. Arguments of any type are passing compatible to formal type `CAST OCTETSEQ`.
+
+
 ### Procedures ###
 
 A procedure is a sequence of statements associated with an identifier and it may be invoked from any scope in which its identifier is visible. A procedure has its own local scope in which local entities may be declared. It may have zero or more associated parameters and it may return a result in its own name. A procedure that does not return a result in its own name is called a *regular* procedure. A procedure that does is called a *function* procedure, or simply a&nbsp;function. Collectively both are referred to as procedures.
@@ -678,7 +704,7 @@ The *pass by immutable reference* convention is used when the `CONST` attribute 
 
 #### Formal Types ####
 
-to do
+A type specification for a formal parameter in a procedure header or procedure ty
 
 #### Simple Formal Type ####
 
