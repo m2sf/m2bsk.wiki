@@ -8,6 +8,7 @@ Several facilities were adopted from other languages:
 
 ### From C ###
 
+* number literals
 * `CONST` parameters
 * the `++` and `--` notation, but only in statements
 * the general idea of indeterminate records, but type safe
