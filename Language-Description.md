@@ -2315,11 +2315,11 @@ Whole number literals are compatible with type `ADDRESS`.
 
 ### OCTETSEQ ###
 
-Type `OCTETSEQ` is a formal indexed collection type.
+Type `OCTETSEQ` is an indexed collection type.
 
 It represents a sequence of `OCTET` values of indeterminate length.
 
-It may only be used as a casting formal type.
+It may only be used as a casting formal type in a procedure or procedure type institution.
 
 Any type and any value is passing compatible to `OCTETSEQ`.
 
