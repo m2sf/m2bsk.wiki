@@ -2211,6 +2211,7 @@ The following identifiers are provided:
 [`WORD`](https://github.com/m2sf/m2bsk/wiki/Language-Description#word),
 [`LONGWORD`](https://github.com/m2sf/m2bsk/wiki/Language-Description#longword),
 [`ADDRESS`](https://github.com/m2sf/m2bsk/wiki/Language-Description#address),
+[`OCTETSEQ`](https://github.com/m2sf/m2bsk/wiki/Language-Description#octetseq),
 [`HALT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#halt),
 [`SETBIT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#setbit),
 [`ADR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#adr),
