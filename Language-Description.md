@@ -618,23 +618,23 @@ A type specification for a procedure parameter is called a formal type. A formal
 
 #### Formal Open Array Type ####
 
-A formal open array type is a formal type that is an open array type. An open array type is an array type whose capacity limit and value count are indeterminate at compile time. Instead, capacity and value count of a parameter of a formal open array type are determined at runtime when an argument is passed to it. Their values may be obtained using functions `CAPACITY` and `COUNT`.
+An open array type is an array type whose capacity limit and value count are indeterminate at compile time. The capacity and value count of a parameter of a formal open array type are determined at runtime when an argument is passed to it. Their values may be obtained using functions `CAPACITY` and `COUNT`.
 
 
 #### Casting Formal Type ####
 
-A casting formal array type is a formal type with implicit cast semantics. Arguments passed to a casting formal type are implicitly cast to the formal type regardless of their actual type. Module `UNSAFE` must be imported in any scope where a casting formal type is used.
+A casting formal array type is a formal type with implicit cast semantics. An argument passed to a parameter of a casting formal type is implicitly cast to the formal type. The use of casting formal types must be enabled by importing module `UNSAFE`.
 
 There are two casting formal types.
 
 
 ##### CAST ADDRESS #####
 
-Formal type `CAST ADDRESS` implicitly casts any passed in argument to type `ADDRESS` provided by module `UNSAFE`. Only arguments of a pointer type are passing compatible to formal type `CAST ADDRESS`.
+Formal type `CAST ADDRESS` imposes an implicit cast to type `ADDRESS` provided by module `UNSAFE`. Only pointer types are passing compatible to formal type `CAST ADDRESS`.
 
 ##### CAST OCTETSEQ ####
 
-Formal type `CAST OCTETSEQ` implicitly casts any passed in argument to type `OCTETSEQ` provided by module `UNSAFE`. Arguments of any type are passing compatible to formal type `CAST OCTETSEQ`.
+Formal type `CAST OCTETSEQ` imposes an implicit cast to type `OCTETSEQ` provided by module `UNSAFE`. Any type is passing compatible to formal type `CAST OCTETSEQ`.
 
 
 ### Procedures ###
