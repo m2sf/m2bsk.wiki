@@ -1,4 +1,4 @@
-Several facilities were adopted from other languages:
+Several concepts and facilities were adopted from other languages:
 
 ### From Ada ###
 
