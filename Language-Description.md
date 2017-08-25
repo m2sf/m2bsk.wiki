@@ -2308,6 +2308,17 @@ Whole number literals are compatible with type `ADDRESS`.
 **Note** Depending on the target architecture, the address space may not be contiguous, and all addresses may be odd or all addresses may be even. Not every whole number value within the value range may therefore represent a valid address of the target architecture.
 
 
+### OCTETSEQ ###
+
+Type `OCTETSEQ` is a formal indexed collection type.
+
+It represents a sequence of `OCTET` values of indeterminate length.
+
+It may only be used as a casting formal type. Any entity is always passing compatible to `OCTETSEQ`.
+
+No variables of the type may be instituted and no instances may be allocated. The values of `TSIZE(OCTETSEQ)` and `TLIMIT(OCTETSEQ)` are always zero. 
+
+
 ## Low-Level Procedures ##
 
 ### HALT ###
