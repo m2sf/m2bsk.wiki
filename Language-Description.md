@@ -623,18 +623,20 @@ An open array type is an array type whose capacity limit and value count are ind
 
 #### Casting Formal Type ####
 
-A casting formal array type is a formal type with implicit cast semantics. An argument passed to a parameter of a casting formal type is implicitly cast to the formal type. The use of casting formal types must be enabled by importing module `UNSAFE`.
+A casting formal array type is a formal type with implicit cast semantics. An argument that is passed to a parameter of a casting formal type is implicitly cast to the formal type. The use of casting formal types must be enabled by importing module `UNSAFE`.
 
 There are two casting formal types.
 
 
 ##### CAST ADDRESS #####
 
-Formal type `CAST ADDRESS` imposes an implicit cast to type `ADDRESS` provided by module `UNSAFE`. Only pointer types are passing compatible to formal type `CAST ADDRESS`.
+Formal type `CAST ADDRESS` imposes an implicit cast to type `ADDRESS`. Only pointer types are passing compatible to formal type `CAST ADDRESS`.
 
 ##### CAST OCTETSEQ ####
 
-Formal type `CAST OCTETSEQ` imposes an implicit cast to type `OCTETSEQ` provided by module `UNSAFE`. Any type is passing compatible to formal type `CAST OCTETSEQ`.
+Formal type `CAST OCTETSEQ` imposes an implicit cast to type `OCTETSEQ`. All types are passing compatible to formal type `CAST OCTETSEQ`.
+
+**Note** `CAST OCTETSEQ` replaces `ARRAY OF BYTE`, `ARRAY OF WORD` and `ARRAY OF LOC` in earlier versions of Modula-2.
 
 
 ### Procedures ###
