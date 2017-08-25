@@ -578,7 +578,7 @@ indeterminateField :=
 ```
 An indeterminate type contains an immutable hidden field to hold the capacity limit of the indeterminate field. The capacity field is initialised when an instance of an indeterminate type is allocated at runtime. Its value can be obtained using the `CAPACITY` function.
 
-An indeterminate type is copy compatible, by-value and by-reference passing compatible only with itself. It is **not** assignment compatible with **any** type, not even with itself.
+An indeterminate type is copy compatible, by-value and by-reference passing compatible only with itself. It is **not** assignment compatible with **any** type, not even with itself. It may not be the L-value in an assignment, except when the R-Value is a constant or literal.
 
 An indeterminate field is copy compatible, by-value and by-reference passing compatible with any array type whose value type is compatible. It may not be the L-value in an assignment, except when the R-Value is a constant or literal.
 
