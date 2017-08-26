@@ -665,7 +665,7 @@ Formal type `CAST OCTETSEQ` imposes an implicit cast to type `OCTETSEQ` of modul
 
 #### Variadic Formal Types ####
 
-A variadic formal type is a formal list type whose arity is indeterminate. Its argument count cannot be determined from its declaration any it may vary. A parameter of a formal variadic type may be passed a variable number of arguments. The actual argument count is determined when a procedure with a variadic formal parameter is invoked.
+A variadic formal type is a formal list type whose arity is indeterminate. Its argument count cannot be determined from its declaration and may vary. A parameter of a formal variadic type may be passed a variable number of arguments. The actual argument count is determined when a procedure with a variadic formal parameter is invoked.
 
 ```antlr
 variadicFormalType :=
