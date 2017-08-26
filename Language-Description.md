@@ -613,13 +613,16 @@ The signatures of a procedure and a procedure type match if their respective for
 
 ### Formal Types ###
 
-A type specification for a procedure parameter is called a formal type. A formal type may be a type identifier, an open array type, a casting formal type or a variadic formal type.
+A type specification for a procedure parameter is called a formal type. It may be associated with a formal type attribute. A formal type attribute determines the parameter passing convention of parameters of the formal type.
 
 ```antlr
 formalType :=
   ( CONST | VAR )? nonAttrFormalType
   ;
+```
 
+A formal type may be a type identifier, an open array type, a casting formal type or a variadic formal type.
+```antlr
 nonAttrFormalType :=
   simpleFormalType | castingFormalType | variadicFormalType
   ;
