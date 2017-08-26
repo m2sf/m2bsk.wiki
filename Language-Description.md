@@ -620,13 +620,23 @@ A type specification for a procedure parameter is called a formal type. A formal
 
 An open array type is an array type whose capacity limit and value count are indeterminate at compile time. The capacity and value count of a parameter of a formal open array type are determined at runtime when an argument is passed to it. Their values may be obtained using functions `CAPACITY` and `COUNT`.
 
+```antlr
+formalOpenArrayType :=
+  ARRAY OF typeIdent
+  ;
+```
+
 
 #### Casting Formal Types ####
 
 A casting formal array type is a formal type with implicit cast semantics. An argument that is passed to a parameter of a casting formal type is implicitly cast to the formal type. The use of casting formal types must be enabled by importing module `UNSAFE`.
 
 There are two casting formal types.
-
+```antlr
+castingFormalType :=
+  CAST ( ADDRESS | OCTETSEQ )
+  ;
+```
 
 ##### CAST ADDRESS #####
 
@@ -643,6 +653,11 @@ Formal type `CAST OCTETSEQ` imposes an implicit cast to type `OCTETSEQ` of modul
 
 A variadic formal type is a formal list type with variable arity semantics. A parameter of a formal variadic type may be passed a variable number of arguments. The argument count may be obtained using function `COUNT`.
 
+```antlr
+variadicFormalType :=
+  ARGLIST OF typeIdent
+  ;
+```
 
 ### Procedures ###
 
@@ -709,19 +724,15 @@ The *pass by mutable reference* convention is used when the `VAR` attribute is s
 The *pass by immutable reference* convention is used when the `CONST` attribute is specified for a formal parameter or formal parameter list. Any such parameter is called a `CONST` parameter. When an argument is passed to a `CONST` parameter, an immutable reference to the argument is passed to the procedure. The procedure may not modify the argument. That is, within the scope of the procedure the `CONST` parameter is treated as if it was a constant. Both mutable and immutable entities may be passed to `CONST` parameters.
 
 
-#### Formal Types ####
-
-A type specification for a formal parameter in a procedure header or procedure ty
-
-#### Simple Formal Type ####
+#### Simple Formal Parameters ####
 
 to do
 
-#### Casting Formal Type ####
+#### Casting Formal Parameters ####
 
 to do
 
-#### Variadic Formal Type ####
+#### Variadic Formal Parameters ####
 
 to do
 
