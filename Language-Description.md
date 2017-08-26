@@ -611,17 +611,17 @@ The instance of a procedure type may store any reference to a procedure or funct
 The signatures of a procedure and a procedure type match if their respective formal types exactly match, that is, including any formal type attributes and including any return type.
 
 
-#### Formal Types ####
+### Formal Types ###
 
 A type specification for a procedure parameter is called a formal type. A formal type may be a type identifier, an open array type, a casting formal type or a variadic formal type.
 
 
-#### Formal Open Array Type ####
+#### Formal Open Array Types ####
 
 An open array type is an array type whose capacity limit and value count are indeterminate at compile time. The capacity and value count of a parameter of a formal open array type are determined at runtime when an argument is passed to it. Their values may be obtained using functions `CAPACITY` and `COUNT`.
 
 
-#### Casting Formal Type ####
+#### Casting Formal Types ####
 
 A casting formal array type is a formal type with implicit cast semantics. An argument that is passed to a parameter of a casting formal type is implicitly cast to the formal type. The use of casting formal types must be enabled by importing module `UNSAFE`.
 
@@ -637,6 +637,11 @@ Formal type `CAST ADDRESS` imposes an implicit cast to type `ADDRESS` of module 
 Formal type `CAST OCTETSEQ` imposes an implicit cast to type `OCTETSEQ` of module `UNSAFE`. All types are passing compatible to formal type `CAST OCTETSEQ`.
 
 **Note** This facility replaces the implicit casting semantics of formal types `ARRAY OF BYTE`, `ARRAY OF WORD` and `ARRAY OF LOC` in earlier versions of Modula-2.
+
+
+#### Variadic Formal Types ####
+
+A variadic formal type is a formal list type with variable arity semantics. A parameter of a formal variadic type may be passed a variable number of arguments. The argument count may be obtained using function `COUNT`.
 
 
 ### Procedures ###
