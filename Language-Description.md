@@ -615,10 +615,24 @@ The signatures of a procedure and a procedure type match if their respective for
 
 A type specification for a procedure parameter is called a formal type. A formal type may be a type identifier, an open array type, a casting formal type or a variadic formal type.
 
+```antlr
+formalType :=
+  ( CONST | VAR )? nonAttrFormalType
+  ;
+
+nonAttrFormalType :=
+  simpleFormalType | castingFormalType | variadicFormalType
+  ;
+
+simpleFormalType :=
+  ( ARRAY OF )? typeIdent
+  ;
+```
+
 
 #### Formal Open Array Types ####
 
-An open array type is an array type whose capacity limit and value count are indeterminate at compile time. The capacity and value count of a parameter of a formal open array type are determined at runtime when an argument is passed to it. Their values may be obtained using functions `CAPACITY` and `COUNT`.
+An open array type is an array type whose capacity limit and value count are indeterminate at compile time. The capacity and value count of a parameter of a formal open array type are determined at runtime when an argument is passed to it.
 
 ```antlr
 formalOpenArrayType :=
@@ -651,7 +665,7 @@ Formal type `CAST OCTETSEQ` imposes an implicit cast to type `OCTETSEQ` of modul
 
 #### Variadic Formal Types ####
 
-A variadic formal type is a formal list type with variable arity semantics. A parameter of a formal variadic type may be passed a variable number of arguments. The argument count may be obtained using function `COUNT`.
+A variadic formal type is a formal list type whose arity is indeterminate. Its argument count cannot be determined from its declaration any it may vary. A parameter of a formal variadic type may be passed a variable number of arguments. The actual argument count is determined when a procedure with a variadic formal parameter is invoked.
 
 ```antlr
 variadicFormalType :=
