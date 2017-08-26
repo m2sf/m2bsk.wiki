@@ -635,7 +635,7 @@ simpleFormalType :=
 
 #### Formal Open Array Types ####
 
-An open array type is an array type whose capacity limit and value count are indeterminate at compile time. The capacity and value count of a parameter of a formal open array type are determined at runtime when an argument is passed to it.
+An open array type is an array type whose capacity limit is indeterminate at compile time. The capacity and value count of a parameter of a formal open array type are determined at runtime when an argument is passed to it.
 
 ```antlr
 formalOpenArrayType :=
