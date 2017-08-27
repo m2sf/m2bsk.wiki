@@ -228,7 +228,10 @@ Identifiers defined within a definition module are automatically exported for im
 ```modula-2
 IMPORT FooLib, BarLib, BazLib;
 ```
-Only the first import of a module is significant. Duplicate imports are ignored and cause a compile time warning.
+
+### Duplicate Import ###
+
+Import of a library that has already been imported into the same scope is ignored and causes a compile time warning.
 
 
 ### Qualified Import ###
