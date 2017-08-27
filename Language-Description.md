@@ -255,16 +255,18 @@ ALIAS Fred = Flintstones.Fred;
 person := Fred; (* unqualified alias *)
 ```
 
-### Module Type Import ###
+### Abstract Data Type Libraries ###
 
-A module type is a type whose identifier is identical to the identifier of the module that exports it.
+An abstract data type library is a library that provides an abstract data type whose identifier matches the identifier of its library module.
+
 ```Modula-2
 DEFINITION MODULE String;
 
 TYPE String = OPAQUE;
 ...
 ```
-A module type identifier is implicitly aliased when it is imported and may therefore be used unqualified.
+
+The identifier of such an abstract data type is implicitly aliased when it is imported and may therefore be used unqualified.
 ```Modula-2
 IMPORT String;
 
