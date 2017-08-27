@@ -248,6 +248,9 @@ ALIAS Fred = Flintstones.Fred;
 person := Fred; (* unqualified alias *)
 ```
 
+Only the first import of a module is significant. Duplicate imports are ignored and cause a compile time warning.
+
+
 ## Institution ##
 
 The introduction of a name along with an associated specification of an entity is called institution. There are two kinds:
