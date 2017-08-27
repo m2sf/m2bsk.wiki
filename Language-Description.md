@@ -255,9 +255,21 @@ ALIAS Fred = Flintstones.Fred;
 person := Fred; (* unqualified alias *)
 ```
 
-### Module Type Identifier ###
+### Module Type Import ###
 
-A module type identifier is implicitly aliased when it is imported and may therefore be used unqualified. A module type is a type whose identifier is identical to the identifier of the module that exports it.
+A module type is a type whose identifier is identical to the identifier of the module that exports it.
+```Modula-2
+DEFINITION MODULE String;
+
+TYPE String = OPAQUE;
+...
+```
+A module type identifier is implicitly aliased when it is imported and may therefore be used unqualified.
+```Modula-2
+IMPORT String;
+
+VAR s : String; (* alias for String.String *)
+```
 
 
 ## Institution ##
