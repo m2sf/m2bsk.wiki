@@ -655,11 +655,7 @@ castingFormalType :=
   ;
 ```
 
-##### CAST ADDRESS #####
-
 Formal type `CAST ADDRESS` imposes an implicit cast to type `ADDRESS` of module `UNSAFE`. Only pointer types are passing compatible to formal type `CAST ADDRESS`.
-
-##### CAST OCTETSEQ ####
 
 Formal type `CAST OCTETSEQ` imposes an implicit cast to type `OCTETSEQ` of module `UNSAFE`. All types are passing compatible to formal type `CAST OCTETSEQ`.
 
