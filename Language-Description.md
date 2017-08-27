@@ -231,7 +231,7 @@ IMPORT FooLib, BarLib, BazLib;
 
 ### Duplicate Import ###
 
-A duplicate import is an import of a library that has already been imported into the same scope. Such an import has no effect and shall cause a compile time warning.
+A duplicate import is an import of a library that has already been imported into the same scope. Any such import is ignored and shall cause a compile time warning.
 
 
 ### Qualified Import ###
@@ -254,6 +254,10 @@ ALIAS Fred = Flintstones.Fred;
 ...
 person := Fred; (* unqualified alias *)
 ```
+
+### Module Type Identifier ###
+
+A module type identifier is implicitly aliased on import and may therefore be used unqualified. A module type is a type whose identifier is identical to the identifier of the module that exports it.
 
 
 ## Institution ##
