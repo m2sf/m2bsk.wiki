@@ -231,7 +231,7 @@ IMPORT FooLib, BarLib, BazLib;
 
 ### Duplicate Import ###
 
-Import of a library that has already been imported into the same scope is ignored and causes a compile time warning.
+Any import of a library that has already been imported into the same scope is ignored and shall cause a compile time warning.
 
 
 ### Qualified Import ###
