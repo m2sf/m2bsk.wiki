@@ -257,7 +257,7 @@ person := Fred; (* unqualified alias *)
 
 ### Module Type Identifier ###
 
-A module type identifier is implicitly aliased on import and may therefore be used unqualified. A module type is a type whose identifier is identical to the identifier of the module that exports it.
+A module type identifier is implicitly aliased when it is imported and may therefore be used unqualified. A module type is a type whose identifier is identical to the identifier of the module that exports it.
 
 
 ## Institution ##
