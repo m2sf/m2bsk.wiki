@@ -228,6 +228,10 @@ Identifiers defined within a definition module are automatically exported for im
 ```modula-2
 IMPORT FooLib, BarLib, BazLib;
 ```
+Only the first import of a module is significant. Duplicate imports are ignored and cause a compile time warning.
+
+
+### Qualified Import ###
 
 All imports are qualified. That is, an imported identifier is referenced in the importing module by a qualified identifier. A qualified identifier consists of the module identifier, followed by a period, followed by the actual identifier. Qualification prevents name conflicts between identical identifiers in different libraries.
 
@@ -247,8 +251,6 @@ ALIAS Fred = Flintstones.Fred;
 ...
 person := Fred; (* unqualified alias *)
 ```
-
-Only the first import of a module is significant. Duplicate imports are ignored and cause a compile time warning.
 
 
 ## Institution ##
