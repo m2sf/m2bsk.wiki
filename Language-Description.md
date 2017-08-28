@@ -1556,6 +1556,19 @@ The binary infix operator `.` denotes record field selection when the left opera
 The binary infix operator `.` denotes name selection when the left operand is a qualifier of a qualified identifier. An expression of the form `a.b` designates name `b` of qualifier `a`.
 
 
+## Operations By Type ##
+
+|Type         |A|R|I|=|#|<|<=|>|>=|IN|+|-|&|\|OR|*|/|DIV|MOD|AND|NOT|
+|-------------|-|-|-|-|-|-|--|-|--|--|-|-|-|-|--|-|-|---|---|---|---|
+|enumerations |-|-|-|Y|Y|Y|Y |Y|Y |- |-|-|-|-|- |-|-|-  |-  |-  |-  |
+|sets         |-|Y|Y|Y|Y|Y|Y |Y|Y |Y |Y|-|-|Y|- |Y|Y|-  |-  |-  |-  |
+|arrays       |Y|Y|Y|Y|Y|-|- |-|- |- |-|-|Y|-|- |-|-|-  |-  |-  |-  |
+|char arrays  |Y|Y|Y|Y|Y|Y|Y |Y|Y |- |-|-|Y|-|- |-|-|-  |-  |-  |-  |
+|records      |-|-|-|Y|Y|-|- |-|- |- |-|-|-|-|- |-|-|-  |-  |-  |-  |
+|pointers     |-|-|-|Y|Y|-|- |-|- |- |-|-|-|-|- |-|-|-  |-  |-  |-  |
+|procedures   |-|-|-|Y|Y|-|- |-|- |- |-|-|-|-|- |-|-|-  |-  |-  |-  |
+
+
 # Type Compatibility #
 
 *Type compatibility* is a relation between two types *T*<sub>*1*</sub> and *T*<sub>*2*</sub> that determines whether an entity *e*<sub>*1*</sub> of type&nbsp;*T*<sub>*1*</sub> may be assigned to, copied to, passed to or used together in an expression with an entity *e*<sub>*2*</sub> of type&nbsp;*T*<sub>*2*</sub>.
