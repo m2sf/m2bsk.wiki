@@ -1558,6 +1558,8 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 
 ## Operations By Type ##
 
+### Elementary Types ###
+
 |Operation  |*T*<sub>*boolean*</sub> |*T*<sub>*char*</sub> |*T*<sub>*enum*</sub> |*T*<sub>*cardinal*</sub> |*T*<sub>*integer*</sub> |*T*<sub>*real*</sub> |*T*<sub>*machine*</sub> |
 |-----------|-|-|-|-|-|-|-|
 | `=`       |●|●|●|●|●|●|●|
@@ -1568,7 +1570,7 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 | `>=`      |●|●|●|●|●|●|●|
 |           | | | | | | | |
 | `+`       |-|-|-|●|●|●|●|
-| `-` *x*   |-|-|-|-|●|●|●|
+| `-` *x*   |-|-|-|-|●|●|-|
 | *x* `-` *y* |-|-|-|●|●|●|●|
 | `OR`      |●|-|-|-|-|-|-|
 |           | | | | | | | |
@@ -1591,6 +1593,8 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 | `SUCC`    |●|●|-|-|-|-|-|
 
 
+### Compound Types ###
+
 |Operation  |*T*<sub>*set*</sub> |*T*<sub>*array*</sub> |*T*<sub>*string*</sub> |*T*<sub>*record*</sub> |*T*<sub>*opaque*</sub> |*T*<sub>*pointer*</sub> |*T*<sub>*proc*</sub> |
 |-----------|-|-|-|-|-|-|-|
 | `=`       |●|●|●|●|●|●|●|
@@ -1609,9 +1613,13 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 | `*`       |●|-|-|-|-|-|-|
 | `/`       |●|-|-|-|-|-|-|
 |           | | | | | | | |
-|`APPEND`   |-|●|●|-|-|-|-|
-|`INSERT`   |●|●|●|-|-|-|-|
-|`REMOVE`   |●|●|●|-|-|-|-|
+| `APPEND`  |-|●|●|-|-|-|-|
+| `INSERT`  |●|●|●|-|-|-|-|
+| `REMOVE`  |●|●|●|-|-|-|-|
+|           | | | | | | | |
+| `CAPACITY` |●|●|●|-|-|-|-|
+| `COUNT`   |●|●|-|-|-|-|-|
+| `LENGTH`  |-|-|●|-|-|-|-|
 
 
 # Type Compatibility #
