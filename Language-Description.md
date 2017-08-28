@@ -1558,7 +1558,44 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 
 ## Operations By Type ##
 
-|Operation  |*T*<sub>*enum*</sub> |*T*<sub>*set*</sub> |*T*<sub>*array*</sub> |*T*<sub>*string*</sub> |*T*<sub>*record*</sub> |*T*<sub>*pointer*</sub> |*T*<sub>*proc*</sub> |
+|Operation  |*T*<sub>*boolean*</sub> |*T*<sub>*char*</sub> |*T*<sub>*enum*</sub> |*T*<sub>*cardinal*</sub> |*T*<sub>*integer*</sub> |*T*<sub>*real*</sub> |*T*<sub>*machine*</sub> |
+|-----------|-|-|-|-|-|-|-|
+| `=`       |Y|Y|Y|Y|Y|Y|Y|
+| `#`       |Y|Y|Y|Y|Y|Y|Y|
+| `<`       |Y|Y|Y|Y|Y|Y|Y|
+| `<=`      |Y|Y|Y|Y|Y|Y|Y|
+| `>`       |Y|Y|Y|Y|Y|Y|Y|
+| `>=`      |Y|Y|Y|Y|Y|Y|Y|
+| `==`      |-|-|-|-|-|-|-|
+| `IN`      |-|-|-|-|-|-|-|
+|           | | | | | | | |
+| `+`       |-|-|-|Y|Y|Y|Y|
+| `-`x      |-|-|-|-|Y|Y|Y|
+| x`-`y     |-|-|-|Y|Y|Y|Y|
+| `&`       |-|-|-|-|-|-|-|
+| `\`       |-|-|-|-|-|-|-|
+| `OR`      |Y|-|-|-|-|-|-|
+|           | | | | | | | |
+| `*`       |-|-|-|Y|Y|Y|Y|
+| `/`       |-|-|-|-|-|Y|-|
+| `DIV`     |-|-|-|Y|Y|-|Y|
+| `MOD`     |-|-|-|Y|Y|-|Y|
+| `AND`     |Y|-|-|-|-|-|-|
+|           | | | | | | | |
+| `NOT`     |Y|-|-|-|-|-|-|
+|           | | | | | | | |
+|`ABS`      |-|-|-|-|Y|Y|-|
+|`ORD`      |Y|Y|Y|Y|Y|-|-|
+|`ODD`      |-|-|-|Y|Y|-|Y|
+|`SGN`      |-|-|-|-|Y|Y|-|
+|`POW2`     |-|-|-|Y|-|-|Y|
+|`LOG2`     |-|-|-|Y|-|-|Y|
+|`ENTIER`   |-|-|-|-|-|Y|-|
+|`PRED`     |Y|Y|-|-|-|-|-|
+|`SUCC`     |Y|Y|-|-|-|-|-|
+
+
+|Operation  |*T*<sub>*set*</sub> |*T*<sub>*array*</sub> |*T*<sub>*string*</sub> |*T*<sub>*record*</sub> |*T*<sub>*opaque*</sub> |*T*<sub>*pointer*</sub> |*T*<sub>*proc*</sub> |
 |-----------|-|-|-|-|-|-|-|
 |`APPEND`   |-|-|Y|-|-|-|-|
 |`INSERT`   |-|Y|Y|-|-|-|-|
