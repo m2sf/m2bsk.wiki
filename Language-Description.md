@@ -1558,11 +1558,11 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 
 ## Operations By Type ##
 
-|Operation   |E<br>n<br>u<br>m<br>s |S<br>e<br>t<br>s |A<br>r<br>r<br>a<br>y<br>s |R<br>e<br>c<br>o<br>r<br>d<br>s |P<br>o<br>i<br>n<br>t<br>e<br>r<br>s |P<br>o<br>c<br>s |
-|------------|-|-|-|-|-|-|
-|`APPEND`    |-|-|Y|-|-|-|
-|`INSERT`    |-|Y|Y|-|-|-|
-|`REMOVE`    |-|Y|Y|-|-|-|
+|Operation  |*T*<sub>*enum*</sub> |*T*<sub>*set*</sub> |*T*<sub>*array*</sub> |*T*<sub>*string*</sub> |*T*<sub>*record*</sub> |*T*<sub>*pointer*</sub> |*T*<sub>*proc*</sub> |
+|-----------|-|-|-|-|-|-|-|
+|`APPEND`   |-|-|Y|-|-|-|-|
+|`INSERT`   |-|Y|Y|-|-|-|-|
+|`REMOVE`   |-|Y|Y|-|-|-|-|
 
 |Type         |A |R |I |= |# |< |<= |> |>= |IN |+ |- |& |\ |OR |* |/ |DIV |MOD |AND |NOT |
 |-------------|--|--|--|--|--|--|---|--|---|---|--|--|--|--|---|--|--|----|----|----|----|
