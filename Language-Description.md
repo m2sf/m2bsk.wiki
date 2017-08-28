@@ -739,7 +739,15 @@ A procedure body consists of a local block followed by the procedure's identifie
 
 #### Formal Parameters ####
 
-Parameter declarations within the parameter list of a procedure header are called the procedure's formal parameters. Formal parameters determine the number, order, type and passing convention of arguments that may or must be passed to a procedure when it is invoked.
+Parameter declarations within the parameter list of a procedure header are called the procedure's formal parameters. Formal parameters determine the number, order, type and passing convention of arguments that may be passed to a procedure when it is invoked.
+
+```antlr
+formalParams :=
+  ( CONST | VAR )? identList ':' nonAttrFormalType
+  ;
+```
+The identifier of a formal parameter is the identifier by which the value of the passed in argument or argument list can be referenced within the body of the procedure.
+
 
 #### Passing Conventions ####
 
@@ -769,12 +777,58 @@ to do
 
 #### Casting Formal Parameters ####
 
-to do
+A casting formal parameter is a formal parameter that causes an argument passed to it to be cast to its formal type. There are two kinds of casting formal parameters.
+
+An argument passed to a parameter of formal type `CAST ADDRESS` is cast to type `ADDRESS`. That is, within the body of the procedure, the parameter is interpreted as a value of type `ADDRESS`. The argument must be of a pointer type.
+
+An argument passed to a parameter of formal type `CAST OCTETSEQ` is cast to type `OCTETSEQ`. That is, within the body of the procedure, the parameter is interpreted as a value of type `OCTETSEQ`. The argument may be of any type.
+
 
 #### Variadic Formal Parameters ####
 
-to do
+A variadic formal parameter is a formal parameter to which a variable number of arguments may be passed. Any argument must be passing compatible to the value type of the variadic formal parameter to which it is passed.
+```Modula-2
+PROCEDURE average ( args : ARGLIST OF REAL ) : REAL;
+...
+v := average(1.2, 3.4, 5.6); (* OK *)
+v := average(1.2, 3); (* compile time error: incompatible type *)
+```
 
+The actual argument count is passed as a hidden parameter preceding the argument list.
+```Modula-2
+PROCEDURE average ( (* hiddenArgCount : LONGCARD; *) args : ARGLIST OF REAL ) : REAL;
+```
+
+The actual argument count may be obtained within the procedure body by calling function `COUNT` with the identifier of the formal variadic parameter as its argument.
+```Modula-2
+PROCEDURE Variadic ( args : ARGLIST OF T );
+BEGIN
+  WRITE "number of arguments: ", COUNT(args);
+```
+
+A variadic parameter is an indexed collection. It may be empty. A `FOR` statement may be used to iterate over its values. Its values may be addressed by array subscript.
+```Modula-2
+PROCEDURE average ( args : ARGLIST OF REAL ) : REAL;
+VAR sum : REAL;
+BEGIN
+  IF COUNT(args) = 0 THEN
+    RETURN 0.0
+  END; (* IF *)
+  sum := 0.0;
+  FOR index IN args DO
+    sum := sum + args[index]
+  END; (* FOR *)
+  RETURN sum / COUNT(args)
+END average;
+```
+
+When a variadic formal parameter is not the last formal parameter in a procedure header, any arguments passed to it must be enclosed in curly braces in order to delineate the variadic argument list from the arguments that follow it. Otherwise the curly braces may be omitted.
+```Modula-2
+PROCEDURE PrintCartesianProduct ( list1, list2 : ARGLIST OF REAL );
+...
+PrintCartesianProduct({1.2, 2.3}, 3.4, 5.6, 7.8); (* OK *)
+PrintCartesianProduct({1.2, 2.3}, {3.4, 5.6, 7.8}); (* OK *)
+```
 
 ## Type Semantics ##
 
