@@ -1558,8 +1558,8 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 
 ## Operations By Type ##
 
-|Type         |A|R|I|=|#|<|<=|>|>=|IN|+|-|&|\|OR|*|/|DIV|MOD|AND|NOT|
-|-------------|-|-|-|-|-|-|--|-|--|--|-|-|-|-|--|-|-|---|---|---|---|
+|Type         |A |R |I |= |# |< |<= |> |>= |IN |+ |- |& |\ |OR |* |/ |DIV |MOD |AND |NOT |
+|-------------|--|--|--|--|--|--|---|--|---|---|--|--|--|--|---|--|--|----|----|----|----|
 |enumerations |-|-|-|Y|Y|Y|Y |Y|Y |- |-|-|-|-|- |-|-|-  |-  |-  |-  |
 |sets         |-|Y|Y|Y|Y|Y|Y |Y|Y |Y |Y|-|-|Y|- |Y|Y|-  |-  |-  |-  |
 |arrays       |Y|Y|Y|Y|Y|-|- |-|- |- |-|-|Y|-|- |-|-|-  |-  |-  |-  |
