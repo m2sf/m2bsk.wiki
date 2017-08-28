@@ -794,19 +794,19 @@ v := average(1.2, 3.4, 5.6); (* OK *)
 v := average(1.2, 3); (* compile time error: incompatible type *)
 ```
 
-The actual argument count is passed as a hidden parameter preceding the argument list.
+The actual argument count is passed as a hidden parameter immediately preceding the argument list.
 ```Modula-2
-PROCEDURE average ( (* hiddenArgCount : LONGCARD; *) args : ARGLIST OF REAL ) : REAL;
+PROCEDURE average ( (*hiddenArgc : LONGCARD;*) args : ARGLIST OF REAL ) : REAL;
 ```
 
-The actual argument count may be obtained within the procedure body by calling function `COUNT` with the identifier of the formal variadic parameter as its argument.
+Its value may be obtained within the procedure body by calling function `COUNT` with the identifier of the formal variadic parameter as argument.
 ```Modula-2
 PROCEDURE Variadic ( args : ARGLIST OF T );
 BEGIN
   WRITE "number of arguments: ", COUNT(args);
 ```
 
-A variadic parameter is an indexed collection. It may be empty. A `FOR` statement may be used to iterate over its values. Its values may be addressed by array subscript.
+A variadic parameter is an indexed collection. It may be empty. A `FOR` statement may be used to iterate over its values. Individual values may be addressed by array subscript. The index of the first value is always zero.
 ```Modula-2
 PROCEDURE average ( args : ARGLIST OF REAL ) : REAL;
 VAR sum : REAL;
@@ -822,13 +822,18 @@ BEGIN
 END average;
 ```
 
-When a variadic formal parameter is not the last formal parameter in a procedure header, any arguments passed to it must be enclosed in curly braces in order to delineate the variadic argument list from the arguments that follow it. Otherwise the curly braces may be omitted.
+Arguments passed to a variadic formal parameter that is not the last formal parameter in a procedure header must be enclosed in curly braces in order to delineate the argument list from the arguments that follow it.
 ```Modula-2
 PROCEDURE PrintCartesianProduct ( list1, list2 : ARGLIST OF REAL );
 ...
-PrintCartesianProduct({1.2, 2.3}, 3.4, 5.6, 7.8); (* OK *)
-PrintCartesianProduct({1.2, 2.3}, {3.4, 5.6, 7.8}); (* OK *)
+PrintCartesianProduct({1.2, 2.3}, {3.4, 5.6, 7.8});
 ```
+
+Arguments passed to a variadic formal parameter that is the last formal parameter in a procedure header may be but need not be enclosed in curly braces.
+```Modula-2
+PrintCartesianProduct({1.2, 2.3}, 3.4, 5.6, 7.8); (* omitted braces for last parameter *)
+```
+
 
 ## Type Semantics ##
 
