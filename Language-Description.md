@@ -1609,9 +1609,9 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 | `*`       |●|-|-|-|-|-|-|
 | `/`       |●|-|-|-|-|-|-|
 |           | | | | | | | |
-|`APPEND`   |-|-|●|-|-|-|-|
-|`INSERT`   |-|●|●|-|-|-|-|
-|`REMOVE`   |-|●|●|-|-|-|-|
+|`APPEND`   |-|●|●|-|-|-|-|
+|`INSERT`   |●|●|●|-|-|-|-|
+|`REMOVE`   |●|●|●|-|-|-|-|
 
 
 # Type Compatibility #
