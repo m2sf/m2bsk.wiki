@@ -827,7 +827,7 @@ An argument list passed to a variadic formal parameter may be enclosed in curly 
 Given a formal parameter list of the form
 ```Modula-2
 PROCEDURE P ( list1, list2 : ARGLIST OF REAL; x : LONGREAL );
-...
+```
 the argument lists to be passed to parameters `list1` and `list2` in a procedure call of the form
 ```Modula-2
 PrintCartesianProduct({0.1, 2.3}, {3.4, 5.6, 7.8}, 9.0);
