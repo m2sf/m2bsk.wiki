@@ -822,17 +822,16 @@ BEGIN
 END average;
 ```
 
-An argument list passed to a variadic formal parameter may be enclosed in curly braces to delineate it from other arguments. Such delineation is mandatory whenever the arguments in an argument list passed to a variadic formal parameter are not distinguishable by their type from the argument that follows the list. 
+An argument list passed to a variadic formal parameter may be enclosed in curly braces to delineate it from other arguments. Such delineation is mandatory whenever the arguments in an argument list passed to a variadic formal parameter are not distinguishable by their type from any argument that follows the list. 
 
 Given a formal parameter list of the form
 ```Modula-2
 PROCEDURE P ( list1, list2 : ARGLIST OF REAL; x : LONGREAL );
 ```
-the argument lists to be passed to parameters `list1` and `list2` in a procedure call of the form
+arguments to be passed to parameters `list1` and `list2` in a procedure call to `P` are not distinguishable from their respective following arguments by type and must therefore be delineated by curly braces. 
 ```Modula-2
 P({0.1, 2.3}, {3.4, 5.6, 7.8}, 9.0);
 ```
-need to be delineated by curly braces because their values cannot be distinguished by type from the argument that follows them.
 
 
 ## Type Semantics ##
