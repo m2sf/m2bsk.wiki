@@ -220,23 +220,23 @@ Modula-2 programs and libraries consist of one or more compilation units called 
 
 Identifiers that are predefined by the language are pervasive, that is, they are visible in every scope without import. Identifiers provided by a special built-in module are visible only within a scope into which they are explicitly imported. Identifiers defined within a definition module are visible within the definition module in which they are defined, within the corresponding implementation module and any scope into which they are explicitly imported. Identifiers declared within an implementation or program module are visible only within the scope in which they are declared.
 
-Constants and aliases are visible in the scope in which they are defined or declared from the point forward where they are defined or declared. That is, constants and aliases must have been defined or declared before they are referenced.
+Constants and aliases are visible in the scope in which they are defined or declared from the point forward where they are defined or declared. That is, constants and aliases must be defined or declared before they are referenced.
 
-Types, procedures and variables are visible in the entire scope in which they are defined or declared. That is, types, procedures and variables may be referenced before they have been defined or declared.
+Types, procedures and variables are visible in the entire scope in which they are defined or declared. That is, they may be referenced before they are defined or declared.
 
 ### Scope ###
 
 Scope is a classification of the visibility of identifiers. There are three levels of scope. Global scope, module scope and local scope. Module scope is a sub-scope of global scope and local scope is a sub-scope of module scope.
 
-#### Global Scope ####
+### Global Scope ###
 
 Global scope encompasses an entire program. Only predefined identifiers have global scope.
 
-#### Module Scope ####
+### Module Scope ###
 
 Module scope encompasses a module. Identifiers that are defined or declared in, or imported into the top level of a module have module scope.
 
-#### Local Scope ####
+### Local Scope ###
 
 Local scope encompasses a limited area within a module.
 
