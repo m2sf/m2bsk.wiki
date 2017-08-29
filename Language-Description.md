@@ -822,17 +822,17 @@ BEGIN
 END average;
 ```
 
-Arguments passed to a variadic formal parameter that is not the last formal parameter in a procedure header must be enclosed in curly braces in order to delineate the argument list from the arguments that follow it.
-```Modula-2
-PROCEDURE PrintCartesianProduct ( list1, list2 : ARGLIST OF REAL );
-...
-PrintCartesianProduct({1.2, 2.3}, {3.4, 5.6, 7.8});
-```
+An argument list passed to a variadic formal parameter may be enclosed in curly braces to delineate it from other arguments. Such delineation is mandatory whenever the arguments in an argument list passed to a variadic formal parameter are not distinguishable by their type from the argument that follows the list. 
 
-Arguments passed to a variadic formal parameter that is the last formal parameter in a procedure header may be but need not be enclosed in curly braces.
+Given a formal parameter list of the form
 ```Modula-2
-PrintCartesianProduct({1.2, 2.3}, 3.4, 5.6, 7.8); (* omitted braces for last parameter *)
+PROCEDURE P ( list1, list2 : ARGLIST OF REAL; x : LONGREAL );
+...
+the argument lists to be passed to parameters `list1` and `list2` in a procedure call of the form
+```Modula-2
+PrintCartesianProduct({0.1, 2.3}, {3.4, 5.6, 7.8}, 9.0);
 ```
+need to be delineated by curly braces because their values cannot be distinguished by type from the argument that follows them.
 
 
 ## Type Semantics ##
