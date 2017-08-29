@@ -773,7 +773,19 @@ The *pass by immutable reference* convention is used when the `CONST` attribute 
 
 #### Formal Open Array Parameters ####
 
-A formal open array parameter is a formal parameter of a formal open array type. Its capacity is indeterminate at compile time. Capacity and value count are determined at runtime when an argument is passed to it in a procedure call. An argument passed to an open array parameter must be an array. The value type of the argument must be compatible with the value type of the parameter to which it is passed.
+A formal open array parameter is a formal parameter of a formal open array type. Its capacity is indeterminate at compile time. Capacity and value count are determined at runtime when an argument is passed to it in a procedure call.
+
+```Modula-2
+PROCEDURE PadWithZeroes ( VAR array : ARRAY OF OCTET );
+BEGIN
+  WHILE COUNT(array) < CAPACITY(array) DO
+    APPEND(array, 0)
+  END (* WHILE *)
+END PadWithZeroes;
+```
+
+An argument passed to an open array parameter must be an array whose value type is compatible with the value type of the parameter to which it is passed.
+
 ```Modula-2
 TYPE Vector = ARRAY 10 OF REAL;
 TYPE LongVector = ARRAY 10 OF LONGREAL;
@@ -784,7 +796,6 @@ v1 := {3.0, 4.0}; v2 := {3.0, 4.0};
 m := magnitude(v1); (* OK *)
 m := magnitude(v2); (* compile time error : incompatible type *)
 ```
-
 
 
 #### Casting Formal Parameters ####
