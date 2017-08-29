@@ -830,7 +830,7 @@ PROCEDURE P ( list1, list2 : ARGLIST OF REAL; x : LONGREAL );
 ```
 the argument lists to be passed to parameters `list1` and `list2` in a procedure call of the form
 ```Modula-2
-PrintCartesianProduct({0.1, 2.3}, {3.4, 5.6, 7.8}, 9.0);
+P({0.1, 2.3}, {3.4, 5.6, 7.8}, 9.0);
 ```
 need to be delineated by curly braces because their values cannot be distinguished by type from the argument that follows them.
 
