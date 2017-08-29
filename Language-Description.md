@@ -700,7 +700,7 @@ variadicFormalType :=
 
 ### Procedures ###
 
-A procedure is a sequence of statements associated with an identifier and it may be invoked from any scope in which its identifier is visible. A procedure has its own local scope in which local entities may be declared. It may have zero or more associated parameters and it may return a result in its own name. A procedure that does not return a result in its own name is called a *regular* procedure. A procedure that does is called a *function* procedure, or simply a&nbsp;function. Collectively both are referred to as procedures.
+A procedure is a sequence of statements associated with an identifier and it may be invoked from any scope in which its identifier is visible. A procedure has its own local scope in which local entities may be declared. It may have zero or more associated parameters and it may return a result in its own name. A procedure that returns a result in its own name is called a *function* procedure, or simply a&nbsp;function. A procedure that does not is called a *regular* procedure. Collectively both are referred to as procedures.
 
 #### Procedure Definition ####
 
@@ -758,7 +758,7 @@ There are three parameter passing conventions.
 
 #### Pass By Value ####
 
-The default parameter passing convention is *pass by value*. It is used when no attribute is specified for a formal parameter or formal parameter list. Any such parameter is called a value parameter. When an argument is passed to a value parameter, a copy is passed to the procedure and the scope of the copy is the procedure's local scope.
+The default parameter passing convention is *pass by value*. It is used when no attribute is specified for a formal parameter or formal parameter list. Any such parameter is called a value parameter. When an argument is passed to a value parameter, a copy is passed to the procedure. The scope of the copy is the procedure's local scope.
 
 
 #### Pass By Reference &mdash; Mutable ####
@@ -771,22 +771,34 @@ The *pass by mutable reference* convention is used when the `VAR` attribute is s
 The *pass by immutable reference* convention is used when the `CONST` attribute is specified for a formal parameter or formal parameter list. Any such parameter is called a `CONST` parameter. When an argument is passed to a `CONST` parameter, an immutable reference to the argument is passed to the procedure. The procedure may not modify the argument. That is, within the scope of the procedure the `CONST` parameter is treated as if it was a constant. Both mutable and immutable entities may be passed to `CONST` parameters.
 
 
-#### Simple Formal Parameters ####
+#### Formal Open Array Parameters ####
 
-to do
+A formal open array parameter is a formal parameter of a formal open array type. Its capacity is indeterminate at compile time. Capacity and value count are determined at runtime when an argument is passed to it in a procedure call. An argument passed to an open array parameter must be an array. The value type of the argument must be compatible with the value type of the parameter to which it is passed.
+```Modula-2
+TYPE Vector = ARRAY 10 OF REAL;
+TYPE LongVector = ARRAY 10 OF LONGREAL;
+VAR m : REAL; v1 : Vector; v2 : LongVector;
+PROCEDURE magnitude ( vector : ARRAY OF REAL ) : REAL;
+...
+v1 := {3.0, 4.0}; v2 := {3.0, 4.0};
+m := magnitude(v1); (* OK *)
+m := magnitude(v2); (* compile time error : incompatible type *)
+```
+
+
 
 #### Casting Formal Parameters ####
 
-A casting formal parameter is a formal parameter that causes an argument passed to it to be cast to its formal type. There are two kinds of casting formal parameters.
+A casting formal parameter is a formal parameter of a casting formal type. It causes an argument passed to it to be cast to its formal type. There are two kinds of casting formal parameters.
 
-An argument passed to a parameter of formal type `CAST ADDRESS` is cast to type `ADDRESS`. That is, within the body of the procedure, the parameter is interpreted as a value of type `ADDRESS`. The argument must be of a pointer type.
+An argument passed to a parameter of formal type `CAST ADDRESS` is cast to type `ADDRESS`. That is, within the body of the procedure, the argument is interpreted as a value of type `ADDRESS`. The argument must be of a pointer type.
 
 An argument passed to a parameter of formal type `CAST OCTETSEQ` is cast to type `OCTETSEQ`. That is, within the body of the procedure, the parameter is interpreted as a value of type `OCTETSEQ`. The argument may be of any type.
 
 
 #### Variadic Formal Parameters ####
 
-A variadic formal parameter is a formal parameter to which a variable number of arguments may be passed. Any argument must be passing compatible to the value type of the variadic formal parameter to which it is passed.
+A variadic formal parameter is a formal parameter of a variadic formal type. to which a variable number of arguments may be passed. Any argument must be passing compatible to the value type of the variadic formal parameter to which it is passed.
 ```Modula-2
 PROCEDURE average ( args : ARGLIST OF REAL ) : REAL;
 ...
