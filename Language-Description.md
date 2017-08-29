@@ -779,26 +779,17 @@ An argument passed to an open array parameter must be an array whose value type 
 
 Given the declarations
 ```Modula-2
-TYPE Vector = ARRAY 10 OF REAL;
-TYPE LongVector = ARRAY 10 OF LONGREAL;
-VAR m : REAL; v1 : Vector; v2 : LongVector;
-PROCEDURE magnitude ( CONST vector : ARRAY OF REAL ) : REAL;
-```
-variable `v1` may be passed to parameter `vector` in a call to function `magnitude` because their value types match. By contrast, variable `v2` may not be passed to `vector` because their value types are incompatible.
-```Modula-2
-v1 := {3.0, 4.0}; v2 := {3.0, 4.0};
-m := magnitude(v1); (* OK *)
-m := magnitude(v2); (* compile time error : incompatible type *)
-```
-
-
-```Modula-2
+TYPE Chars = ARRAY 100 OF CHAR;
+TYPE Buffer = ARRAY 100 OF OCTET;
+VAR chars : Chars; buffer : Buffer;
 PROCEDURE PadWithZeroes ( VAR array : ARRAY OF OCTET );
-BEGIN
-  WHILE COUNT(array) < CAPACITY(array) DO
-    APPEND(array, 0)
-  END (* WHILE *)
-END PadWithZeroes;
+```
+variable `buffer` may be passed to parameter `array` in a call to procedure `PadWithZeroes` because their value types match. By contrast, variable `chars` may not be passed to `array` because their value types are incompatible.
+```Modula-2
+chars := "abc";
+buffer := { 1, 2, 3 };
+PadWithZeroes(buffer); (* OK *)
+PadWithZeroes(chars); (* compile time error : incompatible type *)
 ```
 
 The actual capacity is passed as a hidden parameter immediately preceding the open array parameter.
