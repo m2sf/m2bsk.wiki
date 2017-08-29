@@ -221,6 +221,43 @@ Modula-2 programs and libraries consist of one or more compilation units called 
 Identifiers that are predefined by the language are pervasive, that is, they are visible in every scope without import. Identifiers provided by a special built-in module are visible only within a scope into which they are explicitly imported. Identifiers defined within a definition module are visible within the definition module in which they are defined, within the corresponding implementation module and any scope into which they are explicitly imported. Identifiers declared within an implementation or program module are visible only within the scope in which they are declared.
 
 
+### Scope ###
+
+Scope is a classification of the visibility of identifiers. There are three levels of scope. Global scope, module scope and local scope. Module scope is a sub-scope of global scope and local scope is a sub-scope of module scope.
+
+#### Global Scope ####
+
+Global scope encompasses an entire program. Only predefined identifiers have global scope.
+
+#### Module Scope ####
+
+Module scope encompasses a module. Identifiers that are defined or declared in, or imported into the top level of a module have module scope.
+
+#### Local Scope ####
+
+Local scope encompasses a limited area within a module.
+
+Local scopes may be nested. The surrounding scope in which a local scope is nested is called the outer scope. The nested scope is called the inner scope.
+
+Identifiers that belong only to an outer scope are also visible in an inner scope and may be redefined within the inner scope. Redefining an identifier of an outer scope within an inner scope causes the entity denoted by the identifier to be shadowed. A shadowed entity is no longer addressable through its identifier within the scope in which it has been shadowed and within any of its sub-scopes.
+
+Identifiers that belong only to an inner scope are visible only in the inner scope and any of its sub-scopes but not in any outer scope.
+
+
+#### Procedure Scope ####
+
+The most common local scope is procedure scope. A procedure scope is a scope created by a procedure declaration.
+
+A procedure scope overlaps with its outer scope. The outer scope extends to the end of the procedure header and continues after the end of the procedure body. The inner scope extends from the beginning of the procedure header to the end of the procedure body. The procedure header thus belongs to both the outer and the inner scope.
+
+The procedure's identifier is visible in both the outer and the inner scope. It may be referenced in either scope and may not be redefined in either scope. The identifiers of formal parameters are components of the procedure. As such they exist in both scopes but may only be referenced within the inner scope and may not be redefined within the inner scope.
+
+
+#### FOR Statement Scope ####
+
+Another common local scope is the scope created by a `FOR` statement. A `FOR` statement scope does not overlap with its outer scope. It extends from the beginning of the `FOR` statement's header to the end of its body. The loop variants declared within the loop header have local scope, they are only visible within the loop.
+
+
 ## Import and Export ##
 
 Identifiers defined within a definition module are automatically exported for import and use by client modules. By contrast, program and implementation modules do not export any identifiers. An `IMPORT` directive may be used within any kind of module to explicitly import the identifiers exported by definition modules. A definition module does not implicitly re-export imported identifiers.
@@ -866,6 +903,13 @@ arguments to be passed to parameters `list1` and `list2` in a procedure call to 
 ```Modula-2
 P({0.1, 2.3}, {3.4, 5.6, 7.8}, 9.0);
 ```
+
+
+## Allocation ##
+
+to do
+
+
 
 
 ## Type Semantics ##
