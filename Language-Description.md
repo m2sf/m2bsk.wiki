@@ -775,6 +775,23 @@ The *pass by immutable reference* convention is used when the `CONST` attribute 
 
 A formal open array parameter is a formal parameter of a formal open array type. Its capacity is indeterminate at compile time. Capacity and value count are determined at runtime when an argument is passed to it in a procedure call.
 
+An argument passed to an open array parameter must be an array whose value type is compatible with the value type of the parameter to which it is passed.
+
+Given the declarations
+```Modula-2
+TYPE Vector = ARRAY 10 OF REAL;
+TYPE LongVector = ARRAY 10 OF LONGREAL;
+VAR m : REAL; v1 : Vector; v2 : LongVector;
+PROCEDURE magnitude ( CONST vector : ARRAY OF REAL ) : REAL;
+```
+variable `v1` may be passed to parameter `vector` in a call to function `magnitude` because their value types match. By contrast, variable `v2` may not be passed to `vector` because their value types are incompatible.
+```Modula-2
+v1 := {3.0, 4.0}; v2 := {3.0, 4.0};
+m := magnitude(v1); (* OK *)
+m := magnitude(v2); (* compile time error : incompatible type *)
+```
+
+
 ```Modula-2
 PROCEDURE PadWithZeroes ( VAR array : ARRAY OF OCTET );
 BEGIN
@@ -784,17 +801,20 @@ BEGIN
 END PadWithZeroes;
 ```
 
-An argument passed to an open array parameter must be an array whose value type is compatible with the value type of the parameter to which it is passed.
-
+The actual capacity is passed as a hidden parameter immediately preceding the open array parameter.
 ```Modula-2
-TYPE Vector = ARRAY 10 OF REAL;
-TYPE LongVector = ARRAY 10 OF LONGREAL;
-VAR m : REAL; v1 : Vector; v2 : LongVector;
-PROCEDURE magnitude ( vector : ARRAY OF REAL ) : REAL;
-...
-v1 := {3.0, 4.0}; v2 := {3.0, 4.0};
-m := magnitude(v1); (* OK *)
-m := magnitude(v2); (* compile time error : incompatible type *)
+PROCEDURE PadWithZeroes
+  ( (*hiddenCapacity : LONGCARD;*) VAR array : ARRAY OF OCTET );
+```
+
+Its value may be obtained within the procedure body by calling function `CAPACITY` with the identifier of the open array parameter as argument.
+```Modula-2
+PROCEDURE PadWithZeroes ( VAR array : ARRAY OF OCTET );
+BEGIN
+  WHILE COUNT(array) < CAPACITY(array) DO
+    APPEND(array, 0)
+  END (* WHILE *)
+END PadWithZeroes;
 ```
 
 
