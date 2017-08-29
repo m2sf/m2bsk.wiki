@@ -249,7 +249,7 @@ Identifiers that belong only to an inner scope are visible only in the inner sco
 
 #### Procedure Scope ####
 
-The most common local scope is procedure scope. A procedure scope is a scope created by a procedure declaration.
+The most common local scope is procedure scope. It is created by a procedure declaration.
 
 A procedure scope overlaps with its outer scope. The outer scope extends to the end of the procedure header and continues after the end of the procedure body. The inner scope extends from the beginning of the procedure header to the end of the procedure body. The procedure header thus belongs to both the outer and the inner scope.
 
