@@ -2743,17 +2743,15 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
 
 ### NOP ###
 
-An invocation of macro `NOP` is replaced by a no-operation instruction of the target architecture.
-
-Its pseudo-definition is
+An invocation of macro `NOP` is replaced by a no-operation instruction of the target architecture. Its pseudo-definition is
 
 ```Modula-2
 (*MACRO*) PROCEDURE NOP;
 ```
 If the target is not an assembly or machine language, the replacement of the macro is implementation defined within the following constraints:
 
-* `NOP` shall be replaced by a no-operation instruction if the target language supports such an instruction
-* Otherwise, `NOP` shall be replaced by the empty statement if the target language supports such a statement
+* `NOP` shall be replaced by a no-operation instruction in the target language if the target language supports such an instruction
+* Otherwise, `NOP` shall be replaced by an empty statement in the target language if the target language supports such a statement
 * Otherwise, `NOP` shall either be replaced by a dummy operation or it shall be ignored
 
 An implementation may offer multiple alternatives, user selectable by compiler switch.
