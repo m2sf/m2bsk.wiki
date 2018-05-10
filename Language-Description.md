@@ -2739,6 +2739,26 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
 &and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
 
 
+## Low-level Macros ##
+
+### NOP ###
+
+An invocation of macro `NOP` is replaced by a no-operation instruction of the target architecture.
+
+Its pseudo-definition is
+
+```Modula-2
+(*MACRO*) PROCEDURE NOP;
+```
+If the target is not an assembly or machine language, the replacement of the macro is implementation defined within the following constraints:
+
+* `NOP` shall be replaced by a no-operation instruction if the target language supports such an instruction
+* Otherwise, `NOP` shall be replaced by the empty statement if the target language supports such a statement
+* Otherwise, `NOP` shall either be replaced by a dummy operation or it shall be ignored
+
+An implementation may offer multiple alternatives, user selectable by compiler switch.
+
+
 # Implementation Specific Information #
 
 Each implementation is required to supply an informational module `Implementation`. The module must provide constants with implementation specific information. Where any of the required constants are dependent on user selectable compiler options, implementors may choose to implement the module as a special built-in module.
