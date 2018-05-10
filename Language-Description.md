@@ -2512,7 +2512,8 @@ The following identifiers are provided:
 [`SHR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#shr),
 [`BWNOT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwnot),
 [`BWAND`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwand),
-[`BWOR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwor);
+[`BWOR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwor),
+[`NOP`](https://github.com/m2sf/m2bsk/wiki/Language-Description#nop);
 
 
 ## Low-Level Constants ##
