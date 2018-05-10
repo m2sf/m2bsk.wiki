@@ -1622,7 +1622,7 @@ The binary infix operator `MOD` denotes the modulus of Euclidean integer divisio
 
 ### Set Union ###
 
-The binary infix operator `+` denotes set union when its operands are of a set type. An expression of the form `a + a` returns the set union `a` &cup; `a`. Both operands must be of a set type. The component types of the operands must be of the same type.
+The binary infix operator `+` denotes set union when its operands are of a set type. An expression of the form `a + b` returns the set union `a` &cup; `b`. Both operands must be of a set type. The component types of the operands must be of the same type.
 
 
 ### Set Difference ###
@@ -1972,13 +1972,9 @@ Numeric subrange types follow super-type equivalence.
 
 ### Machine Type Compatibility ###
 
-By default, machine types follow strict name equivalence.
+Machine types follow strict name equivalence.
 
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
-
-Machine types further follow super-type equivalence where `BYTE` ⊂ `WORD` ⊂ `LONGWORD`.
-
-* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> | *T*<sub>*1*</sub> **is-subtype-of** *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; &not; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
 
 ### Literal Compatibility ###
