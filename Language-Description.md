@@ -880,7 +880,7 @@ BEGIN
   WRITE "number of arguments: ", COUNT(args);
 ```
 
-A variadic parameter is an indexed collection. It may be empty. A `FOR` statement may be used to iterate over its values. Individual values may be addressed by array subscript. The index of the first value is always zero.
+A variadic parameter is an indexed collection. It may be empty. A `FOR` statement may be used to iterate over its values.
 ```Modula-2
 PROCEDURE average ( args : ARGLIST OF REAL ) : REAL;
 VAR sum : REAL;
@@ -889,11 +889,20 @@ BEGIN
     RETURN 0.0
   END; (* IF *)
   sum := 0.0;
-  FOR index IN args DO
-    sum := sum + args[index]
+  FOR value IN args DO
+    sum := sum + value
   END; (* FOR *)
   RETURN sum / COUNT(args)
 END average;
+```
+
+As with other arrays, values may also be addressed by subscript. The index of the first value is always zero.
+
+```Modula-2
+FOR index, value IN args DO
+  (* args[index] is equivalent to value *)
+  sum := sum + args[index]
+END; (* FOR *)
 ```
 
 An argument list passed to a variadic formal parameter may be enclosed in curly braces to delineate it from other arguments. Such delineation is mandatory whenever the arguments in an argument list passed to a variadic formal parameter are not distinguishable by their type from any argument that follows the list. 
