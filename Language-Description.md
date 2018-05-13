@@ -2625,6 +2625,17 @@ No variables of type `OCTETSEQ` may be instituted and no instances may be alloca
 
 ## Low-Level Procedures ##
 
+### ADD ###
+
+Procedure `ADD` adds the value of its second operand to its first operand, ignoring overflow. Its definition is
+
+```Modula-2
+PROCEDURE ADD ( VAR x : T1; y : T2 );
+```
+where *tsize* *T1* = *tsize* *T2*
+
+The bit widths of the operand types must match. The bit pattern of the second operand is interpreted as an unsigned number. 
+
 ### HALT ###
 
 Procedure `HALT` aborts the running program and passes an exit value to its host environment. Its definition is
@@ -2754,7 +2765,7 @@ An invocation of macro `NOP` is replaced by a no-operation instruction of the ta
 ```Modula-2
 (*MACRO*) PROCEDURE NOP;
 ```
-If the target is not an assembly or machine language and does not support a no-operation instruction, then `NOP` is replaced by an empty statement in the target language. If the target language does not support an empty statement either, then `NOP` is replaced by a dummy operation or simply ignored. The latter two alternatives may be user selectable by compiler option.
+If the target is not an assembly or machine language and does not support a no-operation instruction, then `NOP` is translated into an empty statement in the target language. If the target language does not support an empty statement either, then `NOP` is translated into a dummy operation or ignored. The latter two alternatives may be user selectable by compiler option.
 
 
 # Implementation Specific Information #
