@@ -2754,13 +2754,7 @@ An invocation of macro `NOP` is replaced by a no-operation instruction of the ta
 ```Modula-2
 (*MACRO*) PROCEDURE NOP;
 ```
-If the target is not an assembly or machine language, the replacement of the macro is implementation defined within the following constraints:
-
-* `NOP` shall be replaced by a no-operation instruction in the target language if the target language supports such an instruction
-* Otherwise, `NOP` shall be replaced by an empty statement in the target language if the target language supports such a statement
-* Otherwise, `NOP` shall either be replaced by a dummy operation or it shall be ignored
-
-An implementation may offer multiple alternatives, user selectable by compiler switch.
+If the target is not an assembly or machine language and does not support a no-operation instruction, then `NOP` is replaced by an empty statement in the target language. If the target language does not support an empty statement either, then `NOP` is replaced by a dummy operation or simply ignored. The latter two alternatives may be user selectable by compiler option.
 
 
 # Implementation Specific Information #
