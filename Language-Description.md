@@ -2634,7 +2634,8 @@ Procedure `ADD` interprets the bit patterns of its operands as unsigned numbers 
 ```Modula-2
 PROCEDURE ADD ( VAR x : T1; y : T2 );
 ```
-where **tsize** *T*<sub>*1*</sub> &le; **tsize** *LONGWORD*
+where *T*<sub>*1*</sub>,*T*<sub>*2*</sub> &in; *T*<sub>*builtin*</sub>
+&and; **tsize** *T*<sub>*1*</sub> &le; **tsize** *LONGWORD*
 &and; **tsize** *T*<sub>*2*</sub> &le; **tsize** *T*<sub>*1*</sub>
 
 
@@ -2645,7 +2646,8 @@ Procedure `SUB` interprets the bit patterns of its operands as unsigned numbers 
 ```Modula-2
 PROCEDURE SUB ( VAR x : T1; y : T2 );
 ```
-where **tsize** *T*<sub>*1*</sub> &le; **tsize** *LONGWORD*
+where *T*<sub>*1*</sub>,*T*<sub>*2*</sub> &in; *T*<sub>*builtin*</sub>
+&and; **tsize** *T*<sub>*1*</sub> &le; **tsize** *LONGWORD*
 &and; **tsize** *T*<sub>*2*</sub> &le; **tsize** *T*<sub>*1*</sub>
 
 
