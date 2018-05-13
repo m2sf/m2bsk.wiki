@@ -2627,25 +2627,26 @@ No variables of type `OCTETSEQ` may be instituted and no instances may be alloca
 
 ### ADD ###
 
-Procedure `ADD` adds the value of its second operand to its first operand, ignoring overflow. Its definition is
+Procedure `ADD` interprets the bit pattern of its second operand as an unsigned number and adds it to its first operand, ignoring overflow. Its definition is
 
 ```Modula-2
 PROCEDURE ADD ( VAR x : T1; y : T2 );
 ```
-where *tsize* *T1* = *tsize* *T2*
+where **tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*1*</sub>
 
-The bit widths of the operand types must match. The bit pattern of the second operand is interpreted as an unsigned number. 
+The bit widths of the operand types must match.
 
-### HALT ###
 
-Procedure `HALT` aborts the running program and passes an exit value to its host environment. Its definition is
+### SUB ###
+
+Procedure `SUB` interprets the bit pattern of its second operand as an unsigned number and subtracts it from its first operand, ignoring overflow. Its definition is
 
 ```Modula-2
-PROCEDURE HALT ( exitValue : T );
+PROCEDURE SUB ( VAR x : T1; y : T2 );
 ```
-where *T* &in; *T*<sub>*whole*</sub>
+where **tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*1*</sub>
 
-On platforms that do not support an exit value, the exit value is discarded. On platforms that support an exit value, the interpretation of the value is platform dependent.
+The bit widths of the operand types must match.
 
 
 ### SETBIT ###
@@ -2660,6 +2661,18 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
 &and; 0 &le; *bitIndex* &lt; 8 &middot; **tsize** *T*
 
 The bit index of the least significant bit is always zero. A `bit` value of `FALSE` represents zero, a value of `TRUE` represents one.
+
+
+### HALT ###
+
+Procedure `HALT` aborts the running program and passes an exit value to its host environment. Its definition is
+
+```Modula-2
+PROCEDURE HALT ( exitValue : T );
+```
+where *T* &in; *T*<sub>*whole*</sub>
+
+On platforms that do not support an exit value, the exit value is discarded. On platforms that support an exit value, the interpretation of the value is platform dependent.
 
 
 ## Low-Level Functions ##
