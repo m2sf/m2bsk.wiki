@@ -2627,24 +2627,24 @@ No variables of type `OCTETSEQ` may be instituted and no instances may be alloca
 
 ### ADD ###
 
-Procedure `ADD` interprets the bit pattern of its second operand as an unsigned number and adds it to its first operand, ignoring overflow. Its definition is
+Procedure `ADD` interprets the bit patterns of its operands as unsigned numbers and adds the value of the second to the first operand, ignoring overflow. Its definition is
 
 ```Modula-2
 PROCEDURE ADD ( VAR x : T1; y : T2 );
 ```
-where **tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*1*</sub>
+where **tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*2*</sub>
 
 The bit widths of the operand types must match.
 
 
 ### SUB ###
 
-Procedure `SUB` interprets the bit pattern of its second operand as an unsigned number and subtracts it from its first operand, ignoring overflow. Its definition is
+Procedure `SUB` interprets the bit patterns of its operands as unsigned numbers and subtracts the value of the second from the first operand, ignoring underflow. Its definition is
 
 ```Modula-2
 PROCEDURE SUB ( VAR x : T1; y : T2 );
 ```
-where **tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*1*</sub>
+where **tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*2*</sub>
 
 The bit widths of the operand types must match.
 
