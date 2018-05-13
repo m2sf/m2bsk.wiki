@@ -2508,8 +2508,10 @@ The following identifiers are provided:
 [`LONGWORD`](https://github.com/m2sf/m2bsk/wiki/Language-Description#longword),
 [`ADDRESS`](https://github.com/m2sf/m2bsk/wiki/Language-Description#address),
 [`OCTETSEQ`](https://github.com/m2sf/m2bsk/wiki/Language-Description#octetseq),
-[`HALT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#halt),
+[`ADD`](https://github.com/m2sf/m2bsk/wiki/Language-Description#add),
+[`SUB`](https://github.com/m2sf/m2bsk/wiki/Language-Description#sub),
 [`SETBIT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#setbit),
+[`HALT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#halt),
 [`ADR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#adr),
 [`CAST`](https://github.com/m2sf/m2bsk/wiki/Language-Description#cast),
 [`BIT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bit),
@@ -2633,6 +2635,7 @@ Procedure `ADD` interprets the bit patterns of its operands as unsigned numbers 
 PROCEDURE ADD ( VAR x : T1; y : T2 );
 ```
 where **tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*2*</sub>
+&and; **tsize** *T*<sub>*1*</sub> &le; **tsize** *LONGWORD*
 
 The bit widths of the operand types must match.
 
@@ -2645,6 +2648,7 @@ Procedure `SUB` interprets the bit patterns of its operands as unsigned numbers 
 PROCEDURE SUB ( VAR x : T1; y : T2 );
 ```
 where **tsize** *T*<sub>*1*</sub> = **tsize** *T*<sub>*2*</sub>
+&and; **tsize** *T*<sub>*1*</sub> &le; **tsize** *LONGWORD*
 
 The bit widths of the operand types must match.
 
