@@ -1787,6 +1787,8 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 |           | | | | |
 | `ADD`     |●|●|●|●|
 | `SUB`     |●|●|●|●|
+| `SHL`     |●|●|●|●|
+| `SHR`     |●|●|●|●|
 |           | | | | |
 | `TMIN`    |●|●|●|●|
 | `TMAX`    |●|●|●|●|
