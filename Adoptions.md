@@ -17,6 +17,10 @@ Several concepts and facilities were adopted from other languages:
 
 * single line comments using prefix `!`
 
+### From Mesa ###
+
+* the general idea of a stigmatising naming convention for unsafe facilities
+
 ### From ISO Modula-2 ###
 
 * the `CAST` function
