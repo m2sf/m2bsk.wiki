@@ -2636,7 +2636,7 @@ Whole number literals are compatible with type `LONGWORD`.
 
 ### ADDRESS ###
 
-Type `ADDRESS` is a special-purpose overlay type.
+Type `ADDRESS` is an unsafe reference type.
 
 It represents at once pointers to type `OCTET` and unbounded sequences of `OCTET` values.
 
@@ -2656,7 +2656,7 @@ FOR offset IN [0..TSIZE(CARDINAL)-1] OF LONGCARD DO
 END; (* FOR *) 
 ```
 
-An entity *a* of type `ADDRESS` may also be dereferenced by subscript. An expression of the form `a[n]` is of type `OCTET` and represents the octet value stored at address *a* + *n*, where *n* is an offset of type `LONGCARD`. Negative indices are not supported since the octet sequence represented by *a* has no upper bound.
+An entity *a* of type `ADDRESS` may also be dereferenced by subscript. An expression of the form `a[n]` is of type `OCTET` and represents the octet value stored at address *a* + *n*, where *n* is an offset of type `LONGCARD`. Negative indices are not permitted.
 
 ```Modula-2
 VAR a : ADDRESS; x : CARDINAL;
