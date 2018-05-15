@@ -2638,13 +2638,13 @@ Whole number literals are compatible with type `LONGWORD`.
 
 Type `ADDRESS` is a special-purpose overlay type.
 
-It represents at once pointers to type `OCTET` and unbounded arrays of type `OCTET`.
+It represents at once pointers to type `OCTET` and unbounded sequences of `OCTET` values.
 
 Its value range is `[0..POW2(BitsPerAddress)-1]`.
 
 Whole number literals and `NIL` are compatible with type `ADDRESS`.
 
-Owing to its personality as a pointer type, an entity *a* of type `ADDRESS` may be dereferenced using the `^` operator. An expression of the form `a^` is of type `OCTET` and represents the octet value stored at address *a*.
+An entity *a* of type `ADDRESS` may be dereferenced using the `^` operator. An expression of the form `a^` is of type `OCTET` and represents the octet value stored at address *a*.
 
 ```Modula-2
 VAR a : ADDRESS; x : CARDINAL;
@@ -2656,7 +2656,7 @@ FOR offset IN [0..TSIZE(CARDINAL)-1] OF LONGCARD DO
 END; (* FOR *) 
 ```
 
-Owing to its personality as an unbounded array type, an entity *a* of type `ADDRESS` may be dereferenced using the array subscript operator. An expression of the form `a[n]` is of type `OCTET` and represents the octet value stored at address *a* + *n*, where *n* is an offset of type `LONGCARD`. Negative indices are not supported since the array has no upper bound.
+An entity *a* of type `ADDRESS` may also be dereferenced by subscript. An expression of the form `a[n]` is of type `OCTET` and represents the octet value stored at address *a* + *n*, where *n* is an offset of type `LONGCARD`. Negative indices are not supported since the octet sequence represented by *a* has no upper bound.
 
 ```Modula-2
 VAR a : ADDRESS; x : CARDINAL;
