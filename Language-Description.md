@@ -1790,14 +1790,15 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 | `SHL`     |●|●|●|●|-|
 | `SHR`     |●|●|●|●|-|
 |           | | | | | |
-| `TMIN`    |●|●|●|●|-|
-| `TMAX`    |●|●|●|●|-|
-|           | | | | | |
 | `^`       |-|-|-|●|-|
 | `a[i]`    |-|-|-|●|●|
 |           | | | | | |
 | `CAPACITY` |-|-|-|-|●|
 | `COUNT`   |-|-|-|-|●|
+|           | | | | | |
+| `TMIN`    |●|●|●|●|-|
+| `TMAX`    |●|●|●|●|-|
+| `TLIMIT`  |-|-|-|always 0 |always 0 |
 
 
 # Type Compatibility #
