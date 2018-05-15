@@ -2591,9 +2591,6 @@ Constant `BitsPerAddress` represents the bit width of addresses of the target ar
 
 ## Low-Level Types ##
 
-Arithmetic operations on values of types provided by module `UNSAFE` follow modular arithmetic. Their values will *"wrap around"* upon overflow.
-
-
 ### BYTE ###
 
 Type `BYTE` is a machine type.
@@ -2641,13 +2638,13 @@ Whole number literals are compatible with type `LONGWORD`.
 
 Type `ADDRESS` is a special-purpose overlay type.
 
-It represents at once pointers to type `OCTET` and upper-unbounded arrays of type `OCTET`.
+It represents at once pointers to type `OCTET` and unbounded arrays of type `OCTET`.
 
 Its value range is `[0..POW2(BitsPerAddress)-1]`.
 
 Whole number literals and `NIL` are compatible with type `ADDRESS`.
 
-Owing to its personality as a `POINTER` `TO` `OCTET`, an entity *a* of type `ADDRESS` may be dereferenced using the `^` operator. An expression of the form `a^` is of type `OCTET` and yields the octet value stored at the address *a*.
+Owing to its personality as a pointer type, an entity *a* of type `ADDRESS` may be dereferenced using the `^` operator. An expression of the form `a^` is of type `OCTET` and yields the octet value stored at address *a*.
 
 ```Modula-2
 VAR a : ADDRESS; x : CARDINAL;
@@ -2659,7 +2656,7 @@ FOR offset IN [0..TSIZE(CARDINAL)-1] OF OCTET DO
 END; (* FOR *) 
 ```
 
-Owing to its personality as an upper-unbounded array of type `OCTET`, an entity *a* of type `ADDRESS` may be indexed using the array subscript operator. An expression of the form `a[n]` is of type `OCTET` and yields the octet value stored at the address *a* + *n*, where *n* is an offset of type `LONGCARD`. Negative indices are not supported since the array has no upper bound.
+Owing to its personality as an unbounded array type, an entity *a* of type `ADDRESS` may be indexed using the array subscript operator. An expression of the form `a[n]` is of type `OCTET` and yields the octet value stored at address *a* + *n*, where *n* is an offset of type `LONGCARD`. Negative indices are not supported since the array has no upper bound.
 
 ```Modula-2
 VAR a : ADDRESS; x : CARDINAL;
