@@ -2656,7 +2656,7 @@ FOR offset IN [0..TSIZE(CARDINAL)-1] OF LONGCARD DO
 END; (* FOR *) 
 ```
 
-Owing to its personality as an unbounded array type, an entity *a* of type `ADDRESS` may be indexed using the array subscript operator. An expression of the form `a[n]` is of type `OCTET` and represents the octet value stored at address *a* + *n*, where *n* is an offset of type `LONGCARD`. Negative indices are not supported since the array has no upper bound.
+Owing to its personality as an unbounded array type, an entity *a* of type `ADDRESS` may be dereferenced using the array subscript operator. An expression of the form `a[n]` is of type `OCTET` and represents the octet value stored at address *a* + *n*, where *n* is an offset of type `LONGCARD`. Negative indices are not supported since the array has no upper bound.
 
 ```Modula-2
 VAR a : ADDRESS; x : CARDINAL;
