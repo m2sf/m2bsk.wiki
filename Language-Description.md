@@ -2639,14 +2639,37 @@ Whole number literals are compatible with type `LONGWORD`.
 
 ### ADDRESS ###
 
-Type `ADDRESS` represents addresses of the target architecture.
+Type `ADDRESS` is a special-purpose overlay type.
 
-Its bit width is defined by constant `BitsPerAddress`.
+It represents at once pointers to type `OCTET` and upper-unbounded arrays of type `OCTET`.
 
 Its value range is `[0..POW2(BitsPerAddress)-1]`.
 
-Whole number literals are compatible with type `ADDRESS`.
+Whole number literals and `NIL` are compatible with type `ADDRESS`.
 
+Owing to its personality as a `POINTER` `TO` `OCTET`, an entity *a* of type `ADDRESS` may be dereferenced using the `^` operator. An expression of the form `a^` is of type `OCTET` and yields the octet value stored at the address *a*.
+
+```Modula-2
+VAR a : ADDRESS; x : CARDINAL;
+
+a := ADR(x); x := 0x1234'5678;
+FOR offset IN [0..TSIZE(CARDINAL)-1] OF OCTET DO
+  WRITE "octet value at offset ", offset, " is ", a^;
+  a++ (* increment address to next octet *)
+END; (* FOR *) 
+```
+
+Owing to its personality as an upper-unbounded array of type `OCTET`, an entity *a* of type `ADDRESS` may be indexed using the array subscript operator. An expression of the form `a[n]` is of type `OCTET` and yields the octet value stored at the address *a* + *n*, where *n* is an offset of type `LONGCARD`. Negative indices are not supported since the array has no upper bound.
+
+```Modula-2
+VAR a : ADDRESS; x : CARDINAL;
+
+a := ADR(x); x := 0x1234'5678;
+FOR offset IN [0..TSIZE(CARDINAL)-1] OF LONGCARD DO
+  WRITE "octet value at offset ", offset, " is ", a[offset]
+END; (* FOR *) 
+```
+ 
 **Note** Depending on the target architecture, the address space may not be contiguous, and all addresses may be odd or all addresses may be even. Not every whole number value within the value range may therefore represent a valid address of the target architecture.
 
 
