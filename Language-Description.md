@@ -2672,17 +2672,17 @@ END; (* FOR *)
 
 ### OCTETSEQ ###
 
-Type `OCTETSEQ` is a special-purpose indexed collection type.
+Type `OCTETSEQ` is a casting formal type.
 
-It represents a sequence of `OCTET` values whose length is indeterminate at compile time.
+It represents a sequence of `OCTET` values and its length is indeterminate at compile time.
 
 It may only be used as a casting formal type in a procedure or procedure type institution.
 
 It follows that the type may not be the target type in any `ALIAS` or `POINTER` type institution and that no variables and no record fields of the type may be instituted.
 
-Any type and any value is passing compatible to parameters of type `CAST` `OCTETSEQ`.
+Any type and any value is passing compatible to parameters of the type.
 
-The only operations that are supported on parameters of the type are `CAPACITY`, `COUNT`, `[` `]` subscript and `FOR` iteration. It follows that the type may not be the source nor the target type in any type transfer operation.
+The only operations supported on parameters of the type are `CAPACITY`, `COUNT`, `[`&nbsp;`]` subscript and `FOR` iteration. It follows that the type may not be the source nor the target type in any type transfer operation.
 
 The values of `TSIZE(OCTETSEQ)` and `TLIMIT(OCTETSEQ)` are zero by definition.
 
