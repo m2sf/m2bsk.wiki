@@ -2680,9 +2680,9 @@ It may only be used as a casting formal type in a procedure or procedure type in
 
 Any type and any value is passing compatible to parameters of type `OCTETSEQ`.
 
-No variables of type `OCTETSEQ` and no record fields of type `OCTETSEQ` may be instituted.
+No variables and no record fields of type `OCTETSEQ` may be instituted.
 
-The only supported operations on parameters of type `OCTETSEQ` are `CAPACITY`, `COUNT`, `[` `]` subscript and `FOR` iteration. The type may not be the target type in any type transfer operation.
+The only supported operations on parameters of the type are `CAPACITY`, `COUNT`, `[` `]` subscript and `FOR` iteration. The type may not be the target type in any type transfer operation.
 
 The values of `TSIZE(OCTETSEQ)` and `TLIMIT(OCTETSEQ)` are zero by definition.
 
