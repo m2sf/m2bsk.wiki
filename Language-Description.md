@@ -1797,7 +1797,7 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 |           | | | | | |
 | `TMIN`    |●|●|●|●|-|
 | `TMAX`    |●|●|●|●|-|
-| `TSIZE`   |-|-|-|-|always 0 |
+| `TSIZE`   |●|●|●|●|always 0 |
 | `TLIMIT`  |-|-|-|-|always 0 |
 
 
