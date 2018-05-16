@@ -2331,7 +2331,7 @@ Function `ODD` returns `TRUE` if its argument is [[odd|Language-Description#odd-
 ```Modula-2
 PROCEDURE ODD ( value : T ) : BOOLEAN;
 ```
-where *T* &in; *T*<sub>*whole*</sub> &cap; *T*<sub>*address*</sub> &cap; *T*<sub>*machine*</sub>.
+where *T* &in; *T*<sub>*whole*</sub> &cup; *T*<sub>*address*</sub> &cup; *T*<sub>*machine*</sub>.
 
 
 ### ABS ###
