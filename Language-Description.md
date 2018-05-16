@@ -2678,9 +2678,9 @@ It represents a sequence of `OCTET` values whose length is indeterminate at comp
 
 It may only be used as a casting formal type in a procedure or procedure type institution.
 
-Any type and any value is passing compatible to parameters of type `OCTETSEQ`.
+It follows that the type may not be the target type in any `ALIAS` or `POINTER` type institution and that no variables and no record fields of the type may be instituted.
 
-No variables and no record fields of type `OCTETSEQ` may be instituted.
+Any type and any value is passing compatible to parameters of type `CAST` `OCTETSEQ`.
 
 The only supported operations on parameters of the type are `CAPACITY`, `COUNT`, `[` `]` subscript and `FOR` iteration. The type may not be the target type in any type transfer operation.
 
