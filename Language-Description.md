@@ -1793,11 +1793,11 @@ The binary infix operator `.` denotes name selection when the left operand is a 
 | `^`       |-|-|-|●|-|
 | `a[i]`    |-|-|-|●|●|
 |           | | | | | |
-| `CAPACITY` |-|-|-|-|●|
-| `COUNT`   |-|-|-|-|●|
+| `LENGTH`  |-|-|-|-|●|
 |           | | | | | |
 | `TMIN`    |●|●|●|●|-|
 | `TMAX`    |●|●|●|●|-|
+| `TSIZE`   |-|-|-|-|always 0 |
 | `TLIMIT`  |-|-|-|-|always 0 |
 
 
@@ -2682,7 +2682,7 @@ It follows that the type may not be the target type in any `ALIAS` or `POINTER` 
 
 Any type and any value is passing compatible to formal parameters of type `OCTETSEQ`. However, a parameter of type `OCTETSEQ` is passing compatible **only** to formal parameters of type `OCTETSEQ`.
 
-The only operations supported on parameters of the type are `[`&nbsp;`]` subscript, `FOR` iteration, `CAPACITY` and `COUNT`. It follows that the type may not be the source nor the target type in any type transfer operation.
+The only operations supported on parameters of the type are `[`&nbsp;`]` subscript, `FOR` iteration and `LENGTH`. It follows that the type may not be the source nor the target type in any type transfer operation.
 
 The values of `TSIZE(OCTETSEQ)` and `TLIMIT(OCTETSEQ)` are zero by definition.
 
