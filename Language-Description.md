@@ -2672,7 +2672,7 @@ END; (* FOR *)
 
 ### OCTETSEQ ###
 
-Type `OCTETSEQ` is an unsafe indexed collection type.
+Type `OCTETSEQ` is a special-purpose indexed collection type.
 
 It represents a sequence of `OCTET` values whose length is indeterminate at compile time.
 
@@ -2682,7 +2682,7 @@ It follows that the type may not be the target type in any `ALIAS` or `POINTER` 
 
 Any type and any value is passing compatible to parameters of type `CAST` `OCTETSEQ`.
 
-The only supported operations on parameters of the type are `CAPACITY`, `COUNT`, `[` `]` subscript and `FOR` iteration. The type may not be the target type in any type transfer operation.
+The only supported operations on parameters of the type are `CAPACITY`, `COUNT`, `[` `]` subscript and `FOR` iteration. It follows that the type may not be the source nor target type in any type transfer operation.
 
 The values of `TSIZE(OCTETSEQ)` and `TLIMIT(OCTETSEQ)` are zero by definition.
 
