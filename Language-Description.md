@@ -2638,7 +2638,7 @@ Whole number literals are compatible with type `LONGWORD`.
 
 Type `ADDRESS` is an unsafe reference type.
 
-It represents at once pointers to type `OCTET` and unbounded sequences of `OCTET` values.
+It represents low-level pointers to type `OCTET`.
 
 Its value range is `[0..POW2(BitsPerAddress)-1]`.
 
