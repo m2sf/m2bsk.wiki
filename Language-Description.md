@@ -2680,7 +2680,7 @@ It may only be used as a casting formal type in a procedure or procedure type in
 
 It follows that the type may not be the target type in any `ALIAS` or `POINTER` type institution and that no variables and no record fields of the type may be instituted.
 
-Any type and any value is passing compatible to formal parameters of type `OCTETSEQ`. A parameter of type `OCTETSEQ` is passing compatible only to formal parameters of type `OCTETSEQ`.
+Any type and any value is passing compatible to formal parameters of type `OCTETSEQ`. However, a parameter of type `OCTETSEQ` is passing compatible **only** to formal parameters of type `OCTETSEQ`.
 
 The only operations supported on parameters of the type are `CAPACITY`, `COUNT`, `[`&nbsp;`]` subscript and `FOR` iteration. It follows that the type may not be the source nor the target type in any type transfer operation.
 
