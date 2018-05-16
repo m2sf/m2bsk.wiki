@@ -2682,7 +2682,7 @@ It follows that the type may not be the target type in any `ALIAS` or `POINTER` 
 
 Any type and any value is passing compatible to parameters of type `CAST` `OCTETSEQ`.
 
-The only supported operations on parameters of the type are `CAPACITY`, `COUNT`, `[` `]` subscript and `FOR` iteration. It follows that the type may not be the source nor target type in any type transfer operation.
+The only operations that are supported on parameters of the type are `CAPACITY`, `COUNT`, `[` `]` subscript and `FOR` iteration. It follows that the type may not be the source nor the target type in any type transfer operation.
 
 The values of `TSIZE(OCTETSEQ)` and `TLIMIT(OCTETSEQ)` are zero by definition.
 
