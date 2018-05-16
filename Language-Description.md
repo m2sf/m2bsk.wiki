@@ -2672,15 +2672,19 @@ END; (* FOR *)
 
 ### OCTETSEQ ###
 
-Type `OCTETSEQ` is an indexed collection type.
+Type `OCTETSEQ` is an unsafe indexed collection type.
 
-It represents a sequence of `OCTET` values of indeterminate length.
+It represents a sequence of `OCTET` values whose length is indeterminate at compile time.
 
 It may only be used as a casting formal type in a procedure or procedure type institution.
 
-Any type and any value is passing compatible to `OCTETSEQ`.
+Any type and any value is passing compatible to parameters of type `OCTETSEQ`.
 
-No variables of type `OCTETSEQ` may be instituted and no instances may be allocated. The values of `TSIZE(OCTETSEQ)` and `TLIMIT(OCTETSEQ)` are always zero. 
+No variables of type `OCTETSEQ` and no record fields of type `OCTETSEQ` may be instituted.
+
+The only supported operations on parameters of type `OCTETSEQ` are `CAPACITY`, `COUNT`, subscripting and `FOR` loop iteration. Type `OCTETSEQ` may not be the target type in any type transfer operation.
+
+The values of `TSIZE(OCTETSEQ)` and `TLIMIT(OCTETSEQ)` are zero by definition.
 
 
 ## Low-Level Procedures ##
