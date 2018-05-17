@@ -2473,15 +2473,16 @@ For arguments of opaque types, the function acts as a Wirthian macro. An invocat
 
 ### LENGTH ###
 
-Function `LENGTH` returns the [[length|Language-Description#length]] of the character string denoted by its argument. Its definition is
+Function `LENGTH` returns the [[length|Language-Description#length]] of the character string or octet sequence denoted by its argument. Its definition is
 
 ```Modula-2
-PROCEDURE LENGTH ( chars : T ) : LONGCARD;
+PROCEDURE LENGTH ( s : T ) : LONGCARD;
 ```
 where *T* &in; *T*<sub>*collection*</sub> &cap; *T*<sub>*string*</sub>
 &or; *T* &in; *T*<sub>*openarray*</sub> &cap; *T*<sub>*string*</sub>
+&or; *T* &in; *T*<sub>*octetseq*</sub>
 
-The argument must be (1) an instance of a collection type that represents a character string or (2) the identifier of a formal open array parameter whose component type is a character type.
+The argument must be (1) an instance of a collection type that represents a character string or (2) the identifier of a formal open array parameter whose component type is a character type or (3) the identifier of a casting formal parameter of type `OCTETSEQ`.
 
 For arguments of opaque types, function `LENGTH` acts as a Wirthian macro. An invocation with an argument of an opaque type is replaced with a library call to function `length` qualified with the type identifier of the opaque type.
 
