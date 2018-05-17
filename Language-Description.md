@@ -2586,7 +2586,7 @@ Constant `BytesPerLongWord` represents the number of bytes that fit into the lar
 
 ### BitsPerAddress ###
 
-Constant `BitsPerAddress` represents the bit width of type `ADDRESS`.
+Constant `BitsPerAddress` represents the bit width of type `ADDRESS`, where `POW2(BitsPerAddress)-1` represents the largest address in the addressable memory space available to the runtime environment. 
 
 
 ## Low-Level Types ##
@@ -2640,7 +2640,7 @@ Type `ADDRESS` is an unsafe reference type.
 
 It represents low-level pointers to type `OCTET`.
 
-Its value range is `[0..POW2(BitsPerAddress)-1]` referencing the entire addressable memory space.
+Its value range is `[0..POW2(BitsPerAddress)-1]`.
 
 Whole number literals and `NIL` are compatible with type `ADDRESS`.
 
