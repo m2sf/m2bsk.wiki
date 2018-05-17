@@ -2667,7 +2667,7 @@ FOR offset IN [0..TSIZE(CARDINAL)-1] OF LONGCARD DO
 END; (* FOR *) 
 ```
  
-**Note** Depending on the target architecture, the address space may not be contiguous, and all addresses may be odd or all addresses may be even. Not every whole number value within the value range may therefore represent a valid address of the target architecture.
+**Note** On the vast majority of modern hardware platforms where the smallest addressable unit is eight bits, type `ADDRESS` represents machine addresses of the target architecture. On (legacy) platforms where the smallest addressable unit is not eight bits, the mapping of type `ADDRESS` to machine addresses is implementation defined.
 
 
 ### OCTETSEQ ###
@@ -2680,7 +2680,7 @@ It may only be used as a casting formal type in a procedure or procedure type in
 
 It follows that the type may not be the target type in any `ALIAS` or `POINTER` type institution and that no variables and no record fields of the type may be instituted.
 
-Any type and any value is passing compatible to formal parameters of type `OCTETSEQ`. However, a parameter of type `OCTETSEQ` is passing compatible **only** to formal parameters of type `OCTETSEQ`.
+Any type and any value is passing compatible to formal parameters of type `OCTETSEQ`, but a parameter of type `OCTETSEQ` is passing compatible **only** to formal parameters of type `OCTETSEQ`.
 
 The only operations supported on parameters of the type are `[`&nbsp;`]` subscript, `FOR` iteration and `LENGTH`. It follows that the type may not be the source nor the target type in any type transfer operation.
 
