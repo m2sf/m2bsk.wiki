@@ -2567,7 +2567,7 @@ The following identifiers are provided:
 
 Constant `BitsPerByte` represents the bit width of the smallest addressable machine unit of the target architecture measured in bits. Its value is therefore target architecture dependent. For the overwhelming majority of platforms in use this value will be eight.
 
-**Note** All memory allocation in Modula-2 is strictly in units of eight bits and multiples thereof. On (legacy) platforms where the smallest addressable unit is not eight bits, the mapping of type `OCTET` to machine bytes is implementation defined.
+**Note** All memory allocation in Modula-2 is strictly in units of eight bits and multiples thereof. On (legacy) platforms where the smallest addressable machine unit is not eight bits, the mapping of type `OCTET` to machine bytes is implementation defined.
 
 
 ### BytesPerWord ###
@@ -2636,9 +2636,9 @@ Whole number literals are compatible with type `LONGWORD`.
 
 ### ADDRESS ###
 
-Type `ADDRESS` is an unsafe reference type.
+Type `ADDRESS` is a low-level reference type.
 
-It represents low-level pointers to type `OCTET`.
+It represents unsafe pointers to type `OCTET`.
 
 Its value range is `[0..POW2(BitsPerAddress)-1]`.
 
@@ -2666,7 +2666,7 @@ FOR offset IN [0..TSIZE(CARDINAL)-1] OF LONGCARD DO
   WRITE "octet value at offset ", offset, " is ", a[offset]
 END; (* FOR *) 
 ```
- 
+
 **Note** On the vast majority of modern hardware platforms, where the smallest addressable unit is eight bits, type `ADDRESS` represents machine addresses of the target architecture. On (legacy) platforms where the smallest addressable unit is not eight bits, the mapping of type `ADDRESS` to machine addresses is implementation defined.
 
 
