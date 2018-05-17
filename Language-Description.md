@@ -2586,7 +2586,7 @@ Constant `BytesPerLongWord` represents the number of bytes that fit into the lar
 
 ### BitsPerAddress ###
 
-Constant `BitsPerAddress` represents the bit width of addresses of the target architecture.
+Constant `BitsPerAddress` represents the bit width of type `ADDRESS`.
 
 
 ## Low-Level Types ##
@@ -2640,7 +2640,7 @@ Type `ADDRESS` is an unsafe reference type.
 
 It represents low-level pointers to type `OCTET`.
 
-Its value range is `[0..POW2(BitsPerAddress)-1]`.
+Its value range is `[0..POW2(BitsPerAddress)-1]` referencing the entire addressable memory space.
 
 Whole number literals and `NIL` are compatible with type `ADDRESS`.
 
@@ -2667,7 +2667,7 @@ FOR offset IN [0..TSIZE(CARDINAL)-1] OF LONGCARD DO
 END; (* FOR *) 
 ```
  
-**Note** On the vast majority of modern hardware platforms where the smallest addressable unit is eight bits, type `ADDRESS` represents machine addresses of the target architecture. On (legacy) platforms where the smallest addressable unit is not eight bits, the mapping of type `ADDRESS` to machine addresses is implementation defined.
+**Note** On the vast majority of modern hardware platforms, where the smallest addressable unit is eight bits, type `ADDRESS` represents machine addresses of the target architecture. On (legacy) platforms where the smallest addressable unit is not eight bits, the mapping of type `ADDRESS` to machine addresses is implementation defined.
 
 
 ### OCTETSEQ ###
