@@ -2696,7 +2696,8 @@ Procedure `ADD` interprets the bit patterns of its operands as unsigned numbers 
 ```Modula-2
 PROCEDURE ADD ( VAR x : T1; y : T2 );
 ```
-where *T*<sub>*1*</sub>,*T*<sub>*2*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*real*</sub>
+where *T*<sub>*1*</sub>,*T*<sub>*2*</sub> &in;
+*T*<sub>*builtin*</sub> &#8726; *T*<sub>*real*</sub> &#8726; *T*<sub>*octetseq*</sub>
 &and; **tsize** *T*<sub>*2*</sub> &le; **tsize** *T*<sub>*1*</sub>
 
 
@@ -2707,7 +2708,8 @@ Procedure `SUB` interprets the bit patterns of its operands as unsigned numbers 
 ```Modula-2
 PROCEDURE SUB ( VAR x : T1; y : T2 );
 ```
-where *T*<sub>*1*</sub>,*T*<sub>*2*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*real*</sub>
+where *T*<sub>*1*</sub>,*T*<sub>*2*</sub> &in;
+*T*<sub>*builtin*</sub> &#8726; *T*<sub>*real*</sub> &#8726; *T*<sub>*octetseq*</sub>
 &and; **tsize** *T*<sub>*2*</sub> &le; **tsize** *T*<sub>*1*</sub>
 
 
@@ -2718,7 +2720,7 @@ Procedure `SETBIT` sets the bit at the zero-based index given by its second argu
 ```Modula-2
 PROCEDURE SETBIT ( VAR target : T1; bitIndex : T2; bit : BOOLEAN );
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
+where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*</sub>
 &and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
 &and; 0 &le; *bitIndex* &lt; 8 &middot; **tsize** *T*
 
@@ -2746,7 +2748,7 @@ Function `ADR` returns the address of its argument. Its definition is
 ```Modula-2
 PROCEDURE ADR ( value : AnyType ) : ADDRESS;
 ```
-The argument may be of any type.
+The argument may be of any type except `OCTETSEQ`.
 
 
 ### CAST ###
@@ -2756,7 +2758,7 @@ Function `CAST` represents an unsafe type transfer operation. It returns the val
 ```Modula-2
 PROCEDURE CAST ( targetTypeIdent; value : AnyType ) : TargetType;
 ```
-The first argument must be a type identifier. The second argument may be any constant or variable of any type. The return type is the type indicated by the first argument. If the allocation size of the second argument is smaller than the allocation size of the target type, the higher bits will be filled with zeroes up to the bit width of the target type.
+The first argument must be a type identifier. The second argument may be any constant or variable of any type except `OCTETSEQ`. The return type is the type indicated by the first argument. If the allocation size of the second argument is smaller than the allocation size of the target type, the higher bits will be filled with zeroes up to the bit width of the target type.
 
 
 ### BIT ###
@@ -2766,7 +2768,7 @@ Function `BIT` returns `TRUE` if the bit at the zero-based index given by its se
 ```Modula-2
 PROCEDURE BIT ( value : T1; bitIndex : T2 ) : BOOLEAN;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
+where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*</sub>
 &and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
 
 The bit index of the least significant bit is always zero.
@@ -2778,7 +2780,7 @@ Function `SHL` returns the value of its first argument bit-shifted to the left b
 ```Modula-2
 PROCEDURE SHL ( value : T1; shiftFactor : T2 ) : T3;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
+where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*</sub>
 &and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
 &and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
 
@@ -2791,7 +2793,7 @@ Function `SHR` returns the value of its first argument bit-shifted logically to 
 ```Modula-2
 PROCEDURE SHR ( value : T1; shiftFactor : T2 ) : T3;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
+where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*</sub>
 &and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
 &and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
 
@@ -2804,7 +2806,8 @@ Function `BWNOT` returns the bitwise NOT of its argument. Its definition is
 ```Modula-2
 PROCEDURE BWNOT ( value : T1 ) : T2;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>
+where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*</sub>
+&and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>
 
 
 ### BWAND ###
@@ -2813,7 +2816,7 @@ Function `BWAND` returns the bitwise AND of its first argument and a mask given 
 ```Modula-2
 PROCEDURE BWAND ( value : T1; mask : T2 ) : T3;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
+where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*</sub>
 &and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
 &and; **tsize** *T*<sub>*2*</sub> = **tsize** *T*<sub>*1*</sub>
 &and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
@@ -2825,7 +2828,7 @@ Function `BWOR` returns the bitwise OR of its first argument and a mask given by
 ```Modula-2
 PROCEDURE BWOR ( value : T1; mask : T2 ) : T3;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub>
+where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*</sub>
 &and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
 &and; **tsize** *T*<sub>*2*</sub> = **tsize** *T*<sub>*1*</sub>
 &and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
