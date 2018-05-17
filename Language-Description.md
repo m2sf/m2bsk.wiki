@@ -2586,7 +2586,7 @@ Constant `BytesPerLongWord` represents the number of bytes that fit into the lar
 
 ### BitsPerAddress ###
 
-Constant `BitsPerAddress` represents the bit width of type `ADDRESS`, where `POW2(BitsPerAddress)-1` represents the largest address in the addressable memory space available to the runtime environment. 
+Constant `BitsPerAddress` represents the bit width of reference type `ADDRESS`, where `POW2(BitsPerAddress)-1` represents the largest address in the addressable memory space available to the runtime environment. 
 
 
 ## Low-Level Types ##
