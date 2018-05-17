@@ -3016,6 +3016,9 @@ The *entier* value of a real number *x* is the largest integer less than *x*. It
 The *length* of a character string *s* is the number of characters stored in *s* excluding its NUL terminator. Its definition is
 * **length** *s* = **min** *n* for *n* &in; { &#8469; | *s*<sub>*n*</sub> = ASCII.NUL }
 
+The length of an octet sequence *s* is the allocation size of the actual parameter *p* passed in to a formal parameter of type octet sequence. Its definition is
+* **length** *s* = **tsize** *p*
+
 
 ### Number Sets ###
 
