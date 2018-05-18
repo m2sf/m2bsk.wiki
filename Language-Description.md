@@ -2587,7 +2587,7 @@ Constant `BytesPerLongWord` represents the number of bytes that fit into the lar
 
 ### BitsPerAddress ###
 
-Constant `BitsPerAddress` represents the bit width of the abstract reference type `ADDRESS`, where `POW2(BitsPerAddress)-1` is the largest address in the addressable memory space available to the runtime environment. 
+Constant `BitsPerAddress` represents the bit width of the (semi-abstract) reference type `ADDRESS`, where `POW2(BitsPerAddress)-1` is the largest address in the addressable memory space available to the runtime environment. 
 
 
 ## Low-Level Types ##
@@ -2637,7 +2637,7 @@ Whole number literals are compatible with type `LONGWORD`.
 
 ### ADDRESS ###
 
-Type `ADDRESS` is a low-level reference type.
+Type `ADDRESS` is a (semi-abstract) reference type.
 
 On platforms where the smallest addressable storage unit is eight bits, type `ADDRESS` represents machine addresses of the target architecture. On (legacy) platforms where the smallest addressable unit is **not** eight bits, the type represents abstract addresses that need to be mapped to the platform's actual machine addresses. On such platforms, the mapping of `ADDRESS` values to machine addresses is implementation defined.
 
