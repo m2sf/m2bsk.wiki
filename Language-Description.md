@@ -2587,7 +2587,7 @@ Constant `BytesPerLongWord` represents the number of bytes that fit into the lar
 
 ### BitsPerAddress ###
 
-Constant `BitsPerAddress` represents the bit width of reference type `ADDRESS`, where `POW2(BitsPerAddress)-1` is the largest address in the addressable memory space available to the runtime environment. 
+Constant `BitsPerAddress` represents the bit width of the abstract reference type `ADDRESS`, where `POW2(BitsPerAddress)-1` is the largest address in the addressable memory space available to the runtime environment. 
 
 
 ## Low-Level Types ##
@@ -2639,7 +2639,13 @@ Whole number literals are compatible with type `LONGWORD`.
 
 Type `ADDRESS` is a low-level reference type.
 
-It represents unsafe pointers to type `OCTET`.
+On platforms where the smallest addressable storage unit is eight bits, type `ADDRESS` represents machine addresses of the target architecture. On (legacy) platforms where the smallest addressable unit is **not** eight bits, the type represents abstract addresses that need to be mapped to the platform's actual machine addresses. On such platforms, the mapping of `ADDRESS` values to machine addresses is implementation defined.
+
+Its definition is
+
+```Modula-2
+TYPE ADDRESS = POINTER TO OCTET;
+```
 
 Its value range is `[0..POW2(BitsPerAddress)-1]`.
 
@@ -2667,8 +2673,6 @@ FOR offset IN [0..TSIZE(CARDINAL)-1] OF LONGCARD DO
   WRITE "octet value at offset ", offset, " is ", a[offset]
 END; (* FOR *) 
 ```
-
-**Note** On the vast majority of modern hardware platforms, where the smallest addressable unit is eight bits, type `ADDRESS` represents machine addresses of the target architecture. On (legacy) platforms where the smallest addressable unit is not eight bits, the mapping of type `ADDRESS` to machine addresses is implementation defined.
 
 
 ### OCTETSEQ ###
