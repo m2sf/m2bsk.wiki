@@ -2012,14 +2012,14 @@ Numeric subrange types follow super-type equivalence.
 
 ### Machine Type Compatibility ###
 
-Machine types follow strict name equivalence.
+Machine types follow strict name equivalence only.
 
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*machine*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
 
 ### Address Type Compatibility ###
 
-Address types follow strict name equivalence.
+Address types follow strict name equivalence only.
 
 * &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*address*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
