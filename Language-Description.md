@@ -638,7 +638,7 @@ A type extension is upwards compatible with its base type, but the base type is 
 An indeterminate type is a record type whose last field is indeterminate. An indeterminate field is an open array field whose [[capacity limit|Language-Description#capacity-limit]] cannot be determined from its declaration. Instead it is determined by an allocation statement at runtime. The declaration syntax is
 ```antlr
 indeterminateType :=
-  IN RECORD ( fieldList ';' )* indeterminateField END
+  POINTER TO RECORD ( fieldList ';' )* indeterminateField END
   ;
 
 indeterminateField :=
@@ -647,9 +647,7 @@ indeterminateField :=
 ```
 An indeterminate type contains an immutable hidden field to hold the capacity limit of the indeterminate field. The capacity field is initialised when an instance of an indeterminate type is allocated at runtime. Its value can be obtained using the `CAPACITY` function.
 
-An indeterminate type is copy compatible, by-value and by-reference passing compatible only with itself. It is **not** assignment compatible with **any** type, not even with itself. An instance may only be the L-value in an assignment if the R-value is a constant or literal.
-
-An indeterminate field is copy compatible and by-value passing compatible with any array type whose value type is compatible. It may only be the L-value in an assignment if the R-Value is a constant or literal.
+Copy compatibility of indeterminate types is restricted. An instance of an indeterminate type is copy compatible to another instance of the same type if and only if the capacity of their respective indeterminate fields match.
 
 
 #### Pointer Types ###
