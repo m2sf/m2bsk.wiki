@@ -139,8 +139,8 @@
 #### privateImport ####
 ![Private Import](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/privateImport.png)
 
-#### libraryBlock ####
-![Library Block](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/libraryBlock.png)
+#### possiblyEmptyBlock ####
+![Possibly Empty Block](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/possiblyEmptyBlock.png)
 
 #### declaration ####
 ![Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/declaration.png)
