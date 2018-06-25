@@ -130,14 +130,14 @@
 #### programModule ####
 ![Program Module](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/programModule.png)
 
+#### privateImport ####
+![Private Import](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/privateImport.png)
+
 #### block ####
 ![Block](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/block.png)
 
 #### implementationModule ####
 ![Implementation Module](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/implementationModule.png)
-
-#### privateImport ####
-![Private Import](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/privateImport.png)
 
 #### possiblyEmptyBlock ####
 ![Possibly Empty Block](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/possiblyEmptyBlock.png)
