@@ -1,1 +1,1 @@
-Copyright &copy; 2015-2017 Modula-2 Software Foundation
+Copyright &copy; 2015-2018 Modula-2 Software Foundation
