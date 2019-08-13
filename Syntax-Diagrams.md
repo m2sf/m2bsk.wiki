@@ -121,8 +121,11 @@
 #### entityToBindTo ####
 ![Entity To Bind To](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/entityToBindTo.png)
 
-#### formattedWriteFlag ####
-![Formatted Write Flag](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/formattedWriteFlag.png)
+#### rDifferentiator ####
+![Read Binding Differentiator](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/rDifferentiator.png)
+
+#### wDifferentiator ####
+![Write Binding Differentiator](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/wDifferentiator.png)
 
 #### procedureSignature ####
 ![Procedure Signature](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/procedureSignature.png)
