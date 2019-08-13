@@ -18,7 +18,7 @@
 `LOOP`, `MOD`, `MODULE`, `NEW`, `NOT`, `OF`, `OPAQUE`, `OR`, `POINTER`, `PROCEDURE`, `READ`, `RECORD`,
 `RELEASE`, `REPEAT`, `RETURN`, `SET`, `THEN`, `TO`, `TYPE`, `UNTIL`, `VAR`, `WHILE`, `WRITE`;
 
-**Note** `CAST` is a [Schrödinger's token](https://www.semanticscholar.org/paper/Schr%C3%B6dinger-s-token-Aycock-Horspool/8ce9d8c6338874bf4b2413b6ce70778660822857), it is both a reserved word and a built-in identifier.
+**Note** `CAPACITY` and `CAST` are [Schrödinger's token](https://www.semanticscholar.org/paper/Schr%C3%B6dinger-s-token-Aycock-Horspool/8ce9d8c6338874bf4b2413b6ce70778660822857)s, they are both reserved word and built-in identifier.
 
 
 ## Special Symbols ##
