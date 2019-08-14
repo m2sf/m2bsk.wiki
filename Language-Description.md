@@ -2904,7 +2904,7 @@ Module `Implementation` must provide the following constants:
 
 ### Implementation Limits ###
 
-|Whole Number Constant    |indicates ...                                        |Required   |
+|Whole Number Constant    |indicates ...                                        |required   |
 |-------------------------|-----------------------------------------------------|-----------|
 |MaxIdentLength           |maximum significant length of identifiers            | &ge; 32   |
 |MaxNumLiteralLength      |maximum length of number literals                    | &ge; 40   |
