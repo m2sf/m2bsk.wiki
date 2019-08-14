@@ -2874,7 +2874,6 @@ Module `Implementation` must provide the following constants:
 |SupportsFullSpec           |Modula-2 R10 (M2R10) full specification            |
 |SupportsUtf8Source         |source files encoded in UTF-8                      |
 |SupportsMsgPragma          |`MSG` pragma                                       |
-|SupportsIfPragma           |`IF`/`ELIF`/`ELSE`/`ENDIF` pragmas                 |
 |SupportsInlinePragma       |`INLINE`/`NOINLINE` pragmas                        |
 |SupportsBlockingPragma     |`BLOCKING` pragma                                  |
 |SupportsNoReturnPragma     |`NORETURN` pragma                                  |
@@ -2905,16 +2904,16 @@ Module `Implementation` must provide the following constants:
 
 ### Implementation Limits ###
 
-|Whole Number Constant    |indicates ...                                        |
-|-------------------------|-----------------------------------------------------|
-|MaxIdentLength           |maximum significant length of identifiers            |
-|MaxNumLiteralLength      |maximum length of number literals                    |
-|MaxStrLiteralLength      |maximum length of string literals                    |
-|MaxLineCounter           |maximum value of line counter for error messages     |
-|MaxColumnCounter         |maximum value of column counter for error messages   |
-|MaxEnumValues            |maximum number of values in an enumeration type      |
-|MaxSetElements           |maximum number of elements in an enumerated set type |
-|MaxProcNestLevel         |maximum nesting level of local procedures            |
+|Whole Number Constant    |indicates ...                                        |Required |
+|-------------------------|-----------------------------------------------------|---------|
+|MaxIdentLength           |maximum significant length of identifiers            | >= 32   |
+|MaxNumLiteralLength      |maximum length of number literals                    | >= 40   |
+|MaxStrLiteralLength      |maximum length of string literals                    | >= 120  |
+|MaxLineCounter           |maximum value of line counter for error messages     | >= 32000|
+|MaxColumnCounter         |maximum value of column counter for error messages   | >= 160  |
+|MaxEnumValues            |maximum number of values in an enumeration type      | >= 4096 |
+|MaxSetElements           |maximum number of elements in an enumerated set type | >= 128  |
+|MaxProcNestLevel         |maximum nesting level of local procedures            | >= 4    |
 
 
 # Terms of Reference #
