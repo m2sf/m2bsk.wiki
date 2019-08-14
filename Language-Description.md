@@ -2906,7 +2906,7 @@ Module `Implementation` must provide the following constants:
 
 |Whole Number Constant    |indicates ...                                        |Required |
 |-------------------------|-----------------------------------------------------|---------|
-|MaxIdentLength           |maximum significant length of identifiers            | >= 32   |
+|MaxIdentLength           |maximum significant length of identifiers            | &ge; 32 |
 |MaxNumLiteralLength      |maximum length of number literals                    | >= 40   |
 |MaxStrLiteralLength      |maximum length of string literals                    | >= 120  |
 |MaxLineCounter           |maximum value of line counter for error messages     | >= 32000|
