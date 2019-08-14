@@ -1897,9 +1897,9 @@ A type regime is limited if it only applies to a subset of compatibility relatio
 
 ## Compatibility by Type Classification ##
 
-Except for indeterminate types, all types follow strict name equivalence by default.
+Except for type `OCTETSEQ`, all types follow strict name equivalence by default.
 
-* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*any*</sub> &#8726; *T*<sub>*indeterminate*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
+* &forall; *T*<sub>*1*</sub>, *T*<sub>*2*</sub> &in; { *T*<sub>*any*</sub> &#8726; *T*<sub>*octetseq*</sub> | *T*<sub>*1*</sub> = *T*<sub>*2*</sub> } : *T*<sub>*1*</sub> =: *T*<sub>*2*</sub> &and; *T*<sub>*2*</sub> =: *T*<sub>*1*</sub>
 
 The type regime may further be relaxed depending on the classification of the type.
 
