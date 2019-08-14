@@ -711,7 +711,7 @@ formalOpenArrayType :=
 
 #### Casting Formal Types ####
 
-A casting formal array type is a formal type with implicit cast semantics. An argument that is passed to a parameter of a casting formal type is implicitly cast to the formal type. The use of casting formal types must be enabled by importing module `UNSAFE`.
+A casting formal type is a formal type with implicit cast semantics. An argument that is passed to a parameter of a casting formal type is implicitly cast to the formal type. The use of casting formal types must be enabled by importing module `UNSAFE`.
 
 There are two casting formal types.
 ```antlr
