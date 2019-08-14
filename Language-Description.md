@@ -2904,16 +2904,16 @@ Module `Implementation` must provide the following constants:
 
 ### Implementation Limits ###
 
-|Whole Number Constant    |indicates ...                                        |Required |
-|-------------------------|-----------------------------------------------------|---------|
-|MaxIdentLength           |maximum significant length of identifiers            | &ge; 32 |
-|MaxNumLiteralLength      |maximum length of number literals                    | >= 40   |
-|MaxStrLiteralLength      |maximum length of string literals                    | >= 120  |
-|MaxLineCounter           |maximum value of line counter for error messages     | >= 32000|
-|MaxColumnCounter         |maximum value of column counter for error messages   | >= 160  |
-|MaxEnumValues            |maximum number of values in an enumeration type      | >= 4096 |
-|MaxSetElements           |maximum number of elements in an enumerated set type | >= 128  |
-|MaxProcNestLevel         |maximum nesting level of local procedures            | >= 4    |
+|Whole Number Constant    |indicates ...                                        |Required   |
+|-------------------------|-----------------------------------------------------|-----------|
+|MaxIdentLength           |maximum significant length of identifiers            | &ge; 32   |
+|MaxNumLiteralLength      |maximum length of number literals                    | &ge; 40   |
+|MaxStrLiteralLength      |maximum length of string literals                    | &ge; 120  |
+|MaxLineCounter           |maximum value of line counter for error messages     | &ge; 32000|
+|MaxColumnCounter         |maximum value of column counter for error messages   | &ge; 160  |
+|MaxEnumValues            |maximum number of values in an enumeration type      | &ge; 4096 |
+|MaxSetElements           |maximum number of elements in an enumerated set type | &ge; 128  |
+|MaxProcNestLevel         |maximum nesting level of local procedures            | &ge; 4    |
 
 
 # Terms of Reference #
