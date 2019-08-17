@@ -19,6 +19,9 @@
 #### libIdent ####
 ![Library Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/libIdent.png)
 
+#### reExport ####
+![Library Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/reExport.png)
+
 #### ident ####
 ![Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ident.png)
 
@@ -120,15 +123,6 @@
 
 #### entityToBindTo ####
 ![Entity To Bind To](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/entityToBindTo.png)
-
-#### newQualifier ####
-![NEW Binding Qualifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/newQualifier.png)
-
-#### readQualifier ####
-![READ Binding Qualifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/readQualifier.png)
-
-#### writeQualifier ####
-![WRITE Binding Qualifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/writeQualifier.png)
 
 #### procedureSignature ####
 ![Procedure Signature](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/procedureSignature.png)
