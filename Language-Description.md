@@ -1118,17 +1118,21 @@ A statement of the form
 ```Modula-2
 NEW p;
 ```
-allocates a new instance of the target type of `p` and passes a reference to it in pointer variable `p`.
+allocates a new instance of the target type of `p` and passes a reference in pointer variable `p`.
+
+#### Allocating Multiple Instances ####
 
 Multiple instances of arbitrary types may be allocated in a single `NEW` statement.
 
 A statement of the form
 ```Modula-2
-NEW foo, bar, baz;
+NEW p1, p2, p3;
 ```
-allocates three new instances and passes references to them in pointer variables `foo`, `bar` and `baz`.
+allocates three new instances and passes their references in pointer variables `p1`, `p2` and `p3`.
 
-A new instance may be initialised with a value or structured value during allocation.
+#### Initialising Newly Allocated Instances ####
+
+A new instance may be initialised during allocation.
 
 A statement of the form
 ```Modula-2
