@@ -1126,7 +1126,7 @@ allocates a new instance of the target type of `p` and passes a reference in poi
 
 #### Allocating Multiple Instances ####
 
-Multiple instances of arbitrary types may be allocated in a single `NEW` statement.
+Multiple instances of arbitrary types may be allocated with a single `NEW` statement.
 
 A statement of the form
 ```Modula-2
@@ -1136,7 +1136,7 @@ allocates three new instances and passes their references in pointer variables `
 
 #### Initialising Newly Allocated Instances ####
 
-A new instance may be initialised during allocation.
+An initialisation value may be specified within a `NEW` statement to initialise an instance during allocation.
 
 A statement of the form
 ```Modula-2
