@@ -1108,10 +1108,13 @@ A `RETURN` statement may or may not return a value, depending on the type of the
 
 The `NEW` statement is a memory management statement. It allocates storage for a new instance of the target type referenced by the type of its argument.
 
+### The RETAIN Statement ###
+
+The `RETAIN` statement is a memory management statement. It prevents the deallocation of the target referenced by its argument.
 
 ### The RELEASE Statement ###
 
-The `RELEASE` statement is a memory management statement. It deallocates the target referenced by its argument.
+The `RELEASE` statement is a memory management statement. It cancels a prior invocation of `RETAIN` for the target referenced by its argument and deallocates the target if all prior invocations of `RETAIN` have been cancelled.
 
 
 ### The IF Statement ###
