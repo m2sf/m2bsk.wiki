@@ -1106,7 +1106,36 @@ A `RETURN` statement may or may not return a value, depending on the type of the
 
 ### The NEW Statement ###
 
-The `NEW` statement is a memory management statement. It allocates storage for a new instance of the target type referenced by the type of its argument.
+The `NEW` statement is a memory management statement. It allocates storage for a new instance of the target type referenced by the type of its argument. Its syntax is
+
+```antlr
+newStmt :=
+  NEW designator
+    ( ( ',' designator )+ | ':=' value | CAPACITY expression )?
+  ;
+```
+A statement of the form
+```Modula-2
+NEW p;
+```
+allocates a new instance of the target type of `p` and passes a reference to it in pointer variable `p`.
+
+Multiple instances of arbitrary types may be allocated in a single `NEW` statement.
+
+A statement of the form
+```Modula-2
+NEW foo, bar, baz;
+```
+allocates three new instances and passes references to them in pointer variables `foo`, `bar` and `baz`.
+
+A new instance may be initialised with a value or structured value during allocation.
+
+A statement of the form
+```Modula-2
+NEW array := { a, b, c };
+```
+allocates a new instance, initialises it with values `a`, `b` and `c` and passes a reference in `array`.
+
 
 ### The RETAIN Statement ###
 
