@@ -1152,7 +1152,7 @@ A statement of the form
 ```Modula-2
 NEW buffer CAPACITY 1000;
 ```
-allocates a new instance of an indeterminate type with a capacity of 1000 units of the type's indeterminate field and passes a reference in `buffer`.
+allocates a new instance of an indeterminate type with a capacity of 1000 components of the type's indeterminate field and passes a reference in `buffer`.
 
 ### The RETAIN Statement ###
 
