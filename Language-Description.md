@@ -1144,7 +1144,9 @@ allocates a new instance, initialises it with values `a`, `b` and `c` and passes
 
 #### Allocating Instances of Indeterminate Type ####
 
-When allocating an instance of an indeterminate type, its allocation capacity must be specified during allocation because it is not determined by its type declaration.
+The allocation size of an instance of an indeterminate type is not determined by its type declaration.
+For this reason, an instance of indeterminate type must either be initialised during allocation, or its
+allocation capacity must be explicitly specified. The capacity value specifies the maximum number units of the type's indeterminate field.
 
 A statement of the form
 ```Modula-2
