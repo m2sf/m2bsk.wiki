@@ -1110,12 +1110,14 @@ The `NEW` statement is a memory management statement. It allocates storage for a
 
 ```antlr
 newStmt :=
-  NEW designator
-    ( ( ',' designator )+ | ':=' initValue | CAPACITY expression )?
+  NEW instanceVar
+    ( ( ',' instanceVar )+ | ':=' initValue | CAPACITY expression )?
   ;
 
-alias initValue = designator;
+alias instanceVar, initValue = designator;
 ```
+where `instanceVar` must be an L-value and `initValue` must be an R-value.
+
 A statement of the form
 ```Modula-2
 NEW p;
