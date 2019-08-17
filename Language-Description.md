@@ -1136,7 +1136,7 @@ allocates three new instances and passes their references in pointer variables `
 
 #### Initialising Newly Allocated Instances ####
 
-An initialisation value may be specified within a `NEW` statement to initialise an instance during allocation.
+An initialisation value may be specified to initialise a new instance during its allocation.
 
 A statement of the form
 ```Modula-2
