@@ -1111,8 +1111,10 @@ The `NEW` statement is a memory management statement. It allocates storage for a
 ```antlr
 newStmt :=
   NEW designator
-    ( ( ',' designator )+ | ':=' value | CAPACITY expression )?
+    ( ( ',' designator )+ | ':=' initValue | CAPACITY expression )?
   ;
+
+alias initValue = designator;
 ```
 A statement of the form
 ```Modula-2
@@ -1140,6 +1142,15 @@ NEW array := { a, b, c };
 ```
 allocates a new instance, initialises it with values `a`, `b` and `c` and passes a reference in `array`.
 
+#### Allocating Instances of Indeterminate Type ####
+
+When allocating an instance of an indeterminate type, its allocation capacity must be specified during allocation because it is not determined by its type declaration.
+
+A statement of the form
+```Modula-2
+NEW buffer CAPACITY 1000;
+```
+allocates a new instance of an indeterminate type with a capacity of 1000 units of the type's indeterminate field and passes a reference in `buffer`.
 
 ### The RETAIN Statement ###
 
