@@ -1110,11 +1110,11 @@ The `NEW` statement is a memory management statement. It allocates storage for a
 
 ### The RETAIN Statement ###
 
-The `RETAIN` statement is a memory management statement. It prevents the deallocation of the target referenced by its argument.
+The `RETAIN` statement is a memory management statement. It prevents premature deallocation of the target referenced by its argument.
 
 ### The RELEASE Statement ###
 
-The `RELEASE` statement is a memory management statement. It cancels a prior invocation of `RETAIN` for the target referenced by its argument and deallocates the target if all prior invocations of `RETAIN` have been cancelled.
+The `RELEASE` statement is a memory management statement. It cancels a prior invocation of `RETAIN` for the target referenced by its argument and deallocates the target if all prior invocations of `RETAIN` for the target have been cancelled.
 
 
 ### The IF Statement ###
