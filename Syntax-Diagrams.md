@@ -199,6 +199,15 @@
 #### memMgtOperation ####
 ![Memory Management Operation](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/memMgtOperation.png)
 
+#### newStatement ####
+![NEW Statement](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/newStatement.png)
+
+#### retainStatement ####
+![RETAIN Statement](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/retainStatement.png)
+
+#### releaseStatement ####
+![RELEASE Statement](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/releaseStatement.png)
+
 #### updateOrProcCall ####
 ![Update Or Procedure Call](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/updateOrProcCall.png)
 
@@ -206,7 +215,7 @@
 ![Increment Or Decrement Suffix](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/incOrDecSuffix.png)
 
 #### returnStatement ####
-![Return Statement](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/returnStatement.png)
+![RETURN Statement](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/returnStatement.png)
 
 #### copyStatement ####
 ![COPY Statement](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/copyStatement.png)
