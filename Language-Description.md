@@ -989,6 +989,7 @@ The following statements are available:
 [`COPY`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-copy-statement),
 [`RETURN`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-return-statement),
 [`NEW`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-new-statement),
+[`RETAIN`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-retain-statement),
 [`RELEASE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-release-statement),
 [`IF`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-if-statement),
 [`CASE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#the-case-statement),
