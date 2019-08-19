@@ -1110,13 +1110,12 @@ The `NEW` statement is a memory management statement. It allocates storage for a
 
 ```antlr
 newStmt :=
-  NEW instanceVar
-    ( ( ',' instanceVar )+ | ':=' initValue | CAPACITY expression )?
+  NEW designator ( ':=' initValue | CAPACITY expression )?
   ;
 
-alias instanceVar, initValue = designator;
+alias initValue = expression;
 ```
-where `instanceVar` must be an L-value and `initValue` must be an R-value.
+where `designator` must be an L-value and `initValue` must be an R-value.
 
 A statement of the form
 ```Modula-2
@@ -1124,19 +1123,9 @@ NEW p;
 ```
 allocates a new instance of the target type of `p` and passes a reference in pointer variable `p`.
 
-#### Allocating Multiple Instances ####
+#### Allocation with Initialisation ####
 
-Multiple instances of arbitrary types may be allocated with a single `NEW` statement.
-
-A statement of the form
-```Modula-2
-NEW p1, p2, p3;
-```
-allocates three new instances and passes their references in pointer variables `p1`, `p2` and `p3`.
-
-#### Initialising Newly Allocated Instances ####
-
-An initialisation value may be specified to initialise a new instance during its allocation.
+By default, a newly allocated instance is not initialised. To initialise a new instance during its allocation, an initialisation value may be specified within a `NEW` statement.
 
 A statement of the form
 ```Modula-2
@@ -1144,7 +1133,7 @@ NEW array := { a, b, c };
 ```
 allocates a new instance, initialises it with values `a`, `b` and `c` and passes a reference in `array`.
 
-#### Allocating Instances of Indeterminate Type ####
+#### Allocation of Instances of Indeterminate Type ####
 
 A capacity value may be specified to initialise a new instance of an indeterminate type.
 
