@@ -2528,8 +2528,6 @@ For arguments of opaque types, function `LENGTH` acts as a Wirthian macro. An in
 
 ## Built-in Macros ##
 
-## Low-level Macros ##
-
 ### NOP ###
 
 An invocation of macro `NOP` is replaced by a no-operation instruction of the target architecture. Its pseudo-definition is
