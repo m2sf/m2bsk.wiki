@@ -2117,6 +2117,7 @@ The following identifiers are predefined:
 [`CAPACITY`](https://github.com/m2sf/m2bsk/wiki/Language-Description#capacity),
 [`COUNT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#count),
 [`LENGTH`](https://github.com/m2sf/m2bsk/wiki/Language-Description#length),
+[`NOP`](https://github.com/m2sf/m2bsk/wiki/Language-Description#nop);
 [`TMIN`](https://github.com/m2sf/m2bsk/wiki/Language-Description#tmin),
 [`TMAX`](https://github.com/m2sf/m2bsk/wiki/Language-Description#tmax),
 [`TSIZE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#tsize),
@@ -2527,6 +2528,17 @@ For arguments of opaque types, function `LENGTH` acts as a Wirthian macro. An in
 
 ## Built-in Macros ##
 
+## Low-level Macros ##
+
+### NOP ###
+
+An invocation of macro `NOP` is replaced by a no-operation instruction of the target architecture. Its pseudo-definition is
+
+```Modula-2
+(*MACRO*) PROCEDURE NOP;
+```
+If the target is not an assembly or machine language and does not support a no-operation instruction, then `NOP` is translated into an empty statement in the target language. If the target language does not support an empty statement either, then `NOP` is translated into a dummy operation or it is ignored. The latter two alternatives may be made user selectable by compiler option.
+
 ### TMIN ###
 
 An invocation of macro `TMIN` is replaced by the smallest value of the type denoted by its argument. Its pseudo-definition is
@@ -2597,7 +2609,6 @@ The following identifiers are provided:
 [`BWNOT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwnot),
 [`BWAND`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwand),
 [`BWOR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwor),
-[`NOP`](https://github.com/m2sf/m2bsk/wiki/Language-Description#nop);
 
 
 ## Low-Level Constants ##
@@ -2875,18 +2886,6 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*<
 &and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
 &and; **tsize** *T*<sub>*2*</sub> = **tsize** *T*<sub>*1*</sub>
 &and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
-
-
-## Low-level Macros ##
-
-### NOP ###
-
-An invocation of macro `NOP` is replaced by a no-operation instruction of the target architecture. Its pseudo-definition is
-
-```Modula-2
-(*MACRO*) PROCEDURE NOP;
-```
-If the target is not an assembly or machine language and does not support a no-operation instruction, then `NOP` is translated into an empty statement in the target language. If the target language does not support an empty statement either, then `NOP` is translated into a dummy operation or ignored. The latter two alternatives may be user selectable by compiler option.
 
 
 # Implementation Specific Information #
