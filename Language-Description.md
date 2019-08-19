@@ -2117,7 +2117,7 @@ The following identifiers are predefined:
 [`CAPACITY`](https://github.com/m2sf/m2bsk/wiki/Language-Description#capacity),
 [`COUNT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#count),
 [`LENGTH`](https://github.com/m2sf/m2bsk/wiki/Language-Description#length),
-[`NOP`](https://github.com/m2sf/m2bsk/wiki/Language-Description#nop);
+[`NOP`](https://github.com/m2sf/m2bsk/wiki/Language-Description#nop),
 [`TMIN`](https://github.com/m2sf/m2bsk/wiki/Language-Description#tmin),
 [`TMAX`](https://github.com/m2sf/m2bsk/wiki/Language-Description#tmax),
 [`TSIZE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#tsize),
@@ -2606,7 +2606,7 @@ The following identifiers are provided:
 [`SHR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#shr),
 [`BWNOT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwnot),
 [`BWAND`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwand),
-[`BWOR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwor),
+[`BWOR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwor);
 
 
 ## Low-Level Constants ##
