@@ -5,7 +5,7 @@
 [[Type Compatibility|Language-Description#type-compatibility]] |
 [[Predefined Entities|Language-Description#predefined-identifiers]] |
 [[Low Level Facilities|Language-Description#low-level-facilities]] |
-[[Pragmas|Language-Description#pragmas]] |
+[[Pragmas|Language-Description#pragma-facilities]] |
 [[Implementation Info|Language-Description#implementation-specific-information]] |
 [[Terms of Reference|Language-Description#terms-of-reference]]
 
@@ -2846,7 +2846,7 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*<
 &and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
 
 
-# Pragmas #
+# Pragma Facilities #
 
 Pragmas are non-semantic directives, that is to say instructions to the language processor to control or influence the compilation process but they do not alter the semantics of the compiling source code.
 
