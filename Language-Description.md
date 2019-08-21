@@ -5,7 +5,7 @@
 [[Type Compatibility|Language-Description#type-compatibility]] |
 [[Predefined Entities|Language-Description#predefined-identifiers]] |
 [[Low Level Facilities|Language-Description#low-level-facilities]] |
-[[Non-Semantic Directives|Language-Description#non-semantic-directives]] |
+[[Pragmas|Language-Description#pragmas]] |
 [[Implementation Info|Language-Description#implementation-specific-information]] |
 [[Terms of Reference|Language-Description#terms-of-reference]]
 
@@ -2846,9 +2846,9 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*<
 &and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
 
 
-# Non-Semantic Directives #
+# Pragmas #
 
-Pragmas are non-semantic directives to the language processor to control or influence the compilation process but do not alter the semantics of the compiling source code.
+Pragmas are non-semantic directives, that is to say instructions to the language processor to control or influence the compilation process but they do not alter the semantics of the compiling source code.
 
 There are two kinds:
 * language defined pragmas
@@ -2856,7 +2856,7 @@ There are two kinds:
 
 
 ### Language Defined Pragmas ###
-The revised Modula-2 language defines 15 language defined pragmas but the Bootstrap Kernel subset only includes the two pragmas for foreign function interfacing.
+The revised Modula-2 language defines 18 language defined pragmas but the Bootstrap Kernel subset only includes the two pragmas for foreign function interfacing.
 
 
 #### FFI Pragma ####
