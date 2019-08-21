@@ -163,7 +163,7 @@ BlockComment := '(*' ( BlockComment | AnyPrintable | Tabulator | Newline )* '*)'
 
 
 ## Pragmas ##
-Pragmas are directives to the language processor to control or influence the compilation process. They are delimited by pragma delimiters `<*` and `*>`. Pragmas may span multiple lines and may not be nested.
+Pragmas are directives to the language processor to control or influence the compilation process. They are delimited by pragma delimiters `<*` and `*>`, may span multiple lines but may not be nested.
 
 ```antlr
 Pragma := '<*' PragmaBody '*>' ;
