@@ -2848,7 +2848,7 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*<
 
 # Pragma Facilities #
 
-Pragmas are non-semantic directives &mdash; instructions to the language processor to control or influence the compilation process but they do not alter the semantics of the compiling source code.
+Pragmas are non-semantic directives &mdash; instructions to the language processor to control or influence the compilation process but do not alter the semantics of the compiling source code.
 
 There are two kinds:
 * language defined pragmas
