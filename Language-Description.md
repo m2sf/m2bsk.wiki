@@ -5,9 +5,9 @@
 [[Type Compatibility|Language-Description#type-compatibility]] |
 [[Predefined Entities|Language-Description#predefined-identifiers]] |
 [[Low Level Facilities|Language-Description#low-level-facilities]] |
+[[Non-Semantic Directives|Language-Description#non-semantic-directives]] |
 [[Implementation Info|Language-Description#implementation-specific-information]] |
 [[Terms of Reference|Language-Description#terms-of-reference]]
-
 
 
 # Lexical Entities #
@@ -167,46 +167,6 @@ Pragmas are directives to the language processor to control or influence the com
 
 ```antlr
 Pragma := '<*' PragmaBody '*>' ;
-```
-
-There are language defined pragmas and implementation defined pragmas.
-
-
-### Language Defined Pragmas ###
-The revised Modula-2 language defines 15 language defined pragmas but the Bootstrap Kernel subset only includes the two pragmas for foreign function interfacing.
-
-
-#### FFI Pragma ####
-The FFI pragma follows the module header and establishes the calling convention of the specified foreign API, language and its execution environment for the module.
-
-```antlr
-FFIPragma := '<*' FFI '=' ForeignAPISpecifier '*>' ;
-
-ForeignAPISpecifier := '"C"' | '"CLR"' | '"JVM"' ;
-```
-
-
-#### FFIdent Pragma ####
-The FFIdent pragma follows a constant, type, variable or function definition or declaration and maps the identifier to a foreign API identifier given in the pragma.
-
-```antlr
-FFIdentPramga := '<*' FFIdent '=' ForeignIdentifier '*>' ;
-
-alias ForeignIdentifier = QuotedLiteral ;
-```
-
-
-### Implementation Defined Pragmas ###
-
-Implementation defined pragmas are specific to a language processor and should therefore be ignored by other language processors. An implementation defined pragma may be preceded with an implementation specific prefix in order to distinguish it from other implementation defined pragmas for other processors that may use the same pragma symbol. When a processor does not understand an implementation defined pragma it will emit an informational, warning, error or fatal error message depending on the pragma's message mode suffix.
-
-```antlr
-ImplDefinedPragma :=
-  '<*' ( ImplPrefix '.' )? PragmaSymbol ( '=' constExpr )? '|' ctMsgMode '*>' ;
-
-alias ImplPrefix, PragmaSymbol = StdIdent ;
-
-ctMsgMode := INFO | WARN | ERROR | FATAL ;
 ```
 
 
@@ -2884,6 +2844,53 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*<
 &and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
 &and; **tsize** *T*<sub>*2*</sub> = **tsize** *T*<sub>*1*</sub>
 &and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
+
+
+# Non-Semantic Directives #
+
+Pragmas are non-semantic directives to the language processor to control or influence the compilation process but do not alter the semantics of the compiling source code.
+
+There are two kinds:
+* language defined pragmas
+* implementation defined pragmas.
+
+
+### Language Defined Pragmas ###
+The revised Modula-2 language defines 15 language defined pragmas but the Bootstrap Kernel subset only includes the two pragmas for foreign function interfacing.
+
+
+#### FFI Pragma ####
+The FFI pragma follows the module header and establishes the calling convention of the specified foreign API, language and its execution environment for the module.
+
+```antlr
+FFIPragma := '<*' FFI '=' ForeignAPISpecifier '*>' ;
+
+ForeignAPISpecifier := '"C"' | '"CLR"' | '"JVM"' ;
+```
+
+
+#### FFIdent Pragma ####
+The FFIdent pragma follows a constant, type, variable or function definition or declaration and maps the identifier to a foreign API identifier given in the pragma.
+
+```antlr
+FFIdentPramga := '<*' FFIdent '=' ForeignIdentifier '*>' ;
+
+alias ForeignIdentifier = QuotedLiteral ;
+```
+
+
+### Implementation Defined Pragmas ###
+
+Implementation defined pragmas are specific to a language processor and should therefore be ignored by other language processors. An implementation defined pragma may be preceded with an implementation specific prefix in order to distinguish it from other implementation defined pragmas for other processors that may use the same pragma symbol. When a processor does not understand an implementation defined pragma it will emit an informational, warning, error or fatal error message depending on the pragma's message mode suffix.
+
+```antlr
+ImplDefinedPragma :=
+  '<*' ( ImplPrefix '.' )? PragmaSymbol ( '=' constExpr )? '|' ctMsgMode '*>' ;
+
+alias ImplPrefix, PragmaSymbol = StdIdent ;
+
+ctMsgMode := INFO | WARN | ERROR | FATAL ;
+```
 
 
 # Implementation Specific Information #
