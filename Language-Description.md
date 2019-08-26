@@ -1437,7 +1437,7 @@ VAR foo1, foo2, foo3 : Foo;
 ```
 a statement of the form
 ```Modula-2
-WRITE @file : foo1, [">10", foo2, foo3];
+WRITE @file : foo1, #(">10", foo2, foo3);
 ```
 is replaced by the following I/O library calls:
 ```Modula-2
