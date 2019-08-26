@@ -121,8 +121,20 @@
 #### procedureHeader ####
 ![Procedure Header](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/procedureHeader.png)
 
-#### entityToBindTo ####
-![Entity To Bind To](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/entityToBindTo.png)
+#### bindingSpecifier ####
+![Binding Specifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/bindingSpecifier.png)
+
+#### argListFlag ####
+![Argument List Flag](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/argListFlag.png)
+
+#### capacityFlag ####
+![Capacity Flag](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/capacityFlag.png)
+
+#### allocFlag ####
+![Allocation Flag](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/allocFlag.png)
+
+#### formatFlag ####
+![Format Flag](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/formatFlag.png)
 
 #### procedureSignature ####
 ![Procedure Signature](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/procedureSignature.png)
