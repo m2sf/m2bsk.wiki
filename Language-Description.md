@@ -1363,7 +1363,7 @@ outputArgs :=
   ;
 
 formattedArgs :=
-  '[' fmtStr, unformattedArgs ']'
+  '#' '(' fmtStr, expressionList ')'
   ;
 
 alias unformattedArgs = expressionList;
