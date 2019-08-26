@@ -2495,7 +2495,7 @@ Macro `NOP` represents an empty statement. An invocation is replaced by a no-ope
 ```Modula-2
 (*MACRO*) PROCEDURE NOP;
 ```
-If the target is not an assembly or machine language or if it does not support a no-operation instruction, then `NOP` is translated into an empty statement of the target language. If the target language does not support empty statements, the translation is implementation defined.
+If the target is not an assembly or machine language or if it does not support a no-operation instruction, then `NOP` shall be translated into an empty statement of the target language. If the target language does not support empty statements, then `NOP` shall be ignored.
 
 ### TMIN ###
 
