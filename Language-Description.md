@@ -2490,12 +2490,12 @@ For arguments of opaque types, function `LENGTH` acts as a Wirthian macro. An in
 
 ### NOP ###
 
-An invocation of macro `NOP` is replaced by a no-operation instruction of the target architecture. Its pseudo-definition is
+Macro `NOP` represents an empty statement. An invocation is replaced by a no-operation instruction of the target architecture. Its pseudo-definition is
 
 ```Modula-2
 (*MACRO*) PROCEDURE NOP;
 ```
-If the target is not an assembly or machine language or does not support a no-operation instruction, then `NOP` is translated into an empty statement of the target language. If the target language does not support empty statements, the translation is implementation defined.
+If the target is not an assembly or machine language or if it does not support a no-operation instruction, then `NOP` is translated into an empty statement of the target language. If the target language does not support empty statements, the translation is implementation defined.
 
 ### TMIN ###
 
