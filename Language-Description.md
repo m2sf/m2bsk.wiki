@@ -1384,11 +1384,11 @@ WRITE foo;
 ```
 writes the value of `foo` to the default output channel.
 
-The list of output values may include formatted and unformatted values. A formatted value or value list is enclosed in square brackets and preceded by a format specifier.
+The list of output values may include formatted and unformatted values. A formatted value or value list is preceded by a format specifier, enclosed in parentheses and preceded by `#`.
 
 A statement of the form
 ```Modula-2
-WRITE @file : "Price: ", ["5;2", price], "incl. VAT\n";
+WRITE @file : "Price: ", #("5;2", price), "incl. VAT\n";
 ```
 writes three values to channel `file` applying format specifier `"5;2"` to value `price`.
 
@@ -1421,7 +1421,7 @@ VAR foo : Foo; bar : Bar;
 ```
 a statement of the form
 ```Modula-2
-WRITE @file : foo, [">10", bar];
+WRITE @file : foo, #(">10", bar);
 ```
 is replaced by the following I/O library calls:
 ```Modula-2
