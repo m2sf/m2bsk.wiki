@@ -4,6 +4,7 @@
 [[Expressions|Language-Description#operators-and-expressions]] |
 [[Type Compatibility|Language-Description#type-compatibility]] |
 [[Predefined Entities|Language-Description#predefined-identifiers]] |
+[[Syntax Binding|Language-Description#syntax-binding]] |
 [[Low Level Facilities|Language-Description#low-level-facilities]] |
 [[Pragmas|Language-Description#pragma-facilities]] |
 [[Implementation Info|Language-Description#implementation-specific-information]] |
@@ -2538,6 +2539,27 @@ The argument must be the identifier of a collection type.
 
 For arguments of opaque types, macro `TLIMIT` acts as a [[Wirthian macro|Language-Description#wirthian-macro]].
 An invocation with an argument of an opaque type is replaced with a library constant `CapacityLimit` qualified with the type identifier of the opaque type.
+
+
+# Syntax Binding #
+
+Whilst Modula-2 provides built-in syntax for memory management and I/O, their implementation is library supplied. To this end, library procedures may be mapped to built-in syntax forms. Such a syntax forms is known as [[Wirthian macro|Language-Description#wirthian-macro]]. The mapping process is called _syntax binding_.
+
+Binding a library procedure to a built-in syntax form is always explicit by providing a binding specifier in the procedure header. Such a procedure is said to be _bound_ to the syntax form. The binding syntax is as follows:
+
+```antlr
+procedureHeader :=
+  PROCEDURE ( '[' bindingSpecifier ']')? procedureSignature
+  ;
+
+bindingSpecifier :=
+  NEW ( '+' | '#' )? | RETAIN | RELEASE |
+  READ ( '*' )? | WRITE ( '#' )?
+  ;
+```
+
+ ...
+
 
 
 # Low-Level Facilities #
