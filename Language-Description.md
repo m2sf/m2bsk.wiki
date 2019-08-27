@@ -2452,9 +2452,9 @@ An invocation with an argument of an opaque type is replaced with a library cons
 
 # Syntax Binding #
 
-Whilst Modula-2 provides built-in syntax for memory management and I/O, their implementation is library supplied. To this end, library procedures may be mapped to built-in syntax forms. Such a syntax forms is known as [[Wirthian macro|Language-Description#wirthian-macro]]. The mapping process is called _syntax binding_.
+_Syntax Binding_ is the act of mapping library defined procedures to built-in syntax. A library procedure `p` that implements functionality for a type `T` and has been mapped to a built-in syntax form `s` is said to be _bound_ to `s` in respect of `T`. The syntax form `s` is called a [[Wirthian macro|Language-Description#wirthian-macro]]. An invocation of _s_ with a primary argument of type `T` is replaced by a procedure call to `p`.
 
-Binding a library procedure to a built-in syntax form is always explicit by providing a binding specifier in the procedure header. Such a procedure is said to be _bound_ to the syntax form. The binding syntax is as follows:
+Binding a library procedure to a built-in syntax form is always explicit by providing a binding specifier in the procedure header. The binding syntax is as follows:
 
 ```antlr
 procedureHeader :=
