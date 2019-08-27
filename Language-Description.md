@@ -1310,44 +1310,6 @@ READ @file : NEW ptr;
 reads a value from channel `file`, allocates a new instance of `ptr` and passes the read value in `ptr^`. 
 
 
-#### I/O Library Mapping ####
-
-The `READ` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each designator in a `READ` statement, the language processor generates an appropriate I/O library call for the designator. Read procedures and default input channels are defined by the I/O library.
-
-Each designator `d` in a plain designator list of a `READ` statement generates a library call to procedure `Read` qualified by the identifier of the I/O library of the type of&nbsp;`d`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
-
-Given the declarations
-```Modula-2
-VAR foo : Foo; bar : Bar; baz : Baz;
-```
-a statement of the form
-```Modula-2
-READ @file : foo, bar, baz;
-```
-is replaced by the following I/O library calls:
-```Modula-2
-FooIO.Read(file, foo);
-BarIO.Read(file, bar);
-BazIO.Read(file, baz);
-```
-
-Each designator `p` in a designator list prefixed by `NEW` generates a library call to procedure `ReadNew` qualified by the identifier of the I/O library of the target type of&nbsp;`p`.
-
-Given the declarations
-```Modula-2
-TYPE FooPtr : POINTER TO Foo; BarPtr : POINTER TO Bar; BazPtr : POINTER TO Baz;
-VAR fooPtr : FooPtr; barPtr : BarPtr; bazPtr : BazPtr;
-```
-a statement of the form
-```Modula-2
-READ @file : NEW fooPtr, barPtr, bazPtr;
-```
-is replaced by the following I/O library calls:
-```Modula-2
-FooIO.ReadNew(file, fooPtr);
-BarIO.ReadNew(file, barPtr);
-BazIO.ReadNew(file, bazPtr); 
-```
 
 ### The WRITE Statement ###
 
@@ -1392,59 +1354,6 @@ A statement of the form
 WRITE @file : "Price: ", #("5;2", price), "incl. VAT\n";
 ```
 writes three values to channel `file` applying format specifier `"5;2"` to value `price`.
-
-#### I/O Library Mapping ####
-
-The `WRITE` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each output value in a `WRITE` statement, the language processor generates an appropriate I/O library call for the value. Write procedures, default output channels and the syntax of format specifiers are defined by the I/O library.
-
-Each unformatted output value `v` in a `WRITE` statement generates a library call to procedure `Write`, qualified by the identifier of the I/O library of the type of&nbsp;`v`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
-
-Given the declarations
-```Modula-2
-VAR foo : Foo; bar : Bar; baz : Baz;
-```
-a statement of the form
-```Modula-2
-WRITE @file : foo, bar, baz;
-```
-is replaced by the following I/O library calls:
-```Modula-2
-FooIO.Write(file, foo);
-BarIO.Write(file, bar);
-BazIO.Write(file, baz);
-```
-
-Each formatted output value `v` in a `WRITE` statement generates a library call to procedure `WriteF`, qualified by the identifier of the I/O library of the type of&nbsp;`v`.
-
-Given the declarations
-```Modula-2
-VAR foo : Foo; bar : Bar;
-```
-a statement of the form
-```Modula-2
-WRITE @file : foo, #(">10", bar);
-```
-is replaced by the following I/O library calls:
-```Modula-2
-FooIO.Write(file, foo);
-BarIO.WriteF(file, ">10", bar);
-```
-
-Consecutive formatted output values of the same type that share a format specifier are passed in a single call to procedure `WriteF` for the type.
-
-Given the declarations
-```Modula-2
-VAR foo1, foo2, foo3 : Foo;
-```
-a statement of the form
-```Modula-2
-WRITE @file : foo1, #(">10", foo2, foo3);
-```
-is replaced by the following I/O library calls:
-```Modula-2
-FooIO.Write(file, foo1);
-FooIO.WriteF(file, ">10", foo2, foo3);
-```
 
 
 # Operators and Expressions #
@@ -2558,7 +2467,99 @@ bindingSpecifier :=
   ;
 ```
 
- ...
+### I/O Library Mapping ###
+
+#### Binding to READ ####
+
+The `READ` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each designator in a `READ` statement, the language processor generates an appropriate I/O library call for the designator. Read procedures and default input channels are defined by the I/O library.
+
+Each designator `d` in a plain designator list of a `READ` statement generates a library call to procedure `Read` qualified by the identifier of the I/O library of the type of&nbsp;`d`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
+
+Given the declarations
+```Modula-2
+VAR foo : Foo; bar : Bar; baz : Baz;
+```
+a statement of the form
+```Modula-2
+READ @file : foo, bar, baz;
+```
+is replaced by the following I/O library calls:
+```Modula-2
+FooIO.Read(file, foo);
+BarIO.Read(file, bar);
+BazIO.Read(file, baz);
+```
+
+Each designator `p` in a designator list prefixed by `NEW` generates a library call to procedure `ReadNew` qualified by the identifier of the I/O library of the target type of&nbsp;`p`.
+
+Given the declarations
+```Modula-2
+TYPE FooPtr : POINTER TO Foo; BarPtr : POINTER TO Bar; BazPtr : POINTER TO Baz;
+VAR fooPtr : FooPtr; barPtr : BarPtr; bazPtr : BazPtr;
+```
+a statement of the form
+```Modula-2
+READ @file : NEW fooPtr, barPtr, bazPtr;
+```
+is replaced by the following I/O library calls:
+```Modula-2
+FooIO.ReadNew(file, fooPtr);
+BarIO.ReadNew(file, barPtr);
+BazIO.ReadNew(file, bazPtr); 
+```
+
+#### Binding to WRITE ####
+
+The `WRITE` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each output value in a `WRITE` statement, the language processor generates an appropriate I/O library call for the value. Write procedures, default output channels and the syntax of format specifiers are defined by the I/O library.
+
+Each unformatted output value `v` in a `WRITE` statement generates a library call to procedure `Write`, qualified by the identifier of the I/O library of the type of&nbsp;`v`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
+
+Given the declarations
+```Modula-2
+VAR foo : Foo; bar : Bar; baz : Baz;
+```
+a statement of the form
+```Modula-2
+WRITE @file : foo, bar, baz;
+```
+is replaced by the following I/O library calls:
+```Modula-2
+FooIO.Write(file, foo);
+BarIO.Write(file, bar);
+BazIO.Write(file, baz);
+```
+
+Each formatted output value `v` in a `WRITE` statement generates a library call to procedure `WriteF`, qualified by the identifier of the I/O library of the type of&nbsp;`v`.
+
+Given the declarations
+```Modula-2
+VAR foo : Foo; bar : Bar;
+```
+a statement of the form
+```Modula-2
+WRITE @file : foo, #(">10", bar);
+```
+is replaced by the following I/O library calls:
+```Modula-2
+FooIO.Write(file, foo);
+BarIO.WriteF(file, ">10", bar);
+```
+
+Consecutive formatted output values of the same type that share a format specifier are passed in a single call to procedure `WriteF` for the type.
+
+Given the declarations
+```Modula-2
+VAR foo1, foo2, foo3 : Foo;
+```
+a statement of the form
+```Modula-2
+WRITE @file : foo1, #(">10", foo2, foo3);
+```
+is replaced by the following I/O library calls:
+```Modula-2
+FooIO.Write(file, foo1);
+FooIO.WriteF(file, ">10", foo2, foo3);
+```
 
 
 
