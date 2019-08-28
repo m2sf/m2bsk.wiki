@@ -2452,9 +2452,7 @@ An invocation with an argument of an opaque type is replaced with a library cons
 
 # Syntax Binding #
 
-_Syntax Binding_ is the act of mapping library defined procedures to built-in syntax. A library procedure `p` that implements functionality for a type `T` and has been mapped to a built-in syntax form `s` is said to be _bound_ to `s` in respect of `T`. The syntax form `s` is called a [[Wirthian macro|Language-Description#wirthian-macro]]. An invocation of _s_ with a primary argument of type `T` is replaced by a procedure call to `p`.
-
-Binding a library procedure to a built-in syntax form is always explicit by providing a binding specifier in the procedure header. The binding syntax is as follows:
+Syntax Binding is the process of mapping library defined procedures to built-in syntax. A library defined procedure is explicitly bound to a given built-in syntax form by including a binding specifier within the procedure’s header. The binding specifier determines to which syntax form the procedure is bound, and it must be included in both the procedure’s definition and declaration.
 
 ```antlr
 procedureHeader :=
@@ -2466,6 +2464,11 @@ bindingSpecifier :=
   READ ( '*' )? | WRITE ( '#' )?
   ;
 ```
+
+A library procedure `p` that implements functionality for a type `T` and has been mapped to a built-in syntax form `s` is said to be _bound_ to `s` in respect of `T`. Such a procedure is said to be a binding of s. A syntax form to which a procedure may be bound is said to be bindable.
+
+A bindable syntax form `s` is a [[Wirthian macro|Language-Description#wirthian-macro]]. An invocation of _s_ with a primary argument of type `T` is replaced by a procedure call to `p`.
+
 
 ### I/O Library Mapping ###
 
