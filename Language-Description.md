@@ -2452,7 +2452,7 @@ An invocation with an argument of an opaque type is replaced with a library cons
 
 # Syntax Binding #
 
-Syntax Binding is the process of mapping library defined procedures to built-in syntax. A library defined procedure is explicitly bound to a given built-in syntax form by including a binding specifier within the procedure’s header. The binding specifier determines to which syntax form the procedure is bound, and it must be included in both the procedure’s definition and declaration.
+Syntax Binding is the process of mapping library defined procedures to built-in syntax. A library defined procedure is bound to a given built-in syntax form by including a binding specifier within the procedure’s header. The binding specifier determines to which syntax form the procedure is bound, and it must be included in both the procedure’s definition and declaration.
 
 ```antlr
 procedureHeader :=
