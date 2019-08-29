@@ -2548,7 +2548,7 @@ a statement of the form
 ```Modula-2
 RETAIN foo;
 ```
-is replaced by the following I/O library call:
+is replaced by the following library call:
 ```Modula-2
 Foo.Retain(foo);
 ```
@@ -2567,7 +2567,7 @@ a statement of the form
 ```Modula-2
 RELEASE foo;
 ```
-is replaced by the following I/O library call:
+is replaced by the following library call:
 ```Modula-2
 Foo.Release(foo);
 ```
