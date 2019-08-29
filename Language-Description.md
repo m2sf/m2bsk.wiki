@@ -2519,7 +2519,7 @@ Foo.NewWithArgs(foo, a, b, c);
 Given the binding
 ```Modula-2
 (* in module Foo *)
-PROCEDURE [NEW#] NewWithCapacity ( VAR p : Foo; capacity );
+PROCEDURE [NEW#] NewWithCapacity ( VAR p : Foo; capacity : LONGCARD );
 ```
 and declaration
 ```Modula-2
