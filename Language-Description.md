@@ -2500,7 +2500,8 @@ Foo.New(foo);
 
 Given the binding
 ```Modula-2
-PROCEDURE [NEW+] NewWithArgs ( VAR p : Foo; initVal : ARGLIST OF Value ); (* in module Foo *)
+(* in module Foo *)
+PROCEDURE [NEW+] NewWithArgs ( VAR p : Foo; initVal : ARGLIST OF Value );
 ```
 and declaration
 ```Modula-2
@@ -2517,7 +2518,8 @@ Foo.NewWithArgs(foo, a, b, c);
 
 Given the binding
 ```Modula-2
-PROCEDURE [NEW#] NewWithCapacity ( VAR p : Foo; capacity ); (* in module Foo *)
+(* in module Foo *)
+PROCEDURE [NEW#] NewWithCapacity ( VAR p : Foo; capacity );
 ```
 and declaration
 ```Modula-2
@@ -2650,8 +2652,10 @@ Each formatted output value `v` in a `WRITE` statement generates a library call 
 
 Given the bindings
 ```Modula-2
-PROCEDURE [WRITE] Write ( ch : Chan; value : Foo ); (* in module FooIO *)
-PROCEDURE [WRITE#] WriteF ( ch : Chan; fmt : ARRAY OF CHAR; values : ARGLIST OF Bar ); (* in module BarIO *)
+(* in module FooIO *)
+PROCEDURE [WRITE] Write ( ch : Chan; value : Foo );
+(* in module BarIO *)
+PROCEDURE [WRITE#] WriteF ( ch : Chan; fmt : ARRAY OF CHAR; values : ARGLIST OF Bar );
 and declarations
 ```Modula-2
 VAR foo : Foo; bar : Bar;
