@@ -2482,9 +2482,9 @@ Given a bindable syntax form `S` with a binding `p` for type `T`, an invocation 
 
 #### Binding to READ ####
 
-For each designator in a `READ` statement, the language processor generates an appropriate I/O library call for the designator. Read procedures and default input channels are defined by the I/O library.
+For each designator in a `READ` statement, the language processor generates an appropriate I/O library call. Read procedures and default input channels are defined by the I/O library.
 
-Each designator `d` in a plain designator list of a `READ` statement generates a library call to procedure `Read` qualified by the identifier of the I/O library of the type of&nbsp;`d`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
+Each designator `d` in a designator list of a `READ` statement generates a library call to procedure `Read` qualified by the identifier of the I/O library of the type of&nbsp;`d`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
 
 Given the bindings
 ```Modula-2
@@ -2513,8 +2513,7 @@ Given the binding
 ```Modula-2
 PROCEDURE [READ*] ReadNew ( ch : Chan; VAR p : FooPtr ); (* in module FooIO *)
 ```
-
-the declarations
+and the declarations
 ```Modula-2
 TYPE FooPtr : POINTER TO Foo;
 VAR fooPtr : FooPtr;
