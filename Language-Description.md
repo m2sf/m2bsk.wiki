@@ -2466,10 +2466,16 @@ bindingSpecifier :=
 ```
 A syntax form to which library defined procedures may be bound is said to be _bindable_. Procedures bound to it are called its _bindings_. While bindable syntax forms are type agnostic, its bindings are type specific, that is to say, each binding supports arguments of a specific type. For each type to be supported by a bindable syntax form, it requires a binding specific to arguments of the type.
 
-A bindable syntax form `S` is said to have a binding for type `T` where a library procedure `p` that supports arguments of `T` has been bound to `S`, and `p` is said to be bound to `S` in respect of `T`.
+A bindable syntax form `S` is said to have a binding for type `T` when a library procedure `p` that supports arguments of `T` has been bound to `S`. Procedure `p` is said to be bound to `S` in respect of `T`.
 
 
-A bindable syntax form `s` is a [[Wirthian macro|Language-Description#wirthian-macro]]. An invocation of _s_ with a primary argument of type `T` is replaced by a procedure call to `p`.
+### Syntax Transformation ###
+
+Bindable syntax forms act as [[Wirthian macro|Language-Description#wirthian-macro]]s.
+
+Given a bindable syntax form `S` with a binding `p` for type `T`, an invocation of `S` with a primary argument or argument list `a` of type `T` is replaced by a procedure call to `p`, passing `a` as parameters.
+
+`S a => T.p(a)`
 
 
 ### I/O Library Mapping ###
