@@ -2478,7 +2478,99 @@ Given a bindable syntax form `S` with a binding `p` for type `T`, an invocation 
 `S a => T.p(a)`
 
 
-### I/O Library Mapping ###
+### Memory Management Bindings ###
+
+#### Binding to NEW ###
+Given the binding
+```Modula-2
+PROCEDURE [NEW] New ( VAR p : Foo ); (* in module Foo *)
+```
+and declaration
+```Modula-2
+VAR foo : Foo;
+```
+a statement of the form
+```Modula-2
+NEW foo;
+```
+is replaced by the following I/O library call:
+```Modula-2
+Foo.New(foo);
+```
+
+Given the binding
+```Modula-2
+PROCEDURE [NEW+] NewWithArgs ( VAR p : Foo; initVal : ARGLIST OF Value ); (* in module Foo *)
+```
+and declaration
+```Modula-2
+VAR foo : Foo;
+```
+a statement of the form
+```Modula-2
+NEW foo := { a, b, c };
+```
+is replaced by the following I/O library call:
+```Modula-2
+Foo.NewWithArgs(foo, a, b, c);
+```
+
+Given the binding
+```Modula-2
+PROCEDURE [NEW#] NewWithCapacity ( VAR p : Foo; capacity ); (* in module Foo *)
+```
+and declaration
+```Modula-2
+VAR foo : Foo;
+```
+a statement of the form
+```Modula-2
+NEW foo CAPACITY n;
+```
+is replaced by the following I/O library call:
+```Modula-2
+Foo.NewWithCapacity(foo, n);
+```
+
+#### Binding to RETAIN ###
+
+Given the binding
+```Modula-2
+PROCEDURE [RETAIN] Retain ( p : Foo ); (* in module Foo *)
+```
+and declaration
+```Modula-2
+VAR foo : Foo;
+```
+a statement of the form
+```Modula-2
+RETAIN foo;
+```
+is replaced by the following I/O library call:
+```Modula-2
+Foo.Retain(foo);
+```
+
+#### Binding to RELEASE ###
+
+Given the binding
+```Modula-2
+PROCEDURE [RELEASE] Release ( VAR p : Foo ); (* in module Foo *)
+```
+and declaration
+```Modula-2
+VAR foo : Foo;
+```
+a statement of the form
+```Modula-2
+RELEASE foo;
+```
+is replaced by the following I/O library call:
+```Modula-2
+Foo.Release(foo);
+```
+
+### I/O Bindings ###
 
 #### Binding to READ ####
 
@@ -2589,7 +2681,6 @@ is replaced by the following I/O library calls:
 FooIO.Write(file, foo1);
 FooIO.WriteF(file, ">10", foo2, foo3);
 ```
-
 
 
 # Low-Level Facilities #
