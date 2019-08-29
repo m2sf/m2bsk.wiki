@@ -2655,7 +2655,9 @@ Given the bindings
 (* in module FooIO *)
 PROCEDURE [WRITE] Write ( ch : Chan; value : Foo );
 (* in module BarIO *)
-PROCEDURE [WRITE#] WriteF ( ch : Chan; fmt : ARRAY OF CHAR; values : ARGLIST OF Bar );
+PROCEDURE [WRITE#] WriteF
+  ( ch : Chan; fmt : ARRAY OF CHAR; values : ARGLIST OF Bar );
+```
 and declarations
 ```Modula-2
 VAR foo : Foo; bar : Bar;
