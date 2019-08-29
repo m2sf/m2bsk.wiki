@@ -2482,11 +2482,17 @@ Given a bindable syntax form `S` with a binding `p` for type `T`, an invocation 
 
 #### Binding to READ ####
 
-The `READ` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each designator in a `READ` statement, the language processor generates an appropriate I/O library call for the designator. Read procedures and default input channels are defined by the I/O library.
+For each designator in a `READ` statement, the language processor generates an appropriate I/O library call for the designator. Read procedures and default input channels are defined by the I/O library.
 
 Each designator `d` in a plain designator list of a `READ` statement generates a library call to procedure `Read` qualified by the identifier of the I/O library of the type of&nbsp;`d`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
 
-Given the declarations
+Given the bindings
+```Modula-2
+PROCEDURE [READ] Read ( ch : Chan; VAR value : Foo ); (* in module FooIO *)
+PROCEDURE [READ] Read ( ch : Chan; VAR value : Bar ); (* in module BarIO *)
+PROCEDURE [READ] Read ( ch : Chan; VAR value : Baz ); (* in module BazIO *)
+```
+and declarations
 ```Modula-2
 VAR foo : Foo; bar : Bar; baz : Baz;
 ```
@@ -2503,20 +2509,23 @@ BazIO.Read(file, baz);
 
 Each designator `p` in a designator list prefixed by `NEW` generates a library call to procedure `ReadNew` qualified by the identifier of the I/O library of the target type of&nbsp;`p`.
 
-Given the declarations
+Given the binding
 ```Modula-2
-TYPE FooPtr : POINTER TO Foo; BarPtr : POINTER TO Bar; BazPtr : POINTER TO Baz;
-VAR fooPtr : FooPtr; barPtr : BarPtr; bazPtr : BazPtr;
+PROCEDURE [READ*] ReadNew ( ch : Chan; VAR p : FooPtr ); (* in module FooIO *)
+```
+
+the declarations
+```Modula-2
+TYPE FooPtr : POINTER TO Foo;
+VAR fooPtr : FooPtr;
 ```
 a statement of the form
 ```Modula-2
-READ @file : NEW fooPtr, barPtr, bazPtr;
+READ @file : NEW fooPtr;
 ```
-is replaced by the following I/O library calls:
+is replaced by the following I/O library call:
 ```Modula-2
 FooIO.ReadNew(file, fooPtr);
-BarIO.ReadNew(file, barPtr);
-BazIO.ReadNew(file, bazPtr); 
 ```
 
 #### Binding to WRITE ####
