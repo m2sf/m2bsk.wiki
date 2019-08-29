@@ -2529,11 +2529,17 @@ FooIO.ReadNew(file, fooPtr);
 
 #### Binding to WRITE ####
 
-The `WRITE` statement is a [[Wirthian macro|Language-Description#wirthian-macro]]. For each output value in a `WRITE` statement, the language processor generates an appropriate I/O library call for the value. Write procedures, default output channels and the syntax of format specifiers are defined by the I/O library.
+For each output value in a `WRITE` statement, the language processor generates an appropriate I/O library call. Write procedures, default output channels and the syntax of format specifiers are defined by the I/O library.
 
 Each unformatted output value `v` in a `WRITE` statement generates a library call to procedure `Write`, qualified by the identifier of the I/O library of the type of&nbsp;`v`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
 
-Given the declarations
+Given the bindings
+```Modula-2
+PROCEDURE [WRITE] Write ( ch : Chan; value : Foo ); (* in module FooIO *)
+PROCEDURE [WRITE] Write ( ch : Chan; value : Bar ); (* in module BarIO *)
+PROCEDURE [WRITE] Write ( ch : Chan; value : Baz ); (* in module BazIO *)
+```
+and declarations
 ```Modula-2
 VAR foo : Foo; bar : Bar; baz : Baz;
 ```
@@ -2550,7 +2556,11 @@ BazIO.Write(file, baz);
 
 Each formatted output value `v` in a `WRITE` statement generates a library call to procedure `WriteF`, qualified by the identifier of the I/O library of the type of&nbsp;`v`.
 
-Given the declarations
+Given the bindings
+```Modula-2
+PROCEDURE [WRITE] Write ( ch : Chan; value : Foo ); (* in module FooIO *)
+PROCEDURE [WRITE#] WriteF ( ch : Chan; fmt : ARRAY OF CHAR; values : ARGLIST OF Bar ); (* in module BarIO *)
+and declarations
 ```Modula-2
 VAR foo : Foo; bar : Bar;
 ```
