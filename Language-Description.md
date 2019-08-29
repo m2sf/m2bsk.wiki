@@ -2473,7 +2473,7 @@ A bindable syntax form `S` is said to have a binding for type `T` when a library
 
 Bindable syntax forms act as [[Wirthian macro|Language-Description#wirthian-macro]]s.
 
-Given a bindable syntax form `S` with a binding `p` for type `T`, an invocation of `S` with a primary argument or argument list `a` of type `T` is replaced by a procedure call to `p`, passing `a` as parameters.
+Given a bindable syntax form `S` with a binding `p` for type `T`, an invocation of `S` with a primary argument or argument list `a` of type `T` is replaced by a procedure call to `p`, passing `a`.
 
 `S a => T.p(a)`
 
