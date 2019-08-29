@@ -2464,7 +2464,7 @@ bindingSpecifier :=
   READ ( '*' )? | WRITE ( '#' )?
   ;
 ```
-A syntax form to which library defined procedures may be bound is said to be _bindable_. Procedures bound to it are called its _bindings_. While bindable syntax forms are type agnostic, its bindings are type specific, that is to say, each binding supports arguments of a specific type. For each type to be supported by a bindable syntax form, it requires a binding specific to arguments of the type.
+A syntax form to which library defined procedures may be bound is said to be _bindable_. Procedures bound to it are called its _bindings_. While bindable syntax forms are type agnostic, their bindings are type specific, that is to say, each binding supports arguments of a specific type. For each type to be supported by a bindable syntax form, a binding specific to arguments of the type is required.
 
 A bindable syntax form `S` is said to have a binding for type `T` when a library procedure `p` that supports arguments of `T` has been bound to `S`. Procedure `p` is said to be bound to `S` in respect of `T`.
 
@@ -2493,7 +2493,7 @@ a statement of the form
 ```Modula-2
 NEW foo;
 ```
-is replaced by the following I/O library call:
+is replaced by the following library call:
 ```Modula-2
 Foo.New(foo);
 ```
@@ -2511,7 +2511,7 @@ a statement of the form
 ```Modula-2
 NEW foo := { a, b, c };
 ```
-is replaced by the following I/O library call:
+is replaced by the following library call:
 ```Modula-2
 Foo.NewWithArgs(foo, a, b, c);
 ```
@@ -2529,7 +2529,7 @@ a statement of the form
 ```Modula-2
 NEW foo CAPACITY n;
 ```
-is replaced by the following I/O library call:
+is replaced by the following library call:
 ```Modula-2
 Foo.NewWithCapacity(foo, n);
 ```
