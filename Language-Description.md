@@ -604,10 +604,12 @@ indeterminateType :=
   ;
 
 indeterminateField :=
-  '+' ident ':' ARRAY OF typeIdent 
+  '+' ident ':' ARRAY capacityField OF typeIdent 
   ;
+
+alias capacityField = ident;
 ```
-An indeterminate type contains an immutable hidden field to hold the capacity limit of the indeterminate field. The capacity field is initialised when an instance of an indeterminate type is allocated at runtime. Its value can be obtained using the `CAPACITY` function.
+An indeterminate type contains an embedded field of type `LONGCARD` to hold the capacity limit of the indeterminate field. The capacity field must be explicitly initialised when an instance of an indeterminate type is allocated at runtime.
 
 An instance of an indeterminate type is assignment and copy compatible to another if both are of the same type, regardless of their allocated capacity. However, when copying an instance of indeterminate type to another instance of the same type, the copy operation may overflow the target instance's capacity. In case of overflow, a runtime fault will occur.
 
