@@ -193,6 +193,9 @@
 #### indeterminateField ####
 ![Indeterminate Field](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/indeterminateField.png)
 
+#### capacityField ####
+![Capacity Field](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/capacityField.png)
+
 #### varOrFieldDeclaration ####
 ![Variable Or Field Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/varOrFieldDeclaration.png)
 
