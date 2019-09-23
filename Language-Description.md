@@ -2436,7 +2436,7 @@ An invocation of macro `TSIZE` is replaced by the [[allocation size|Language-Des
 ```Modula-2
 (*MACRO*) PROCEDURE TSIZE ( typeIdent ) : LONGCARD;
 ```
-The argument must be the identifier of a type.
+The argument must be the identifier of a type or the dereferenced identifier of a pointer type.
 
 
 ### TLIMIT ###
