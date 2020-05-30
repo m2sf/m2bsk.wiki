@@ -11,7 +11,7 @@
 [[Terms of Reference|Language-Description#terms-of-reference]]
 
 
-# Lexical Entities #
+# Lexical Entities # 
 
 ## Reserved Words ##
 `ALIAS`, `AND`, `ARGLIST`, `ARRAY`, `BEGIN`, `CAPACITY`, `CASE`, `CAST`, `CONST`, `COPY`, `DEFINITION`,
