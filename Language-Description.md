@@ -3000,14 +3000,14 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*<
 
 # Pragma Facilities #
 
-see [pragma-facilities]
+see [[pragma-facilities]]
 
 
 # Implementation Specific Information #
 
-see [Implementation-Specific-Information]
+see [[Implementation-Specific-Information]]
 
 
 # Terms of Reference #
 
-see [Terms-of-Reference]
+see [[Terms-of-Reference]]
