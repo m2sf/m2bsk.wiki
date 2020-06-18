@@ -10,10 +10,6 @@
 [[Implementation Info|Language-Description#implementation-specific-information]] |
 [[Terms of Reference|Language-Description#terms-of-reference]]
 
-
-Foo
-
-
 # Lexical Entities #
 
 ## Reserved Words ##
