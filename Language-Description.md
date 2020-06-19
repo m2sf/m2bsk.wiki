@@ -1,4 +1,5 @@
-.
+Github's Wiki Software sucks.
+
 [[Lexical Entities|Language-Description#lexical-entities]] |
 [[Syntactic Entities|Language-Description#syntactic-entities]] |
 [[Statements|Language-Description#statements]] |
