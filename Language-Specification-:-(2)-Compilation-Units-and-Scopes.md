@@ -93,7 +93,8 @@ When a client module `M` imports an import aggregator which imports and re-expor
 ```modula-2
 IMPORT CharIO; VAR char : CHAR; str : ARRAY 10 OF CHAR;
 ...
-WRITE "char: ", char; (∗ use of syntax bindings in SoleCharIO ∗) WRITE "string: ", str; (∗ use of syntax bindings in ArrayOfCharIO ∗)
+WRITE "char: ", char; (* use of syntax bindings in SoleCharIO *)
+WRITE "string: ", str; (* use of syntax bindings in ArrayOfCharIO *)
 ```
 
 ## Abstract Data Type Libraries ##
