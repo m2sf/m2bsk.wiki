@@ -155,3 +155,51 @@ The number of values stored in an array may change at runtime within the capacit
 
 * pervasive function `COUNT()` returns the value count of a non-character array
 * pervasive function `LENGTH()` returns the length of a character array, not counting its NUL terminator
+
+## Record Types ##
+
+A record type is a compound type whose components are of arbitrary types. It may be extensible or non- extensible. Its components are called fields. The number of fields is arbitrary. Its institution syntax is
+
+```antlr
+recordTypeInstitution :=
+  TYPE ident ’=’ RECORD ( ’(’ recTypeToExtend ’)’ )? fieldList ( ’;’ fieldList )* END ;
+fieldList := identList ’:’
+  ( typeIdent | arrayType | subrangeType | procedureType | OCTETSEQ ’[’ valueCount ’]’ ) ;
+alias recTypeToExtend = recordTypeIdent ;
+```
+
+An extensible record type is instituted by specifying a base type enclosed in parentheses following reserved word `RECORD` in the institution clause. A record type whose institution lacks a base type specification is non-extensible. An extensible record type that specifies `NIL` instead of a base type is called a root type.
+
+Any extensible record type inherits all the fields from its base type, including any fields the base type may have inherited. A type so defined is also called a type extension of the base type. A type extension is up- wards passing compatible to its base type, but the base type is not downwards compatible with its type extensions. A pointer to a type extension is upwards compatible with a pointer to its base type.
+
+### Records with Octet Sequence Fields ###
+
+Records may contain fields that can store a packed sequence of octets of a given non-zero length.
+
+```modula-2
+TYPE Foo = RECORD bar : OCTETSEQ [10] END; (* bar is a packed field of 10 octets *)
+```
+
+The values of such a field are of type `OCTET` and addressable by subscript. Negative indices are not supported.
+
+### Records with an Indeterminate Field ###
+
+An indeterminate field is an open array field whose capacity limit cannot be determined from its declaration. Instead it is determined during allocation at runtime. A pointer type whose target type is a record type whose last field is indeterminate at compile time is called an indeterminate type. The declaration syntax is
+
+```antlr
+indeterminateType := POINTER TO RECORD ( fieldList ’;’ )* indeterminateField END ;
+indeterminateField := ’+’ ident ’:’ ARRAY capacityField OF typeIdent ;
+alias capacityField = ident ;
+```
+
+An indeterminate type contains an embedded field of type `LONGCARD` to hold the capacity limit of the indeterminate field. The capacity field must be initialised when an instance of the type is allocated at runtime.
+
+When allocating an instance using the `NEW` statement, the capacity field is initialised implicitly. When allocating an instance using library procedure `Storage.Allocate` directly, the capacity field must be initialised explicitly.
+
+```modula-2
+TYPE Foo = POINTER TO RECORD (∗ arbitrary fields ∗) + bar : ARRAY capacity OF CARDINAL END;
+Storage.Allocate(foo, TSIZE(Foo, 1000)); foo^.capacity := 1000; (∗ explicit initialisation ∗)
+```
+
+An instance of an indeterminate type is assignment and copy compatible to another if both are of the same type, regardless of their allocated capacity. However, when copying one instance to another, the operation may overflow the target instance’s capacity. When such an overflow is detected, a runtime fault will occur.
+
