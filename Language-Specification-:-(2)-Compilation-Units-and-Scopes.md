@@ -10,6 +10,6 @@ Identifiers that are predefined by the language are pervasive, that is, they are
 
 Constants and aliases are visible in the scope in which they are defined or declared from the point forward where they are defined or declared. That is, they must be defined or declared before they are referenced.
 
-## Visibility of Types, Procedures and Variables ###
+### Visibility of Types, Procedures and Variables ###
 
 Types, procedures and variables are visible in the entire scope in which they are defined or declared. That is, they may be referenced before they are defined or declared.
