@@ -12,7 +12,7 @@ aliasDeclaration := namedAliasDecl | wildcardAliasDecl ;
 
 ### Named Alias Declaration ###
 
-A named alias declaration specifies one or more aliases to be declared explicitly by their name. An alias dec- laration for a single alias specifies its translation explicitly. The alias must match the unqualified identifier of its translation. An alias declaration for multiple aliases specifies their translations implicitly by qualified wildcard.
+A named alias declaration specifies one or more aliases to be declared explicitly by their name. An alias declaration for a single alias specifies its translation explicitly. The alias must match the unqualified identifier of its translation. An alias declaration for multiple aliases specifies their translations implicitly by qualified wildcard.
 
 ```antlr
 namedAliasDecl := aliasName ( ’=’ qualifiedName | ( ’,’ aliasName )* ’=’ qualifiedWildcard ) ;
