@@ -12,7 +12,10 @@
 ### Schroedinger's Tokens ###
 
 Tokens that may represent a reserved word or an identifier. The ambiguity is resolved during syntax analysis.
-See [Schrödinger's token](https://www.semanticscholar.org/paper/Schr%C3%B6dinger-s-token-Aycock-Horspool/8ce9d8c6338874bf4b2413b6ce70778660822857)
+
+`ADDRESS`. `CAPACITY`, `CAST`, `NIL`
+
+See also [Schrödinger's token](https://www.semanticscholar.org/paper/Schr%C3%B6dinger-s-token-Aycock-Horspool/8ce9d8c6338874bf4b2413b6ce70778660822857)
 
 
 ## Special Symbols ##
