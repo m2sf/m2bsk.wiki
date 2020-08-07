@@ -4,7 +4,7 @@
 
 Expressions are evaluated according to the precedence level and associativity of the operators within the expression. Operators of higher precedence are evaluated before operators of lower precedence. Where operators have the same precedence, their associativity determines evaluation order. For left-associative operators of the same precedence the evaluation order is left to right. The properties of operators are given in the table below:
 
-|Operator |Math Symbols |Arity  |Position |Associativity     |Precedence  |
+|Operator |Math Symbols |Arity  |Position |Associativity     |  Precedence|
 |---------|-------------|-------|---------|------------------|------------|
 | `=`     |=            |binary |infix    |non-associative   |  (lowest) 1|
 | `#`     |&ne;         |binary |infix    |non-associative   |  (lowest) 1|
