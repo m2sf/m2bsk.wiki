@@ -80,7 +80,7 @@ alias lowerBound, upperBound = constExpression ;
 alias ordinalType = typeIdent ;
 ```
 
-A subrange type is always upwards compatible with its base type, but a base type is not downwards com- patible with its subtypes. This restriction exists because any value of a subrange type is always a legal value of its base type but a value of a base type is not necessarily a legal value of its subrange type.
+A subrange type is always upwards compatible with its base type, but a base type is not downwards compatible with its subtypes. This restriction exists because any value of a subrange type is always a legal value of its base type but a value of a base type is not necessarily a legal value of its subrange type.
 
 ## Enumeration Types ##
 
@@ -108,3 +108,50 @@ Enumerated values must generally be qualified by their type identifier to avoid 
 ```modula-2
 VAR colour : Colour; colour := Red; (* unqualified use in assignment *)
 ```
+
+### Enumeration Type Extension ###
+
+An enumeration type may be instituted as an extension of another enumeration type. Such a type is called a type extension and the type it extends is called its base type. To institute a type extension of an enumeration type, the identifier list within the institution clause is preceded with the identifier of the base type marked by prefix `+`. An extension type inherits all the enumerated values of its base type along with their enumeration values.
+
+A type institution clause of the form
+
+```modula-2
+TYPE MoreColour = ( +Colour, Orange, Magenta, Cyan );
+```
+
+institutes an enumeration type as an extension of enumeration type with six enumerated values `Red` , `Green` , `Blue` , `Orange`, `Magenta` and `Cyan` whose enumeration values are 0 to 5 respectively.
+
+An enumeration type is always downwards compatible with any of its type extensions, but an enumeration type extension is not upwards compatible with its base type. This restriction exists because any value of a base type is always a legal value of its extension type but the reverse is not necessarily the case.
+
+## Set Types ##
+
+A set type is a collection type that represents a mathematical set of unique finite values and whose value type is an enumeration type. The syntax for its institution is
+
+```antlr
+setTypeInstitution := TYPE ident ’=’ SET OF enumTypeIdent ;
+```
+
+The value type determines the finite values of the set type. Each value may be stored in the set at most once. Value constructor `{*}` denotes the universal set. The maximum number of elements in a set type is defined by constant `Impl.MaxSetElements`. Its value is implementation defined but must not be less than 128.
+
+Enumerated values may be referenced unqualified when passed to procedures `INSERT` and `REMOVE`, in a membership test expression, within an explicitly typed structured value or within an untyped structured value in an assignment to a set, provided that the value type of the target set matches the enumeration type.
+
+## Array Types ##
+
+An array type is an indexed collection type with a non-zero capacity limit and a value type. Capacity limit and value type are specified in its institution clause.
+
+```antlr
+arrayTypeInstitution := TYPE ident ’=’ ARRAY capacityLimit OF valueTypeIdent ;
+```
+
+The capacity limit determines the maximum number of values that can be stored in an instance of the type. The value type is the type of its storable values. The index type is always `[0..capacityLimit-1] OF LONGCARD`.
+
+Values are stored contiguously from the lowest index which is always zero, up to the highest index which is dynamically bounded. Values are addressed by their indexed position within the array using subscript notation.
+
+Character arrays are always and implicitly terminated by an ISO646 NUL control character `0u0`.
+
+### Dynamic Bounding ###
+
+The number of values stored in an array may change at runtime within the capacity limit of its type. To this end, arrays are internally represented by a record that consists of a value count field and a payload field. The value count field holds the number of values and the payload field holds the values stored in the array.
+
+* pervasive function `COUNT()` returns the value count of a non-character array
+* pervasive function `LENGTH()` returns the length of a character array, not counting its NUL terminator
