@@ -323,3 +323,38 @@ iterates over all key-value pairs of `dict`.
 ## The EXIT Statement ##
 
 The EXIT statement is a control-flow statement used within the body of a `LOOP`, `WHILE`, `REPEAT` or `FOR` statement to terminate execution of the loop and transfer control to the first statement after its body. The `EXIT` statement may only occur within the body of loop statements. Non-compliance will cause a compile time error.
+
+## The READ Statement ##
+
+The `READ` statement reads one or more values from a communications channel and transfers the values in a
+non-empty variadic list of designators. Its syntax is
+
+```antlr
+readStmt := READ ( ’@’ chan ’:’ )? NEW? designator ( ’,’ designator )*
+```
+
+where `chan` is the designator of a communications channel.
+
+A statement of the form
+
+```modula-2
+READ @file : foo, bar, baz;
+```
+
+reads three values from channel `file` and passes them in `foo`, `bar` and `baz`.
+
+The communications channel may be omitted in which case a default input channel is used.
+
+A statement of the form `READ foo` reads a value from the default input channel and passes it in variable `foo`.
+
+The list of designators may be prefixed by reserved word `NEW` to allocate new memory for each value read. In
+this case every designator must designate a value of a pointer type and its value must be `NIL`.
+
+A statement of the form
+
+```modula-2
+READ @file : NEW ptr;
+```
+reads a value from channel `file`, allocates a new instance of `ptr` and passes the read value in `ptr^`.
+
+
