@@ -1,3 +1,5 @@
+# Aliases, Constants and Variables #
+
 ## Aliases ##
 
 An alias represents the unqualified name of a qualified identifier. The unqualified name is called alias and the qualified identifier it represents is called its translation. An alias may be instituted within implementation and program modules only. It is visible only within the scope in which it is declared and its translation must be visible within that scope. Aliases may be declared explicitly by name or implicitly by wildcard.*
