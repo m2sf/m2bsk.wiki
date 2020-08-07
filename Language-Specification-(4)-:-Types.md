@@ -8,7 +8,7 @@ A type is a classification of units of data that determines storage representati
 
 A type definition may specify any type constructor except the indeterminate type constructor.
 
-```anltr
+```antlr
 typeDefClause := TYPE ( typeDefinition ’;’ )+ ;
 typeDefinition := ident ’=’ ( OPAQUE | type ) ;
 type := aliasType | derivedType | subrangeType | enumType |
