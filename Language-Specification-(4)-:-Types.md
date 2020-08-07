@@ -203,3 +203,76 @@ Storage.Allocate(foo, TSIZE(Foo, 1000)); foo^.capacity := 1000; (* explicit init
 
 An instance of an indeterminate type is assignment and copy compatible to another if both are of the same type, regardless of their allocated capacity. However, when copying one instance to another, the operation may overflow the target instance’s capacity. When such an overflow is detected, a runtime fault will occur.
 
+## Procedure Types ##
+
+A procedure type is a reference type whose legal values are references to procedures or functions that match the signature associated with the type. The signature is specified within its institution clause
+
+```antlr
+procedureTypeInstitution :=
+  TYPE ident ’=’ PROCEDURE ( ’(’ formalType ( ’,’ formalType )* ’)’ )? ( ’:’ returnedType )? ;
+```
+
+The instance of a procedure type may store any reference to a procedure or function whose signature matches the procedure signature associated with the procedure type or the invalid pointer `NIL`. The signatures of a procedure and a procedure type match if their respective formal types exactly match, that is, including any formal type attributes and including any return type.
+
+## Formal Types ##
+
+A type specification for a procedure parameter is called a formal type. It may be associated with a formal type attribute. A formal type attribute determines the parameter passing convention of parameters of the formal type.
+
+```antlr
+formalType := ( CONST | VAR )? nonAttrFormalType ;
+```
+
+A formal type may be a type identifier, an open array type, a casting formal type or a variadic formal type.
+
+```antlr
+nonAttrFormalType := simpleFormalType | castingFormalType | variadicFormalType ;
+simpleFormalType := ( ARRAY OF )? typeIdent ;
+```
+
+### Formal Open Array Types ###
+
+An open array type is an array type whose capacity limit is indeterminate at compile time. The capacity and value count of a parameter of a formal open array type are determined at runtime when an argument is passed to it.
+
+```antlr
+formalOpenArrayType := ARRAY OF typeIdent ;
+```
+
+### Casting Formal Types ###
+
+A casting formal type is a formal type with implicit cast semantics. An argument that is passed to a parameter of a casting formal type is implicitly cast to the formal type. The use of casting formal type syntax must be enabled by import of special module `UNSAFE`.
+
+There are two casting formal types: `CAST` `ADDRESS` and `CAST` `OCTETSEQ`.
+
+```antlr
+castingFormalType := CAST ( ADDRESS | OCTETSEQ ) ;
+```
+
+#### Formal Type CAST ADDRESS ####
+
+Formal type `CAST` `ADDRESS` imposes an implicit cast to type `UNSAFE.ADDRESS`.
+
+For semantics, see chapter Low-Level Facilities.
+
+#### Formal Type CAST OCTETSEQ ####
+
+Formal type `CAST` `OCTETSEQ` imposes an implicit cast to a sequence of octets.
+
+For semantics, see chapter Low-Level Facilities.
+
+### Variadic Formal Types ###
+
+A variadic formal type is a formal list type whose arity is indeterminate. Its argument count cannot be determined from its declaration and may vary. A parameter of a formal variadic type may be passed a variable number of arguments. The argument count is determined when a procedure with a variadic formal parameter is invoked.
+
+```antlr
+variadicFormalType := ARGLIST OF typeIdent ;
+```
+
+## Alignment ##
+
+Alignment of components within compound types is implementation dependent, and under certain circumstances target platform dependent. There are however four exceptions for which alignment is language defined.
+
+The following data are always packed
+* the values of arrays of type `CHAR` or a subrange thereof are always octet aligned
+* the values of arrays of type `OCTET` or a subrange thereof are always octet aligned
+* the values of sequences of type `OCTETSEQ` or `CAST` `OCTETSEQ` are always octet aligned
+* enumerated values in enumerated sets are always bitmapped, their bit index is their ordinal value
