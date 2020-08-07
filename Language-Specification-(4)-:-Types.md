@@ -197,7 +197,7 @@ An indeterminate type contains an embedded field of type `LONGCARD` to hold the 
 When allocating an instance using the `NEW` statement, the capacity field is initialised implicitly. When allocating an instance using library procedure `Storage.Allocate` directly, the capacity field must be initialised explicitly.
 
 ```modula-2
-TYPE Foo = POINTER TO RECORD (* arbitrary fields *) + bar : ARRAY capacity OF LONGCARD END;
+TYPE Foo = POINTER TO RECORD (* arbitrary fields *) + bar : ARRAY capacity OF Bar END;
 Storage.Allocate(foo, TSIZE(Foo, 1000)); foo^.capacity := 1000; (* explicit initialisation *)
 ```
 
