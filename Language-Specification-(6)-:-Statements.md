@@ -41,4 +41,8 @@ TYPE BaseColours = SET OF BaseColour; ExtColours = SET OF ExtColour;
 VAR baseColours : BaseColours; extColours : ExtColours;
 ```
 
-* a statement of the form ```modula-2 COPY extColours := baseColours``` copies set `baseColours` to set `extColours`
+* a statement of the form
+```modula-2
+COPY extColours := baseColours
+```
+copies set `baseColours` to set `extColours`
