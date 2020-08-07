@@ -1,12 +1,18 @@
 # Lexical Entities #
 
 ## Reserved Words ##
+
+### Classical Tokens ###
+
 `ALIAS`, `AND`, `ARGLIST`, `ARRAY`, `BEGIN`, `CAPACITY`, `CASE`, `CAST`, `CONST`, `COPY`, `DEFINITION`,
 `DIV`, `DO`, `ELSE`, `ELSIF`, `END`, `EXIT`, `FOR`, `IF`, `IMPLEMENTATION`, `IMPORT`, `IN`, `LOOP`, `MOD`,
 `MODULE`, `NEW`, `NOT`, `OF`, `OPAQUE`, `OR`, `POINTER`, `PROCEDURE`, `READ`, `RECORD`, `RELEASE`, `REPEAT`,
 `RETAIN`, `RETURN`, `SET`, `THEN`, `TO`, `TYPE`, `UNTIL`, `VAR`, `WHILE`, `WRITE`;
 
-**Note** `CAPACITY` and `CAST` are [Schrödinger's token](https://www.semanticscholar.org/paper/Schr%C3%B6dinger-s-token-Aycock-Horspool/8ce9d8c6338874bf4b2413b6ce70778660822857)s, both reserved word and built-in identifier.
+### Schroedinger's Tokens ###
+
+Tokens that may represent a reserved word or an identifier. The ambiguity is resolved during syntax analysis.
+See [Schrödinger's token](https://www.semanticscholar.org/paper/Schr%C3%B6dinger-s-token-Aycock-Horspool/8ce9d8c6338874bf4b2413b6ce70778660822857)
 
 
 ## Special Symbols ##
