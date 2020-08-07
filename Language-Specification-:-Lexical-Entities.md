@@ -52,6 +52,7 @@ ForeignIdent :=
 ForeignIdentTail :=
   ( '$' | '_' ) ( Letter | Digit )+ ;
 ```
+Foreign identifiers are disabled by default. Their use must be enabled by compiler option or by pragma.
 
 [*] When interfacing to foreign APIs, the `FFIDENT` pragma is used for identifier mapping instead.
 
@@ -59,7 +60,7 @@ ForeignIdentTail :=
 Numeric literals denote numeric values, either real number values, whole number values or character code values.
 
 ### Real Numbers ###
-Real number values are always given in decimal notation, start with an [integral part](https://github.com/m2sf/m2bsk/wiki/Language-Description#integral-part), followed by an optional [fractional part](https://github.com/m2sf/m2bsk/wiki/Language-Description#fractional-part), followed by an optional exponent part.
+Real number values are always given in decimal notation, start with an [integral part](https://github.com/m2sf/m2bsk/wiki/Language-Description#integral-part), followed by an optional [fractional part](https://github.com/m2sf/m2bsk/wiki/Language-Description#fractional-part), followed by an optional exponent.
 
 ```antlr
 RealNumber := integralPart fractionalPart? exponentialPart? ;
@@ -110,7 +111,7 @@ Quoted literals denote text. They are delimited by single quotes `'` or double q
 QuotedLiteral := SingleQuotedLiteral | DoubleQuotedLiteral ;
 ```
 
-A single quoted literal may contain double quotes but not single quotes. A double quoted literal may contain single quotes but not double quotes. A quoted literal may contain whitespace but not any control codes. It may not span multiple lines.
+A single quoted literal may contain double quotes but not single quotes. A double quoted literal may contain single quotes but not double quotes. A quoted literal may contain whitespace but no tabulator, no newline, nor any other control codes. As a result, it may not span multiple lines.
 
 ```antlr
 SingleQuotedLiteral := "'" ( AnyPrintableExceptSingleQuote | EscSeq )* "'" ;
@@ -118,7 +119,7 @@ SingleQuotedLiteral := "'" ( AnyPrintableExceptSingleQuote | EscSeq )* "'" ;
 DoubleQuotedLiteral := '"' ( AnyPrintableExceptDoubleQuote | EscSeq )* '"' ;
 ```
 
-Backslash escape sequences may be used to insert newline and tabulator control codes into a quoted literal. Escape sequence `\n` inserts newline and `\t` inserts tabulator. A verbatim backslash must be escaped as `\\`. No other escape sequences shall be supported.
+Backslash escape sequences may be used to denote newline and tabulator control codes within a quoted literal. Escape sequence `\n` denotes newline and `\t` denotes tabulator. A verbatim backslash must be escaped as `\\`. No other escape sequences shall be supported.
 
 ```antlr
 EscSeq := '\' ( 'n' | 't' | '\' ) ;
@@ -134,12 +135,12 @@ Whitespace `ASCII(0x20)` terminates a symbol, except within quoted literals, pra
 
 ### Tabulator ###
 
-Tabulator `ASCII(0x09)` terminates a symbol, except within pragmas and comments. It may not occur within quoted literals.
+Tabulator `ASCII(0x09)` terminates a symbol, except within pragmas and comments.
 
 
 ### Newline ###
 
-`ASCII-CR`, `ASCII-LF` and `ASCII-CR` immediately followed by `ASCII-LF` are interpreted as a single newline. Newline terminates a symbol, except within pragmas and block comments. It may not occur within quoted literals. Newline increments the line counter and resets the column counter for use in informational, warning and error messages.
+Newline terminates a symbol, except within pragmas and block comments. A newline increments the line counter and resets the column counter used in compile-time messages.
 
 
 ## Comments ##
@@ -154,7 +155,7 @@ LineComment := '!' ( AnyPrintable | Tabulator )* Newline ;
 
 
 ### Block Comments ###
-Block comments are delimited by block comment delimiters `(*` and `*)`. Block comments may span multiple lines and may be nested up to a maximum of ten levels including the outermost comment.
+Block comments are delimited by block comment delimiters `(*` and `*)`. Block comments may span multiple lines and may be nested up to a maximum of nine levels, not counting the outermost comment.
 
 ```antlr
 BlockComment := '(*' ( BlockComment | AnyPrintable | Tabulator | Newline )* '*)' ;
