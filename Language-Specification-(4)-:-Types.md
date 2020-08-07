@@ -197,8 +197,8 @@ An indeterminate type contains an embedded field of type `LONGCARD` to hold the 
 When allocating an instance using the `NEW` statement, the capacity field is initialised implicitly. When allocating an instance using library procedure `Storage.Allocate` directly, the capacity field must be initialised explicitly.
 
 ```modula-2
-TYPE Foo = POINTER TO RECORD (∗ arbitrary fields ∗) + bar : ARRAY capacity OF CARDINAL END;
-Storage.Allocate(foo, TSIZE(Foo, 1000)); foo^.capacity := 1000; (∗ explicit initialisation ∗)
+TYPE Foo = POINTER TO RECORD (* arbitrary fields *) + bar : ARRAY capacity OF CARDINAL END;
+Storage.Allocate(foo, TSIZE(Foo, 1000)); foo^.capacity := 1000; (* explicit initialisation *)
 ```
 
 An instance of an indeterminate type is assignment and copy compatible to another if both are of the same type, regardless of their allocated capacity. However, when copying one instance to another, the operation may overflow the target instance’s capacity. When such an overflow is detected, a runtime fault will occur.
