@@ -357,4 +357,52 @@ READ @file : NEW ptr;
 ```
 reads a value from channel `file`, allocates a new instance of `ptr` and passes the read value in `ptr^`.
 
+## The WRITE Statement ##
+
+The `WRITE` Statement statement writes one or more values to a communications channel. Its syntax is
+
+```antlr
+writeStmt := WRITE ( ’@’ chan ’:’ )? outputArgs ( ’,’ outputArgs )* ;
+outputArgs := formattedArgs | unformattedArgs ;
+formattedArgs := ’#’ ’(’ fmtStr, expressionList ’)’ ;
+alias unformattedArgs = expressionList ;
+```
+
+where `chan` is the designator of a communications channel and `fmtStr` is a format specifier string.
+
+A statement of the form
+
+```modula-2
+WRITE @file : foo, bar, baz;
+```
+
+writes the values `foo`, `bar` and `baz` to channel `file`.
+
+The communications channel may be omitted in which case a default output channel is used.
+
+A statement of the form `WRITE foo` writes the value of `foo` to the default output channel.
+
+The list of output values may include formatted and unformatted values. A formatted value or value list is preceded by a format specifier, enclosed in parentheses and preceded by `#`.
+
+A statement of the form
+
+```modula-2
+WRITE @file : "Price: ", #("5:3;2", price), "incl. VAT\n";
+```
+
+writes three values to channel `file` applying format specifier "5:3;2" to value `price`.
+
+Format specifiers are library defined but language specified for all built-in types, their interpretation takes place within the IO library. The syntax of format specifiers for built-in types is described in the Appendix.
+
+## The NOP Statement ##
+
+The `NOP` statement represents an explicit empty statement.
+
+The grammar forbids empty loops and blocks. When intended, the `NOP` statement must be used instead.
+
+```modula-2
+WHILE stream.nextChar() = ’ ’ DO (* skip all whitespace *)
+  NOP
+END; (* WHILE *)
+```
 
