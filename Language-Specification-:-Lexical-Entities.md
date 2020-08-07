@@ -41,8 +41,9 @@ Identifiers denote predefined or user defined names for syntactic entities. A st
 ```antlr
 StdIdent := Letter ( Letter | Digit )* ;
 ```
+### Foreign Identifiers ###
 
-A foreign identifier may also contain leading, non-trailing, non-consecutive `$` characters and non-leading, non-trailing, non-consecutive `_` characters. Foreign identifiers are used in connection with foreign library APIs. Their use is enabled by pragma or compiler option.
+A foreign identifier may also contain leading, non-trailing, non-consecutive `$` characters and non-leading, non- trailing, non-consecutive `_` characters. Foreign identifiers are used to provide APIs written in Modula-2 that must conform to a foreign API naming convention.*
 
 ```antlr
 ForeignIdent :=
@@ -52,6 +53,7 @@ ForeignIdentTail :=
   ( '$' | '_' ) ( Letter | Digit )+ ;
 ```
 
+[*] When interfacing to foreign APIs, the `FFIDENT` pragma is used for identifier mapping instead.
 
 ## Numeric Literals ##
 Numeric literals denote numeric values, either real number values, whole number values or character code values.
