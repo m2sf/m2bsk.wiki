@@ -215,3 +215,10 @@ The bifix operator `(` ... `)` denotes sub-expression precedence. In an expressi
 ### Function Call ###
 
 A designator followed by a possibly empty parameter list denotes a function call. The parentheses are mandatory.
+
+## Operations by Type ##
+
+|         |= |<  | >  | +   | -x | * | / | `DIV` | `AND` | `NOT` | :: |
+|         |# |<= | >= | x-y |    |   |   | `MOD` | `OR`  |       |    |
+|---------|--|---|----|-----|----|---|---|-------|-------|-------|----|
+|BOOLEAN  |&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&bullet;|----|
