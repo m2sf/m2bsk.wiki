@@ -228,3 +228,12 @@ A designator followed by a possibly empty parameter list denotes a function call
 |Cardinal Types |&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&bullet;|&mdash;|&bullet;|&mdash;|&mdash;|&bullet;|
 |Integer Types |&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&bullet;|&mdash;|&mdash;|&bullet;|
 |Real Number Types |&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&bullet;|
+
+| |`ORD()`<br>&nbsp; |`PRED()`<br>`SUCC()` |`ABS()`<br>&nbsp; |`ODD()`<br>&nbsp; |`SGN()`<br>&nbsp; |`POW2()`<br>`LOG2()` |`ENTIER()`<br>&nbsp; |`TMIN()`<br>`TMAX()` | `TSIZE()`<br>&nbsp; |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|BOOLEAN  |&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&bullet;|
+|Enumerations |&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&bullet;|
+|Character Types |&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&bullet;|
+|Cardinal Types |&bullet;|&bullet;|&mdash;|&bullet;|&mdash;|&bullet;|&mdash;|&bullet;|&bullet;|
+|Integer Types |&bullet;|&bullet;|&mdash;|&bullet;|&bullet;|&mdash;|&mdash;|&bullet;|&bullet;|
+|Real Number Types |&mdash;|&mdash;|&bullet;|&mdash;|&bullet;|&mdash;|&bullet;|&bullet;|&bullet;|
