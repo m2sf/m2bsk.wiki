@@ -177,3 +177,41 @@ The subscript operator `[` `]` with a subscript followed by suffix `..` denotes 
 ### Concatenation ###
 
 The binary infix operator `&` denotes concatenation. An expression of the form `a & b` returns the concatenation product of `a` and `b`. Both operands must be of a collection type. The value types of the operands must be copy compatible to the L-Value to which the expression is copied or passed to.
+
+## Designation Operations ##
+
+### Subscript Addressing ##
+
+The postfix operator `[` ... `]` denotes subscript addressing. The operator encloses a subscript or a range of subscripts. The operand must be the designator of an array. Subscripts must be of a whole number type.
+
+A sole subscript addresses a single value. A paired subscript addresses a range of values.
+* An expression of the form `a[i]` designates the value of `a` at subscript `i`
+* An expression of the form `a[i..j]` designates the value range of `a` from subscript `i` to `j`
+
+Non-negative subscripts represent positions relative to the first value.
+* index i = `i::LONGCARD` ∀ i ∈ { τwhole | 0 ≤ i ≤ count a ∧ i < capacity a }
+
+Negative subscripts represent positions relative to the position after the last value.
+* index i = `COUNT(a)-ABS(i)::LONGCARD` ∀ i ∈ { τwhole | i < 0 ∧ abs i < count a }
+
+### Pointer Dereference ###
+
+The unary postfix operator `^` denotes pointer dereference. An expression of the form `p^` designates the entity referenced by pointer `p` where `p` must be of a pointer type.
+
+### Name and Field Selection ###
+
+Binary infix operator `.` denotes name selection when its left operand is a qualifier of a qualified name, and field selection when it is the identifier of a record or record field. A designator `a.b` designates `b` qualified by `a`.
+
+## Miscellaneous Operations ##
+
+### Type Conversion ###
+
+The binary infix operator `::` denotes type conversion. An expression of the form `T :: v` converts value `v` to type `T` and returns the converted value. The left operand must be a type identifier. The right operand may be a value or expression of any convertible type.
+
+### Sub-Expression Precedence ###
+
+The bifix operator `(` ... `)` denotes sub-expression precedence. In an expression of the form `a % (b ~ c)` , the evaluation of (b ~ c) takes precedence for arbitrary operators % and ~ regardless of their precedence levels.
+
+### Function Call ###
+
+A designator followed by a possibly empty parameter list denotes a function call. The parentheses are mandatory.
