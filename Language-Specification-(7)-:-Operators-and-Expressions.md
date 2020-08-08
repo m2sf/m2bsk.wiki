@@ -220,7 +220,7 @@ A designator followed by a possibly empty parameter list denotes a function call
 
 ### Elementary Types ###
 
-| |=<br># |< <br> <= | > <br> >=  | + <br> x-y  | -x <br>&nbsp; | * <br>&nbsp; | / <br>&nbsp; | `DIV` <br> `MOD` | `AND` <br> `OR` | `NOT` <br>&nbsp; | :: <br>&nbsp; |
+| |`=`<br>`#` |`<` <br> `<=` | `>` <br> `>=`  | `+` <br> `x-y`  | `-x` <br>&nbsp; | `*` <br>&nbsp; | `/` <br>&nbsp; | `DIV` <br> `MOD` | `AND` <br> `OR` | `NOT` <br>&nbsp; | `::` <br>&nbsp; |
 |:--------|:-:|:-:|:--:|:---:|:--:|:-:|:-:|:-----:|:-----:|:-----:|:--:|
 |BOOLEAN  |&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&bullet;|&mdash;|
 |Enumerations |&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|
@@ -249,7 +249,7 @@ A designator followed by a possibly empty parameter list denotes a function call
 
 ### Pointer Types ###
 
-| |`=`<br>'#' |`^`<br>&nbsp; |`NEW`<br>`RELEASE` |`TSIZE()`<br>&nbsp; |
+| |`=`<br>`#` |`^`<br>&nbsp; |`NEW`<br>`RELEASE` |`TSIZE()`<br>&nbsp; |
 |:--|:-:|:-:|:-:|:-:|
 |OPAQUE |&bullet;|&mdash;|&bullet;|&bullet;|
 |POINTER |&bullet;|&bullet;|&bullet;|&bullet;|
