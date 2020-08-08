@@ -266,6 +266,12 @@ A designator followed by a possibly empty parameter list denotes a function call
 
 | |`=`<br>`#` |`<`<br>`<=` |`>`<br>`>=` |`==`<br>&nbsp; |`IN`<br>&nbsp; |`+`<br>`\` |`&`<br>&nbsp; |`*`<br>`/` |`a[i]`<br>&nbsp; |`a[i..]`<br>`a[i..j]` |`.`<br>&nbsp; |`COPY`<br>&nbsp; |`FOR`<br>&nbsp; |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|SET|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&bullet;|&mdash;|&mdash;|&mdash;|&bullet;|&bullet;|
+|ARRAY|&bullet;|&mdash;|&mdash;|&bullet;|&mdash;|&mdash;|&bullet;|&mdash;|&bullet;|&bullet;|&mdash;|&bullet;|&bullet;|
+|&nbsp;&nbsp;OF CHAR|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&bullet;|&mdash;|&bullet;|&bullet;|&mdash;|&bullet;|&bullet;|
+|&nbsp;&nbsp;OF UNICHAR|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&bullet;|&mdash;|&bullet;|&bullet;|&mdash;|&bullet;|&bullet;|
+|RECORD|&bullet;|&mdash;|&mdash;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&bullet;|&mdash;|
+|OCTETSEQ|&bullet;|:-:|:-:|&bullet;|:-:|:-:|:-:|:-:|&bullet;|:-:|:-:|&bullet;|&bullet;|
 
 ### Formal Types ###
 
