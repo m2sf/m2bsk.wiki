@@ -258,7 +258,7 @@ A designator followed by a possibly empty parameter list denotes a function call
 ### Procedure Types ###
 
 | |`=`<br>`#` |`p(...)`<br>&nbsp; |`TSIZE()`<br>&nbsp; |
-|:--|:-:|:-:|:-:|:-:|
+|:--|:-:|:-:|:-:|
 |POINTER |&bullet;|&bullet;|&bullet;|
 
 
