@@ -271,7 +271,7 @@ A designator followed by a possibly empty parameter list denotes a function call
 |&nbsp;&nbsp;OF CHAR|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&bullet;|&mdash;|&bullet;|&bullet;|&mdash;|&bullet;|&bullet;|
 |&nbsp;&nbsp;OF UNICHAR|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&bullet;|&mdash;|&bullet;|&bullet;|&mdash;|&bullet;|&bullet;|
 |RECORD|&bullet;|&mdash;|&mdash;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&bullet;|&mdash;|
-|OCTETSEQ|&bullet;|:-:|:-:|&bullet;|:-:|:-:|:-:|:-:|&bullet;|:-:|:-:|&bullet;|&bullet;|
+|OCTETSEQ|&bullet;|&mdash;|&mdash;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&mdash;|&mdash;|&bullet;|&bullet;|
 
 ### Formal Types ###
 
