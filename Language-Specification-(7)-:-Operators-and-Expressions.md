@@ -167,3 +167,13 @@ The binary infix operator `*` denotes set intersection when its operands are of 
 ### Symmetric Set Difference ###
 
 The binary infix operator `/` denotes symmetric set difference when its operands are of a set type. An expression of the form `a / b` returns the symmetric set difference `a` △ `b`. Both operands must be of a set type. The value types of the operands must match.
+
+## Collection Operations ##
+
+### Insertion ###
+
+The subscript operator `[` `]` with a subscript followed by suffix `..` denotes insertion. An assignment of the form `a[i..] := v` inserts value `v` into array `a` at subscript `i`. The operand must be of an array type. An insertion designator may only appear as an L-value on the left side of an assignment.
+
+### Concatenation ###
+
+The binary infix operator `&` denotes concatenation. An expression of the form `a & b` returns the concatenation product of `a` and `b`. Both operands must be of a collection type. The value types of the operands must be copy compatible to the L-Value to which the expression is copied or passed to.
