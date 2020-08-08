@@ -4,36 +4,102 @@
 
 Expressions are evaluated according to the precedence level and associativity of the operators within the expression. Operators of higher precedence are evaluated before operators of lower precedence. Where operators have the same precedence, their associativity determines evaluation order. For left-associative operators of the same precedence the evaluation order is left to right. The properties of operators are given in the table below:
 
-|Operator |Math Symbols |Arity  |Position |Associativity     |  Precedence|
-|---------|-------------|-------|---------|------------------|------------|
-| `=`     |=            |binary |infix    |non-associative   |  (lowest) 1|
-| `#`     |&ne;         |binary |infix    |non-associative   |  (lowest) 1|
-| `<`     |&lt; and &#8826; and &sub;  |binary |infix    |non-associative   |  (lowest) 1|
-| `<=`    |&le; and &#8828; and &sube; |binary |infix    |non-associative   |  (lowest) 1|
-| `>`     |&gt; and &#8827; and &sup;  |binary |infix    |non-associative   |  (lowest) 1|
-| `>=`    |&ge; and &#8829; and &supe; |binary |infix    |non-associative   |  (lowest) 1|
-| `==`    |&equiv;      |binary |infix    |non-associative   |  (lowest) 1|
-| `IN`    |&in;         |binary |infix    |non-associative   |  (lowest) 1|
-|         |             |       |         |                  |            |
-| `+`     |&plus; and &cup; |binary |infix    |left-associative  |           2|
-| `-`     |&minus;      |unary  |prefix   |non-associative   |           2|
-| `-`     |&minus;      |binary |infix    |left-associative  |           2|
-| `&`     |&#124;&#124; |binary |infix    |left-associative  |           2|
-| `\`     |&#8726;      |binary |infix    |left-associative  |           2|
-| `OR`    |&or;         |binary |infix    |left-associative  |           2|
-|         |             |       |         |                  |            |
-| `*`     |&times; and &cap; |binary |infix    |left-associative  |           3|
-| `/`     |&divide; and &#9651; |binary |infix    |left-associative  |           3|
-| `DIV`   |&divide;     |binary |infix    |left-associative  |           3|
-| `MOD`   |             |binary |infix    |left-associative  |           3|
-| `AND`   |&and;        |binary |infix    |left-associative  |           3|
-|         |             |       |         |                  |            |
-| `NOT`   |&not;        |unary  |prefix   |non-associative   |           4|
-|         |             |       |         |                  |            |
-| `::`    |             |binary |infix    |non-associative   |           5|
-|         |             |       |         |                  |            |
-| `(` `)` |             |unary  |bifix    |non-associative   | (highest) 6|
-| `[` `]` |*a*<sub>*i*</sub> |unary  |postfix  |left-associative  | (highest) 6|
-| `^`     |             |unary  |postfix  |left-associative  | (highest) 6|
-| `.`     |             |binary |infix    |left-associative  | (highest) 6|
+|Operator |Math Symbols |Meaning    |Associativity   |Arity  |Position |  Precedence|
+|---------|-------------|-----------|----------------|-------|---------|------------|
+| `=`     |=            |equality   |non-associative |binary |infix    |  (lowest) 1|
+| `#`     |&ne;         |inequality |non-associative |binary |infix    |  (lowest) 1|
+| `<`     |&lt; and &#8826; and &sub;  |less, strict subset, precedes |non-associative |binary |infix | (lowest) 1|
+| `<=`    |&le; and &#8828; and &sube; |less/equal, subset, precedes/equal |non-associative |binary |infix | (lowest) 1|
+| `>`     |&gt; and &#8827; and &sup;  |greater, strict superset, succeeds |non-associative |binary |infix | (lowest) 1|
+| `>=`    |&ge; and &#8829; and &supe; |greater/equal, superset, succeeds/equal |non-associative |binary |infix | (lowest) 1|
+| `==`    |&equiv;      |identity   |non-associative |binary |infix | (lowest) 1|
+| `IN`    |&in;         |set membership, key set membership |non-associative |binary |infix | (lowest) 1|
+|         |             |           |                |       |         |            |
+| `+`     |&plus; and &cup; |addition, set union |left-associative |binary |infix | 2|
+| `-x`    |&minus;      |arithmetic negation |non-associative |unary  |prefix | 2|
+| `x-y`   |&minus;      |subtraction |left-associative |binary |infix | 2|
+| `&`     |&#124;&#124; |concatenation |left-associative |binary |infix | 2|
+| `\`     |&#8726;      |set difference |left-associative |binary |infix | 2|
+| `OR`    |&or;         |logical disjunction |left-associative |binary |infix | 2|
+|         |             |           |                |       |         |            |
+| `*`     |&times; and &cap; |multiplication, set intersection |left-associative |binary |infix | 3|
+| `/`     |&divide; and &#9651; |division, symmetric set difference |left-associative |binary |infix | 3|
+| `DIV`   |&divide;     |integer division |left-associative |binary |infix | 3|
+| `MOD`   |             |modulus |left-associative |binary |infix | 3|
+| `AND`   |&and;        |logical conjunction |left-associative |binary |infix | 3|
+|         |             |           |                |       |         |            |
+| `NOT`   |&not;        |logical negation |non-associative |unary  |prefix | 4|
+|         |             |           |                |       |         |            |
+| `::`    |             |type conversion |non-associative |binary |infix | 5|
+|         |             |           |                |       |         |            |
+| `(` `)` |             |sub-expression precedence |non-associative |unary  |bifix | (highest) 6|
+| `[` `]` |*a*<sub>*i*</sub> |subscript |left-associative |unary  |postfix | (highest) 6|
+| `[` `..]` |           |insertion |left-associative |unary  |postfix | (highest) 6|
+| `^`     |             |dereference |left-associative |unary  |postfix | (highest) 6|
+| `.`     |             |name/field selection |left-associative |binary |infix | (highest) 6|
 
+## Relational Operations ##
+
+### Equality ###
+
+The binary infix operator `=` denotes an equality test. An expression of the form `a = b` returns `TRUE` if `a` and `b` are equal, otherwise `FALSE`. If both operands are arrays, or both operands are sets, their value types must match. Otherwise, both operands must be of the same type.
+
+### Inequality ###
+
+The binary infix operator `#` denotes an inequality test. An expression of the form `a # b` returns `TRUE` if `a` and `b` are not equal, otherwise `FALSE`. If both operands are arrays, or both operands are sets, their value types must match. Otherwise, both operands must be of the same type.
+
+### Less-Than ###
+
+The binary infix operator `<` denotes a less-than comparison when the operands are of a scalar type. An expression of the form `a < b` returns `TRUE` if the value of `a` is less than the value of `b`, otherwise `FALSE`. Both operands must be of the same type.
+
+### Precedes ###
+
+The binary infix operator `<` denotes collation order comparison when the operands are character strings. An expression of the form `a < b` returns `TRUE` if `a` precedes `b` using the prevailing collation order, else `FALSE`.
+
+### Strict Subset ###
+
+The binary infix operator `<` denotes a strict subset comparison when the operands are of a set type. An expression of the form `a < b` returns `TRUE` if `a` &sub; `b`, otherwise `FALSE`. The value types of the operands must match.
+
+### Less-Than-Or-Equal ###
+
+The binary infix operator `<=` denotes a less-than-or-equal comparison when the operands are of a scalar type. An expression of the form `a <= b` returns `TRUE` if the value of `a` is less than or equal to the value of `b`, otherwise `FALSE`. Both operands must be of the same type.
+
+### Precedes-Or-Equal ###
+
+The binary infix operator `<=` denotes collation order comparison when the operands are character strings. An expression of the form `a <= b` returns `TRUE` if `a` precedes `b` or if both rank equally using the prevailing collation order, else `FALSE`.
+
+### Subset ###
+
+The binary infix operator `<=` denotes a subset comparison when the operands are of a set type. An expression of the form `a <= b` returns `TRUE` if `a` &sube; `b`, otherwise `FALSE`. The value types of the operands must match.
+
+### Greater-Than ###
+
+The binary infix operator `>` denotes a greater-than comparison when the operands are of a scalar type. An expression of the form `a > b` returns `TRUE` if the value of `a` is greater than the value of `b`, otherwise `FALSE`. Both operands must be of the same type.
+
+### Succeeds ###
+
+The binary infix operator `>` denotes collation order comparison when the operands are character strings. An expression of the form `a > b` returns `TRUE` if `a` succeeds `b` using the prevailing collation order, else `FALSE`.
+
+### Strict Superset ###
+
+The binary infix operator `>` denotes a strict superset comparison when the operands are of a set type. An expression of the form `a > b` returns `TRUE` if `a` &sup; `b`, otherwise `FALSE`. The value types of the operands must match.
+
+### Greater-Than-Or-Equal ###
+
+The binary infix operator `>=` denotes a greater-than-or-equal comparison when the operands are of a scalar type. An expression of the form `a >= b` returns `TRUE` if the value of `a` is greater than or equal to the value of `b`, otherwise `FALSE`. Both operands must be of the same type.
+
+### Succeeds-Or-Equal ###
+
+The binary infix operator `>=` denotes collation order comparison when the operands are character strings. An expression of the form `a >= b` returns `TRUE` if `a` succeeds `b` or if both rank equally using the prevailing collation order, otherwise `FALSE`.
+
+### Superset ###
+
+The binary infix operator `>=` denotes a superset comparison when the operands are of a set type. An expression of the form `a >= b` returns `TRUE` if `a` &supe; `b`, otherwise `FALSE`. The value types of the operands must match.
+
+### Identity ###
+
+The binary infix operator `==` denotes an identity test. An expression of the form `a == b` returns `TRUE` if `UNSAFE.ADR(a)` equals `UNSAFE.ADR(b)`, otherwise `FALSE`.
+
+### Set Membership ###
+
+The binary infix operator `IN` denotes a set membership test. An expression of the form `a IN set` returns TRUE if `a` ∈ `set`, otherwise `FALSE`. The right operand must be of a set type. The left operand must be of the set type’s value type.
