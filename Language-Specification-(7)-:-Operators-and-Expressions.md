@@ -238,6 +238,15 @@ A designator followed by a possibly empty parameter list denotes a function call
 |Integer Types |&bullet;|&bullet;|&mdash;|&bullet;|&bullet;|&mdash;|&mdash;|&bullet;|&bullet;|
 |Real Number Types |&mdash;|&mdash;|&bullet;|&mdash;|&bullet;|&mdash;|&bullet;|&bullet;|&bullet;|
 
+| |`ADD()`<br>`SUB()` |`SHL()`<br>&nbsp; |`SHR()`<br>`ASHR()` |`BIT()`<br>`SETBIT()` |`BWNOT()`<br>&nbsp; |`BWAND()`<br>`BWOR()` |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|
+|BOOLEAN |&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|
+|Enumerations |&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|
+|Character Types |&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|
+|Cardinal Types |&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|
+|Integer Types |&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|
+|Real Number Types |&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|
+
 ### Pointer Types ###
 
 ### Procedure Types ###
