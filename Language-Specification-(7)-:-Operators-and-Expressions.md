@@ -283,8 +283,14 @@ A designator followed by a possibly empty parameter list denotes a function call
 |OCTETSEQ|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&mdash;|
 
 
-
 ### Formal Types ###
+
+| |`=`|`#`|`<` |`<=` |`>` |`>=` |`a[i]` |`a[i..j]` |`a[i..]` |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+
+
+| |`COPY`<br>L-Value |`COPY`<br>R-Value |`FOR`<br>&nbsp; |`APPEND()`<br>`REMOVE()` |`COUNT()`<br>&nbsp; |`CAPACITY()`<br>&nbsp; |`LENGTH()`<br>&nbsp; |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 
 ### Machine Types ###
 
