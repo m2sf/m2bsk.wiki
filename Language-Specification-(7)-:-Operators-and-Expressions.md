@@ -249,6 +249,12 @@ A designator followed by a possibly empty parameter list denotes a function call
 
 ### Pointer Types ###
 
+| |`=`<br>'#' |`^`<br>&nbsp; |`NEW`<br>`RELEASE` |`TSIZE()`<br>&nbsp; |
+|:--|:-:|:-:|:-:|:-:|
+|OPAQUE |&bullet;|&mdash;|&bullet;|&bullet;|
+|POINTER |&bullet;|&bullet;|&bullet;|&bullet;|
+
+
 ### Procedure Types ###
 
 ### Compound Types ###
