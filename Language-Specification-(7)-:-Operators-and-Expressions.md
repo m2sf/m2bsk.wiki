@@ -259,7 +259,7 @@ A designator followed by a possibly empty parameter list denotes a function call
 
 | |`=`<br>`#` |`p(...)`<br>&nbsp; |`TSIZE()`<br>&nbsp; |
 |:--|:-:|:-:|:-:|
-|POINTER |&bullet;|&bullet;|&bullet;|
+|PROCEDURE |&bullet;|&bullet;|&bullet;|
 
 
 ### Compound Types ###
