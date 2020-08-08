@@ -273,6 +273,17 @@ A designator followed by a possibly empty parameter list denotes a function call
 |RECORD|&bullet;|&mdash;|&mdash;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&bullet;|&mdash;|
 |OCTETSEQ|&bullet;|&mdash;|&mdash;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&mdash;|&mdash;|&bullet;|&bullet;|
 
+| |`APPEND()`<br>&nbsp; |`INSERT()`<br>&nbsp; |`REMOVE()`<br>&nbsp; |`CAPACITY()`<br>`TLIMIT()` |`COUNT()`<br>&nbsp; |`LENGTH()`<br>&nbsp; |`TSIZE()`<br>&nbsp; |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|SET|&mdash;|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&bullet;|
+|ARRAY|&bullet;|&mdash;|&bullet;|&bullet;|&bullet;|&mdash;|&bullet;|
+|&nbsp;&nbsp;OF CHAR|&bullet;|&mdash;|&bullet;|&bullet;|&mdash;|&bullet;|&bullet;|
+|&nbsp;&nbsp;OF UNICHAR|&bullet;|&mdash;|&bullet;|&bullet;|&mdash;|&bullet;|&bullet;|
+|RECORD|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|
+|OCTETSEQ|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&mdash;|
+
+
+
 ### Formal Types ###
 
 ### Machine Types ###
