@@ -5,7 +5,7 @@
 Expressions are evaluated according to the precedence level and associativity of the operators within the expression. Operators of higher precedence are evaluated before operators of lower precedence. Where operators have the same precedence, their associativity determines evaluation order. For left-associative operators of the same precedence the evaluation order is left to right. The properties of operators are given in the table below:
 
 |Operator |Math Symbols |Meaning    |Associativity   |Arity  |Position |  Precedence|
-|---------|-------------|-----------|----------------|-------|---------|------------|
+|:--------|-------------|:----------|:---------------|:------|:--------|-----------:|
 | `=`     |=            |equality   |non-associative |binary |infix    |  (lowest) 1|
 | `#`     |&ne;         |inequality |non-associative |binary |infix    |  (lowest) 1|
 | `<`     |&lt; and &#8826; and &sub;  |less, strict subset, precedes |non-associative |binary |infix | (lowest) 1|
@@ -218,6 +218,13 @@ A designator followed by a possibly empty parameter list denotes a function call
 
 ## Operations by Type ##
 
+### Elementary Types ###
+
 | |=<br># |< <br> <= | > <br> >=  | + <br> x-y  | -x <br>&nbsp; | * <br>&nbsp; | / <br>&nbsp; | `DIV` <br> `MOD` | `AND` <br> `OR` | `NOT` <br>&nbsp; | :: <br>&nbsp; |
-|---------|--|---|----|-----|----|---|---|-------|-------|-------|----|
-|BOOLEAN  |&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&bullet;|----|
+|:--------|:-:|:-:|:--:|:---:|:--:|:-:|:-:|:-----:|:-----:|:-----:|:--:|
+|BOOLEAN  |&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&bullet;|&mdash;|
+|Enumerations |&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|
+|Character Types |&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|
+|Cardinal Types |&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&bullet;|&mdash;|&bullet;|&mdash;|&mdash;|&bullet;|
+|Integer Types |&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&bullet;|&mdash;|&mdash;|&bullet;|
+|Real Number Types |&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&bullet;|
