@@ -287,7 +287,11 @@ A designator followed by a possibly empty parameter list denotes a function call
 
 | |`=`|`#`|`<` |`<=` |`>` |`>=` |`a[i]` |`a[i..j]` |`a[i..]` |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-
+|ARRAY OF|&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&bullet;|&bullet;|
+|&nbsp;&nbsp;CHAR|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|
+|&nbsp;&nbsp;UNICHAR|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|
+|ARGLIST OF|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&mdash;|&mdash;|
+|CAST OCTETSEQ|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&mdash;|&mdash;|
 
 | |`COPY`<br>L-Value |`COPY`<br>R-Value |`FOR`<br>&nbsp; |`APPEND()`<br>`REMOVE()` |`COUNT()`<br>&nbsp; |`CAPACITY()`<br>&nbsp; |`LENGTH()`<br>&nbsp; |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
