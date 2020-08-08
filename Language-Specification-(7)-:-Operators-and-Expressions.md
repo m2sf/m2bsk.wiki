@@ -149,3 +149,21 @@ The binary infix operator `DIV` denotes Euclidean integer division. An expressio
 ### Modulus ###
 
 The binary infix operator `MOD` denotes the modulus (remainder) of Euclidean integer division. An expression of the form `a MOD b` returns the modulus `a` mod `b` where `a`, `b` ∈: T and T is a whole number type. Both operands must be of compatible numeric types.
+
+## Set Operations ##
+
+### Set Union ###
+
+The binary infix operator `+` denotes set union when its operands are of a set type. An expression of the form `a + b` returns the set union `a` ∪ `b`. Both operands must be of a set type. The value types of the operands must match.
+
+### Set Difference ###
+
+The binary infix operator `\` denotes set difference. An expression of the form `a \ b` returns the set difference `a` \ `b`. Both operands must be of a set type. The value types of the operands must match.
+
+### Set Intersection ###
+
+The binary infix operator `*` denotes set intersection when its operands are of a set type. An expression of the form `a * b` returns the set intersection `a` ∩ `b`. Both operands must be of a set type. The value types of the operands must match.
+
+### Symmetric Set Difference ###
+
+The binary infix operator `/` denotes symmetric set difference when its operands are of a set type. An expression of the form `a / b` returns the symmetric set difference `a` △ `b`. Both operands must be of a set type. The value types of the operands must match.
