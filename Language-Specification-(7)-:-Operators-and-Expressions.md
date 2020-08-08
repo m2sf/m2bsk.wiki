@@ -218,7 +218,6 @@ A designator followed by a possibly empty parameter list denotes a function call
 
 ## Operations by Type ##
 
-|         |= |<  | >  | +   | -x | * | / | `DIV` | `AND` | `NOT` | :: |
-|         |# |<= | >= | x-y |    |   |   | `MOD` | `OR`  |       |    |
+| |=<br># |< <br> <= | > <br> >=  | + <br> x-y  | -x <br>&nbsp; | * <br>&nbsp; | / <br>&nbsp; | `DIV` <br> `MOD` | `AND` <br> `OR` | `NOT` <br>&nbsp; | :: <br>&nbsp; |
 |---------|--|---|----|-----|----|---|---|-------|-------|-------|----|
 |BOOLEAN  |&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|&mdash;|&bullet;|&bullet;|----|
