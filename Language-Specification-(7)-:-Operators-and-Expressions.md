@@ -295,6 +295,12 @@ A designator followed by a possibly empty parameter list denotes a function call
 
 | |`COPY`<br>L-Value |`COPY`<br>R-Value |`FOR`<br>&nbsp; |`APPEND()`<br>`REMOVE()` |`COUNT()`<br>&nbsp; |`CAPACITY()`<br>&nbsp; |`LENGTH()`<br>&nbsp; |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|ARRAY OF|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|
+|&nbsp;&nbsp;CHAR|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&bullet;|
+|&nbsp;&nbsp;UNICHAR|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&bullet;|
+|ARGLIST OF|&mdash;|&bullet;|&bullet;|&mdash;|&mdash;|&bullet;|&mdash;|
+|CAST OCTETSEQ|&mdash;|&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&bullet;|
+
 
 ### Machine Types ###
 
