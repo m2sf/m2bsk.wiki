@@ -264,6 +264,9 @@ A designator followed by a possibly empty parameter list denotes a function call
 
 ### Compound Types ###
 
+| |`=`<br>`#` |`<`<br>`<=` |`>`<br>`>=` |`==`<br>&nbsp; |`IN`<br>&nbsp; |`+`<br>`\` |`&`<br>&nbsp; |`*`<br>`/` |`a[i]`<br>&nbsp; |`a[i..]`<br>`a[i..j]` |`.`<br>&nbsp; |`COPY`<br>&nbsp; |`FOR`<br>&nbsp; |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+
 ### Formal Types ###
 
 ### Machine Types ###
