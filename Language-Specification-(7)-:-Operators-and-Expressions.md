@@ -103,3 +103,49 @@ The binary infix operator `==` denotes an identity test. An expression of the fo
 ### Set Membership ###
 
 The binary infix operator `IN` denotes a set membership test. An expression of the form `a IN set` returns TRUE if `a` ∈ `set`, otherwise `FALSE`. The right operand must be of a set type. The left operand must be of the set type’s value type.
+
+## Logical Operations ##
+
+### Disjunction ###
+
+The binary infix operator `OR` denotes logical disjunction. An expression of the form `a OR b` returns the logical disjunction `a` ∨ `b`. Both operands must be of type `BOOLEAN`.
+
+### Conjunction ###
+
+The binary infix operator `AND` denotes logical conjunction. An expression of the form `a AND b` returns the logical conjunction `a` ∧ `b`. Both operands must be of type `BOOLEAN`.
+
+### Logical Negation ###
+
+The unary prefix operator `NOT` denotes logical negation. An expression of the form `NOT a` returns the logical inverse ¬`a`. The operand must be of type `BOOLEAN`.
+
+## Arithmetic Operations ##
+
+### Addition ###
+
+The binary infix operator `+` denotes addition when its operands are of numeric type. An expression of the form `a + b` returns the sum of `a` and `b`. Both operands must be of compatible numeric types.
+
+### Arithmetic Negation ###
+
+The unary prefix operator `-` denotes arithmetic negation. An expression of the form `-a` returns the complement of `a`. The operand must be of a signed numeric type. A unary `-` operator may only appear before a multi-term expression if the expression is enclosed in parentheses.*
+
+[*] This resolves an ambiguity in earlier versions of Modula-2.
+
+### Subtraction ###
+
+The binary infix operator `-` denotes subtraction. An expression of the form `a - b` returns the difference of `a` and `b`. Both operands must be of compatible numeric types.
+
+### Multiplication ###
+
+The binary infix operator `*` denotes multiplication when its operands are of numeric type. An expression of the form `a * b` returns the product `a` · `b`. Both operands must be of compatible numeric types.
+
+### Real Number Division ###
+
+The binary infix operator `/` denotes real number division when its operands are of a real number type. An expression of the form returns the quotient `a` &divide; `b`. Both operands must be of compatible numeric types.
+
+### Integer Division ###
+
+The binary infix operator `DIV` denotes Euclidean integer division. An expression of the form `a DIV b` returns the quotient `a` &divide; `b` where `a`, `b` ∈: T and T is a whole number type. Both operands must be of compatible numeric types.
+
+### Modulus ###
+
+The binary infix operator `MOD` denotes the modulus (remainder) of Euclidean integer division. An expression of the form `a MOD b` returns the modulus `a` mod `b` where `a`, `b` ∈: T and T is a whole number type. Both operands must be of compatible numeric types.
