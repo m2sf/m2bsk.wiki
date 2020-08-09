@@ -311,6 +311,13 @@ A designator followed by a possibly empty parameter list denotes a function call
 |LONGWORD|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|
 |ADDRESS|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&bullet;|
 
+| |`ODD()`<br>&nbsp; |`ADD()`<br>`SUB()` |`SHL()`<br>&nbsp; |`SHR()`<br>`ASHR()` |`BIT()`<br>`SETBIT()` |`BWNOT()`<br>&nbsp; |`BWAND()`<br>`BWOR()` |`TMIN()`<br>`TMAX()` |`TSIZE()`<br>&nbsp; |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|BYTE|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|
+|WORD|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|
+|LONGWORD|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|
+|ADDRESS|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|
+
 
 ### ADT Operations ###
 
