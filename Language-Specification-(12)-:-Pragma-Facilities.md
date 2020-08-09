@@ -1,8 +1,6 @@
 # Pragma Facilities
 
-*This section belongs to the Language Description but Github's Wiki Software SUCKS SO BADLY
-that it is unable to render it all contiguously. A perfect example what happens when using
-inadequate inefficient egg-laying-woolmilk-sow languages like Python.*
+**Note:** This page has not yet been synchronised with the authoritative PDF.
 
 Pragmas are non-semantic directives &mdash; instructions to the language processor to control or influence the compilation process but do not alter the semantics of the compiling source code.
 
