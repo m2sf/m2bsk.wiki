@@ -321,5 +321,10 @@ A designator followed by a possibly empty parameter list denotes a function call
 
 ### ADT Operations ###
 
+| |`a[i]`<br>L-Value |`a[i]`<br>R-Value |`a[i..]`<br>&nbsp; |`a[i..j]`<br>L-Value |`a[i..j]`<br>R-Value |`REMOVE()`<br>&nbsp; |`COPY`<br>&nbsp; ||`FOR`<br>&nbsp; |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|Array ADTs|(1)|(2)|(3)|(1)|(2)|(4)|(5)|(5)|
+
+
 ### ADT Syntax Bindings ###
 
