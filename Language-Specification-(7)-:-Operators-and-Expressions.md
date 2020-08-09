@@ -340,7 +340,7 @@ A designator followed by a possibly empty parameter list denotes a function call
 
 ### ADT Syntax Bindings ###
 
-| |`NEW`<br>`RETAIN`<br>`RELEASE` |`READ`<br>`WRITE` |`APPEND`<br>&nbsp; |`REMOVE`<br>&nbsp; |`COUNT`<br>&nbsp; |`LENGTH`<br>&nbsp; |
+| |`NEW`<br>`RETAIN`<br>`RELEASE` |`READ`<br>`WRITE`<br>&nbsp; |`APPEND`<br>&nbsp;<br>&nbsp; |`REMOVE`<br>&nbsp;<br>&nbsp; |`COUNT`<br>&nbsp;<br>&nbsp; |`LENGTH`<br>&nbsp;<br>&nbsp; |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|
 |Any ADT|&cir;|&cir;|&mdash;|&mdash;|&mdash;|&mdash;|
 |Array ADTs|&cir;|&cir;|&cir;|&mdash;|&cir;|&cir;|
