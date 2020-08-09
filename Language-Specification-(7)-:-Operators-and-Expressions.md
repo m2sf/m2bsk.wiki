@@ -329,5 +329,10 @@ A designator followed by a possibly empty parameter list denotes a function call
 
 (1) `@ATSTORE` &nbsp;&nbsp; (2) `@ATVALUE` &nbsp;&nbsp; (3) `@ATINSERT` &nbsp;&nbsp; (4) `@ATREMOVE` &nbsp;&nbsp; (5) `LENGTH`/`COUNT`, `@ATSTORE`, `@ATVALUE` 
 
+| |`dict[key]`<br>L-Value |`dict[key]`<br>R-Value |`REMOVE()`<br>&nbsp; |`key` `IN` `dict`<br>&nbsp; |`COPY`<br>&nbsp; |`FOR`<br>&nbsp; |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|
+|Dictionary ADTs|(1)|(2)|(3)|(2)|(4)|(4)|
+
+
 ### ADT Syntax Bindings ###
 
