@@ -1,3 +1,5 @@
+# Appendix D &mdash; Syntax Diagrams #
+
 ## Non-Terminals ##
 
 ### Start Symbol ###
