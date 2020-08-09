@@ -345,3 +345,8 @@ A designator followed by a possibly empty parameter list denotes a function call
 |Any ADT|&cir;|&cir;|&mdash;|&mdash;|&mdash;|&mdash;|
 |Array ADTs|&cir;|&cir;|&cir;|&mdash;|&cir;|&cir;|
 |Dictionary ADTs|&cir;|&cir;|&mdash;|&cir;|&cir;|&mdash;|
+
+| |`FIRST()`<br>`LAST()`|`PREV()`<br>`NEXT()` |`@ATVALUE()`<br>`@ATSTORE()` |`@ATINSERT()`<br>`@ATREMOVE()` |`@KVALUE()`<br>`@KVSTORE()` |`TLIMIT()`<br>&nbsp; |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|
+|Array ADTs|&mdash;|&mdash;|&cir;|&cir;|&mdash;|&cir;|
+|Dictionary ADTs|&cir;|&cir;|&mdash;|&mdash;|&cir;|&cir;|
