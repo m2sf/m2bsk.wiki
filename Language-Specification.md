@@ -10,5 +10,6 @@
 ### [Chapter 8 : Type Compatibility](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(8)-:-Type-Compatibility)
 ### [Chapter 9 : Predefined Identifiers](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers)
 ### [Chapter 10 : Syntax Binding](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(10)-:-Syntax-Binding)
+### [Chapter 11 : Low-Level Facilities](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(11)-:-Low-Level-Facilities)
 
 
