@@ -304,6 +304,14 @@ A designator followed by a possibly empty parameter list denotes a function call
 
 ### Machine Types ###
 
+| |`=` |`#` |`<` |`<=` |`>` |`>=` |`a[i]` |`a[i..j]` |`a[i..]` |`^` |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|BYTE|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|
+|WORD|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|
+|LONGWORD|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&mdash;|&mdash;|
+|ADDRESS|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&bullet;|&mdash;|&mdash;|&bullet;|
+
+
 ### ADT Operations ###
 
 ### ADT Syntax Bindings ###
