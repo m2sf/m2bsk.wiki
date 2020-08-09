@@ -4,4 +4,7 @@
 ### [Chapter 2 : Compilation Units and Scopes](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(2)-:-Compilation-Units-and-Scopes)
 ### [Chapter 3 : Aliases, Constants and Variables](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(3)-:-Aliases,-Constants-and-Variables)
 ### [Chapter 4 : Types](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(4)-:-Types)
-### [Chapter 5 : Procedures](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(4)-:-Procedures)
+### [Chapter 5 : Procedures](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(5)-:-Procedures)
+### [Chapter 6 : Statements](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(6)-:-Statements)
+### [Chapter 7 : Operators and Expressions](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(4)-:-Operators-and-Expressions)
+
