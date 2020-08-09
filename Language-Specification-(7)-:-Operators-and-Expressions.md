@@ -325,7 +325,9 @@ A designator followed by a possibly empty parameter list denotes a function call
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |Array ADTs|(1)|(2)|(3)|(1)|(2)|(4)|(5)|(5)|
 
-**Required Bindings:** (1) @ATSTORE &nbsp;&nbsp; (2) @ATVALUE &nbsp;&nbsp; (3) @ATINSERT &nbsp;&nbsp; (4) @ATREMOVE &nbsp;&nbsp; (5) LENGTH/COUNT, @ATSTORE, @ATVALUE 
+**Required Bindings:**
+
+(1) @ATSTORE &nbsp;&nbsp; (2) @ATVALUE &nbsp;&nbsp; (3) @ATINSERT &nbsp;&nbsp; (4) @ATREMOVE &nbsp;&nbsp; (5) LENGTH/COUNT, @ATSTORE, @ATVALUE 
 
 ### ADT Syntax Bindings ###
 
