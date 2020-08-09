@@ -1,8 +1,6 @@
 # Terms of Reference #
 
-*This section belongs to the Language Description but Github's Wiki Software SUCKS SO BADLY
-that it is unable to render it all contiguously. A perfect example what happens when using
-inadequate inefficient egg-laying-woolmilk-sow languages like Python.*
+**Note:** This page may be out of sync with the authoritative PDF.
 
 ### Allocation Size ###
 
