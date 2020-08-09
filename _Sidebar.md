@@ -1,3 +1,3 @@
-[Home](https://github.com/m2sf/m2bsk/wiki)
-
-[Language Specification](https://github.com/m2sf/m2bsk/wiki/Language-Specification)
+[Home](https://github.com/m2sf/m2bsk/wiki)<br>
+[Language Specification](https://github.com/m2sf/m2bsk/wiki/Language-Specification)<>
+[Syntax Diagrams](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(D)-:-Syntax-Diagrams)<>
