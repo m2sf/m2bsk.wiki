@@ -13,5 +13,19 @@
 ### [Chapter 11 : Low-Level Facilities](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(11)-:-Low-Level-Facilities)
 ### [Chapter 12 : Pragma Facilities](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(12)-:-Pragma-Facilities)
 ### [Terms of Reference](https://github.com/m2sf/m2bsk/wiki/Language-Specification-:-Terms-of-Reference)
+### [Appendix A : Managing Technical Debt](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(A)-:-Managing-Technical-Debt)
+### [Appendix B : Implementation Parameters](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(B)-:-Implementation-Parameters)
+### [Appendix C : Target Parameters](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(C)-:-Target-Parameters)
+### [Appendix D : Syntax Diagrams](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(D)-:-Syntax-Diagrams)
+### [Appendix E : Naming Convention](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(E)-:-Naming-Convention)
+### [Appendix F : Library Interfaces](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(F)-:-Library-Interfaces)
+### [Appendix G : IO Library Interfaces](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(G)-:-IO-Library-Interfaces)
+### [Appendix H : IO Library Format Specifiers](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(H)-:-IO-Library-Format-Specifiers)
+### [Supplementary Material](https://github.com/m2sf/m2bsk/wiki/Language-Specification-:-Supplementary-Material)
+
+
+
+
+
 
 
