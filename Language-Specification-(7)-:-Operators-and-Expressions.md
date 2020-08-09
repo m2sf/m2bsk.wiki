@@ -333,6 +333,10 @@ A designator followed by a possibly empty parameter list denotes a function call
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|
 |Dictionary ADTs|(1)|(2)|(3)|(2)|(4)|(4)|
 
+**Required Bindings:**
+
+(1) `@KVSTORE` &nbsp;&nbsp; (2) `@KVALUE` &nbsp;&nbsp; (3) `@ATREMOVE` &nbsp;&nbsp; (4) `FIRST`, `LAST`, `PREV`, `NEXT`, `@KVSTORE`, `@KVALUE` 
+
 
 ### ADT Syntax Bindings ###
 
