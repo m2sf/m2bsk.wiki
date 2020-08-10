@@ -11,7 +11,7 @@ Several concepts and facilities were adopted from or influenced by other languag
 * number literals
 * `CONST` parameters
 * the `++` and `--` notation, but only in statements
-* the general idea of indeterminate records, but type safe
+* the general idea of records with an indeterminate array field, but type safe
 
 ### From Fortran ###
 
