@@ -37,7 +37,7 @@ The M2BSK compiler supports the Bootstrap Kernel (BSK) _**subset**_ of Modula-2 
 
 ### Targets ###
 
-The M2BSK compiler will generate classic Modula-2 sources that can be compiled with any Modula-2 compiler that meets the prerequisites for compiling M2BSK itself. An LLVM backend will be added later to generate [LLVM IR](http://llvm.org/docs/LangRef.html).
+The compiler will generate classic Modula-2 sources that can be compiled with any Modula-2 compiler that meets the prerequisites for compiling M2BSK itself. An LLVM backend will be added later to generate [LLVM IR](http://llvm.org/docs/LangRef.html).
 
 ### License ###
 
@@ -45,7 +45,7 @@ M2BSK is licensed under the GNU Lesser General Public License (LGPL) both v.2.1 
 
 ### Prerequisites ###
 
-The M2BSK compiler is written in the Modula-2 dialect described in the third and fourth editions of Niklaus Wirth's "Programming in Modula-2". Therefore any Modula-2 compiler that supports PIM3, PIM4 or ISO Modula-2 should be able to compile the sources.
+The compiler is written in a subset of the third and fourth editions of Niklaus Wirth's "Programming in Modula-2" that represents an intersection with ISO Modula-2 (IS 10514-1). Therefore any Modula-2 compiler that supports PIM3, PIM4 or ISO Modula-2 should be able to compile the sources.
 
 The following libraries from Wirth's "Programming in Modula-2" are required.
 
@@ -63,11 +63,7 @@ M2BSK will run on any operating system with target support by the host-compiler.
 
 ### Collaboration ###
 
-If you would like to contribute to the project, please get in touch via
-
-[![Join the chat at https://gitter.im/modula-2/Lobby](https://badges.gitter.im/modula-2/Lobby.svg)](https://gitter.im/modula-2/Lobby?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
-
-or by email
+If you would like to contribute to the project, please get in touch by email
 
 trijezdci (gmail)
 
