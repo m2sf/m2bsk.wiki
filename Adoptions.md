@@ -34,6 +34,7 @@ Several concepts and facilities were adopted from other languages:
 
 * functions `PRED` and `SUCC`
 * the general idea of built-in `READ` and `WRITE`
+* the concept of storing the length/value-count of a string/array within the string/array itself
 
 ### From Python ###
 
