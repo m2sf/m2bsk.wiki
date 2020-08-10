@@ -28,7 +28,6 @@ Several concepts and facilities were adopted from other languages:
 
 ### From Oberon ###
 
-* zero based array indexing
 * extensible record types
 
 ### From Pascal ###
@@ -40,3 +39,10 @@ Several concepts and facilities were adopted from other languages:
 
 * the general idea of array slicing
 * array indexing relative to last index
+
+### Of unknown Origin ###
+
+Some adopted features are common in many other languages and are not easily traceable to their origin
+
+* zero-based array indexing
+* structured value constructors
