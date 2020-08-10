@@ -17,7 +17,8 @@ The grammar of the compiler is in the project repository
 
 https://github.com/m2sf/m2bsk/blob/master/m2bsk-grammar.gll
 
-For a graphical representation of the grammar, see section [Syntax Diagrams](https://github.com/m2sf/m2bsk/wiki/Syntax-Diagrams).
+For a graphical representation of the grammar, see section
+[Syntax Diagrams](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(D)-:-Syntax-Diagrams).
 
 ### Language Specification ###
 
