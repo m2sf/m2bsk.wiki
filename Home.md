@@ -32,6 +32,8 @@ https://github.com/m2sf/PDFs/blob/master/M2BSK%20Language%20Description.pdf
 
 The compiler supports the Bootstrap Kernel (BSK) _**subset**_ of Modula-2 R10. It does not support earlier PIM or ISO dialects.
 
+For a list of facilities that have been omitted in the subset, see [Omissions](https://github.com/m2sf/m2bsk/wiki/Omissions)
+
 ### Targets ###
 
 The compiler will generate classic Modula-2 sources that can be compiled with any Modula-2 compiler that meets the prerequisites for compiling M2BSK itself. An LLVM backend will be added later to generate [LLVM IR](http://llvm.org/docs/LangRef.html).
