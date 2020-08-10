@@ -23,9 +23,13 @@ For a graphical representation of the grammar, see section [Syntax Diagrams](htt
 
 ### Language Specification ###
 
-The complete language specification (PDF) can be found here:
+The authoritative language specification (PDF) can be found here:
 
 https://github.com/m2sf/PDFs/blob/master/M2BSK%20Language%20Description.pdf
+
+An online version is available here:
+
+https://github.com/m2sf/m2bsk/wiki/Language-Specification
 
 ### Targets ###
 
