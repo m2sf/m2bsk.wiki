@@ -16,8 +16,8 @@ Expressions are evaluated according to the precedence level and associativity of
 | `IN`    |&in;         |set membership, key set membership |none |binary |infix | (lowest) 1|
 |         |             |           |                |       |         |            |
 | `+`     |&plus; and &cup; |addition, set union |left |binary |infix | 2|
-| `-x`    |&minus;      |arithmetic negation |none |unary  |prefix | 2|
-| `x-y`   |&minus;      |subtraction |left |binary |infix | 2|
+| `-`x    |&minus;      |arithmetic negation |none |unary  |prefix | 2|
+| x`-`y   |&minus;      |subtraction |left |binary |infix | 2|
 | `&`     |&#124;&#124; |concatenation |left |binary |infix | 2|
 | `\`     |&#8726;      |set difference |lef |binary |infix | 2|
 | `OR`    |&or;         |logical disjunction |left |binary |infix | 2|
