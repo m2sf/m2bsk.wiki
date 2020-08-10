@@ -7,10 +7,6 @@ The objective of this project is to develop a bootstrap compiler for the revised
 
 [*Modula-2 Revision 2010, Language Report for the Bootstrap Kernel Subset (BSK)*, by Kowarsch and Sutcliffe, July 2020](https://github.com/m2sf/PDFs/blob/master/M2BSK%20Language%20Description.pdf).
 
-### Purpose ###
-
-The purpose of the M2BSK compiler is to facilitate bootstrapping of a self-hosting compiler for Modula-2 R10.
-
 ### Grammar ###
 
 The grammar of the compiler is in the project repository
