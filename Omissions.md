@@ -1,17 +1,14 @@
 The Bootstrap Kernel (BSK) subset omits the following features:
 
-* re-export suffix in import directive
-* `GENLIB` directive to invoke external template engine
-* Immutable Type definition/declaration
-* multi-dimensional array type definition/declaration
-* Opaque fields in record type definition
-* Coroutine types and coroutine support
-* initialisation for immutable instances in `NEW` statement
-* `RETAIN` statement
-* `YIELD` statement
-* `BY` in structured values
 * `BLUEPRINT` compilation unit
-* binding of library procedures to built-in syntax
-* various built-in entities used only in combination with binding
-* built-in module `ATOMIC` and various procedures in module `UNSAFE`
-* all language defined pragmas except foreign function interfacing
+* `GENLIB` directive to invoke external template engine
+* Multi-dimensional array types
+* Immutable types and supporting features
+* Coroutine types and supporting features
+* Opaque fields in record type definition
+* Syntax binding for numeric data types
+* All language defined pragmas, except `INLINE`, `DEPRECATED`, `PRIVATETO`, `FFI` and `FFIDENT`
+
+The following features are **optional** only
+* built-in module `ATOMIC`
+* built-in module `ASSEMBLER`
