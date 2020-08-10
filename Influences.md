@@ -1,4 +1,4 @@
-Several concepts and facilities were adopted from other languages:
+Several concepts and facilities were adopted from or influenced by other languages:
 
 ### From Ada ###
 
