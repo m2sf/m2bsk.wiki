@@ -8,10 +8,10 @@ Expressions are evaluated according to the precedence level and associativity of
 |:--------|-------------|:----------|:---------------|:------|:--------|-----------:|
 | `=`     |=            |equality   |none |binary |infix    |  (lowest) 1|
 | `#`     |&ne;         |inequality |none |binary |infix    |  (lowest) 1|
-| `<`     |&lt; and &#8826; and &sub;  |less, strict subset, precedes |none |binary |infix | (lowest) 1|
-| `<=`    |&le; and &#8828; and &sube; |less/equal, subset, precedes/equal |none |binary |infix | (lowest) 1|
-| `>`     |&gt; and &#8827; and &sup;  |greater, strict superset, succeeds |none |binary |infix | (lowest) 1|
-| `>=`    |&ge; and &#8829; and &supe; |greater/equal, superset, succeeds/equal |none |binary |infix | (lowest) 1|
+| `<`     |&lt;, &#8826; and &sub;  |less, strict subset, precedes |none |binary |infix | (lowest) 1|
+| `<=`    |&le;, &#8828; and &sube; |less/equal, subset, precedes/equal |none |binary |infix | (lowest) 1|
+| `>`     |&gt;, &#8827; and &sup;  |greater, strict superset, succeeds |none |binary |infix | (lowest) 1|
+| `>=`    |&ge;, &#8829; and &supe; |greater/equal, superset, succeeds/equal |none |binary |infix | (lowest) 1|
 | `==`    |&equiv;      |identity   |none |binary |infix | (lowest) 1|
 | `IN`    |&in;         |set membership, key set membership |none |binary |infix | (lowest) 1|
 |         |             |           |                |       |         |            |
