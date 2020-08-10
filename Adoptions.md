@@ -51,3 +51,4 @@ Some adopted features are common in many other languages and are not easily trac
 
 * zero-based array indexing
 * structured value constructors
+* for-each loop instead of for-to-by loop
