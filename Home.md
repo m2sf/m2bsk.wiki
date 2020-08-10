@@ -9,10 +9,6 @@ The objective of this project is to develop a bootstrap compiler for the revised
 
 The purpose of the M2BSK compiler is to facilitate bootstrapping of a self-hosting compiler for Modula-2 R10.
 
-### Dialects ###
-
-The M2BSK compiler supports the Bootstrap Kernel (BSK) _**subset**_ of Modula-2 R10. It does not support the _**full**_ Modula-2 R10 specification, nor earlier PIM or ISO dialects.
-
 ### Grammar ###
 
 The grammar of the compiler is in the project repository
@@ -30,6 +26,10 @@ https://github.com/m2sf/PDFs/blob/master/M2BSK%20Language%20Description.pdf
 An online version is available here:
 
 https://github.com/m2sf/m2bsk/wiki/Language-Specification
+
+### Scope ###
+
+The M2BSK compiler supports the Bootstrap Kernel (BSK) _**subset**_ of Modula-2 R10. It does not support earlier PIM or ISO dialects.
 
 ### Targets ###
 
