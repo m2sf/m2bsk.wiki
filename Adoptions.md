@@ -30,6 +30,10 @@ Several concepts and facilities were adopted from other languages:
 
 * extensible record types
 
+### From Ojective-C ###
+
+* support for reference counted types
+
 ### From Pascal ###
 
 * functions `PRED` and `SUCC`
