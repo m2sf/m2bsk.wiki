@@ -33,7 +33,7 @@ https://github.com/m2sf/PDFs/blob/master/M2BSK%20Language%20Description.pdf
 
 ### Scope ###
 
-The M2BSK compiler supports the Bootstrap Kernel (BSK) _**subset**_ of Modula-2 R10. It does not support earlier PIM or ISO dialects.
+The compiler supports the Bootstrap Kernel (BSK) _**subset**_ of Modula-2 R10. It does not support earlier PIM or ISO dialects.
 
 ### Targets ###
 
