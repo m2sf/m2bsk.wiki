@@ -3,7 +3,9 @@ Welcome to the Wiki of the M2BSK Modula-2 Bootstrap Kernel Project
 
 ### Objective ###
 
-The objective of this project is to develop a bootstrap compiler for the revised Modula-2 language described in "Modula-2 Revision 2010" (Kowarsch and Sutcliffe, 2010-2015).
+The objective of this project is to develop a bootstrap compiler for the revised Modula-2 language described in
+
+["Modula-2 Revision 2010" (Kowarsch and Sutcliffe, July 2020)](https://github.com/m2sf/PDFs/blob/master/M2BSK%20Language%20Description.pdf).
 
 ### Purpose ###
 
@@ -19,13 +21,15 @@ For a graphical representation of the grammar, see section [Syntax Diagrams](htt
 
 ### Language Specification ###
 
-The authoritative language specification (PDF) can be found here:
+An online version of the language specification is here:
+
+https://github.com/m2sf/m2bsk/wiki/Language-Specification
+
+
+The authoritative language specification (PDF) is available for download:
 
 https://github.com/m2sf/PDFs/blob/master/M2BSK%20Language%20Description.pdf
 
-An online version is available here:
-
-https://github.com/m2sf/m2bsk/wiki/Language-Specification
 
 ### Scope ###
 
