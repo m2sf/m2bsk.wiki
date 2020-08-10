@@ -6,37 +6,37 @@ Expressions are evaluated according to the precedence level and associativity of
 
 |Operator |Math Symbols |Meaning    |Associativity   |Arity  |Position |  Precedence|
 |:--------|-------------|:----------|:---------------|:------|:--------|-----------:|
-| `=`     |=            |equality   |non-associative |binary |infix    |  (lowest) 1|
-| `#`     |&ne;         |inequality |non-associative |binary |infix    |  (lowest) 1|
-| `<`     |&lt; and &#8826; and &sub;  |less, strict subset, precedes |non-associative |binary |infix | (lowest) 1|
-| `<=`    |&le; and &#8828; and &sube; |less/equal, subset, precedes/equal |non-associative |binary |infix | (lowest) 1|
-| `>`     |&gt; and &#8827; and &sup;  |greater, strict superset, succeeds |non-associative |binary |infix | (lowest) 1|
-| `>=`    |&ge; and &#8829; and &supe; |greater/equal, superset, succeeds/equal |non-associative |binary |infix | (lowest) 1|
-| `==`    |&equiv;      |identity   |non-associative |binary |infix | (lowest) 1|
-| `IN`    |&in;         |set membership, key set membership |non-associative |binary |infix | (lowest) 1|
+| `=`     |=            |equality   |none |binary |infix    |  (lowest) 1|
+| `#`     |&ne;         |inequality |none |binary |infix    |  (lowest) 1|
+| `<`     |&lt; and &#8826; and &sub;  |less, strict subset, precedes |none |binary |infix | (lowest) 1|
+| `<=`    |&le; and &#8828; and &sube; |less/equal, subset, precedes/equal |none |binary |infix | (lowest) 1|
+| `>`     |&gt; and &#8827; and &sup;  |greater, strict superset, succeeds |none |binary |infix | (lowest) 1|
+| `>=`    |&ge; and &#8829; and &supe; |greater/equal, superset, succeeds/equal |none |binary |infix | (lowest) 1|
+| `==`    |&equiv;      |identity   |none |binary |infix | (lowest) 1|
+| `IN`    |&in;         |set membership, key set membership |none |binary |infix | (lowest) 1|
 |         |             |           |                |       |         |            |
-| `+`     |&plus; and &cup; |addition, set union |left-associative |binary |infix | 2|
-| `-x`    |&minus;      |arithmetic negation |non-associative |unary  |prefix | 2|
-| `x-y`   |&minus;      |subtraction |left-associative |binary |infix | 2|
-| `&`     |&#124;&#124; |concatenation |left-associative |binary |infix | 2|
-| `\`     |&#8726;      |set difference |left-associative |binary |infix | 2|
-| `OR`    |&or;         |logical disjunction |left-associative |binary |infix | 2|
+| `+`     |&plus; and &cup; |addition, set union |left |binary |infix | 2|
+| `-x`    |&minus;      |arithmetic negation |none |unary  |prefix | 2|
+| `x-y`   |&minus;      |subtraction |left |binary |infix | 2|
+| `&`     |&#124;&#124; |concatenation |left |binary |infix | 2|
+| `\`     |&#8726;      |set difference |lef |binary |infix | 2|
+| `OR`    |&or;         |logical disjunction |left |binary |infix | 2|
 |         |             |           |                |       |         |            |
-| `*`     |&times; and &cap; |multiplication, set intersection |left-associative |binary |infix | 3|
-| `/`     |&divide; and &#9651; |division, symmetric set difference |left-associative |binary |infix | 3|
-| `DIV`   |&divide;     |integer division |left-associative |binary |infix | 3|
-| `MOD`   |             |modulus |left-associative |binary |infix | 3|
-| `AND`   |&and;        |logical conjunction |left-associative |binary |infix | 3|
+| `*`     |&times; and &cap; |multiplication, set intersection |left |binary |infix | 3|
+| `/`     |&divide; and &#9651; |division, symmetric set difference |left |binary |infix | 3|
+| `DIV`   |&divide;     |integer division |left |binary |infix | 3|
+| `MOD`   |             |modulus |left |binary |infix | 3|
+| `AND`   |&and;        |logical conjunction |left |binary |infix | 3|
 |         |             |           |                |       |         |            |
-| `NOT`   |&not;        |logical negation |non-associative |unary  |prefix | 4|
+| `NOT`   |&not;        |logical negation |none |unary  |prefix | 4|
 |         |             |           |                |       |         |            |
-| `::`    |             |type conversion |non-associative |binary |infix | 5|
+| `::`    |             |type conversion |none |binary |infix | 5|
 |         |             |           |                |       |         |            |
-| `(` `)` |             |sub-expression precedence |non-associative |unary  |bifix | (highest) 6|
-| `[` `]` |*a*<sub>*i*</sub> |subscript |left-associative |unary  |postfix | (highest) 6|
-| `[` `..]` |           |insertion |left-associative |unary  |postfix | (highest) 6|
-| `^`     |             |dereference |left-associative |unary  |postfix | (highest) 6|
-| `.`     |             |name/field selection |left-associative |binary |infix | (highest) 6|
+| `(` `)` |             |sub-expression precedence |none |unary  |bifix | (highest) 6|
+| `[` `]` |*a*<sub>*i*</sub> |subscript |left |unary  |postfix | (highest) 6|
+| `[` `..]` |           |insertion |left |unary  |postfix | (highest) 6|
+| `^`     |             |dereference |left |unary  |postfix | (highest) 6|
+| `.`     |             |name/field selection |left |binary |infix | (highest) 6|
 
 ## Relational Operations ##
 
