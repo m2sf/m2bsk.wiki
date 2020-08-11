@@ -462,56 +462,128 @@ PROCEDURE FIRST ( dict : T1 ) : T2;
 ```
 where *T* &in; *T*<sub>*dictionary*</sub> &and; *T*<sub>2</sub> **is-keytype-of** *T*<sub>1</sub>
 
+The dictionary type must be a library ADT that implements key/value storage and provides a binding to `FIRST` otherwise a compile time error will occur. The function returns `NIL` if its argument is an empty dictionary.
+
+### LAST ###
+
+Function `LAST` returns the last key of the dictionary denoted by its argument.
+
+```Modula-2
+PROCEDURE LAST ( dict : T1 ) : T2;
+```
+where *T* &in; *T*<sub>*dictionary*</sub> &and; *T*<sub>2</sub> **is-keytype-of** *T*<sub>1</sub>
+
+The dictionary type must be a library ADT that implements key/value storage and provides a binding to `LAST` otherwise a compile time error will occur. The function returns `NIL` if its argument is an empty dictionary.
+
+
+### PREV ###
+
+Function `PREV` returns the key that precedes the given key of the given dictionary.
+
+```Modula-2
+PROCEDURE PREV ( dict : T1; key : T2 ) : T2;
+```
+where *T* &in; *T*<sub>*dictionary*</sub> &and; *T*<sub>2</sub> **is-keytype-of** *T*<sub>1</sub>
+
+The dictionary type must be a library ADT that implements key/value storage and provides a binding to `PREV` otherwise a compile time error will occur. The function returns `NIL` if the second argument is the first key.
+
+
+### NEXT ###
+
+Function `NEXT` returns the key that succeeds the given key of the given dictionary.
+
+```Modula-2
+PROCEDURE NEXT ( dict : T1; key : T2 ) : T2;
+```
+where *T* &in; *T*<sub>*dictionary*</sub> &and; *T*<sub>2</sub> **is-keytype-of** *T*<sub>1</sub>
+
+The dictionary type must be a library ADT that implements key/value storage and provides a binding to `NEXT` otherwise a compile time error will occur. The function returns `NIL` if the second argument is the last key.
+
 
 ## Built-in Macros ##
 
-### NOP ###
-
-Macro `NOP` represents an empty statement. An invocation is replaced by a no-operation instruction of the target architecture. Its pseudo-definition is
-
-```Modula-2
-(*MACRO*) PROCEDURE NOP;
-```
-If the target is not an assembly or machine language or if it does not support a no-operation instruction, then `NOP` shall be translated into an empty statement of the target language. If the target language does not support empty statements, then `NOP` shall be ignored.
-
 ### TMIN ###
 
-An invocation of macro `TMIN` is replaced by the smallest value of the type denoted by its argument. Its pseudo-definition is
+An invocation of macro `TMIN` is replaced by the smallest value of the type denoted by its argument.
 
 ```Modula-2
-(*MACRO*) PROCEDURE TMIN ( typeIdent ) : ArgType;
+(*MACRO*) PROCEDURE TMIN ( TypeIdent ) : T;
 ```
-The argument must be the identifier of a scalar type. The replacement value is of the argument type.
+where `TypeIdent` = **id** *T* &and; *T* &in; *T*<sub>*countable*</sub> &cup; *T*<sub>*scalar*</sub>
 
 
 ### TMAX ###
 
-An invocation of macro `TMAX` is replaced by the largest value of the type denoted by its argument. Its pseudo-definition is
+An invocation of macro `TMAX` is replaced by the largest value of the type denoted by its argument.
 
 ```Modula-2
-(*MACRO*) PROCEDURE TMAX ( typeIdent ) : ArgType;
+(*MACRO*) PROCEDURE TMAX ( TypeIdent ) : T;
 ```
-The argument must be the identifier of a scalar type. The replacement value is of the argument type.
+where `TypeIdent` = **id** *T* &and; *T* &in; *T*<sub>*countable*</sub> &cup; *T*<sub>*scalar*</sub>
 
 
 ### TSIZE ###
 
-An invocation of macro `TSIZE` is replaced by the [[allocation size|Language-Description#allocation-size]] of the type denoted by its argument. Its pseudo-definition is
+An invocation of macro `TSIZE` is replaced by the [[allocation size|Language-Description#allocation-size]] of the type denoted by its argument.
 
+If the (primary) argument does **not** denote an indeterminate type, no second argument may be passed.
 ```Modula-2
-(*MACRO*) PROCEDURE TSIZE ( typeIdent ) : LONGCARD;
+(*MACRO*) PROCEDURE TSIZE ( TypeIdent ) : LONGCARD;
 ```
-The argument must be the identifier of a type or the dereferenced identifier of a pointer type.
+
+If the primary argument denotes a pointer type with indeterminate target, a second argument must be passed,
+```Modula-2
+(*MACRO*) PROCEDURE TSIZE ( TypeIdent; capacity : LONGCARD ) : LONGCARD;
+```
+and the result is the [[allocation size|Language-Description#allocation-size]] for the target with the capacity given by the second argument.
+
+In any event, the (primary) argument must be a type identifier.
 
 
 ### TLIMIT ###
 
-An invocation of macro `TLIMIT` is replaced by the [[capacity limit|Language-Description#capacity-limit]] of the collection type denoted by its argument. Its pseudo-definition is
+An invocation of macro `TLIMIT` is replaced by the [[capacity limit|Language-Description#capacity-limit]] of the type denoted by its argument.
 
 ```Modula-2
-(*MACRO*) PROCEDURE TLIMIT ( typeIdent ) : LONGCARD;
+(*MACRO*) PROCEDURE TLIMIT ( TypeIdent ) : LONGCARD;
 ```
 The argument must be the identifier of a collection type.
 
-For arguments of opaque types, macro `TLIMIT` acts as a [[Wirthian macro|Language-Description#wirthian-macro]].
-An invocation with an argument of an opaque type is replaced with a library constant `CapacityLimit` qualified with the type identifier of the opaque type.
+
+## Primitives ##
+
+Primitives are low-level procedures or macros that implement statements or designators within statements and expressions. When a statement or designator implemented by a primitive is found, it is replaced with an invocation of the associated primitive. Primitives are not callable directly in user code. However, primitives may be the target of syntax bindings in ADT library modules.
+
+### Primitive @ATVALUE ###
+
+
+### Primitive @KVALUE ###
+
+
+### Primitive @ATSTORE ###
+
+
+### Primitive @KVSTORE ###
+
+
+### Primitive @ATINSERT ###
+
+
+### Primitive @ATREMOVE ###
+
+
+### Primitive @ALLOC ###
+
+
+### Primitive @DEALLOC ###
+
+
+### Primitive @STDIN ###
+
+
+### Primitive @STDOUT ###
+
+
+## Restrictions ##
+
+Predefined constants may be passed to function `UNSAFE.CAST()` but may not be passed to functions `PTR()` and `UNSAFE.ADR()`. Predefined procedures, functions and macros may not be assigned and may not be passed as arguments to any procedure, function or macro.
