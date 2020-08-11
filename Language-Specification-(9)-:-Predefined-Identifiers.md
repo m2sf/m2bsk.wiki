@@ -6,59 +6,60 @@ Predefined identifiers are language defined and built-in. They are pervasive, th
 
 The following identifiers are predefined:
 
-[`NIL`](https://github.com/m2sf/m2bsk/wiki/Language-Description#nil),
-[`TRUE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#false-and-true),
-[`FALSE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#false-and-true),
-[`BOOLEAN`](https://github.com/m2sf/m2bsk/wiki/Language-Description#boolean),
-[`OCTET`](https://github.com/m2sf/m2bsk/wiki/Language-Description#octet),
-[`CHAR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#char),
-[`UNICHAR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#unichar),
-[`CARDINAL`](https://github.com/m2sf/m2bsk/wiki/Language-Description#cardinal),
-[`LONGCARD`](https://github.com/m2sf/m2bsk/wiki/Language-Description#longcard),
-[`INTEGER`](https://github.com/m2sf/m2bsk/wiki/Language-Description#integer),
-[`LONGINT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#longint),
-[`REAL`](https://github.com/m2sf/m2bsk/wiki/Language-Description#real),
-[`LONGREAL`](https://github.com/m2sf/m2bsk/wiki/Language-Description#longreal),
-[`APPEND`](https://github.com/m2sf/m2bsk/wiki/Language-Description#append),
-[`INSERT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#insert),
-[`REMOVE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#remove),
-[`CHR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#chr),
-[`ORD`](https://github.com/m2sf/m2bsk/wiki/Language-Description#ord),
-[`ODD`](https://github.com/m2sf/m2bsk/wiki/Language-Description#odd),
-[`ABS`](https://github.com/m2sf/m2bsk/wiki/Language-Description#abs),
-[`SGN`](https://github.com/m2sf/m2bsk/wiki/Language-Description#sgn),
-[`MIN`](https://github.com/m2sf/m2bsk/wiki/Language-Description#min),
-[`MAX`](https://github.com/m2sf/m2bsk/wiki/Language-Description#max),
-[`LOG2`](https://github.com/m2sf/m2bsk/wiki/Language-Description#log2),
-[`POW2`](https://github.com/m2sf/m2bsk/wiki/Language-Description#pow2),
-[`ENTIER`](https://github.com/m2sf/m2bsk/wiki/Language-Description#entier),
-[`PRED`](https://github.com/m2sf/m2bsk/wiki/Language-Description#pred),
-[`SUCC`](https://github.com/m2sf/m2bsk/wiki/Language-Description#succ),
-[`PTR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#ptr),
-[`CAPACITY`](https://github.com/m2sf/m2bsk/wiki/Language-Description#capacity),
-[`COUNT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#count),
-[`LENGTH`](https://github.com/m2sf/m2bsk/wiki/Language-Description#length),
-[`NOP`](https://github.com/m2sf/m2bsk/wiki/Language-Description#nop),
-[`TMIN`](https://github.com/m2sf/m2bsk/wiki/Language-Description#tmin),
-[`TMAX`](https://github.com/m2sf/m2bsk/wiki/Language-Description#tmax),
-[`TSIZE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#tsize),
-[`TLIMIT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#tlimit);
+[`NIL`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#nil),
+[`TRUE`](https://https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#false-and-true),
+[`FALSE`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#false-and-true),
+[`BOOLEAN`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#boolean),
+[`OCTET`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#octet),
+[`CHAR`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#char),
+[`UNICHAR`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#unichar),
+[`CARDINAL`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#cardinal),
+[`LONGCARD`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#longcard),
+[`INTEGER`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#integer),
+[`LONGINT`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#longint),
+[`REAL`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#real),
+[`LONGREAL`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#longreal),
+[`APPEND`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#append),
+[`INSERT`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#insert),
+[`REMOVE`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#remove),
+[`CHR`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#chr),
+[`UCHR`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#uchr),
+[`COLLATION`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#collation),
+[`ORD`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#ord),
+[`ODD`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#odd),
+[`ABS`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#abs),
+[`SGN`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#sgn),
+[`MIN`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#min),
+[`MAX`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#max),
+[`LOG2`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#log2),
+[`POW2`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#pow2),
+[`ENTIER`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#entier),
+[`PRED`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#pred),
+[`SUCC`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#succ),
+[`PTR`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#ptr),
+[`CAPACITY`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#capacity),
+[`COUNT`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#count),
+[`LENGTH`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#length),
+[`FIRST`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#first),
+[`LAST`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#last),
+[`PREV`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#prev),
+[`NEXT`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#next),
+[`TMIN`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#tmin),
+[`TMAX`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#tmax),
+[`TSIZE`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#tsize),
+[`TLIMIT`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#tlimit);
 
 
 ## Predefined Constants ##
 
 ### NIL ###
 
-Identifier `NIL` represents an invalid pointer or address value.
-
-It is per definition compatible with any pointer type, including all opaque pointer types and all procedure types.
+Identifier `NIL` represents an invalid pointer or address value. It is per definition compatible with any pointer type, including all opaque pointer types and all procedure types.
 
 
 ### TRUE and FALSE ###
 
-Identifiers `TRUE` and `FALSE` represent the values of type `BOOLEAN`. They are defined as
-
-* `ALIAS TRUE, FALSE = BOOLEAN.*`
+Identifiers `TRUE` and `FALSE` represent the values of type `BOOLEAN`.
 
 
 ## Predefined Types ##
@@ -106,42 +107,29 @@ Quoted literals of exactly one ISO 10646 code point are compatible with type `UN
 
 ### CARDINAL ###
 
-Type `CARDINAL` is a [[cardinal type|Language-Description#type-cardinal]].
+Type `CARDINAL` is a [[cardinal type|Language-Description#type-cardinal]]. It represents unsigned whole numbers.
 
-It represents unsigned whole numbers.
+Its value range is `[0..TMAX(CARDINAL)]` where `TMAX(CARDINAL) = POW2(8*TSIZE(CARDINAL)) - 1`
 
-Its value range is `[0..TMAX(CARDINAL)]` where
-
-* `TMAX(CARDINAL) = POW2(8*TSIZE(CARDINAL)) - 1`
-
-The value of `TSIZE(CARDINAL)` is implementation defined.
+The value of `TSIZE(CARDINAL)` is implementation defined, where `TSIZE(CARDINAL) <= TSIZE(LONGCARD)`.
 
 Whole number literals are compatible with type `CARDINAL`.
 
 
 ### LONGCARD ###
 
-Type `LONGCARD` is a [[cardinal type|Language-Description#type-cardinal]].
+Type `LONGCARD` is a [[cardinal type|Language-Description#type-cardinal]]. It represents unsigned whole numbers with extended range.
 
-It represents unsigned whole numbers with extended range.
+Its value range is `[0..TMAX(LONGCARD)]` where `TMAX(LONGCARD) = POW2(8*TSIZE(LONGCARD)) - 1`
 
-Its value range is `[0..TMAX(LONGCARD)]` where
-
-* `TMAX(LONGCARD) = POW2(8*TSIZE(LONGCARD)) - 1`
-
-The value of `TSIZE(LONGCARD)` is implementation defined where
-
-* `TSIZE(LONGCARD) >= TSIZE(CARDINAL)`
-* the type's range is sufficient to express the address range of the target architecture.
+The value of `TSIZE(LONGCARD)` is implementation defined where `TSIZE(LONGCARD) >= TSIZE(ADDRESS)`
 
 Whole number literals are compatible with type `LONGCARD`.
 
 
 ### INTEGER ###
 
-Type `INTEGER` is an [[integer type|Language-Description#type-integer]].
-
-It represents signed whole numbers.
+Type `INTEGER` is an [[integer type|Language-Description#type-integer]]. It represents signed whole numbers.
 
 Its value range is `[TMIN(INTEGER)..TMAX(INTEGER)]`.
 
@@ -157,9 +145,7 @@ Whole number literals are compatible with type `INTEGER`.
 
 ### LONGINT ###
 
-Type `LONGINT` is an [[integer type|Language-Description#type-integer]].
-
-It represents signed whole numbers with extended range.
+Type `LONGINT` is an [[integer type|Language-Description#type-integer]]. It represents signed whole numbers with extended range.
 
 Its value range is `[TMIN(LONGINT)..TMAX(LONGINT)]`.
 
@@ -175,16 +161,13 @@ Whole number literals are compatible with type `LONGINT`.
 
 ### REAL ###
 
-Type `REAL` is a [[real number type|Language-Description#type-real]].
-
-It represents real numbers with standard range and precision.
+Type `REAL` is a [[real number type|Language-Description#type-real]]. It represents real numbers with standard range and precision.
 
 Its value range is `[TMIN(REAL)..TMAX(REAL)]`.
 
 The internal representation of type `REAL` is implementation defined where
 
-* `TMIN(REAL) <= TMIN(LONGINT)`
-* `TMAX(REAL) >= TMAX(LONGCARD)`
+* `TMIN(REAL) <= TMIN(LONGINT)` and `TMAX(REAL) >= TMAX(LONGCARD)`
 
 IEEE 754 [single](https://en.wikipedia.org/wiki/Single-precision_floating-point_format)
 or [double](https://en.wikipedia.org/wiki/Double-precision_floating-point_format)
@@ -195,16 +178,13 @@ Real number literals are compatible with type `REAL`.
 
 ### LONGREAL ###
 
-Type `LONGREAL` is a [[real number type|Language-Description#type-real]].
-
-It represents real numbers with extended range or precision or both.
+Type `LONGREAL` is a [[real number type|Language-Description#type-real]]. It represents real numbers with extended range or precision or both.
 
 Its value range is `[TMIN(LONGREAL)..TMAX(LONGREAL)]`.
 
 The internal representation of type `LONGREAL` is implementation defined where
 
-* `TMIN(LONGREAL) <= TMIN(REAL)`
-* `TMAX(LONGREAL) >= TMAX(REAL)`
+* `TMIN(LONGREAL) <= TMIN(REAL)` and `TMAX(LONGREAL) >= TMAX(REAL)`
 * the precision of type `REAL` must not exceed that of type `LONGREAL`
 
 IEEE 754 [double](https://en.wikipedia.org/wiki/Double-precision_floating-point_format)
@@ -218,48 +198,48 @@ Real number literals are compatible with type `LONGREAL`.
 
 ### APPEND ###
 
-Procedure `APPEND` appends one or more values to an indexed collection.
+Procedure `APPEND` appends one or more values to an array.
 
 ```Modula-2
-PROCEDURE APPEND
-  ( c : IndexedCollection; values : ARGLIST OF ComponentType );
+PROCEDURE APPEND ( VAR array : ArrayType; values : ARGLIST OF ValueType );
 ```
-Values to be appended must be of the component type of the collection.
+Values to be appended must be of the component type of the array.
 
 
 ### INSERT ###
 
-Procedure `INSERT` inserts one or more values into a collection. It has two alternative definitions, depending on whether the collection is indexed or not.
+Procedure `INSERT` inserts one or more values of a given list into a set.
 
 ```Modula-2
-PROCEDURE INSERT
-  ( c : Collection; values : ARGLIST OF ComponentType );
+PROCEDURE INSERT ( VAR set : SetType; values : ARGLIST OF ValueType );
 ```
-```Modula-2
-PROCEDURE INSERT
-  ( c : IndexedCollection; atIndex : LONGCARD; values : ARGLIST OF ComponentType );
-```
-The first argument may be of any collection type that permits insertion and removal operations. Values to be inserted must be of the component type of the collection.
-
-For arguments of opaque types, the procedure acts as a [Wirthian macro](https://github.com/m2sf/m2bsk/wiki/Language-Description#wirthian-macro).
-An invocation of `INSERT` with a first argument of an opaque type is replaced with a library call to procedure `Insert` qualified with the type identifier of the opaque type.
+Values passed in the list must be of the value type of the set.
 
 
 ### REMOVE ###
 
-Procedure `REMOVE` removes one or more values from a collection. It has two alternative definitions depending on whether the collection is indexed or not.
+Procedure `REMOVE` has multiple signatures, depending on the type of its first argument.
+
+If its first argument is a set, it removes the values in a given list from the set.
 
 ```Modula-2
-PROCEDURE REMOVE
-  ( c : Collection; values : ARGLIST OF ComponentType );
+PROCEDURE REMOVE ( VAR set : SetType; values : ARGLIST OF ValueType );
 ```
-```Modula-2
-PROCEDURE REMOVE
-  ( c : IndexedCollection; atIndex, numberOfValues : LONGCARD );
-```
-The first argument may be of any collection type that permits insertion and removal operations. Named values to be removed must be of the component type of the collection.
+Values passed in the list must be of the value type of the set.
 
-For arguments of opaque types, the procedure acts as a Wirthian macro. An invocation of `REMOVE` with a first argument of an opaque type is replaced with a library call to procedure `Remove` qualified with the type identifier of the opaque type.
+If its first argument is a dictionary, it removes the keys in a given list along with their values from the dictionary.
+
+```Modula-2
+PROCEDURE REMOVE ( VAR dict : DictType; values : ARGLIST OF KeyType );
+```
+Values passed in the list must be of the key type of the dictionary.
+
+If its first argument is an array, it removes the values addressed by a given index range from the array.
+
+```Modula-2
+PROCEDURE REMOVE ( VAR array : ArrayType; startIndex, endIndex : LONGCARD );
+```
+Any relative (negative) indices passed are translated into absolute (positive) indices by the language processor.
 
 
 ## Predefined Functions ##
