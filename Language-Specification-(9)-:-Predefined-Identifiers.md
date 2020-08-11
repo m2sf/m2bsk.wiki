@@ -290,7 +290,7 @@ The prevailing collation order may be changed by import of a collation library.
 
 ### ORD ###
 
-Function `ORD` returns the ordinal value of its countable argument. Its definition is
+Function `ORD` returns the ordinal value of its countable argument.
 
 ```Modula-2
 PROCEDURE ORD ( value : T ) : LONGCARD;
@@ -300,17 +300,17 @@ where *T* &in; *T*<sub>*countable*</sub>.
 
 ### ODD ###
 
-Function `ODD` returns `TRUE` if its argument is [[odd|Language-Description#odd-value]], otherwise `FALSE`. Its definition is
+Function `ODD` returns `TRUE` if its argument is [[odd|Language-Description#odd-value]], otherwise `FALSE`.
 
 ```Modula-2
 PROCEDURE ODD ( value : T ) : BOOLEAN;
 ```
-where *T* &in; *T*<sub>*whole*</sub> &cup; *T*<sub>*address*</sub> &cup; *T*<sub>*machine*</sub>.
+where *T* &in; *T*<sub>*whole*</sub> &cup; *T*<sub>*machine*</sub>.
 
 
 ### ABS ###
 
-Function `ABS` returns the absolute value of its scalar argument. Its definition is
+Function `ABS` returns the absolute value of its scalar argument.
 
 ```Modula-2
 PROCEDURE ABS ( x : T1 ) : T2;
@@ -321,8 +321,8 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*signed*</sub> &cap; *T*<sub>*scalar*</sub>
 
 ### SGN ###
 
-Function `SGN` returns the sign or [[signum value|Language-Description#signum-value]]
-of its argument. Its definition is
+Function `SGN` returns the [[signum value|Language-Description#signum-value]]
+of its argument.
 
 ```Modula-2
 PROCEDURE SGN ( value : T1 ) : T2;
@@ -333,42 +333,42 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*signed*</sub> &cap; *T*<sub>*scalar*</sub>
 
 ### MIN ###
 
-Function `MIN` returns the smallest value in its variadic argument list. Its definition is
+Function `MIN` returns the smallest value in its variadic argument list.
 
 ```Modula-2
 PROCEDURE MIN ( values : ARGLIST OF T1 ) : T2;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*scalar*</sub> &cup; *T*<sub>*enum*</sub>
+where *T*<sub>*1*</sub> &in; *T*<sub>*countable*</sub> &cup; *T*<sub>*scalar*</sub>
 &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
 ### MAX ###
 
-Function `MAX` returns the largest value in its variadic argument list. Its definition is
+Function `MAX` returns the largest value in its variadic argument list.
 
 ```Modula-2
 PROCEDURE MAX ( values : ARGLIST OF T1 ) : T2;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*scalar*</sub> &cup; *T*<sub>*enum*</sub>
+where *T*<sub>*1*</sub> &in; *T*<sub>*countable*</sub> &cup; *T*<sub>*scalar*</sub>
 &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
 ### LOG2 ###
 
 Function `LOG2` returns the truncated [binary logarithm](https://en.wikipedia.org/wiki/Binary_logarithm)
-of its argument. Its definition is
+of its cardinal argument.
 
 ```Modula-2
 PROCEDURE LOG2 ( n : T1 ) : T2;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*cardinal*</sub>
-&and; *n* &in; { *T*<sub>*1*</sub> | *n* &ne; 0 }
+where *n* &ne; 0 &and;
+*T*<sub>*1*</sub> &in; *T*<sub>*cardinal*</sub>
 &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
 ### POW2 ###
 
-Function `POW2` returns the value of its argument raised to the [power of 2](https://en.wikipedia.org/wiki/Power_of_two). Its definition is
+Function `POW2` returns the value of its argument raised to the [power of 2](https://en.wikipedia.org/wiki/Power_of_two).
 
 ```Modula-2
 PROCEDURE POW2 ( n : T1 ) : T2;
@@ -379,7 +379,7 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*cardinal*</sub>
 
 ### ENTIER ###
 
-Function `ENTIER` returns the [[largest integer|Language-Description#largest-integer-or-entier]] or **entier** of its argument. Its definition is
+Function `ENTIER` returns the [[largest integer|Language-Description#largest-integer-or-entier]] or **entier** of its real number argument.
 
 ```Modula-2
 PROCEDURE ENTIER ( r : T1 ) : T2;
@@ -389,29 +389,29 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*real*</sub> &and; *T*<sub>*2*</sub> = *T*<
 
 ### PRED ###
 
-Function `PRED` returns the predecessor of its argument. Its definition is
+Function `PRED` returns the predecessor of its countable argument.
 
 ```Modula-2
 PROCEDURE PRED ( value : T1 ) : T2;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*enum*</sub>
+where *T*<sub>*1*</sub> &in; *T*<sub>*countable*</sub>
 &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
 ### SUCC ###
 
-Function `SUCC` returns the successor of its argument. Its definition is
+Function `SUCC` returns the successor of its countable argument.
 
 ```Modula-2
 PROCEDURE SUCC ( value : T1 ) : T2;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*enum*</sub>
+where *T*<sub>*1*</sub> &in; *T*<sub>*countable*</sub>
 &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
 ### PTR ###
 
-Function `PTR` returns a pointer to its argument. Its definition is
+Function `PTR` returns a pointer to its argument.
 ```Modula-2
 PROCEDURE PTR ( value : T1 ) : POINTER TO T2;
 ```
@@ -421,44 +421,46 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*any*</sub>
 
 ### CAPACITY ###
 
-Function `CAPACITY` returns the [[capacity|Language-Description#capacity]] of its argument. Its definition is
+Function `CAPACITY` returns the [[capacity|Language-Description#capacity]] of its argument.
 
 ```Modula-2
 PROCEDURE CAPACITY ( entity : T ) : LONGCARD;
 ```
-where *T* &in; *T*<sub>*collection*</sub> &cup; *T*<sub>*openarray*</sub>
+where *T* &in; *T*<sub>*collection*</sub>
 
 
 ### COUNT ###
 
-Function `COUNT` returns the [[cardinality|Language-Description#cardinality]] or value-count of its argument. Its definition is
+Function `COUNT` returns the [[cardinality|Language-Description#cardinality]] of its argument.
 
 ```Modula-2
 PROCEDURE COUNT ( entity : T ) : LONGCARD;
 ```
-where *T* &in; *T*<sub>*collection*</sub> &#8726; *T*<sub>*string*</sub>
-&or; *T* &in; *T*<sub>*openarray*</sub> &#8726; *T*<sub>*string*</sub>
-&or; *T* &in; *T*<sub>*arglist*</sub>
+where *T* &in; *T*<sub>*collection*</sub> &#8726; *T*<sub>*string*</sub> &#8726; *T*<sub>*octetseq*</sub>
 
-The argument must be (1) an instance of a collection type whose component type is not a character type, (2) the identifier of a formal open array parameter whose component type is not a character type or (3) the identifier of a variadic argument list.
-
-For arguments of opaque types, the function acts as a Wirthian macro. An invocation of `COUNT` with an argument of an opaque type is replaced with a library call to function `count` qualified with the type identifier of the opaque type.
+The argument must be either (1) an instance of a collection type that is not a string type, or (2) the identifier of a formal open array parameter whose value type is not a character type, or (3) the identifier of a variadic argument list.
 
 
 ### LENGTH ###
 
-Function `LENGTH` returns the [[length|Language-Description#length]] of the character string or octet sequence denoted by its argument. Its definition is
+Function `LENGTH` returns the [[length|Language-Description#length]] of the character string or octet sequence denoted by its argument.
 
 ```Modula-2
 PROCEDURE LENGTH ( s : T ) : LONGCARD;
 ```
-where *T* &in; *T*<sub>*collection*</sub> &cap; *T*<sub>*string*</sub>
-&or; *T* &in; *T*<sub>*openarray*</sub> &cap; *T*<sub>*string*</sub>
-&or; *T* &in; *T*<sub>*octetseq*</sub>
+where *T* &in; *T*<sub>*collection*</sub> &#8726; *T*<sub>*octetseq*</sub>
 
-The argument must be (1) an instance of a collection type that represents a character string or (2) the identifier of a formal open array parameter whose component type is a character type or (3) the identifier of a casting formal parameter of type `OCTETSEQ`.
+The argument must be either (1) a value of a string type, or (2) the identifier of an pen array parameter whose value type is a character type, or (3) the identifier of a record field or formal parameter of type `OCTETSEQ`.
 
-For arguments of opaque types, function `LENGTH` acts as a Wirthian macro. An invocation with an argument of an opaque type is replaced with a library call to function `length` qualified with the type identifier of the opaque type.
+
+### FIRST ###
+
+Function `FIRST` returns the first key of the dictionary denoted by its argument.
+
+```Modula-2
+PROCEDURE FIRST ( dict : T1 ) : T2;
+```
+where *T* &in; *T*<sub>*dictionary*</sub> &and; *T*<sub>2</sub> **is-keytype-of** *T*<sub>1</sub>
 
 
 ## Built-in Macros ##
