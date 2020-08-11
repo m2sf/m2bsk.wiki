@@ -282,7 +282,7 @@ The return values are determined as follows:
 
 The default collation sequence for printable 7-bit characters is:
 ```
- 0123456789@aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZ!"#$%&’()*+,-./:;<=>?[\]∧_‘{|}~
+␣0123456789@aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZ!"#$%&’()*+,-./:;<=>?[\]∧_‘{|}~
 ```
 
 The prevailing collation order may be changed by import of a collation library.
