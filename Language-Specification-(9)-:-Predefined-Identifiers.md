@@ -246,12 +246,46 @@ Any relative (negative) indices passed are translated into absolute (positive) i
 
 ### CHR ###
 
-Function `CHR` returns the character whose character code is its argument. Its definition is
+Function `CHR` returns the character whose character code is its argument.
 
 ```Modula-2
 PROCEDURE CHR ( n : T ) : CHAR;
 ```
-where *T* &in; *T*<sub>*cardinal*</sub> &and; *n* &in; { *T* | 0 &le; *n* &le; 127 }. 
+where 0 &le; *n* &le; 127 &and; *T* &in; *T*<sub>*cardinal*</sub>. 
+
+
+### UCHR ###
+
+Function `UCHR` returns the unicode character whose character code is its argument.
+
+```Modula-2
+PROCEDURE UCHR ( n : T ) : UNICHAR;
+```
+where 0 &le; *n* &le; 0x10FFFF &and; *T* &in; *T*<sub>*cardinal*</sub>. 
+
+
+### COLLATION ###
+
+Function `COLLATION` returns the index within the prevailing collation sequence for a given character.
+
+```Modula-2
+PROCEDURE COLLATION ( ch : T ) : LONGCARD;
+```
+where *T* &in; *T*<sub>*char*</sub>. 
+
+The return values are determined as follows:
+* for tabulator `0u09` and newline `0u0A`, the index for whitespace `0u20` is looked up and returned
+* for all other control characters, `TMAX(LONGCARD)` is returned &mdash; they are ignored by the collation algorithm
+* for characters in range `[0u20..0u7E]`, the return value is looked up in the prevailing collation table
+* for accented letters, the return value equals that of the corresponding unaccented letter
+* for all other characters, the ordinal value of the character is returned
+
+The default collation sequence for printable 7-bit characters is:
+```
+ 0123456789@aAbBcCdDeEfFgGhHiIjJkKlLmMnNoOpPqQrRsStTuUvVwWxXyYzZ!"#$%&’()*+,-./:;<=>?[\]∧_‘{|}~
+```
+
+The prevailing collation order may be changed by import of a collation library.
 
 
 ### ORD ###
