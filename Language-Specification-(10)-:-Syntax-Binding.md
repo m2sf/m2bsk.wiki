@@ -19,16 +19,17 @@ A syntax form to which library defined procedures may be bound is said to be bin
 A bindable syntax form `S` is said to have a binding for type `T` when a library procedure `p` that supports arguments of `T` has been bound to `S`. Procedure `p` is said to be bound to `S` in respect of `T`.
 
 
-### Syntax Transformation ###
+## Syntax Transformation ##
 
 Bindable syntax forms act as [[Wirthian macro|Language-Description#wirthian-macro]]s. A syntax form `S` with binding `p` for type `T`, an occurrence of `S` with a primary argument or argument list `a` of type `T` is resolved into a procedure call to `p`, passing `a`.
 
 `S a ...` &longrightarrow; `T.p(a...)`
 
 
-### Memory Management Bindings ###
 
-#### Binding to NEW ###
+## Memory Management Bindings ##
+
+### Binding to NEW ###
 
 Statement `NEW` has three bindable syntax forms.
 
@@ -59,6 +60,7 @@ is resolved into a library call
 ```Modula-2
 Foo.New(foo);
 ```
+
 
 ### NEW with Initialiser ###
 
@@ -138,7 +140,7 @@ Foo.Retain(foo);
 ```
 
 
-#### Binding to RELEASE ###
+### Binding to RELEASE ##
 
 An ADT module `Foo` with a binding
 ```Modula-2
@@ -160,54 +162,72 @@ Foo.Release(foo);
 ```
 
 
-### I/O Bindings ###
+## I/O Bindings ##
 
-#### Binding to READ ####
+### Binding to READ ###
 
-For each designator in a `READ` statement, the language processor generates an appropriate I/O library call. Read procedures and default input channels are defined by the I/O library.
+Statement `READ` has two associated bindings.
+* `[READ]` bindings are used to generate calls for **plain** designators in a `READ` statement
+* `[READ*]` bindings are used to generate calls for `NEW`-prefixed designators in a `READ` statement
 
-Each designator `d` in a designator list of a `READ` statement generates a library call to procedure `Read` qualified by the identifier of the I/O library of the type of&nbsp;`d`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
+An IO module `FooIO` with a binding
 
-Given the bindings
 ```Modula-2
-PROCEDURE [READ] Read ( ch : Chan; VAR value : Foo ); (* in module FooIO *)
-PROCEDURE [READ] Read ( ch : Chan; VAR value : Bar ); (* in module BarIO *)
-PROCEDURE [READ] Read ( ch : Chan; VAR value : Baz ); (* in module BazIO *)
+PROCEDURE [READ] Read ( chan : IOChannel; VAR value : Foo );
 ```
-and declarations
+binds IO library procedure `Read()` to the `READ` statement in respect of type `Foo`.
+
+Any plain designator of type `Foo` within a `READ` statement will then generate a call to procedure `FooIO.Read()`.
+
+An IO module `FooIO` with a binding
 ```Modula-2
-VAR foo : Foo; bar : Bar; baz : Baz;
+PROCEDURE [READ*] ReadNew ( chan : IOChannel; VAR ptr : Foo ); (* Foo is a pointer type *)
+```
+binds IO library procedure `ReadNew()` to the `READ` statement in respect of pointer type `Foo`.
+
+Any `NEW`-prefixed designator of pointer type `Foo` within a `READ` statement will then generate a call to procedure `FooIO.ReadNew()`.
+
+
+#### READ with Explicit IO Channel ####
+
+Given the following imports and declaration within a client module
+```Modula-2
+IMPORT Foo, FooIO, IOChannel; VAR foo : Foo; file : IOChannel;
+```
+* a statement of the form `READ @file : foo` is resolved into a library call `FooIO.Read(file, foo)`
+* a statement of the form `READ @file : NEW foo` is resolved into a library call `FooIO.ReadNew(file, foo)`
+
+
+#### READ with Defaults IO Channel ####
+
+If the IO channel argument is omitted, default input channel primitive `@STDIN` is automatically inserted. In order to resolve `@STDIN` an appropriate IO library must be imported to bind an input channel to `@STDIN` and make it visible within the current module scope. Import of module `StdIO` binds `StdIO.in()` to `@STDIN`.
+
+Given the following imports and declaration within a client module
+```Modula-2
+IMPORT Foo, FooIO, StdIO; VAR foo : Foo;
+```
+* a statement of the form `READ foo` is resolved into a library call `FooIO.Read(StdIO.in(), foo)`
+* a statement of the form `READ NEW foo` is resolved into a library call `FooIO.ReadNew(StdIO.in(), foo)`
+
+
+#### READ with Multiple Arguments ####
+
+Given modules `Foo`, `Bar`, `Baz` and `Bam`, their respective IO modules `FooIO`, `BarIO`, `BazIO` and `BamIO`
+with bindings to for their respective types and the following imports and declaration within a client module
+```Modula-2
+IMPORT Foo, FooIO, Bar, BarIO, Baz, BazIO, Bam, BamIO, StdIO;
+VAR foo : Foo; bar : Bar; baz : Baz; bam : Bam;
 ```
 a statement of the form
 ```Modula-2
-READ @file : foo, bar, baz;
+READ foo, NEW bar, baz, NEW bam;
 ```
-is replaced by the following I/O library calls:
+is resolved into a statement sequence
 ```Modula-2
-FooIO.Read(file, foo);
-BarIO.Read(file, bar);
-BazIO.Read(file, baz);
+FooIO.Read(StdIO.in(), foo); BarIO.ReadNew(StdIO.in(), bar);
+BazIO.Read(StdIO.in(), baz); BamIO.ReadNew(StdIO.in(), bam);
 ```
 
-Each designator `p` in a designator list prefixed by `NEW` generates a library call to procedure `ReadNew` qualified by the identifier of the I/O library of the target type of&nbsp;`p`.
-
-Given the binding
-```Modula-2
-PROCEDURE [READ*] ReadNew ( ch : Chan; VAR p : FooPtr ); (* in module FooIO *)
-```
-and the declarations
-```Modula-2
-TYPE FooPtr : POINTER TO Foo;
-VAR fooPtr : FooPtr;
-```
-a statement of the form
-```Modula-2
-READ @file : NEW fooPtr;
-```
-is replaced by the following I/O library call:
-```Modula-2
-FooIO.ReadNew(file, fooPtr);
-```
 
 #### Binding to WRITE ####
 
