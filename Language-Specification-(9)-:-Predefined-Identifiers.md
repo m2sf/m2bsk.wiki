@@ -601,20 +601,66 @@ A statement of the form `dict[key] := value` is replaced by a procedure call `@K
 
 ### Primitive @ATINSERT ###
 
+Primitive `@ATINSERT` implements L-value subscript insertion designators.
+It inserts one or more values into an indexed collection starting at a given index.
+
+```Modula-2
+PROCEDURE @ATINSERT ( VAR c : Collection; atIndex : LONGCARD; values : ARGLIST OF ValueType );
+```
+A statement of the form `a[i..] := v` is replaced by a procedure call `@ATINSERT(a, i, v)`.
+
 
 ### Primitive @ATREMOVE ###
+
+Primitive `@ATREMOVE` implements syntax for indexed value removal.
+It removes a range of values from an indexed collection within a given index range.
+
+```Modula-2
+PROCEDURE @ARTEMOVE ( VAR c : Collection; startIndex, endIndex : LONGCARD );
+```
+For values `a` of an array type, `s` of a string type, and `c` of any indexed collection type
+* a statement of the form `a := {}` is replaced by a procedure call `@ATREMOVE(a, 0, COUNT(a)-1)`
+* a statement of the form `s := ""` is replaced by a procedure call `@ATREMOVE(s, 0, LENGTH(s)-1)`
+* a statement of the form `REMOVE(c, i, j)` is replaced by a procedure call `@ATREMOVE(c, i, j)`
 
 
 ### Primitive @ALLOC ###
 
+Primitive `@ALLOC` implements memory allocation for `NEW` statements.
+
+It allocates a memory block of a given size in octets and passes a pointer to it in its first argument.
+
+```Modula-2
+PROCEDURE @ALLOC ( VAR p : CAST ADDRESS; size : LONGCARD );
+```
 
 ### Primitive @DEALLOC ###
+
+Primitive `@DEALLOC` implements memory deallocation for `RELEASE` statements.
+
+It deallocates a memory block pointed to by its argument and passes `NIL` back therein.
+
+```Modula-2
+PROCEDURE @DEALLOC ( VAR p : CAST ADDRESS );
+```
 
 
 ### Primitive @STDIN ###
 
+Primitive `@STDIN` inserts the default value for an omitted input channel in `READ` statements.
+
+```Modula-2
+PROCEDURE @STDIN : LibraryDefinedChannelType;
+```
+
 
 ### Primitive @STDOUT ###
+
+Primitive `@STDOUT` inserts the default value for an omitted output channel in `WRITE` statements.
+
+```Modula-2
+PROCEDURE @STDOUT : LibraryDefinedChannelType;
+```
 
 
 ## Restrictions ##
