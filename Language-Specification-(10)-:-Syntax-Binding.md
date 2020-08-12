@@ -23,66 +23,96 @@ A bindable syntax form `S` is said to have a binding for type `T` when a library
 
 Bindable syntax forms act as [[Wirthian macro|Language-Description#wirthian-macro]]s. A syntax form `S` with binding `p` for type `T`, an occurrence of `S` with a primary argument or argument list `a` of type `T` is resolved into a procedure call to `p`, passing `a`.
 
-`S a ...` &LongRightArow; `T.p(a...)`
+`S a ...` &longrightarrow; `T.p(a...)`
 
 
 ### Memory Management Bindings ###
 
 #### Binding to NEW ###
-Given the binding
+
+Statement `NEW` has three bindable syntax forms.
+
+### NEW without Arguments ###
+
+An ADT module `Foo` with a binding
+
 ```Modula-2
-PROCEDURE [NEW] New ( VAR p : Foo ); (* in module Foo *)
+PROCEDURE [NEW] New ( VAR p : Foo );
 ```
-and declaration
+binds ADT library procedure `Foo.New()` to the `NEW` statement in respect of type `Foo`.
+
+Any use of the `NEW` statement with a designator of type `Foo` and without initialiser nor capacity specifier is then
+replaced by a call to procedure `Foo.New()`.
+
+Given the following import and declaration within a client module
+
 ```Modula-2
-VAR foo : Foo;
+IMPORT Foo; VAR foo : Foo;
 ```
 a statement of the form
+
 ```Modula-2
 NEW foo;
 ```
-is replaced by the following library call:
+is resolved into a library call
+
 ```Modula-2
 Foo.New(foo);
 ```
 
-Given the binding
+### NEW with Initialiser ###
+
+An ADT module `Foo` with the binding
+
 ```Modula-2
-(* in module Foo *)
 PROCEDURE [NEW+] NewWithArgs ( VAR p : Foo; initVal : ARGLIST OF Value );
 ```
-and declaration
+bind ADT library procedure `Foo.NewWithArgs()` to the `NEW` statement in respect of type `Foo`.
+
+Any use of the `NEW` statement with a designator of type `Foo` and an initialiser is then resolved into a call to
+procedure `Foo.NewWithArgs()`.
+
+Given the following import and declaration within a client module
 ```Modula-2
-VAR foo : Foo;
+IMPORT Foo; VAR foo : Foo;
 ```
 a statement of the form
 ```Modula-2
 NEW foo := { a, b, c };
 ```
-is replaced by the following library call:
+is resolved into a library call
 ```Modula-2
 Foo.NewWithArgs(foo, a, b, c);
 ```
 
-Given the binding
+
+### NEW with Capacity ###
+
+An ADT module `Foo` with a binding
+
 ```Modula-2
-(* in module Foo *)
 PROCEDURE [NEW#] NewWithCapacity ( VAR p : Foo; capacity : LONGCARD );
 ```
-and declaration
+binds ADT library procedure `Foo.NewWithCapacity()` to the `NEW` statements in respect of type `Foo`.
+
+Any use of the `NEW` statement with a designator of type `Foo` and a capacity specifier is then resolved into a call to procedure `Foo.NewWithCapacity()`.
+
+Given the following import and declaration within a client module
+
 ```Modula-2
-VAR foo : Foo;
+IMPORT Foo; VAR foo : Foo;
 ```
+
 a statement of the form
 ```Modula-2
 NEW foo CAPACITY n;
 ```
-is replaced by the following library call:
+is resolved into a library call
 ```Modula-2
 Foo.NewWithCapacity(foo, n);
 ```
 
-#### Binding to RETAIN ###
+### Binding to RETAIN ###
 
 Given the binding
 ```Modula-2
