@@ -112,43 +112,53 @@ is resolved into a library call
 Foo.NewWithCapacity(foo, n);
 ```
 
+
 ### Binding to RETAIN ###
 
-Given the binding
+An ADT module Foo with a binding
 ```Modula-2
-PROCEDURE [RETAIN] Retain ( p : Foo ); (* in module Foo *)
+PROCEDURE [RETAIN] Retain ( p : Foo );
 ```
-and declaration
+binds ADT library procedure `Retain()` to the `RETAIN` statement in respect of type `Foo`.
+
+Any use of `RETAIN` with a designator of type `Foo` is then resolved into a call to procedure `Foo.Retain()`.
+
+
+Given the following import and declaration within a client module
 ```Modula-2
-VAR foo : Foo;
+IMPORT Foo; VAR foo : Foo;
 ```
 a statement of the form
 ```Modula-2
 RETAIN foo;
 ```
-is replaced by the following library call:
+is resolved into a library cal
 ```Modula-2
 Foo.Retain(foo);
 ```
 
+
 #### Binding to RELEASE ###
 
-Given the binding
+An ADT module `Foo` with a binding
 ```Modula-2
-PROCEDURE [RELEASE] Release ( VAR p : Foo ); (* in module Foo *)
+PROCEDURE [RELEASE] Release ( VAR p : Foo );
 ```
-and declaration
+binds ADT library procedure `Release()` to the `RELEASE` statement in respect of type `Foo`.
+
+Given the following import and declaration within a client module
 ```Modula-2
-VAR foo : Foo;
+IMPORT Foo; VAR foo : Foo;
 ```
 a statement of the form
 ```Modula-2
 RELEASE foo;
 ```
-is replaced by the following library call:
+is resolved into a library cal
 ```Modula-2
 Foo.Release(foo);
 ```
+
 
 ### I/O Bindings ###
 
