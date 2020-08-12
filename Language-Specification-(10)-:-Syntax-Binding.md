@@ -11,21 +11,19 @@ procedureHeader :=
 
 bindingSpecifier :=
   NEW ( '+' | '#' )? | RETAIN | RELEASE |
-  READ ( '*' )? | WRITE ( '#' )?
+  READ ( '*' )? | WRITE ( '#' )? | ( '@' )? StdIdent ;
   ;
 ```
-A syntax form to which library defined procedures may be bound is said to be _bindable_. Procedures bound to it are called its _bindings_. While bindable syntax forms are type agnostic, their bindings are type specific, that is to say, each binding supports arguments of a specific type. For each type to be supported by a bindable syntax form, a binding specific to arguments of the type is required.
+A syntax form to which library defined procedures may be bound is said to be bindable. Procedures bound to it are called its bindings. While bindable syntax forms are type agnostic, their bindings are type specific, that is to say, each binding supports arguments of a specific type. For each type to be supported by a bindable syntax form, a binding specific to arguments of the type is required.
 
 A bindable syntax form `S` is said to have a binding for type `T` when a library procedure `p` that supports arguments of `T` has been bound to `S`. Procedure `p` is said to be bound to `S` in respect of `T`.
 
 
 ### Syntax Transformation ###
 
-Bindable syntax forms act as [[Wirthian macro|Language-Description#wirthian-macro]]s.
+Bindable syntax forms act as [[Wirthian macro|Language-Description#wirthian-macro]]s. A syntax form `S` with binding `p` for type `T`, an occurrence of `S` with a primary argument or argument list `a` of type `T` is resolved into a procedure call to `p`, passing `a`.
 
-Given a bindable syntax form `S` with a binding `p` for type `T`, an invocation of `S` with a primary argument or argument list `a` of type `T` is replaced by a procedure call to `p`, passing `a`.
-
-`S a => T.p(a)`
+`S a ...` &LongRightArow; `T.p(a...)`
 
 
 ### Memory Management Bindings ###
