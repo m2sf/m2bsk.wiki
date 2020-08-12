@@ -260,75 +260,49 @@ Any formatted output value of type `Foo` within a `WRITE` statement will then ge
 
 #### WRITE with Multiple Arguments ####
 
-* * * * * * * 
+
+## Binding to Pervasives ##
+
+### Binding to Procedure APPEND ##
+
+### Binding to Procedure REMOVE ##
+
+### Binding to Function COUNT ##
+
+### Binding to Function LENGTH ##
+
+### Binding to Function FIRST ##
+
+### Binding to Function LAST ##
+
+### Binding to Function PREV ##
+
+### Binding to Function NEXT ##
+
+### Binding to Macro TLIMIT ##
+
+## Binding to the Collation Table ##
+
+## Binding to Primitives ##
+
+### Binding to Primitive @ATVALUE ###
+
+### Binding to Primitive @KVALUE ###
+
+### Binding to Primitive @ATSTORE ###
+
+### Binding to Primitive @KVSTORE ###
+
+### Binding to Primitive @ATINSERT ###
+
+### Binding to Primitive @ATREMOVE ###
+
+### Binding to Primitive @ALLOC ###
+
+### Binding to Primitive @DEALLOC ###
+
+### Binding to Primitive @STDIN ###
+
+### Binding to Primitive @STDOUT ###
 
 
-
-
-
-
-
-For each output value in a `WRITE` statement, the language processor generates an appropriate I/O library call. Write procedures, default output channels and the syntax of format specifiers are defined by the I/O library.
-
-Each unformatted output value `v` in a `WRITE` statement generates a library call to procedure `Write`, qualified by the identifier of the I/O library of the type of&nbsp;`v`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
-
-Given the bindings
-```Modula-2
-PROCEDURE [WRITE] Write ( ch : Chan; value : Foo ); (* in module FooIO *)
-PROCEDURE [WRITE] Write ( ch : Chan; value : Bar ); (* in module BarIO *)
-PROCEDURE [WRITE] Write ( ch : Chan; value : Baz ); (* in module BazIO *)
-```
-and declarations
-```Modula-2
-VAR foo : Foo; bar : Bar; baz : Baz;
-```
-a statement of the form
-```Modula-2
-WRITE @file : foo, bar, baz;
-```
-is replaced by the following I/O library calls:
-```Modula-2
-FooIO.Write(file, foo);
-BarIO.Write(file, bar);
-BazIO.Write(file, baz);
-```
-
-Each formatted output value `v` in a `WRITE` statement generates a library call to procedure `WriteF`, qualified by the identifier of the I/O library of the type of&nbsp;`v`.
-
-Given the bindings
-```Modula-2
-(* in module FooIO *)
-PROCEDURE [WRITE] Write ( ch : Chan; value : Foo );
-(* in module BarIO *)
-PROCEDURE [WRITE#] WriteF
-  ( ch : Chan; fmt : ARRAY OF CHAR; values : ARGLIST OF Bar );
-```
-and declarations
-```Modula-2
-VAR foo : Foo; bar : Bar;
-```
-a statement of the form
-```Modula-2
-WRITE @file : foo, #(">10", bar);
-```
-is replaced by the following I/O library calls:
-```Modula-2
-FooIO.Write(file, foo);
-BarIO.WriteF(file, ">10", bar);
-```
-
-Consecutive formatted output values of the same type that share a format specifier are passed in a single call to procedure `WriteF` for the type.
-
-Given the declarations
-```Modula-2
-VAR foo1, foo2, foo3 : Foo;
-```
-a statement of the form
-```Modula-2
-WRITE @file : foo1, #(">10", foo2, foo3);
-```
-is replaced by the following I/O library calls:
-```Modula-2
-FooIO.Write(file, foo1);
-FooIO.WriteF(file, ">10", foo2, foo3);
-```
