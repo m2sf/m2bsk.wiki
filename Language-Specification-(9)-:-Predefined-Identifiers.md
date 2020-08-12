@@ -556,14 +556,47 @@ Primitives are low-level procedures or macros that implement statements or desig
 
 ### Primitive @ATVALUE ###
 
+Primitive `@ATVALUE` implements R-value subscript designators for array types.
+
+It returns the value stored at a given index in an indexed collection.
+
+```Modula-2
+PROCEDURE @ATVALUE ( CONST c : Collection; atIndex : LONGCARD ) : ValueType;
+```
+Any R-value subscript designator `a[i]` is replaced by a function call `@ATVALUE(a, i)`.
+
 
 ### Primitive @KVALUE ###
+
+Primitive `@KVALUE` implements R-value subscript designators for dictionary types.
+It returns the value stored for a given key in a key/value collection.
+
+```Modula-2
+PROCEDURE @KVALUE ( CONST dict : DictType; key : KeyType ) : KeyType;
+```
+Any R-value subscript designator `dict[key]` is replaced by a function call `@KVALUE(dict, key)`.
 
 
 ### Primitive @ATSTORE ###
 
+Primitive `@ATSTORE` implements L-value subscript designators for array types.
+It stores a given value at a given index in an indexed collection.
+
+```Modula-2
+PROCEDURE @ATSTORE ( VAR c : Collection; atIndex : LONGCARD; value : ValueType );
+```
+A statement of the form `a[i] := v` is replaced by a procedure call `@ATSTORE(a, i, v)`.
+
 
 ### Primitive @KVSTORE ###
+
+Primitive `@KVSTORE` implements L-value subscript designators for dictionary types.
+It stores a given value for a given key in a key/value collection.
+
+```Modula-2
+PROCEDURE @KVSTORE ( VAR dict : DictType; key : KeyType; value : ValueType );
+```
+A statement of the form `dict[key] := value` is replaced by a procedure call `@KVSTORE(dict, key, value)`.
 
 
 ### Primitive @ATINSERT ###
