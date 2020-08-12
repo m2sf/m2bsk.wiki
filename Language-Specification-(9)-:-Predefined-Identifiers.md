@@ -1,7 +1,5 @@
 # Predefined Identifiers #
 
-**Note:** This page has not yet been synchronised with the authoritative PDF version.
-
 Predefined identifiers are language defined and built-in. They are pervasive, that is, they are visible in every scope without import. Pervasive identifiers do not have qualified names and are always referenced unqualified. Unlike earlier versions of Modula-2, pervasive identifiers are now reserved and may not be redefined.
 
 The following identifiers are predefined:
