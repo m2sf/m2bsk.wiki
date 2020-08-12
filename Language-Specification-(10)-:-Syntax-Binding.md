@@ -231,6 +231,43 @@ BazIO.Read(StdIO.in(), baz); BamIO.ReadNew(StdIO.in(), bam);
 
 #### Binding to WRITE ####
 
+Statement `WRITE` has two associated bindings.
+* `[WRITE]` bindings are used to generate calls for **unformatted** output values in a `WRITE` statement
+* `[WRITE#]` bindings are used to generate calls for **formatted** output values in a `WRITE` statement
+
+An IO module `FooIO` with a binding
+```Modula-2
+PROCEDURE [WRITE] Write ( chan : IOChannel; value : Foo );
+```
+binds IO library procedure `Write()` to the `WRITE` statement in respect of type `Foo`.
+
+Any unformatted output value of type `Foo` within a `WRITE` statement will then generate a call to procedure
+`FooIO.Write()`.
+
+An IO module `FooIO` with a binding
+```Modula-2
+PROCEDURE [WRITE#] WriteF ( chan : IOChannel; CONST fmtStr : ARRAY OF CHAR; value : Foo );
+```
+binds IO library procedure `WriteF()` to the `WRITE` statement in respect of type `Foo`.
+
+Any formatted output value of type `Foo` within a `WRITE` statement will then generate a call to procedure
+`FooIO.WriteF()`.
+
+
+#### WRITE with Explicit IO Channel ####
+
+#### WRITE with Default IO Channel ####
+
+#### WRITE with Multiple Arguments ####
+
+* * * * * * * 
+
+
+
+
+
+
+
 For each output value in a `WRITE` statement, the language processor generates an appropriate I/O library call. Write procedures, default output channels and the syntax of format specifiers are defined by the I/O library.
 
 Each unformatted output value `v` in a `WRITE` statement generates a library call to procedure `Write`, qualified by the identifier of the I/O library of the type of&nbsp;`v`. An I/O library identifier for a type `T` is derived by appending `IO` to the type identifier of `T`.
