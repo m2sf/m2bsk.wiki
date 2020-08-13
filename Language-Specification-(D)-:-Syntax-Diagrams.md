@@ -522,7 +522,7 @@
 
 #### pragmaSymbol ####
 ![Pragma Symbol](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/pragmaSymbol.png)
-<br>&nbsp;<sup>**&bigtriangleup; Implementation defined `implPrefix` and `pragmaSymbol` symbols follow the syntax of `StdIdent` **</sup>
+<br>&nbsp;<sup>**&bigtriangleup; Implementation defined `implPrefix` and `pragmaSymbol` symbols follow the syntax of `StdIdent`**</sup>
 
 ### Debugging Aid ###
 *Not strictly part of the language, should be implemented nevertheless*
