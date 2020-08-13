@@ -24,20 +24,14 @@
 #### reExport ####
 ![Library Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/reExport.png)
 
-#### ident ####
-![Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ident.png)
-
-#### qualident ####
-![Qualified Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/qualident.png)
-
-#### identList ####
-![Identifier List](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/identList.png)
-
 #### definition ####
 ![Definition](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/definition.png)
 
 #### constDefinition ####
 ![Constant Definition](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/constDefinition.png)
+
+#### ident ####
+![Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ident.png)
 
 #### constExpression ####
 ![Constant Expression](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/constExpression.png)
@@ -50,6 +44,9 @@
 
 #### typeIdent ####
 ![Type Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/typeIdent.png)
+
+#### qualident ####
+![Qualified Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/qualident.png)
 
 #### derivedType ####
 ![Derived Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/derivedType.png)
@@ -72,6 +69,9 @@
 #### enumType ####
 ![Enumeration Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/enumType.png)
 
+#### identList ####
+![Identifier List](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/identList.png)
+
 #### enumTypeToExtend ####
 ![Enumeration Type To Extend](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/enumTypeToExtend.png)
 
@@ -90,11 +90,11 @@
 #### recordType ####
 ![Record Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/recordType.png)
 
-#### recTypeToExtend ####
-![Record Type To Extend](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/recTypeToExtend.png)
-
 #### fieldList ####
 ![Field List](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/fieldList.png)
+
+#### recTypeToExtend ####
+![Record Type To Extend](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/recTypeToExtend.png)
 
 #### pointerType ####
 ![Pointer Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/pointerType.png)
@@ -138,6 +138,9 @@
 #### formatFlag ####
 ![Format Flag](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/formatFlag.png)
 
+#### bindableIdent ####
+![Bindable Ident](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/bindableIdent.png)
+
 #### procedureSignature ####
 ![Procedure Signature](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/procedureSignature.png)
 
@@ -177,11 +180,11 @@
 #### qualifiedName ####
 ![Qualified Name](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/qualifiedName.png)
 
-#### qualifiedWildcard ####
-![Qualified Wildcard](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/qualifiedWildcard.png)
-
 #### wildcardAliasDecl ####
 ![Wildcard Alias Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/wildcardAliasDecl.png)
+
+#### qualifiedWildcard ####
+![Qualified Wildcard](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/qualifiedWildcard.png)
 
 #### typeDeclaration ####
 ![Type Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/typeDeclaration.png)
@@ -198,11 +201,11 @@
 #### capacityField ####
 ![Capacity Field](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/capacityField.png)
 
-#### varOrFieldDeclaration ####
-![Variable Or Field Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/varOrFieldDeclaration.png)
+#### varDeclaration ####
+![Variable Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/varDeclaration.png)
 
-#### anonType ####
-![Anononymous Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/anonType.png)
+
+### Statements ###
 
 #### statementSequence ####
 ![Statement Sequence](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/statementSequence.png)
@@ -240,11 +243,11 @@
 #### writeStatement ####
 ![WRITE Statement](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/writeStatement.png)
 
-#### chan ####
-![Channel](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/chan.png)
-
 #### outputArgs ####
 ![Output Arguments](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/outputArgs.png)
+
+#### chan ####
+![Channel](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/chan.png)
 
 #### formattedArgs ####
 ![Formatted Arguments](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/formattedArgs.png)
@@ -285,11 +288,11 @@
 #### forLoopVariants ####
 ![FOR Loop Variants](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/forLoopVariants.png)
 
-#### index, value ####
-![Index Or Value](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/indexOrSoleValue.png)
+#### accessor ####
+![Accessor](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/accessor.png)
 
-#### ascOrDesc ####
-![Ascender Or Descender](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ascOrDesc.png)
+#### descender ####
+![Descender](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/descender.png)
 
 #### iterableExpr ####
 ![Iterable Expr](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/iterableExpr.png)
@@ -317,6 +320,9 @@
 
 #### subscriptOrSlice ####
 ![Subscript Or Slice](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/subscriptOrSlice.png)
+
+
+### Expressions ###
 
 #### expressionList ####
 ![Expression List](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/expressionList.png)
@@ -369,7 +375,8 @@
 #### runtimeExpression ####
 ![Runtime Expression](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/runtimeExpression.png)
 
-### To Do Lists ###
+
+### Technical Debt Management ###
 
 #### toDoList ####
 ![TO DO List](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/toDoList.png)
@@ -377,20 +384,22 @@
 #### trackingRef ####
 ![Tracking Reference](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/trackingRef.png)
 
-#### issueId ####
-![Issue ID](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/issueId.png)
-
-#### wholeNumber ####
-![Whole Number](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/wholeNumber.png)
-
 #### taskToDo ####
 ![Task To Do](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/taskToDo.png)
+
+#### issueId, Severity, estimatedTime ####
+![Issue ID](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/issueId.png)
+
+#### timeUnit ####
+![Time Unit](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/timeUnit.png)
+<br>&nbsp;<sup>**&bigtriangleup; By convention, `timeUnit` identifiers should be `w` for weeks, `d` for days, and `h` for hours
 
 #### description ####
 ![Description](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/description.png)
 
-#### weight, estimatedHours ####
-![Weight/Estimated Hours](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/estimatedHours.png)
+#### wholeNumber ####
+![Whole Number](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/wholeNumber.png)
+
 
 ## Terminals ##
 
@@ -403,8 +412,7 @@
 
 #### ForeignIdent ####
 ![Foreign Identifier](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/ForeignIdent.png)
-<br>&nbsp;<sup>**&bigtriangleup; Additional identifier syntax for interfacing to foreign APIs,
-enabled by FFI pragma or compiler switch**</sup>
+<br>&nbsp;<sup>**&bigtriangleup; Foreign identifier syntax for the provision of APIs to follow foreign API nomenclature, enabled by pragma or compiler switch**</sup>
 
 #### ForeignIdentTail ####
 ![Foreign Identifier Tail](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/ForeignIdentTail.png)
@@ -484,6 +492,37 @@ enabled by FFI pragma or compiler switch**</sup>
 
 #### EndOfLine ####
 ![End Of Line Marker](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/EndOfLine.png)
+
+
+### Pragmas ###
+
+#### inlinePragma ####
+![INLINE Pragma](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/inlinePragma.png)
+
+#### deprecatedPragma ####
+![DEPRECATED Pragma](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/deprecatedPragma.png)
+
+#### privatetoPragma ####
+![PRIVATETO Pragma](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/privatetoPragma.png)
+
+#### ffiPragma ####
+![FFI Pragma](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/ffiPragma.png)
+
+#### ffidentPragma ####
+![FFIDENT Pragma](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/ffidentPragma.png)
+
+#### implDefPragma ####
+![Implementation Defined Pragma](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/implDefPragma.png)
+
+#### ctMsgMode ####
+![Compile-Time Message Mode](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/ctMsgMode.png)
+
+#### implPrefix ####
+![Implementation Prefix](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/implPrefix.png)
+
+#### pragmaSymbol ####
+![Pragma Symbol](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/pragmaSymbol.png)
+<br>&nbsp;<sup>**&bigtriangleup; Implementation defined `implPrefix` and `pragmaSymbol` symbols follow the syntax of `StdIdent` **</sup>
 
 ### Debugging Aid ###
 *Not strictly part of the language, should be implemented nevertheless*
