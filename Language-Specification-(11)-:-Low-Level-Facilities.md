@@ -212,52 +212,48 @@ END HexDump;
 
 ### ADD ###
 
-Procedure `ADD` interprets the bit patterns of its operands as unsigned numbers and adds the value of the second to the first operand, ignoring overflow. Its definition is
+Procedure `ADD` interprets the bit patterns of its operands as unsigned numbers and adds the value of the second to the first operand, ignoring overflow.
 
 ```Modula-2
 PROCEDURE ADD ( VAR x : T1; y : T2 );
 ```
-where *T*<sub>*1*</sub>,*T*<sub>*2*</sub> &in;
-*T*<sub>*builtin*</sub> &#8726; *T*<sub>*real*</sub> &#8726; *T*<sub>*octetseq*</sub>
-&and; **tsize** *T*<sub>*2*</sub> &le; **tsize** *T*<sub>*1*</sub>
+where `T1`, `T2` &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*real*</sub>
+&and; **tsize** `T1` &ge; **tsize** `T2`
 
 
 ### SUB ###
 
-Procedure `SUB` interprets the bit patterns of its operands as unsigned numbers and subtracts the value of the second from the first operand, ignoring underflow. Its definition is
+Procedure `SUB` interprets the bit patterns of its operands as unsigned numbers and subtracts the value of the second from the first operand, ignoring underflow.
 
 ```Modula-2
 PROCEDURE SUB ( VAR x : T1; y : T2 );
 ```
-where *T*<sub>*1*</sub>,*T*<sub>*2*</sub> &in;
-*T*<sub>*builtin*</sub> &#8726; *T*<sub>*real*</sub> &#8726; *T*<sub>*octetseq*</sub>
-&and; **tsize** *T*<sub>*2*</sub> &le; **tsize** *T*<sub>*1*</sub>
+where `T1`, `T2` &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*real*</sub>
+&and; **tsize** `T1` &ge; **tsize** `T2`
 
 
 ### SETBIT ###
 
-Procedure `SETBIT` sets the bit at the zero-based index given by its second argument of the value given by its first argument to the bit value given by its third argument. Its definition is
+Procedure `SETBIT` sets the bit at the zero-based index given by its second argument of the value given by its first argument to the bit value given by its third argument.
 
 ```Modula-2
 PROCEDURE SETBIT ( VAR target : T1; bitIndex : T2; bit : BOOLEAN );
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*</sub>
-&and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
-&and; 0 &le; *bitIndex* &lt; 8 &middot; **tsize** *T*
+where `T1`, `T2` &in; *T*<sub>*builtin*</sub>
+&and; `T2` &in; *T*<sub>*cardinal*</sub>
+&and; 0 &le; `bitIndex` &le; 8 &middot; **tsize** `T1`
 
-The bit index of the least significant bit is always zero. A `bit` value of `FALSE` represents zero, a value of `TRUE` represents one.
+The bit index of the least significant bit is always zero.
 
 
 ### HALT ###
 
-Procedure `HALT` aborts the running program and passes an exit value to its host environment. Its definition is
+Procedure `HALT` aborts the running program and passes an exit value to its host environment. On host environments that do not support an exit value, the exit value is discarded. On host environments that support an exit value, the range and meaning of exit values is dependent on the host environment.
 
 ```Modula-2
 PROCEDURE HALT ( exitValue : T );
 ```
-where *T* &in; *T*<sub>*whole*</sub>
-
-On platforms that do not support an exit value, the exit value is discarded. On platforms that support an exit value, the interpretation of the value is platform dependent.
+where `T` &in; *T*<sub>*whole*</sub>
 
 
 ## Low-Level Functions ##
