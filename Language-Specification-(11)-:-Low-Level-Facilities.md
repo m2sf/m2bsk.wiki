@@ -2,19 +2,20 @@
 
 **Note:** This page has not yet been synchronised with the authoritative PDF.
 
-Low-level facilities are provided by special module `UNSAFE`. It appears like a library but is built into the language. Its facilities are potentially unsafe, that is to say the use of the facilities may bypass the type regime of the language and they must therefore be used with caution. Although built-in, the module must be imported before its facilities can be used.
+Low-level facilities are provided by special module `UNSAFE`. Although presented as a library it is built into the language. Its facilities are potentially unsafe, their use may bypass the type safety of the language and they must therefore be used with caution. The module must be imported before its facilities can be used.
 
-The following identifiers are provided:
+Module `UNSAFE` provides the following identifiers:
 
 [`BitsPerByte`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bitsperbyte),
 [`BytesPerWord`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bytesperword),
 [`BytesPerLongWord`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bytesperlongword),
 [`BitsPerAddress`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bitsperaddress),
+[`MachineTypeMaxBits`](https://github.com/m2sf/m2bsk/wiki/Language-Description#machinebytesmaxbits),
+[`BitOpsMaxBits`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bitopsmaxbits),
 [`BYTE`](https://github.com/m2sf/m2bsk/wiki/Language-Description#byte),
 [`WORD`](https://github.com/m2sf/m2bsk/wiki/Language-Description#word),
 [`LONGWORD`](https://github.com/m2sf/m2bsk/wiki/Language-Description#longword),
 [`ADDRESS`](https://github.com/m2sf/m2bsk/wiki/Language-Description#address),
-[`OCTETSEQ`](https://github.com/m2sf/m2bsk/wiki/Language-Description#octetseq),
 [`ADD`](https://github.com/m2sf/m2bsk/wiki/Language-Description#add),
 [`SUB`](https://github.com/m2sf/m2bsk/wiki/Language-Description#sub),
 [`SETBIT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#setbit),
@@ -24,6 +25,7 @@ The following identifiers are provided:
 [`BIT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bit),
 [`SHL`](https://github.com/m2sf/m2bsk/wiki/Language-Description#shl),
 [`SHR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#shr),
+[`ASHR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#ashr),
 [`BWNOT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwnot),
 [`BWAND`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwand),
 [`BWOR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bwor);
@@ -35,26 +37,28 @@ The following identifiers are provided:
 
 Constant `BitsPerByte` represents the bit width of the smallest addressable machine unit of the target architecture measured in bits. Its value is therefore target architecture dependent. For the overwhelming majority of platforms in use this value will be eight.
 
-**Note** All memory allocation in Modula-2 is strictly in units of eight bits and multiples thereof. On (legacy) platforms where the smallest addressable machine unit is not eight bits, the mapping of type `OCTET` to machine bytes is implementation defined.
-
+Memory allocation in Modula-2 is strictly in units of eight bits and multiples thereof. On (legacy) targets where the smallest addressable machine unit is not eight bits, the mapping of type `OCTET` to machine types is implementation defined.
 
 ### BytesPerWord ###
 
-Constant `BytesPerWord` represents the number of bytes that fit into a machine register of the target architecture smaller than the largest machine register. Its value is target architecture dependent. If the target architecture does not support machine registers of different sizes, the value of `BytesPerWord` equals that of `BytesPerLongWord`.
-
-**Note** The availability of machine registers may be dependent on the memory model of the language processor. The memory model may be implementation defined or it may be user selectable by compiler option or by implementation defined pragma.
-
+Constant `BytesPerWord` represents the size of a machine register of the target architecture smaller than the
+largest machine register. Its value is target architecture dependent.
 
 ### BytesPerLongWord ###
 
-Constant `BytesPerLongWord` represents the number of bytes that fit into the largest machine register of the target architecture. Its value is target architecture dependent. If the target architecture does not support machine registers of different sizes, the value of `BytesPerLongWord` equals that of `BytesPerWord`.
-
-**Note** The availability of machine registers may be dependent on the memory model of the language processor. The memory model may be implementation defined or it may be user selectable by compiler option or by implementation defined pragma.
-
+Constant `BytesPerLongWord` represents the size of the largest machine register of the target architecture. Its value is target architecture dependent. If the target architecture does not support machine registers of different sizes, `BytesPerLongWord` is equal to `BytesPerWord`.
 
 ### BitsPerAddress ###
 
-Constant `BitsPerAddress` represents the bit width of the (semi-abstract) reference type `ADDRESS`, where `POW2(BitsPerAddress)-1` is the largest address in the addressable memory space available to the runtime environment. 
+Constant `BitsPerAddress` represents the bit width of type `ADDRESS`.
+
+### MachineTypeMaxBits ###
+
+Constant `MachineTypeMaxBits` represents the bit width of the largest machine type.
+
+### BitOpsMaxBits ###
+
+Constant `BitOpsMaxBits` represents the bit width of the largest operand supported by the `UNSAFE` bit operations `ADD()`, `SUB()`, `SETBIT()`, `BIT()`, `SHL()`, `SHR()`, `ASHR()`, `BWNOT()`, `BWAND()` and `BWOR()`.
 
 
 ## Low-Level Types ##
@@ -71,8 +75,6 @@ Its value range is `[0..POW2(BitsPerByte)-1]`.
 
 Whole number literals are compatible with type `BYTE`.
 
-**Note** Unlike in earlier versions of Modula-2, `ARRAY OF BYTE` is **not** a casting formal type. Only arrays of value type `BYTE` are passing compatible to formal type `ARRAY OF BYTE`.
-
 
 ### WORD ###
 
@@ -85,8 +87,6 @@ Its bit width is defined by constants `BitsPerByte` and `BytesPerWord`.
 Its value range is `[0..POW2(BitsPerByte*BytesPerWord)-1]`.
 
 Whole number literals are compatible with type `WORD`.
-
-**Note** Unlike in earlier versions of Modula-2, `ARRAY OF WORD` is **not** a casting formal type. Only arrays of value type `WORD` are passing compatible to formal type `ARRAY OF WORD`.
 
 
 ### LONGWORD ###
@@ -106,57 +106,106 @@ Whole number literals are compatible with type `LONGWORD`.
 
 Type `ADDRESS` is a (semi-abstract) reference type.
 
-On platforms where the smallest addressable storage unit is eight bits, type `ADDRESS` represents machine addresses of the target architecture. On (legacy) platforms where the smallest addressable unit is **not** eight bits, the type represents abstract addresses that need to be mapped to the platform's actual machine addresses. On such platforms, the mapping of `ADDRESS` values to machine addresses is implementation defined.
+It represents the addressable memory space available to the Modula-2 runtime environment.
 
-Its definition is
-
-```Modula-2
-TYPE ADDRESS = POINTER TO OCTET;
-```
+Its bit width is defined by constant `BitsPerAddress`.
 
 Its value range is `[0..POW2(BitsPerAddress)-1]`.
 
 Whole number literals and `NIL` are compatible with type `ADDRESS`.
 
-An entity *a* of type `ADDRESS` may be dereferenced using the `^` operator. An expression of the form `a^` is of type `OCTET` and represents the octet value stored at address *a*.
+#### Address Mapping ###
 
+On platforms where the smallest addressable storage unit is eight bits, type `ADDRESS` represents machine addresses of the target architecture. On (legacy) platforms where the smallest addressable unit is not eight bits, the type represents abstract addresses that need to be mapped to the platform’s actual address space. On such platforms, address mapping is implementation defined.
+
+Regardless of the underlying architecture, type `ADDRESS` is classified as a machine type.
+
+
+#### Dual Representation ####
+
+Type `ADDRESS` exhibits type duality. It is presented both as a pointer type and as an octet sequence. It may thus be thought of as having two overlapping definitions
 ```Modula-2
-VAR a : ADDRESS; x : CARDINAL;
-
-a := ADR(x); x := 0x1234'5678;
-FOR offset IN [0..TSIZE(CARDINAL)-1] OF LONGCARD DO
-  WRITE "octet value at offset ", offset, " is ", a^;
-  a++ (* increment address to next octet *)
-END; (* FOR *) 
+TYPE ADDRESS = (* Pseudo-Definition *)
+| POINTER TO OCTET
+| OCTETSEQ [POW2(BitsPerAddress)]
+END; (* ADDRESS *)
 ```
 
-An entity *a* of type `ADDRESS` may also be dereferenced by subscript. An expression of the form `a[n]` is of type `OCTET` and represents the octet value stored at address *a* + *n*, where *n* is an offset of type `LONGCARD`. Negative indices are not permitted.
+##### Presentation as a Pointer #####
 
+An entity `a` of type `ADDRESS` may be dereferenced using the `^` operator. An expression of the form `a^` is of type `OCTET` and represents the octet value stored at address `a`.
 ```Modula-2
-VAR a : ADDRESS; x : CARDINAL;
-
-a := ADR(x); x := 0x1234'5678;
-FOR offset IN [0..TSIZE(CARDINAL)-1] OF LONGCARD DO
-  WRITE "octet value at offset ", offset, " is ", a[offset]
-END; (* FOR *) 
+adr := UNSAFE.ADR(x);
+WRITE "octet value at address ", adr, " is ", adr^;
 ```
 
+##### Presentation as a Stream #####
 
-### OCTETSEQ ###
+An entity `a` of type `ADDRESS` may also be referenced by subscript. An expression of the form `a[n]` is of type `OCTET` and represents the octet value stored at address `a+n`, where `n` is an offset of type `LONGCARD`. Negative indices are not supported.
+```Modula-2
+adr := UNSAFE.ADR(x);
+WRITE "octet value at address ", adr, "[", offset, "] is ", adr[offset];
+```
 
-Type `OCTETSEQ` is a casting formal type.
+### Casting Formal Types ###
 
-It represents a sequence of `OCTET` values and its length is indeterminate at compile time.
+Import of module `UNSAFE` enables the use of casting formal type syntax `CAST` `ADDRESS` and `CAST` `OCTETSEQ` within the importing module scope. Without such import the syntax is unavailable and any attempt to use it will cause a syntax error at compile time.
 
-It may only be used as a casting formal type in a procedure or procedure type institution.
+#### CAST ADDRESS ####
 
-It follows that the type may not be the target type in any `ALIAS` or `POINTER` type institution and that no variables and no record fields of the type may be instituted.
+An argument passed to a parameter of formal type `CAST` `ADDRESS` is cast to type `ADDRESS`. That is, within the body of the procedure, the argument is interpreted as a value of type `ADDRESS`. It must be of a pointer type.
+```Modula-2
+PROCEDURE Allocate ( VAR ptr : CAST ADDRESS; size : LONGCARD );
+...
+TYPE FooPtr = POINTER TO Foo; VAR foo : FooPtr;
+Allocate(foo, TSIZE(Foo));
+```
+All pointer types are passing compatible to formal type `CAST` `ADDRESS`.
 
-Any type and any value is passing compatible to formal parameters of type `OCTETSEQ`, but a parameter of type `OCTETSEQ` is passing compatible **only** to formal parameters of type `OCTETSEQ`.
+#### CAST OCTETSEQ ####
 
-The only operations supported on parameters of the type are `[`&nbsp;`]` subscript, `FOR` iteration and `LENGTH`. Type transfer to or from type `OCTETSEQ` is not permitted.
+An argument passed to a parameter of formal type `CAST` `OCTETSEQ` is cast to an octet sequence*. That is, within the body of the procedure, the parameter is interpreted as a stream of values of type OCTET , individually addressable by subscript. The argument may be of any type.
 
-The values of `TSIZE(OCTETSEQ)` and `TLIMIT(OCTETSEQ)` are zero by definition.
+[*] This replaces the implicit casting semantics of `ARRAY` `OF` `WORD` and `ARRAY` `OF` `LOC` in earlier versions of Modula-2.
+
+```Modula-2
+PROCEDURE HexDump ( dataSeq : CAST OCTETSEQ );
+...
+VAR foo : Foo; bar : Bar; baz : Baz;
+HexDump(foo), HexDump(bar); HexDump(baz);
+```
+Any entity regardless of its type is passing compatible to formal parameters of type `CAST` `OCTETSEQ`, but a parameter of type `OCTETSEQ` is passing compatible only to formal parameters of type `OCTETSEQ`.
+
+When an argument is passed to a parameter of formal type `CAST` `OCTETSEQ`, the allocation size of the argument is passed as a hidden parameter of type `LONGCARD` immediately before the casting parameter.
+```Modula-2
+PROCEDURE HexDump ( (*hidden size : LONGCARD;*) dataSeq : CAST OCTETSEQ );
+```
+The value of the hidden parameter may be obtained within the procedure body by calling function `LENGTH` with the identifier of the casting parameter as its argument.
+```Modula-2
+LENGTH(dataSeq) (* number of octets passed to dataSeq *)
+```
+
+Operations on parameters of type `OCTETSEQ` are strictly limited to subscript, `FOR` iteration, `ADR()` , `CAST()` and `LENGTH()`. The limitation does not apply to the octet values of an octet sequence parameter.
+
+##### Addressing by Subscript #####
+
+The values of an octet sequence parameter are addressable by subscript. Negative indices are not supported.
+```Modula-2
+WRITE "octet value at index ", index, " is ", dataSeq[index];
+```
+
+##### Iteration by FOR Loop #####
+
+An octet sequence parameter is iterable by `FOR` loop.
+```Modula-2
+PROCEDURE HexDump ( VAR dataSeq : CAST OCTETSEQ );
+BEGIN
+  FOR value IN dataSeq DO
+    WRITE value, " "
+  END (* FOR *)
+  WRITE "\n", LENGTH(dataSeq), " values\n"
+END HexDump;
+```
 
 
 ## Low-Level Procedures ##
