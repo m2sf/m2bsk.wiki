@@ -288,7 +288,7 @@
 #### forLoopVariants ####
 ![FOR Loop Variants](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/forLoopVariants.png)
 
-#### accessor ####
+#### accessor, value ####
 ![Accessor](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/accessor.png)
 
 #### descender ####
@@ -392,7 +392,7 @@
 
 #### timeUnit ####
 ![Time Unit](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/timeUnit.png)
-<br>&nbsp;<sup>**&bigtriangleup; By convention, `timeUnit` identifiers should be `w` for weeks, `d` for days, and `h` for hours
+<br>&nbsp;<sup>**&bigtriangleup; By convention, `timeUnit` identifiers should be `w` for weeks, `d` for days, and `h` for hours**</sup>
 
 #### description ####
 ![Description](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/description.png)
@@ -404,131 +404,131 @@
 ## Terminals ##
 
 #### StdIdent ####
-![Standard Identifier](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/StdIdent.png)
+![Standard Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/StdIdent.png)
 <br>&nbsp;<sup>**&bigtriangleup; Standard identifier syntax for Modula-2, default**</sup>
 
 #### LetterOrDigit ####
-![Letter Or Digit](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/LetterOrDigit.png)
+![Letter Or Digit](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/LetterOrDigit.png)
 
 #### ForeignIdent ####
-![Foreign Identifier](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/ForeignIdent.png)
+![Foreign Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ForeignIdent.png)
 <br>&nbsp;<sup>**&bigtriangleup; Foreign identifier syntax for the provision of APIs to follow foreign API nomenclature, enabled by pragma or compiler switch**</sup>
 
 #### ForeignIdentTail ####
-![Foreign Identifier Tail](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/ForeignIdentTail.png)
+![Foreign Identifier Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ForeignIdentTail.png)
 
 #### NumberLiteral ####
-![Number Literal](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/NumberLiteral.png)
+![Number Literal](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/NumberLiteral.png)
 
 #### DecimalNumberTail ####
-![Decimal Number Tail](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/DecimalNumberTail.png)
+![Decimal Number Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/DecimalNumberTail.png)
 
 #### RealNumberTail ####
-![Real Number Tail](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/RealNumberTail.png)
+![Real Number Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/RealNumberTail.png)
 
 #### DigitSeq ####
-![Digit Sequence](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/DigitSeq.png)
+![Digit Sequence](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/DigitSeq.png)
 
 #### DigitGroup ####
-![Digit Group](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/DigitGroup.png)
+![Digit Group](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/DigitGroup.png)
 
 #### Base2DigitSeq ####
 ![Base-2 Digit Sequence](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/Base2DigitSeq.png)
 
 #### Base2DigitGroup ####
-![Base-2 Digit Group](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/Base2DigitGroup.png)
+![Base-2 Digit Group](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/Base2DigitGroup.png)
 
 #### Base16DigitSeq ####
-![Base-16 Digit Sequence](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/Base16DigitSeq.png)
+![Base-16 Digit Sequence](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/Base16DigitSeq.png)
 
 #### Base16DigitGroup ####
-![Base-16 Digit Group](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/Base16DigitGroup.png)
+![Base-16 Digit Group](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/Base16DigitGroup.png)
 
 #### Digit ####
-![Digit](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/Digit.png)
+![Digit](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/Digit.png)
 
 #### Base2Digit ####
-![Base-2 Digit](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/Base2Digit.png)
+![Base-2 Digit](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/Base2Digit.png)
 
 #### Base16Digit ####
-![Base-16 Digit](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/Base16Digit.png)
+![Base-16 Digit](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/Base16Digit.png)
 
 #### StringLiteral ####
-![String Literal](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/StringLiteral.png)
+![String Literal](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/StringLiteral.png)
 
 #### SingleQuotedString ####
-![Single-Quoted String](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/SingleQuotedString.png)
+![Single-Quoted String](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/SingleQuotedString.png)
 
 #### DoubleQuotedString ####
-![Double-Quoted String](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/DoubleQuotedString.png)
+![Double-Quoted String](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/DoubleQuotedString.png)
 
 #### QuotableCharacter ####
-![Quotable Character](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/QuotableCharacter.png)
+![Quotable Character](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/QuotableCharacter.png)
 
 #### Letter ####
-![Letter](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/Letter.png)
+![Letter](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/Letter.png)
 
 #### NonAlphaNumQuotable ####
-![Non-Alpha-Numeric Quotable 1](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/NonAlphaNumQuotable1.png)
-![Non-Alpha-Numeric Quotable 2](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/NonAlphaNumQuotable2.png)
-![Non-Alpha-Numeric Quotable 3](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/NonAlphaNumQuotable3.png)
+![Non-Alpha-Numeric Quotable 1](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/NonAlphaNumQuotable1.png)
+![Non-Alpha-Numeric Quotable 2](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/NonAlphaNumQuotable2.png)
+![Non-Alpha-Numeric Quotable 3](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/NonAlphaNumQuotable3.png)
 
 #### EscapedCharacter ####
-![Escaped Character](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/EscapedCharacter.png)
+![Escaped Character](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/EscapedCharacter.png)
 
 ## Ignore Symbols ##
 
 #### Whitespace ####
-![Whitespace](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/Whitespace.png)
+![Whitespace](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/Whitespace.png)
 
 #### LineComment ####
-![Line Comment](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/LineComment.png)
+![Line Comment](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/LineComment.png)
 
 #### BlockComment ####
-![Block Comment](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/BlockComment.png)
+![Block Comment](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/BlockComment.png)
 
 #### CommentCharacter ####
-![Comment Character](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/CommentCharacter.png)
+![Comment Character](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/CommentCharacter.png)
 
 #### EndOfLine ####
-![End Of Line Marker](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/EndOfLine.png)
+![End Of Line Marker](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/EndOfLine.png)
 
 
 ### Pragmas ###
 
 #### inlinePragma ####
-![INLINE Pragma](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/inlinePragma.png)
+![INLINE Pragma](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/inlinePragma.png)
 
 #### deprecatedPragma ####
-![DEPRECATED Pragma](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/deprecatedPragma.png)
+![DEPRECATED Pragma](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/deprecatedPragma.png)
 
 #### privatetoPragma ####
-![PRIVATETO Pragma](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/privatetoPragma.png)
+![PRIVATETO Pragma](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/privatetoPragma.png)
 
 #### ffiPragma ####
-![FFI Pragma](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/ffiPragma.png)
+![FFI Pragma](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ffiPragma.png)
 
 #### ffidentPragma ####
-![FFIDENT Pragma](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/ffidentPragma.png)
+![FFIDENT Pragma](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ffidentPragma.png)
 
 #### implDefPragma ####
-![Implementation Defined Pragma](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/implDefPragma.png)
+![Implementation Defined Pragma](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/implDefPragma.png)
 
 #### ctMsgMode ####
-![Compile-Time Message Mode](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/ctMsgMode.png)
+![Compile-Time Message Mode](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ctMsgMode.png)
 
 #### implPrefix ####
-![Implementation Prefix](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/implPrefix.png)
+![Implementation Prefix](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/implPrefix.png)
 
 #### pragmaSymbol ####
-![Pragma Symbol](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/pragmaSymbol.png)
+![Pragma Symbol](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/pragmaSymbol.png)
 <br>&nbsp;<sup>**&bigtriangleup; Implementation defined `implPrefix` and `pragmaSymbol` symbols follow the syntax of `StdIdent`**</sup>
 
 ### Debugging Aid ###
 *Not strictly part of the language, should be implemented nevertheless*
 
 #### DisabledCodeSection ####
-![Disabled Code Section](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/DisabledCodeSection.png)
+![Disabled Code Section](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/DisabledCodeSection.png)
 
 #### AnyPrintable ####
-![Any Printable Character](https://github.com/m2sf/m2-r10-syntax-diagrams/blob/master/png/AnyPrintable.png)
+![Any Printable Character](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/AnyPrintable.png)
