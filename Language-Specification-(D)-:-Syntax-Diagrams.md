@@ -116,6 +116,7 @@
 
 #### castingFormalType ####
 ![Casting Formal Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/castingFormalType.png)
+<br>&nbsp;<sup>**&bigtriangleup; Syntax enabled by import of moule `UNSAFE`**</sup>
 
 #### variadicFormalType ####
 ![Variadic Formal Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/variadicFormalType.png)
