@@ -1,7 +1,5 @@
 # Low-Level Facilities #
 
-**Note:** This page has not yet been synchronised with the authoritative PDF.
-
 Low-level facilities are provided by special module `UNSAFE`. Although presented as a library it is built into the language. Its facilities are potentially unsafe, their use may bypass the type safety of the language and they must therefore be used with caution. The module must be imported before its facilities can be used.
 
 Module `UNSAFE` provides the following identifiers:
