@@ -256,32 +256,209 @@ Any formatted output value of type `Foo` within a `WRITE` statement will then ge
 
 #### WRITE with Explicit IO Channel ####
 
+Given the following imports and declaration within a client module
+```Modula-2
+IMPORT Foo, FooIO, IOChannel; VAR foo : Foo; file : IOChannel;
+```
+* a statement of the form `WRITE @file : foo` is resolved into a library cal `FooIO.Write(file, foo)`
+* a statement of the form `WRITE @file : #(fmt, foo)` is resolved into a library call `FooIO.WriteF(file, fmt, foo)`
+
+
 #### WRITE with Default IO Channel ####
 
+If the IO channel argument is omitted, default output channel primitive `@STDOUT` is automatically inserted. In order to resolve `@STDOUT` an appropriate IO library must be imported to bind an output channel to `@STDOUT` and make it visible within the current module scope. Import of module `StdIO` binds `StdIO.out()` to `@STDOUT`.
+
+Given the following imports and declaration within a client module
+* a statement of the form `WRITE foo` is resolved into a library call `FooIO.Write(StdIO.out(), foo)`
+* a statement of the form `WRITE #(fmt, foo)` is resolved into a call `FooIO.WriteF(StdIO.out(), fmt, foo)`
+
+
 #### WRITE with Multiple Arguments ####
+
+Given modules `Foo`, `Bar`, `Baz` and `Bam`, their respective IO modules `FooIO`, `BarIO`, `BazIO` and `BamIO`
+with bindings to for their respective types and the following imports and declaration within a client module
+
+```Modula-2
+IMPORT Foo, FooIO, Bar, BarIO, Baz, BazIO, Bam, BamIO, StdIO;
+VAR foo : Foo; bar : Bar; baz : Baz; bam : Bam;
+```
+a statement of the form
+```Modula-2
+WRITE foo, #(fmt1, bar), baz, #(fmt2, bam);
+```
+is resolved into a statement sequence
+```Modula-2
+FooIO.Write(StdIO.out(), foo); BarIO.WriteF(StdIO.out(), fmt1, bar);
+BazIO.Write(StdIO.out(), baz); BarIO.WriteF(StdIO.out(), fmt2, bam);
+```
 
 
 ## Binding to Pervasives ##
 
 ### Binding to Procedure APPEND ##
 
+
+An ADT module `Foo` with a binding
+```Modula-2
+PROCEDURE [APPEND] Append ( VAR a : Foo; values : ARGLIST OF Value );
+```
+binds ADT library procedure `Foo.Append()` to pervasive procedure `APPEND()` in respect of type `Foo`.
+
+Any call to `APPEND()` with a first argument of type `Foo` is then resolved into a call to procedure `Foo.Append()`.
+
+Given the following import and declaration within a client module
+```Modula-2
+IMPORT Foo; VAR foo : Foo;
+```
+an invocation of the form `APPEND(foo, v1, v2, v3)` is resolved into a library call `Foo.Append(foo, v1, v2, v3)`.
+
+
 ### Binding to Procedure REMOVE ##
+
+An ADT module `Foo` with a binding
+```Modula-2
+PROCEDURE [REMOVE] Remove ( VAR a : Foo; keys : ARGLIST OF Keys );
+```
+binds ADT library procedure `Foo.Remove()` to pervasive procedure `REMOVE()` in respect of type `Foo`.
+
+Any call to `REMOVE()` with a first argument of type `Foo` is then resolved into a call to procedure `Foo.Remove()`.
+
+Given the following import and declaration within a client module
+```Modula-2
+IMPORT Foo; VAR foo : Foo;
+```
+an invocation of the form `REMOVE(foo, k1, k2, k3)` is resolved into a library call `Foo.Append(foo, k1, k2, k3)`.
+
 
 ### Binding to Function COUNT ##
 
+An ADT module `Foo` with a binding
+```Modula-2
+PROCEDURE [COUNT] count ( VAR a : Foo ) : LONGCARD;
+```
+binds ADT library function `Foo.count()` to pervasive function `COUNT()` in respect of type `Foo`.
+
+Any invocation of `COUNT()` with an argument of type `Foo` is then resolved into a call to function `Foo.count()`.
+
+Given the following import and declaration within a client module
+```Modula-2
+IMPORT Foo; VAR foo : Foo;
+```
+an invocation of the form `COUNT(foo)` is resolved into a library call `Foo.count(foo)`.
+
+Within any given ADT module, bindings to `COUNT` and `LENGTH` are mutually exclusive.
+
+
 ### Binding to Function LENGTH ##
+
+An ADT module `Foo` with a binding
+```Modula-2
+PROCEDURE [LENGTH] length ( VAR a : Foo ) : LONGCARD;
+```
+binds ADT library function `Foo.length()` to pervasive function `LENGTH()` in respect of type `Foo`.
+
+Any invocation of `LENGTH()` with an argument of type `Foo` is then resolved into a call to function `Foo.length()`.
+
+Given the following import and declaration within a client module
+```Modula-2
+IMPORT Foo; VAR foo : Foo;
+```
+an invocation of the form `LENGTH(foo)` is resolved into a library call `Foo.length(foo)`.
+
+Within any given ADT module, bindings to `COUNT` and `LENGTH` are mutually exclusive.
+
 
 ### Binding to Function FIRST ##
 
+An ADT module `Foo` with a binding
+```Modula-2
+PROCEDURE [FIRST] firstKey ( a : Foo ) : KeyType (* of Foo *);
+```
+binds ADT library function `Foo.firstKey()` to pervasive function `FIRST()` in respect of type `Foo`.
+
+Any invocation of `FIRST()` with an argument of type `Foo` is then resolved into a call to function `Foo.firstKey()`.
+
+Given the following import and declaration within a client module
+```Modula-2
+IMPORT Foo; VAR foo : Foo;
+```
+an invocation of the form `FIRST(foo)` is resolved into a library call `Foo.firstKey(foo)`.
+
+
 ### Binding to Function LAST ##
+
+An ADT module `Foo` with a binding
+```Modula-2
+PROCEDURE [LAST] lastKey ( a : Foo ) : KeyType (* of Foo *);
+```
+binds ADT library function `Foo.lastKey()` to pervasive function `LAST()` in respect of type `Foo`.
+
+Any invocation of `LAST()` with an argument of type `Foo` is then resolved into a call to function `Foo.lastKey()`.
+
+Given the following import and declaration within a client module
+```Modula-2
+IMPORT Foo; VAR foo : Foo;
+```
+an invocation of the form `LAST(foo)` is resolved into a library call `Foo.lastKey(foo)`.
+
 
 ### Binding to Function PREV ##
 
+An ADT module `Foo` with a binding
+```Modula-2
+PROCEDURE [PREV] prevKey ( VAR a : Foo; key : Key ) : Key;
+```
+binds ADT library function `Foo.prevKey()` to pervasive function `PREV()` in respect of type `Foo`.
+
+Any invocation of `PREV()` with an argument of type `Foo` is then resolved into a call to function `Foo.prevKey()`.
+
+Given the following import and declaration within a client module
+```Modula-2
+IMPORT Foo; VAR foo : Foo; key : Foo.Key;
+```
+an invocation of the form `PREV(foo, key)` is resolved into a library call `Foo.prevKey(foo, key)`.
+
+
 ### Binding to Function NEXT ##
+
+An ADT module `Foo` with a binding
+```Modula-2
+PROCEDURE [NEXT] nextKey ( VAR a : Foo; key : Key ) : Key;
+```
+binds ADT library function `Foo.nextKey()` to pervasive function `NEXT()` in respect of type `Foo`.
+
+Any invocation of `NEXT()` with an argument of type `Foo` is then resolved into a call to function `Foo.nextKey()`.
+
+Given the following import and declaration within a client module
+```Modula-2
+IMPORT Foo; VAR foo : Foo; key : Foo.Key;
+```
+an invocation of the form `NEXT(foo, key)` is resolved into a library call `Foo.nextKey(foo, key)`.
+
 
 ### Binding to Macro TLIMIT ##
 
+An ADT module `Foo` with a binding
+```Modula-2
+CONST [TLIMIT] Capacity = 1000;
+```
+binds library constant `Foo.Capacity` to pervasive macro `TLIMIT()` in respect of type `Foo`.
+
+Given an import directive `IMPORT Foo;` within a client module,
+
+an expression of the form `TLIMIT(Foo)` is replaced by library constant `Foo.Capacity`.
+ 
+
 ## Binding to the Collation Table ##
+
+A library module may bind an array constant to the language processor’s internal collation table.
+```Modula-2
+CONST [COLLATION] Order = { index0, index1, index2, ... index94 };
+```
+where value `Order[i]` defines the collation index of character `CHR(i+32)` for `i` in range `[0..94]`.
+
+Such a library is called a collation library. Import of a collation library causes pervasive function `COLLATION()` and thereby all string comparisons to use the library defined order within the scope of the importing module.
+
 
 ## Binding to Primitives ##
 
