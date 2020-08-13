@@ -186,3 +186,344 @@ PROCEDURE [@ALLOC] Allocate ( VAR p : CAST ADDRESS; size : LONGCARD );
 PROCEDURE [@DEALLOC] Deallocate ( VAR p : CAST ADDRESS );
 END Storage.
 ```
+
+## Regular Expressions ##
+
+### Grammar ###
+
+```antlr
+/* non-terminals */
+regex := term+ ( ’|’ term+ )* ;
+term := factor ( ’*’ /* 0..n */ | ’+’ /* 1..n */ | ’?’ /* 0..1 */ | arbitraryQuantifier )? ;
+arbitraryQuantifier := ’{’ Digit+ ( ’,’ Digit+ )? ’}’ /* exact occurrences or min..max occurrences */
+factor := ( ’~’ /* inverse match */ | ’{aA}’ /* case insensitive match */ )? simpleFactor ;
+simpleFactor := literal | Synonym | ’[’ range ( ’,’ range )* ’]’ | ’(’ regex ’)’ ;
+literal := Digit | Letter | RePrintable | CodePointOrRange ;
+range := ( Digit ’-’ Digit ) | ( LowerLetter ’-’ LowerLetter ) | ( UpperLetter ’-’ UpperLetter ) ;
+/* terminals */
+Synonym := ’{start}’ | ’{end}’ | ’{nul}’ | ’{sp}’ | ’{tab}’ | ’{ws}’ | ’{nl}’ | ’{ret}’ | ’{bar}’ |’{tilde}’ | ’{qm}’ |
+  ’{plus}’ | ’{ast}’ | ’{lparen}’ | ’{rparen}’ | ’{lbrack}’ | ’{rbrack}’ | ’{lbrace}’ | ’{rbrace}’ |’{q}’ | ’{qq}’ |
+  ’{sign}’ |’{binary}’ | ’{lowerbool}’ | ’{upperbool}’ | ’{bool}’ | ’{digit}’ | ’{lowerhex}’ | ’{upperhex}’ |
+  ’{hex}’ | ’{lower}’ | ’{upper}’ | ’{alpha}’ | ’{alnum}’ | ’{control}’ | ’{printable}’ | ’{nonalnum}’ | ’{int}’ |
+  ’{real}’ | ’{escseq}’ | ’{word}’ | ’{allcaps}’ | ’{ident}’ | ’{camelident}’ | ’{titleident}’ | ’{allcapsident}’ ;
+RePrintable := ASCII(0x22..0x27) | ’,’ | ASCII(0x2E..0x3E) | ASCII(0x40..0x5A) | ’\’ | ASCII(0x5E..0x7A) ;
+CodePointOrRange := ’{#’ ( Digit | ’A’ .. ’F’ )+ ( ’-’ ( Digit | ’A’ .. ’F’ )+ )? ’}’ ;
+Digit := ’0’ .. ’9’ ;
+LowerLetter := ’a’ .. ’z’ ;
+UpperLetter := ’A’ .. ’Z’ ;
+Letter := ’a’ .. ’z’ | ’A’ .. ’Z’ ;
+/* verbatim whitespace and control characters are ignored */
+```
+
+### Regex ###
+
+```Modula-2
+DEFINITION MODULE Regex;
+IMPORT CharRE+, UnicharRE+;
+END Regex.
+```
+
+### CharRE, UnicharRE ###
+
+```Modula-2
+DEFINITION MODULE <#TitlecasedCharTypeIdent#>RE;
+PROCEDURE matches ( CONST str, re : ARRAY OF <#CharTypeIdent#> ) : BOOLEAN;
+END <#TitlecasedCharTypeIdent#>RE.
+```
+Replace `<#CharTypeIdent#>` with `CHAR` / `UNICHAR` and `<#TitlecasedCharTypeIdent#>` with `Char` / `Unichar`.
+
+### StringRE, UniStringRE ###
+
+```Modula-2
+DEFINITION MODULE <#StringTypeIdent#>RE;
+IMPORT <#StringTypeIdent#>;
+PROCEDURE matches ( CONST str : String; CONST re : ARRAY OF <#CharTypeIdent#> ) : BOOLEAN;
+END <#StringTypeIdent#>RE.
+```
+Replace `<#CharTypeIdent#>` with `CHAR` / `UNICHAR` and `<#StringTypeIdent#>` with `String` / `UniString`.
+
+### CharRegexNFA, UnicharRegexNFA ###
+
+```Modula-2
+DEFINITION MODULE <#TitlecasedCharTypeIdent#>RegexNFA;
+IMPORT RegexStatus, RegexStatusCode, RegexNotification;
+TYPE <#TitlecasedCharTypeIdent#>RegexNFA : OPAQUE;
+  NotificationHandler = PROCEDURE ( VAR (*notifiedEvent:*) RegexNotification,
+    VAR (*char:*) <#CharTypeIdent#>, VAR (*index:*) LONGCARD, VAR (*stateCount:*) CARDINAL );
+PROCEDURE [NEW] New ( VAR nfa : <#TitlecasedCharTypeIdent#>RegexNFA );
+PROCEDURE [RETAIN] Retain ( nfa : <#TitlecasedCharTypeIdent#>RegexNFA );
+PROCEDURE [RELEASE] Release ( VAR nfa : <#TitlecasedCharTypeIdent#>RegexNFA );
+PROCEDURE installHandler ( nfa : <#TitlecasedCharTypeIdent#>RegexNFA; handler : NotificationHandler );
+PROCEDURE matches
+  ( nfa : <#TitlecasedCharTypeIdent#>RegexNFA; CONST str : ARRAY OF <#CharTypeIdent#> ) : BOOLEAN;
+PROCEDURE status ( nfa : <#TitlecasedCharTypeIdent#>RegexNFA ) : RegexStatus;
+END <#TitlecasedCharTypeIdent#>RegexNFA.
+```
+Replace `<#CharTypeIdent#>` with `CHAR` / `UNICHAR`, and `<#TitlecasedCharTypeIdent#>` with `Char` / `Unichar`.
+
+### RegexNotification ###
+
+```Modula-2
+DEFINITION MODULE RegexNotification;
+TYPE RegexNotification = ( SizeInfo, NoMatchInfo, IllegalChar, UnknownSynonym, AllocFailed );
+END RegexNotification.
+```
+
+### RegexStatus ###
+
+```Modula-2
+DEFINITION MODULE RegexStatus;
+IMPORT Status, RegexStatusCode;
+TYPE RegexStatus = RECORD ( Status )
+  code : RegexStatusCode
+END;
+END RegexStatus.
+```
+
+### RegexStatusCode ###
+```Modula-2
+DEFINITION MODULE RegexStatusCode;
+IMPORT StatusCode;
+TYPE RegexStatusCode =
+  ( +StatusCode, InvalidExpr, InvalidStr, InvalidNFA, StackFull, AllocFailed );
+END RegexStatusCode.
+```
+
+## Hashing ##
+
+### Hash32, UniHash32 ###
+
+```Modula-2
+DEFINITION MODULE <#LibIdent#>;
+CONST MaxBits = 32;
+TYPE Key = RECORD
+  data : OCTETSEQ [MaxBits DIV 8]
+END;
+(* functions for incremental hashing *)
+PROCEDURE initialValue : Key;
+PROCEDURE valueForNextChar ( hash : Key; ch : <#CharTypeIdent#> ) : Key;
+PROCEDURE finalValue ( hash : Key ) : Key;
+(* functions for en−bloc string hashing *)
+PROCEDURE valueForArray ( CONST str : ARRAY OF <#CharTypeIdent#> ) : Key;
+PROCEDURE valueForSlice ( CONST str : ARRAY OF <#CharTypeIdent#>; startIndex, endIndex : LONGCARD ) : Key;
+END <#LibIdent#>.
+```
+Replace `<#LibIdent#>` with `Hash32` / `UniHash32` and `<#CharTypeIdent#>` with `CHAR` / `UNICHAR`.
+
+### Hash64, UniHash64 ###
+
+```Modula-2
+DEFINITION MODULE <#LibIdent#>;
+CONST MaxBits = 64;
+TYPE Key = RECORD
+  data : OCTETSEQ [MaxBits DIV 8]
+END;
+(* functions for incremental hashing *)
+PROCEDURE initialValue : Key;
+PROCEDURE valueForNextChar ( hash : Key; ch : <#CharTypeIdent#> ) : Key;
+PROCEDURE finalValue ( hash : Key ) : Key;
+(* functions for en−bloc string hashing *)
+PROCEDURE valueForArray ( CONST str : ARRAY OF <#CharTypeIdent#> ) : Key;
+PROCEDURE valueForSlice ( CONST str : ARRAY OF <#CharTypeIdent#>; startIndex, endIndex : LONGCARD ) : Key;
+END <#LibIdent#>.
+```
+Replace `<#LibIdent#>` with `Hash64` / `UniHash64` and `<#CharTypeIdent#>` with `CHAR` / `UNICHAR`.
+
+## Filesystem ##
+
+### Filesys ###
+
+```Modula-2
+DEFINITION MODULE Filesys;
+IMPORT DateTime, IOSize, FilesysStatus, FilesysStatusCode;
+TYPE Status = ALIAS OF FilesysStatus; TYPE StatusCode = ALIAS OF FilesysStatusCode;
+TYPE Attribute = ( Readable, Writable, Executable, Directory, Other );
+TYPE AttrSet = SET OF Attribute;
+CONST RO = { Attribute.Readable }; WO = { Attribute.Writable }; EO = { Attribute.Executable };
+RW = { Attribute.Readable, Attribute.Writable }; RWE = RW + { Attribute.Executable };
+PROCEDURE maxFilenameLength : LONGCARD;
+PROCEDURE maxPathnameLength : LONGCARD;
+PROCEDURE isFile ( CONST atPath : ARRAY OF CHAR; VAR status : Status ) : BOOLEAN;
+PROCEDURE isDirectory ( CONST atPath : ARRAY OF CHAR; VAR status : Status ) : BOOLEAN;
+PROCEDURE entryExists ( CONST atPath : ARRAY OF CHAR; VAR status : Status ) : BOOLEAN;
+PROCEDURE attrSet ( CONST atPath : ARRAY OF CHAR; VAR status : Status ) : AttrSet;
+PROCEDURE SetAttr ( CONST atPath : ARRAY OF CHAR; attr : AttrSet; VAR status : Status );
+PROCEDURE GetFileSize ( CONST atPath : ARRAY OF CHAR; VAR size : IOSize; VAR status : Status );
+PROCEDURE GetTimeCreated ( CONST atPath : ARRAY OF CHAR; VAR timestamp : DateTime; VAR status : Status );
+PROCEDURE GetTimeModified ( CONST atPath : ARRAY OF CHAR; VAR timestamp : DateTime; VAR status : Status );
+PROCEDURE CreateEntry ( CONST atPath : ARRAY OF CHAR; attr : AttrSet; VAR status : Status );
+PROCEDURE RenameEntry ( CONST atPath, newFilename : ARRAY OF CHAR; VAR status : Status );
+PROCEDURE MoveEntry ( CONST fromPath, toPath : ARRAY OF CHAR; VAR status : Status );
+PROCEDURE RemoveEntry ( CONST atPath : ARRAY OF CHAR; VAR status : Status );
+END Filesys.
+```
+
+### FilesysStatus ###
+
+```Modula-2
+DEFINITION MODULE FilesysStatus;
+IMPORT Status;
+TYPE FilesysStatus = RECORD ( Status )
+  code : FilesysStatusCode
+END;
+END FilesysStatus.
+```
+
+### FilesysStatusCode ###
+
+```Modula-2
+DEFINITION MODULE FilesysStatusCode;
+IMPORT StatusCode;
+TYPE FilesysStatusCode =
+  ( +StatusCode, (* inherits Success and Failure *)
+    AlreadyExists,
+    InvalidPath,
+    PathNotFound,
+    PathTooLong,
+    InvalidName,
+    NameTooLong,
+    InvalidAttr,
+    AccessDenied,
+    SizeOverflow,
+    DeviceError );
+END FilesysStatusCode.
+```
+
+## Runtime System Interface ##
+
+### RTS ###
+
+```Modula-2
+DEFINITION MODULE RTS;
+TYPE Fault = ( DivByZero, DerefNil, NotRefCounted, InvalidAccessor, TypeOverflow,
+  IndexOutOfBounds, CapacityExceeded, StackOverflow, OutOfMemory, LibAbort, UserAbort );
+TYPE NotificationHandler = PROCEDURE ( VAR (*PC*) UNSAFE.ADDRESS, VAR (*SP*) UNSAFE.ADDRESS );
+(* Callback procedure type for runtime fault notification handlers, passing back two addresses:
+   PC = program counter at which the fault event occurred.
+   SP = stack pointer at which the fault event occurred. *)
+PROCEDURE RaiseFault ( fault : Fault );
+(* Raises runtime fault and causes program abort, never returns. *)
+PROCEDURE InstallNotificationHandler ( forFault : Fault; handler : NotificationHandler );
+(* Installs the given notification handler for the specified runtime fault. *)
+PROCEDURE InstallInitHasFinishedHandler ( handler : PROCEDURE );
+(* Installs given procedure as the program’s post−initialisation handler. *)
+PROCEDURE InstallWillTerminateHandler ( handler : PROCEDURE );
+(* Installs given procedure as the program’s pre−termination handler. *)
+END RTS.
+```
+
+## Host OS Interface ##
+
+### System ###
+
+```Modula-2
+DEFINITION MODULE System;
+IMPORT Newline, DateTime;
+CONST MaxOSNameLength = 65; (* POSIX.1−2001 *)
+  MaxHostnameLength = 255; (* RFC 1123 *)
+  CountryCodeLength = 2; (* ISO 3166−1 alpha−2 *)
+  LanguageCodeLength = 2; (* ISO 639−1 *)
+  CurrencyCodeLength = 3; (* ISO 4217 *)
+PROCEDURE GetOSName ( VAR str : ARRAY OF CHAR );
+PROCEDURE GetHostname ( VAR str : ARRAY OF CHAR );
+PROCEDURE GetVersion ( VAR major, minor, subminor : CARDINAL );
+PROCEDURE newlineMode : Newline.Mode; (* platform dependent default *)
+PROCEDURE GetDateTime ( VAR timestamp : DateTime; VAR tzOffs : DateTime.TZOffset );
+PROCEDURE GetSysLocale
+  ( VAR tzOffset : DateTime.TZOffset; VAR decimalSep : CHAR;
+    VAR countryCode, langCode, currencyCode : ARRAY OF CHAR );
+END System.
+```
+
+### OSUsrEnv ###
+
+```Modula-2
+DEFINITION MODULE OSUsrEnv;
+IMPORT DateTime;
+PROCEDURE GetCWD ( VAR dirStr : ARRAY OF CHAR ); (* get current working directory *)
+PROCEDURE SetCWD ( CONST dirStr : ARRAY OF CHAR ); (* set current working directory *)
+PROCEDURE GetUsrLocale
+  ( VAR tzOffset : DateTime.TZOffset; VAR decimalSep : CHAR;
+    VAR countryCode, langCode, currencyCode : ARRAY OF CHAR );
+PROCEDURE SetUsrLocaleTZ ( tzOffs : DateTime.TZOffset; VAR succeeded : BOOLEAN );
+PROCEDURE SetUsrLocaleDecSep ( decimalSep : CHAR; VAR succeeded : BOOLEAN ); (* "," or "." *)
+PROCEDURE SetUsrLocaleCountry ( CONST countryCode : ARRAY OF CHAR; VAR succeeded : BOOLEAN );
+PROCEDURE SetUsrLocaleLanguage ( CONST langCode : ARRAY OF CHAR; VAR succeeded : BOOLEAN );
+PROCEDURE SetUsrLocaleCurrency ( CONST currencyCode : ARRAY OF CHAR; VAR succeeded : BOOLEAN );
+END OSUsrEnv.
+```
+
+## Date and Time ##
+
+### DateTime ###
+
+```Modula-2
+DEFINITION MODULE DateTime; IMPORT INTEGER32;
+CONST
+  OneYear = { 1, 0, 0, 0, 0, 0, 0, 0 };
+  OneMonth = { 0, 1, 0, 0, 0, 0, 0, 0 };
+  OneDay = { 0, 0, 1, 0, 0, 0, 0, 0 };
+  OneHour = { 0, 0, 0, 1, 0, 0, 0, 0 };
+  OneMin = { 0, 0, 0, 0, 1, 0, 0, 0 };
+TYPE DateTime = RECORD year : Year;
+  month : Month;
+  day : Day;
+  hour : Hour;
+  min : Minute;
+  sec : Second;
+  msec : MilliSecond;
+  tzOffs : TimeZoneOffset
+END; (* DateTime *)
+  Year = ALIAS OF INTEGER32;
+  Month = [0..12] OF INTEGER32;
+  Day = [0..31] OF INTEGER32;
+  Hour = [0..23] OF INTEGER32;
+  Minute = [0..59] OF INTEGER32;
+  Second = [0..59] OF INTEGER32;
+  MilliSecond = [0..999] OF INTEGER32;
+  TimeZoneOffset = [-720..720] (*minutes*) OF INTEGER32;
+  TZOffset = ALIAS OF TimeZoneOffset;
+PROCEDURE isValidAbsoluteDate ( CONST time : DateTime ) : BOOLEAN; (* year, month, day > 0 *)
+PROCEDURE isEarlier ( CONST t1, t2 : DateTime ) : BOOLEAN; (* t1 < t2 *)
+PROCEDURE sum ( CONST t1, t2 : DateTime ) : DateTime; (* t1 + t2 *)
+PROCEDURE diff ( CONST t1, t2 : DateTime ) : DateTime; (* t1 − t2 *)
+PROCEDURE toDays ( CONST time : DateTime ) : INTEGER32; (* time −−> days *)
+PROCEDURE scalarDelta ( CONST time : DateTime; deltaDays : INTEGER32 ) : DateTime; (* time +/− days *)
+PROCEDURE scalarProduct ( CONST time : DateTime; factor : INTEGER32 ) : DateTime; (* time * factor *)
+PROCEDURE scalarQuotient ( CONST time : DateTime; divisor : INTEGER32 ) : DateTime; (* time / divisor *)
+END DateTime.
+```
+
+### DateTimeIO ###
+
+```Modula-2
+DEFINITION MODULE DateTimeIO;
+IMPORT DateTime, IOChannel;
+PROCEDURE [WRITE] Write ( chan : IOChannel; value : DateTime );
+PROCEDURE [WRITE#] Write ( chan : IOChannel; CONST fmtStr : ARRAY OF CHAR; value : DateTime );
+END DateTimeIO.
+```
+
+## Whole Number Types with Fixed Bitwidth ##
+
+Implementations targeting multiple architectures may require target-specific versions of the library.
+
+### CARDINAL32 ###
+
+```Modula-2
+DEFINITION MODULE CARDINAL32;
+TYPE CARDINAL32 = ALIAS OF <#32BitCardinal#>;
+END CARDINAL32.
+```
+
+### INTEGER32 ###
+
+```Modula-2
+DEFINITION MODULE INTEGER32;
+TYPE INTEGER32 = ALIAS OF <#32BitInteger#>;
+END INTEGER32.
+```
+
+For targets
+* where `TSIZE(CARDINAL)=32`, replace `<#32BitCardinal#>` with `CARDINAL` and `<#32BitInteger#>` with `INTEGER`
+* where `TSIZE(LONGCARD)=32`, replace `<#32BitCardinal#>` with `LONGCARD` and `<#32BitInteger#>` with `LONGINT`
