@@ -464,11 +464,51 @@ Such a library is called a collation library. Import of a collation library caus
 
 ### Binding to Primitive @ATVALUE ###
 
+An ADT module `Foo` with a binding
+```Modula-2
+PROCEDURE [@ATVALUE] valueAtIndex ( VAR a : Foo; atIndex : LONGCARD ) : Value;
+```
+binds function `Foo.valueAtIndex()` to primitive `@ATVALUE` in respect of type `Foo`.
+
+Any (internal) use of primitive `@ATVALUE` with a first argument of type `Foo` is then resolved into a library call to
+function `Foo.valueAtIndex()` during translation of syntax forms that are synthesised using primitive `@ATVALUE`.
+
+
 ### Binding to Primitive @KVALUE ###
+
+An ADT module `Foo` with a binding
+```Modula-2
+PROCEDURE [@KVALUE] valueForKey ( VAR a : Foo; key : Key ) : Value;
+```
+binds function `Foo.valueForKey()` to primitive `@KVALUE` in respect of type `Foo`.
+
+Any (internal) use of primitive `@KVALUE` with a first argument of type `Foo` is then resolved into a library call to
+function `Foo.valueForKey()` during translation of syntax forms that are synthesised using primitive `@KVALUE`.
+
 
 ### Binding to Primitive @ATSTORE ###
 
+An ADT module `Foo` with a binding
+```Modula-2
+PROCEDURE [@ATSTORE] StoreAtIndex ( VAR a : Foo; atIndex : LONGCARD; value : Value );
+```
+binds function `Foo.StoreAtIndex` to primitive `@ATSTORE` in respect of type `Foo`.
+
+Any (internal) use of primitive `@ATSTORE` with a first argument of type `Foo` is then resolved into a library call to
+procedure `Foo.StoreAtIndex` during translation of syntax forms that are synthesised using primitive `@ATSTORE`.
+
+
 ### Binding to Primitive @KVSTORE ###
+
+An ADT module `Foo` with a binding
+```Modula-2
+PROCEDURE [@KVSTORE] StoreKeyValue ( VAR a : Foo; key : Key; value : Value );
+```
+binds function `Foo.StoreKeyValue` to primitive `@KVSTORE` in respect of type `Foo`.
+
+Any (internal) use of primitive `@KVSTORE` with a first argument of type `Foo` is then resolved into a library call to
+procedure `Foo.StoreKeyValue` during translation of syntax forms that are synthesised using primitive `@KVSTORE`.
+
 
 ### Binding to Primitive @ATINSERT ###
 
