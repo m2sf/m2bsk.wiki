@@ -1,7 +1,5 @@
 # Syntax Binding #
 
-**Note:** This page has not yet been synchronised with the authoritative PDF version.
-
 Syntax Binding is the process of mapping library defined procedures to built-in syntax. A library defined procedure is bound to a given built-in syntax form by including a binding specifier within the procedure’s header. The binding specifier determines to which syntax form the procedure is bound, and it must be included in both the procedure’s definition and declaration.
 
 ```antlr
@@ -492,7 +490,7 @@ An ADT module `Foo` with a binding
 ```Modula-2
 PROCEDURE [@ATSTORE] StoreAtIndex ( VAR a : Foo; atIndex : LONGCARD; value : Value );
 ```
-binds function `Foo.StoreAtIndex` to primitive `@ATSTORE` in respect of type `Foo`.
+binds procedure `Foo.StoreAtIndex` to primitive `@ATSTORE` in respect of type `Foo`.
 
 Any (internal) use of primitive `@ATSTORE` with a first argument of type `Foo` is then resolved into a library call to
 procedure `Foo.StoreAtIndex` during translation of syntax forms that are synthesised using primitive `@ATSTORE`.
@@ -504,7 +502,7 @@ An ADT module `Foo` with a binding
 ```Modula-2
 PROCEDURE [@KVSTORE] StoreKeyValue ( VAR a : Foo; key : Key; value : Value );
 ```
-binds function `Foo.StoreKeyValue` to primitive `@KVSTORE` in respect of type `Foo`.
+binds procedure `Foo.StoreKeyValue` to primitive `@KVSTORE` in respect of type `Foo`.
 
 Any (internal) use of primitive `@KVSTORE` with a first argument of type `Foo` is then resolved into a library call to
 procedure `Foo.StoreKeyValue` during translation of syntax forms that are synthesised using primitive `@KVSTORE`.
@@ -512,14 +510,64 @@ procedure `Foo.StoreKeyValue` during translation of syntax forms that are synthe
 
 ### Binding to Primitive @ATINSERT ###
 
+An ADT module `Foo` with a binding
+```Modula-2
+PROCEDURE [@ATINSERT] AtInsert ( VAR a : Foo; atIndex : LONGCARD; values : ARGLIST OF Value );
+```
+binds procedure `Foo.AtInsert` to primitive `@ATINSERT` in respect of type `Foo`.
+
+Any (internal) use of primitive `@ATINSERT` with a first argument of type `Foo` is then resolved into a library call to
+procedure `Foo.AtInsert` during translation of syntax forms that are synthesised using primitive `@ATINSERT`.
+
+
 ### Binding to Primitive @ATREMOVE ###
+
+An ADT module `Foo` with a binding
+```Modula-2
+PROCEDURE [@ATREMOVE] AtRemove ( VAR a : Foo; startIndex, endIndex : LONGCARD );
+```
+binds procedure `Foo.AtRemove` to primitive `@ATREMOVE` in respect of type `Foo`.
+
+Any (internal) use of primitive `@ATREMOVE` with a first argument of type `Foo` is then resolved into a library call to
+procedure `Foo.AtRemove` during translation of syntax forms that are synthesised using primitive `@ATREMOVE`.
+
 
 ### Binding to Primitive @ALLOC ###
 
+A storage library module `MyStorage` with a binding
+```Modula-2
+PROCEDURE [@ALLOC] Allocate ( VAR p : CAST ADDRESS; size : LONGCARD );
+```
+binds procedure `MyStorage.Allocate` to primitive `@ALLOC`.
+
+Any (internal) use of primitive `@ALLOC` is then resolved into a library call to procedure `MyStorage.Allocate` during translation of `NEW` statements for types that do not provide type specific bindings to `NEW`.
+
+
 ### Binding to Primitive @DEALLOC ###
+
+A storage library module `MyStorage` with a binding
+```Modula-2
+PROCEDURE [@DEALLOC] Deallocate ( VAR p : CAST ADDRESS );
+```
+binds procedure `MyStorage.Deallocate` to primitive `@DEALLOC`.
+
+Any (internal) use of primitive `@DEALLOC` is then resolved into a library call to procedure `MyStorage.Deallocate` during translation of `RELEASE` statements for types that do not provide type specific bindings to `RELEASE`.
+
 
 ### Binding to Primitive @STDIN ###
 
+An IO module `MyIO` with a binding
+```Modula-2
+PROCEDURE [@STDIN] stdIn : ArbitraryIOChannelType;
+```
+binds `MyIO.stdIn()` to primitive `@STDIN`. (Internal) use of `@STDIN` is then resolved to `MyIO.stdIn()`.
+
+
 ### Binding to Primitive @STDOUT ###
 
+An IO module `MyIO` with a binding
+```Modula-2
+PROCEDURE [@STDOUT] stdOut : ArbitraryIOChannelType;
+```
+binds `MyIO.stdOut()` to primitive `@STDOUT`. (Internal) use of `@STDOUT` is then resolved to `MyIO.stdOut()`.
 
