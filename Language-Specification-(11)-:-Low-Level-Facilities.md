@@ -260,92 +260,116 @@ where `T` &in; *T*<sub>*whole*</sub>
 
 ### ADR ###
 
-Function `ADR` returns the address of its argument. Its definition is
+Function `ADR` returns the address of its argument.
 
 ```Modula-2
-PROCEDURE ADR ( value : AnyType ) : ADDRESS;
+PROCEDURE ADR ( value : T ) : ADDRESS;
 ```
-The argument may be of any type except `OCTETSEQ`.
+where `T` &in; *T*<sub>*any*</sub>
 
 
 ### CAST ###
 
-Function `CAST` represents an unsafe type transfer operation. It returns the value of its second argument, interpreted as if it was of the type given by its first argument, regardless of whether the value makes sense for the target type or not. Its definition is
+Function `CAST` represents an unsafe type transfer operation. It returns the value of its second argument, interpreted as if it was of the type given by its first argument, regardless of whether the value makes sense for the target type or not.
 
 ```Modula-2
-PROCEDURE CAST ( targetTypeIdent; value : AnyType ) : TargetType;
+PROCEDURE CAST ( TypeIdent; value : T1 ) : T2;
 ```
-The first argument must be a type identifier. The second argument may be any constant or variable of any type except `OCTETSEQ`. The return type is the type indicated by the first argument. If the allocation size of the second argument is smaller than the allocation size of the target type, the higher bits will be filled with zeroes up to the bit width of the target type.
+where `T` &in; *T*<sub>*any*</sub>
+&and; `TypeIdent` = **id** `T2`
+&and; **tsize** `T1` &le; **tsize** `T2`
+
+If the second argument is a compile time expression, then it must be any of `NIL`, `TRUE` or `FALSE`, or it must be an explicitly typed expression of the form `expr :: T`.
+
+If the allocation size of the second argument is smaller than the allocation size of the target type, the higher bits will be filled with zeroes up to the bit width of the target type.
 
 
 ### BIT ###
 
-Function `BIT` returns `TRUE` if the bit at the zero-based index given by its second argument of the value given by its first argument is set, otherwise `FALSE`. Its definition is
+Function `BIT` returns `TRUE` if the bit at the zero-based index given by its second argument of the value given by its first argument is set, otherwise `FALSE`.
 
 ```Modula-2
 PROCEDURE BIT ( value : T1; bitIndex : T2 ) : BOOLEAN;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*</sub>
-&and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
+where `T1` &in; *T*<sub>*builtin*</sub>
+&and; `T2` &in; *T*<sub>*cardinal*</sub>
+&and; 0 &le; `bitIndex` &lt; 8 &middot; **tsize** `T1`
 
 The bit index of the least significant bit is always zero.
 
 
 ### SHL ###
 
-Function `SHL` returns the value of its first argument bit-shifted to the left by the number of positions passed in its second argument. Its definition is
+Function `SHL` returns the value of its first argument bit-shifted to the left by the number of positions passed in its second argument.
 ```Modula-2
 PROCEDURE SHL ( value : T1; shiftFactor : T2 ) : T3;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*</sub>
-&and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
-&and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
+where `T1` &in; *T*<sub>*builtin*</sub>
+&and; `T2` &in; *T*<sub>*cardinal*</sub>
+&and; `T3` = `T1`
 
-Bits that are shifted out to the left are discarded and will not cause underflow.
+Bits that are shifted out to the left are discarded and will not cause overflow.
 
 
 ### SHR ###
 
-Function `SHR` returns the value of its first argument bit-shifted logically to the right by the number of positions passed in its second argument. Its definition is
+Function `SHR` returns the value of its first argument bit-shifted **logically** to the right by the number of positions passed in its second argument.
 ```Modula-2
 PROCEDURE SHR ( value : T1; shiftFactor : T2 ) : T3;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*</sub>
-&and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
-&and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
+where `T1` &in; *T*<sub>*builtin*</sub>
+&and; `T2` &in; *T*<sub>*cardinal*</sub>
+&and; `T3` = `T1`
 
-Bits that are shifted out to the right are discarded and will not cause overflow.
+Bits that are shifted out to the right are discarded and will not cause underflow.
+
+
+### ASHR ###
+
+Function `ASHR` returns the value of its first argument bit-shifted **arithmetically** to the right by the number of positions passed in its second argument.
+```Modula-2
+PROCEDURE ASHR ( value : T1; shiftFactor : T2 ) : T3;
+```
+where `T1` &in; *T*<sub>*builtin*</sub>
+&and; `T2` &in; *T*<sub>*cardinal*</sub>
+&and; `T3` = `T1`
+
+Bits that are shifted out to the right are discarded and will not cause underflow.
 
 
 ### BWNOT ###
 
-Function `BWNOT` returns the bitwise NOT of its argument. Its definition is
+Function `BWNOT` returns the bitwise logical negation of its argument.
 ```Modula-2
 PROCEDURE BWNOT ( value : T1 ) : T2;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*</sub>
-&and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>
+where `T1` &in; *T*<sub>*builtin*</sub>
+&and; `T2` = `T1`
 
 
 ### BWAND ###
 
-Function `BWAND` returns the bitwise AND of its first argument and a mask given by its second argument. Its definition is
+Function `BWAND` returns the bitwise logical conjunction of its first argument and a bit mask given by its second argument.
 ```Modula-2
 PROCEDURE BWAND ( value : T1; mask : T2 ) : T3;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*</sub>
-&and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
-&and; **tsize** *T*<sub>*2*</sub> = **tsize** *T*<sub>*1*</sub>
-&and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
+where `T1` &in; *T*<sub>*builtin*</sub>
+&and; `T2` &in; *T*<sub>*cardinal*</sub>
+&and; **tsize** `T2` = **tsize** `T1`
+&and; `T3` = `T1`
 
 
 ### BWOR ###
 
-Function `BWOR` returns the bitwise OR of its first argument and a mask given by its second argument. Its definition is
+Function `BWOR` returns the bitwise logical disjunction of its first argument and a bit mask given by its second argument.
 ```Modula-2
 PROCEDURE BWOR ( value : T1; mask : T2 ) : T3;
 ```
-where *T*<sub>*1*</sub> &in; *T*<sub>*builtin*</sub> &#8726; *T*<sub>*octetseq*</sub>
-&and; *T*<sub>*2*</sub> &in; *T*<sub>*cardinal*</sub>
-&and; **tsize** *T*<sub>*2*</sub> = **tsize** *T*<sub>*1*</sub>
-&and; *T*<sub>*3*</sub> = *T*<sub>*1*</sub>
+where `T1` &in; *T*<sub>*builtin*</sub>
+&and; `T2` &in; *T*<sub>*cardinal*</sub>
+&and; **tsize** `T2` = **tsize** `T1`
+&and; `T3` = `T1`
+
+## Restrictions ##
+
+Procedures and functions provided by module `UNSAFE` may not be assigned and may not be passed as arguments to any procedure, function or macro.
