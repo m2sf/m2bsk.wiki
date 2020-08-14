@@ -108,6 +108,31 @@ PROCEDURE [@ATINSERT] InsertChars
 PROCEDURE [@ATREMOVE] RemoveChars ( VAR s : <#StringTypeIdent#>; startIndex, endIndex : LONGCARD );
 END <#StringTypeIdent#>.
 ```
+Replace `<#StringTypeIdent#>` with `String` or `UniString`, and `<#CharTypeIdent#>` with `CHAR` or `UNICHAR` respectively.
+
+
+### Key-Value Storage ###
+
+Template for arbitrary dynamic key-value storage libraries.
+
+```Modula-2
+DEFINITION MODULE <#TypeIdent#>;
+TYPE <#TypeIdent#> = OPAQUE;
+CONST [TLIMIT] = CapacityLimit 0;
+PROCEDURE [NEW] New ( VAR dict : <#TypeIdent#> );
+PROCEDURE [RETAIN] Retain ( VAR dict : <#TypeIdent#> );
+PROCEDURE [RELEASE] Release ( VAR dict : <#TypeIdent#> );
+PROCEDURE [@KVALUE] valueForKey ( CONST dict : <#TypeIdent#>; key : <#KeyTypeIdent#> ) : <#ValueTypeIdent#>;
+PROCEDURE [@KVSTORE] StoreKV ( VAR dict : <#TypeIdent#>; key : <#KeyTypeIdent#>; value : <#ValueTypeIdent#> );
+PROCEDURE [REMOVE] RemoveKeys ( VAR dict : <#TypeIdent#>; keys : ARGLIST OF <#KeyTypeIdent#> );
+PROCEDURE [COUNT] count ( CONST dict : <#TypeIdent#> ) : LONGCARD;
+(* Use of COPY and FOR statements are supported by bindings to FIRST, LAST, PREV and NEXT *)
+PROCEDURE [FIRST] firstKey ( CONST dict : <#TypeIdent#> ) : <#KeyTypeIdent#>;
+PROCEDURE [LAST] lastKey ( CONST dict : <#TypeIdent#> ) : <#KeyTypeIdent#>;
+PROCEDURE [PREV] prevKey ( CONST dict : <#TypeIdent#>; key : <#KeyTypeIdent#> ) : <#KeyTypeIdent#>;
+PROCEDURE [NEXT] nextKey ( CONST dict : <#TypeIdent#>; key : <#KeyTypeIdent#> ) : <#KeyTypeIdent#>;
+END <#TypeIdent#>.
+```
 Replace `<#TypeIdent#>` with desired name, `<#KeyTypeIdent#>` with key type and `<#ValueTypeIdent#>` with value type.
 
 
