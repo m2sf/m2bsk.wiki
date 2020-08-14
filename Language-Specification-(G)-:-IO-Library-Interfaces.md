@@ -370,7 +370,8 @@ PROCEDURE isSpecialFile ( file : File ) : BOOLEAN;
 PROCEDURE Open
   ( NEW file : File; CONST filename : ARRAY OF CHAR; mode : FileMode; VAR status : IOStatus );
 PROCEDURE OpenWithBufferSize
-  ( NEW file : File; CONST filename : ARRAY OF CHAR; mode : FileMode; bufSize : IOSize; VAR status : IOStatus );
+  ( NEW file : File; CONST filename : ARRAY OF CHAR;
+    mode : FileMode; bufSize : IOSize; VAR status : IOStatus );
 PROCEDURE ReOpen ( file : File; mode : FileMode );
 PROCEDURE statusOf ( file : File ) : IOStatus;
 PROCEDURE StatusMsg ( file : File; status : IOStatus );
@@ -411,17 +412,20 @@ TYPE File = INTEGER;
 PROCEDURE defaultInFile : File;
 PROCEDURE defaultOutFile : File;
 PROCEDURE defaultErrFile : File;
-PROCEDURE Open ( VAR fd : File; CONST filename : ARRAY OF CHAR; mode : FileMode; VAR status : IOStatus );
+PROCEDURE Open
+  ( VAR fd : File; CONST filename : ARRAY OF CHAR; mode : FileMode; VAR status : IOStatus );
 PROCEDURE modeOf ( fd : File ) : Mode;
 PROCEDURE statusOf ( fd : File ) : IOStatus;
 PROCEDURE isValidFile ( fd : File ) : BOOLEAN;
 PROCEDURE isSpecialFile ( fd : File ) : BOOLEAN;
 PROCEDURE Read ( fd : File; VAR data : OCTET );
 PROCEDURE ReadBlock ( fd : File; VAR data : ARRAY OF OCTET; octetsRead : IOSize );
-PROCEDURE ReadBlockAtOffset ( fd : File; VAR data : ARRAY OF OCTET; VAR octetsRead : IOSize; offset : FilePos );
+PROCEDURE ReadBlockAtOffset
+  ( fd : File; VAR data : ARRAY OF OCTET; VAR octetsRead : IOSize; offset : FilePos );
 PROCEDURE Write ( fd : File; data : OCTET );
 PROCEDURE WriteBlock ( fd : File; CONST data : ARRAY OF OCTET; octetsWritten : IOSize );
-PROCEDURE WriteBlockAtOffset ( fd : File; data : ARRAY OF OCTET; VAR octetsRead : IOSize; offset : FilePos );
+PROCEDURE WriteBlockAtOffset
+  ( fd : File; data : ARRAY OF OCTET; VAR octetsRead : IOSize; offset : FilePos );
 PROCEDURE eof ( fd : File ) : BOOLEAN;
 PROCEDURE SetPos ( fd : File; pos : FilePos );
 PROCEDURE Advance ( fd : File; offset : FilePos );
