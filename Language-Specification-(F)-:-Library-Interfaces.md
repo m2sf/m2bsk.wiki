@@ -93,7 +93,7 @@ Template for dynamic string libraries `String` and `UniString`.
 ```Modula-2
 DEFINITION MODULE <#StringTypeIdent#>;
 TYPE <#StringTypeIdent#> = OPAQUE;
-CONST [TLIMIT] = CapacityLimit 0;
+CONST [TLIMIT] CapacityLimit = 0;
 PROCEDURE [NEW] New ( VAR s : <#StringTypeIdent#> );
 PROCEDURE [NEW+] NewWithStr ( VAR s : <#StringTypeIdent#>; CONST initStr : ARRAY OF <#CharTypeIdent#> );
 PROCEDURE [NEW#] NewWithCapacity ( VAR s : <#StringTypeIdent#>; capacity : LONGCARD );
