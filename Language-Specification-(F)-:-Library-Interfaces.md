@@ -118,7 +118,7 @@ Template for arbitrary dynamic key-value storage libraries.
 ```Modula-2
 DEFINITION MODULE <#TypeIdent#>;
 TYPE <#TypeIdent#> = OPAQUE;
-CONST [TLIMIT] = CapacityLimit 0;
+CONST [TLIMIT] CapacityLimit = 0;
 PROCEDURE [NEW] New ( VAR dict : <#TypeIdent#> );
 PROCEDURE [RETAIN] Retain ( VAR dict : <#TypeIdent#> );
 PROCEDURE [RELEASE] Release ( VAR dict : <#TypeIdent#> );
