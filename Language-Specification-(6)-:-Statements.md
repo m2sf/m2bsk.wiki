@@ -9,6 +9,8 @@ The assignment statement is a value-mutator statement. It assigns a given value 
 ```antlr
 assignment := designator ’:=’ expression ;
 ```
+The designator is called the L-value, the expression is called the R-value. The L-value must be mutable and the R-value must be assignment compatible to the L-value. If these conditions are not met, a compile time error will occur. Assignment of constants `NIL`, `0u0` or `0` must **not ever** be removed during code optimisation!!!
+
 
 ## The INC/DEC Statement ##
 
@@ -21,7 +23,7 @@ incOrDecStatement := designator ( ’++’ | ’--’ );
 ## The COPY Statement ##
 
 The COPY statement is a value-mutator statement. It copies values across type boundaries where types have a
-common or compatible value type. Its syntax is
+common or compatible value type.
 
 ```antlr
 copyStatement := COPY designator ’:=’ expression ;
