@@ -9,7 +9,7 @@ The assignment statement is a value-mutator statement. It assigns a given value 
 ```antlr
 assignment := designator ’:=’ expression ;
 ```
-The designator is called the L-value, the expression is called the R-value. The L-value must be mutable and the R-value must be assignment compatible to the L-value. If these conditions are not met, a compile time error will occur. Assignment of constants `NIL`, `0u0` or `0` must **not ever** be removed during code optimisation!!!
+The designator is called the L-value and must be mutable. The expression is called the R-value and must be assignment compatible to the L-value. If these conditions are not met, a compile time error will occur. Assignment of constants `NIL`, `0u0` or `0` and calls to procedures containing such assignments must always be considered intentional and must **never** be subjected to dead store elimination!
 
 
 ## The INC/DEC Statement ##
