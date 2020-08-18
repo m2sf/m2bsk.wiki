@@ -22,7 +22,9 @@ glyph = ’A’ | ’UTF8’ ;
 codePoint := ’U+’ digitCount | ’0u’ digitFmt? ; digitFmt := digitCount digitGrouping? ;
 digitCount := leastNumOfDigits | fixedNumOfDigits ; alias leastNumOfDigits = ’*’ ;
 fixedNumOfDigits := Digit+ ;
-digitGrouping := digitSep digitsPerGroup ; digitSep := localeDependent | apostrophe | space ; alias digitsPerGroup = fixedNumOfDigits ;
+digitGrouping := digitSep digitsPerGroup ;
+digitSep := localeDependent | apostrophe | space ;
+alias digitsPerGroup = fixedNumOfDigits ;
 alias localeDependent = ’:’ ;
 alias apostrophe = "’" ;
 alias space = ’_’ ;
@@ -45,7 +47,7 @@ base2 := ( ’0b’ | ’B’ ) digitFmt ;
 ```
 
 ```Modula-2
-WRITE #("0x", n); (*0x2A*) WRITE #("Z", n); (*042*) WRITE #("0b8’4", n); (*0b0010’1010*)
+WRITE #("0x", n); (*0x2A*)   WRITE #("Z", n); (*042*)   WRITE #("0b8’4", n); (*0b0010’1010*)
 ```
 
 ## Format Specifier Syntax for Cardinal Types ##
@@ -73,7 +75,7 @@ sign := ’+’ | ’-’ ;
 ```
 
 ```Modula-2
-WRITE #("0x", i); (*0x2A*) WRITE #("Z", i); (*042*) WRITE #("0b8’4", i); (*0b0010’1010*)
+WRITE #("0x", i); (*0x2A*)   WRITE #("Z", i); (*042*)   WRITE #("0b8’4", i); (*0b0010’1010*)
 ```
 
 ## Format Specifier Syntax for Real Number Types ##
