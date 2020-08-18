@@ -205,3 +205,123 @@ TYPE LONGPOSINT = [0..TMAX(LONGINT)] OF LONGINT;
 END LONGPOSINT.
 ```
 
+## Legacy Functions ##
+
+### Legacy ###
+
+```Modula-2
+DEFINITION MODULE Legacy;
+(* primarily for documentation, actual use is discouraged *)
+PROCEDURE CAP ( ch : CHAR ) : CHAR; (* better: replace with Char.toUpper() *)
+PROCEDURE FLOAT ( i : INTEGER ) : REAL; (* better: replace with i::REAL *)
+PROCEDURE TRUNC ( r : REAL ) : INTEGER; (* better: replace with RealMath.trunc(r)::INTEGER *);
+(* PROCEDURE HIGH ( a : ARRAY OF T ); replace with COUNT(a)−1 *)
+(* PROCEDURE HIGH ( str : ARRAY OF CHAR ); replace with LENGTH(str)−1 *)
+(* PROCEDURE MAX/MIN ( x : T ); replace with TMAX/TMIN(x) *)
+(* PROCEDURE SIZE ( T ); replace with TSIZE(T) *)
+(* PROCEDURE VAL ( T, v ) : T; replace with v::T *)
+(* PROCEDURE INC/DEC ( n ); replace with n++/n−− *)
+(* PROCEDURE INCL/EXCL ( s, e ); replace with INSERT/REMOVE(s, e) *)
+END Legacy.
+```
+
+## Atomic Operations ##
+
+Built-in module `ATOMIC` provides type-safe atomic operations. Its provision is **optional**.
+
+### ATOMIC ###
+
+```Modula-2
+DEFINITION MODULE ATOMIC; (* OPTIONAL *)
+(* Atomic Operations *)
+TYPE OPERATION =
+  ( SWAP,    (* atomic swap *)
+    CAS,     (* atomic compare and swap *)
+    INC,     (* atomic increment *)
+    DEC,     (* atomic decrement *)
+    BWAND,   (* atomic bitwise AND *)
+    BWNAND,  (* atomic bitwise NAND *)
+    BWOR,    (* atomic bitwise OR *)
+    BWXOR ); (* atomic bitwise XOR *)
+PROCEDURE AVAIL ( op : OPERATION; bitwidth : CARDINAL ) : BOOLEAN;
+(* Returns TRUE if the given operation is available for the given bitwidth,
+   otherwise FALSE. The value of bitwidth must be a compile time expression. *)
+PROCEDURE SWAP = ( VAR target : T; newVal : T ) : T;
+(* Atomically writes newVal to target and returns the prior value of target.
+   Both arguments must be of the same type. The return type matches the argument type. *)
+PROCEDURE CAS ( VAR target : T; oldVal, newVal : T ) : T;
+(* Atomically compares oldVal and target. If they match, newVal is written to
+   target and oldVal is returned. Otherwise, the prior value of target is returned.
+   All arguments must be of the same type. The return type matches the argument type. *)
+PROCEDURE INC ( VAR target : T; increment : T ) : T;
+(* Atomically increments target by increment and returns the prior value of target.
+   Both arguments must be of the same type, which must be a built−in whole number type.
+   The increment must be larger than zero. The returned type matches the target type. *)
+PROCEDURE DEC ( VAR target : T; decrement : T ) : T;
+(* Atomically decrements target by decrement and returns the prior value of target.
+   Both arguments must be of the same type, which must be a built−in whole number type.
+   The decrement must be larger than zero. The returned type matches the target type. *)
+PROCEDURE BWAND ( VAR target : T; mask : T ) : T;
+(* Atomically performs bitwise AND of target and mask, writes the result to target and
+   returns the prior value of target. The arguments may be of a built−in whole number type
+   or a record with an octet sequence field. The returned type matches the target type. *)
+PROCEDURE BWNAND ( VAR target : T; mask : T ) : T;
+(* Atomically performs bitwise NAND of target and mask, writes the result to target and
+   returns the prior value of target. The arguments may be of a built−in whole number type
+   or a record with an octet sequence field. The returned type matches the target type. *)
+PROCEDURE BWOR ( VAR target : T; mask : T ) : T;
+(* Atomically performs bitwise OR of target and mask, writes the result to target and
+   returns the prior value of target. The arguments may be of a built−in whole number type
+   or a record with an octet sequence field. The returned type matches the target type. *)
+PROCEDURE BWXOR ( VAR target : T; mask : T ) : T;
+(* Atomically performs bitwise XOR of target and mask, writes the result to target and
+   returns the prior value of target. The arguments may be of a built−in whole number type
+   or a record with an octet sequence field. The returned type matches the target type. *)
+END ATOMIC.
+```
+Functions of module `ATOMIC` may not be assigned nor passed as arguments to any procedure, function or macro.
+
+
+## Inline Assembler ##
+
+Built-in module `ASSEMBLER` provides a target dependent inline assembler facility. Its provision is **optional**.
+
+### ASSEMBLER ###
+
+```Modula-2
+DEFINITION MODULE ASSEMBLER; (* OPTIONAL *)
+(* This module provides access to CPU registers and a raw machine code
+ * inline facility. Use of this module is unsafe and non−portable.
+ * All facilities are optional, subject to the following constraints:
+ * o  module ASSEMBLER may not be provided void of any facilities
+ * o  type REGISTER is required for SETREG and GETREG
+ * o  SETREG and GETREG are required if macro CODE is provided
+ * o  SETREG and GETREG may only be provided as a pair *)
+CONST ARCH = <string constant with architecture name>;
+TYPE REGISTER = <target architecture dependent enumeration type>;
+(* Type REGISTER is a target architecture dependent enumeration
+   with mnemonics for the target architecture’s registers. *)
+(* Access to CPU registers *)
+PROCEDURE SETREG( r : REGISTER; value : <ValueType> ) <*INLINE*>;
+(* Copies <value> to register <r> where <value> may be of any type
+   as long as TSIZE(ValueType) does not exceed the bitwidth of <r>. *)
+PROCEDURE GETREG( r : REGISTER; VAR value : <ValueType> ) <*INLINE*>;
+(* Copies the contents of <r> to <value> where <value> may be of any
+type as long as the bitwidth of <r> does not exceed TSIZE(ValueType). *)
+(* Raw machine code inline facility *)
+PROCEDURE CODE( <arglist> ) <*INLINE*>;
+(* Inserts the raw machine code represented by <arglist>. Its EBNF is:
+ *   arglist := code ( ’,’ code )∗ ;
+ *   code := <any constant expression of type [0..255] OF CARDINAL> ;
+ * A compile time error occurs if any argument value is out of range. *)
+END ASSEMBLER.
+```
+Procedures of module `ASSEMBLER` may not be assigned nor passed as arguments to any procedure, function or macro.
+
+### AMD64 (aka x86-64)
+
+```Modula-2
+CONST ARCH = "amd64";
+TYPE REGISTER = ( ah, al, bh, bl, ch, cl, dh, dl, ax, bx, cx, dx, eax, ebx, ecx, edx, cs, ds, es, fs, gs,
+ss, di, si, bp, sp, ip, edi, esi, ebp, esp, eip, eflags, rax, rbx, rcx, rdx, rsi, rdi, rsp, rbp, rflags, r8, r9, r10, r11, r12, r13, r14, r15, r8d, r9d, r10d, r11d, r12d, r13d, r14d, r15d, r8w, r9w, r10w, r11w, r12w, r13w, r14w, r15w, r8b, r9b, r10b, r11b, r12b, r13b, r14b, r15b, xmm0, xmm1, xmm2, xmm3, xmm4, xmm5, xmm6, xmm7, xmm8, xmm9, xmm10, xmm11, xmm12, xmm13, xmm14, xmm15, ymm0, ymm1, ymm2, ymm3, ymm4, ymm5, ymm6, ymm7, ymm8, ymm9, ymm10, ymm11, ymm12, ymm13, ymm14, ymm15 );
+```
