@@ -181,11 +181,11 @@
 #### qualifiedName ####
 ![Qualified Name](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/qualifiedName.png)
 
-#### wildcardAliasDecl ####
-![Wildcard Alias Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/wildcardAliasDecl.png)
-
 #### qualifiedWildcard ####
 ![Qualified Wildcard](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/qualifiedWildcard.png)
+
+#### wildcardAliasDecl ####
+![Wildcard Alias Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/wildcardAliasDecl.png)
 
 #### typeDeclaration ####
 ![Type Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/typeDeclaration.png)
