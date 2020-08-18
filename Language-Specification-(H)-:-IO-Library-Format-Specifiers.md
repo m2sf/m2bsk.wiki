@@ -31,7 +31,7 @@ alias space = ’_’ ;
 ```
 
 ```Modula-2
-WRITE #("Q", char); (*’$’*) WRITE #("QQ", char); (*"$"*) WRITE #("0u8’2", char); (*0u00’00’00’24*)
+WRITE #("Q", char); (*’$’*)   WRITE #("QQ", char); (*"$"*)   WRITE #("0u8’2", char); (*0u00’00’00’24*)
 ```
 
 ## Format Specifier Syntax for Type OCTET ##
