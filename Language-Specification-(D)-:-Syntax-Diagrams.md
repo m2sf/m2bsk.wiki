@@ -244,11 +244,11 @@
 #### writeStatement ####
 ![WRITE Statement](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/writeStatement.png)
 
+#### inputArg ####
+![Input Argument](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/inputArg.png)
+
 #### outputArgs ####
 ![Output Arguments](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/outputArgs.png)
-
-#### chan ####
-![Channel](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/chan.png)
 
 #### formattedArgs ####
 ![Formatted Arguments](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/formattedArgs.png)
@@ -256,8 +256,11 @@
 #### fmtStr ####
 ![Format String](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/fmtStr.png)
 
-#### unformattedArgs ####
-![Unformatted Arguments](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/unformattedArgs.png)
+#### unformattedArg ####
+![Unformatted Argument](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/unformattedArg.png)
+
+#### chan ####
+![Channel](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/chan.png)
 
 #### ifStatement ####
 ![IF Statement](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ifStatement.png)
