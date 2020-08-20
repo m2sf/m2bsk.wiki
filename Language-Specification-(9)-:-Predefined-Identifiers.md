@@ -552,109 +552,109 @@ The argument must be the identifier of a collection type.
 
 Primitives are low-level procedures or macros that implement statements or designators within statements and expressions. When a statement or designator implemented by a primitive is found, it is replaced with an invocation of the associated primitive. Primitives are not callable directly in user code. However, primitives may be the target of syntax bindings in ADT library modules.
 
-### Primitive @ATVALUE ###
+### Primitive _ATVALUE ###
 
-Primitive `@ATVALUE` implements R-value subscript designators for array types.
+Primitive `_ATVALUE` implements R-value subscript designators for array types.
 
 It returns the value stored at a given index in an indexed collection.
 
 ```Modula-2
-PROCEDURE @ATVALUE ( CONST c : Collection; atIndex : LONGCARD ) : ValueType;
+PROCEDURE _ATVALUE ( CONST c : Collection; atIndex : LONGCARD ) : ValueType;
 ```
-Any R-value subscript designator `a[i]` is replaced by a function call `@ATVALUE(a, i)`.
+Any R-value subscript designator `a[i]` is replaced by a function call `_ATVALUE(a, i)`.
 
 
-### Primitive @KVALUE ###
+### Primitive _KVALUE ###
 
-Primitive `@KVALUE` implements R-value subscript designators for dictionary types.
+Primitive `_KVALUE` implements R-value subscript designators for dictionary types.
 It returns the value stored for a given key in a key/value collection.
 
 ```Modula-2
-PROCEDURE @KVALUE ( CONST dict : DictType; key : KeyType ) : KeyType;
+PROCEDURE _KVALUE ( CONST dict : DictType; key : KeyType ) : KeyType;
 ```
-Any R-value subscript designator `dict[key]` is replaced by a function call `@KVALUE(dict, key)`.
+Any R-value subscript designator `dict[key]` is replaced by a function call `_KVALUE(dict, key)`.
 
 
-### Primitive @ATSTORE ###
+### Primitive _ATSTORE ###
 
-Primitive `@ATSTORE` implements L-value subscript designators for array types.
+Primitive `_ATSTORE` implements L-value subscript designators for array types.
 It stores a given value at a given index in an indexed collection.
 
 ```Modula-2
-PROCEDURE @ATSTORE ( VAR c : Collection; atIndex : LONGCARD; value : ValueType );
+PROCEDURE _ATSTORE ( VAR c : Collection; atIndex : LONGCARD; value : ValueType );
 ```
-A statement of the form `a[i] := v` is replaced by a procedure call `@ATSTORE(a, i, v)`.
+A statement of the form `a[i] := v` is replaced by a procedure call `_ATSTORE(a, i, v)`.
 
 
-### Primitive @KVSTORE ###
+### Primitive _KVSTORE ###
 
-Primitive `@KVSTORE` implements L-value subscript designators for dictionary types.
+Primitive `_KVSTORE` implements L-value subscript designators for dictionary types.
 It stores a given value for a given key in a key/value collection.
 
 ```Modula-2
-PROCEDURE @KVSTORE ( VAR dict : DictType; key : KeyType; value : ValueType );
+PROCEDURE _KVSTORE ( VAR dict : DictType; key : KeyType; value : ValueType );
 ```
-A statement of the form `dict[key] := value` is replaced by a procedure call `@KVSTORE(dict, key, value)`.
+A statement of the form `dict[key] := value` is replaced by a procedure call `_KVSTORE(dict, key, value)`.
 
 
-### Primitive @ATINSERT ###
+### Primitive _ATINSERT ###
 
-Primitive `@ATINSERT` implements L-value subscript insertion designators.
+Primitive `_ATINSERT` implements L-value subscript insertion designators.
 It inserts one or more values into an indexed collection starting at a given index.
 
 ```Modula-2
-PROCEDURE @ATINSERT ( VAR c : Collection; atIndex : LONGCARD; values : ARGLIST OF ValueType );
+PROCEDURE _ATINSERT ( VAR c : Collection; atIndex : LONGCARD; values : ARGLIST OF ValueType );
 ```
-A statement of the form `a[i..] := v` is replaced by a procedure call `@ATINSERT(a, i, v)`.
+A statement of the form `a[i..] := v` is replaced by a procedure call `_ATINSERT(a, i, v)`.
 
 
-### Primitive @ATREMOVE ###
+### Primitive _ATREMOVE ###
 
-Primitive `@ATREMOVE` implements syntax for indexed value removal.
+Primitive `_ATREMOVE` implements syntax for indexed value removal.
 It removes a range of values from an indexed collection within a given index range.
 
 ```Modula-2
-PROCEDURE @ARTEMOVE ( VAR c : Collection; startIndex, endIndex : LONGCARD );
+PROCEDURE _ARTEMOVE ( VAR c : Collection; startIndex, endIndex : LONGCARD );
 ```
 For values `a` of an array type, `s` of a string type, and `c` of any indexed collection type
-* a statement of the form `a := {}` is replaced by a procedure call `@ATREMOVE(a, 0, COUNT(a)-1)`
-* a statement of the form `s := ""` is replaced by a procedure call `@ATREMOVE(s, 0, LENGTH(s)-1)`
-* a statement of the form `REMOVE(c, i, j)` is replaced by a procedure call `@ATREMOVE(c, i, j)`
+* a statement of the form `a := {}` is replaced by a procedure call `_ATREMOVE(a, 0, COUNT(a)-1)`
+* a statement of the form `s := ""` is replaced by a procedure call `_ATREMOVE(s, 0, LENGTH(s)-1)`
+* a statement of the form `REMOVE(c, i, j)` is replaced by a procedure call `_ATREMOVE(c, i, j)`
 
 
-### Primitive @ALLOC ###
+### Primitive _ALLOC ###
 
-Primitive `@ALLOC` implements memory allocation for `NEW` statements.
+Primitive `_ALLOC` implements memory allocation for `NEW` statements.
 
 It allocates a memory block of a given size in octets and passes a pointer to it in its first argument.
 
 ```Modula-2
-PROCEDURE @ALLOC ( VAR p : CAST ADDRESS; size : LONGCARD );
+PROCEDURE _ALLOC ( VAR p : CAST ADDRESS; size : LONGCARD );
 ```
 
-### Primitive @DEALLOC ###
+### Primitive _DEALLOC ###
 
-Primitive `@DEALLOC` implements memory deallocation for `RELEASE` statements.
+Primitive `_DEALLOC` implements memory deallocation for `RELEASE` statements.
 
 It deallocates a memory block pointed to by its argument and passes `NIL` back therein.
 
 ```Modula-2
-PROCEDURE @DEALLOC ( VAR p : CAST ADDRESS );
+PROCEDURE _DEALLOC ( VAR p : CAST ADDRESS );
 ```
 
 
-### Primitive @STDIN ###
+### Primitive _STDIN ###
 
-Primitive `@STDIN` inserts the default value for an omitted input channel in `READ` statements.
+Primitive `_STDIN` inserts the default value for an omitted input channel in `READ` statements.
 
 ```Modula-2
-PROCEDURE @STDIN : LibraryDefinedChannelType;
+PROCEDURE _STDIN : LibraryDefinedChannelType;
 ```
 
 
-### Primitive @STDOUT ###
+### Primitive _STDOUT ###
 
-Primitive `@STDOUT` inserts the default value for an omitted output channel in `WRITE` statements.
+Primitive `_STDOUT` inserts the default value for an omitted output channel in `WRITE` statements.
 
 ```Modula-2
 PROCEDURE @STDOUT : LibraryDefinedChannelType;
