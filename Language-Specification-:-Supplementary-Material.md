@@ -450,3 +450,34 @@ TYPE REGISTER = ( A, F, B, C, D, E, H, L, Atick, Ftick, Btick, Ctick, Dtick, Eti
 ```
 
 Legal Notice: Any trademarks mentioned are the property of their respective owners and mentioned here only for reference.
+
+
+## Foreign Identifier Option ##
+
+While the `FFIDENT` pragma is perfectly adequate for mapping Modula-2 identifiers to foreign API identifiers, the ability to define or declare certain foreign identifiers directly may be desirable on some platforms where the use of such identifiers is ubiquitous such as is the case on OpenVMS. For this purpose an optional language extension is specified below.
+
+### Foreign Identifiers ###
+
+In addition to letters and digits, a foreign identifier may contain leading, non-trailing, non-consecutive `$` characters and non-leading, non-trailing, non-consecutive `_` characters.
+
+```antlr
+ForeignIdent :=
+  ’$’ ( Letter | Digit ) ForeignIdentTail* | StdIdent ForeignIdentTail+ ;
+ForeignIdentTail :=
+  ( ’$’ | ’_’ ) ( Letter | Digit )+ ;
+```
+Foreign identifiers must be disabled by default. Their use must be enabled by compiler option.
+
+### Caution ###
+
+The use of foreign identifiers will render source code **non-portable**.
+
+The use of pragma `FFIDENT` should therefore be given preference.
+
+### Implementation Notes ###
+
+This language extension should only be deployed on implementations for platforms where the use of foreign identifiers is ubiquitous in the platform’s operating system API.
+
+If this language extension is deployed, it should be implemented **exactly** as specified in order to prevent potential conflicts with the Modula-2 core language not only at present but also in the future.
+
+An implementation that provides this language extension should also provide a compiler switch to issue compile time infor- mational messages for each use of a foreign identifier so that these uses can be easily located.
