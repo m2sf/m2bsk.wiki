@@ -36,25 +36,12 @@ See also [Schrödinger's token](https://www.semanticscholar.org/paper/Schr%C3%B6
 `<*` `*>`
 
 ## Identifiers ##
-Identifiers denote predefined or user defined names for syntactic entities. A standard Modula-2 identifier starts with a letter and may be followed by letters and digits.
+Identifiers denote predefined or user defined names for syntactic entities. A standard identifier starts with a letter and may be followed by letters and digits. An identifier of a primitive consists of uppercase letters prefixed by `_`.
 
 ```antlr
 StdIdent := Letter ( Letter | Digit )* ;
+Primitive := ’_’ ( ’A’ .. ’Z’ )+ ;
 ```
-### Foreign Identifiers ###
-
-A foreign identifier may also contain leading, non-trailing, non-consecutive `$` characters and non-leading, non- trailing, non-consecutive `_` characters. Foreign identifiers are used to provide APIs written in Modula-2 that must conform to a foreign API naming convention.*
-
-```antlr
-ForeignIdent :=
-  '$' ( Letter | Digit ) ForeignIdentTail* | StdIdent ForeignIdentTail+ ;
-
-ForeignIdentTail :=
-  ( '$' | '_' ) ( Letter | Digit )+ ;
-```
-Foreign identifiers are disabled by default. Their use must be enabled by compiler option or by pragma.
-
-[*] When interfacing to foreign APIs, the `FFIDENT` pragma is used for identifier mapping instead.
 
 ## Numeric Literals ##
 Numeric literals denote numeric values, either real number values, whole number values or character code values.
