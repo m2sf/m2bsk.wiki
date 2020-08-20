@@ -409,17 +409,15 @@
 
 #### StdIdent ####
 ![Standard Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/StdIdent.png)
-<br>&nbsp;<sup>**&bigtriangleup; Standard identifier syntax for Modula-2, default**</sup>
 
 #### LetterOrDigit ####
 ![Letter Or Digit](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/LetterOrDigit.png)
 
-#### ForeignIdent ####
-![Foreign Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ForeignIdent.png)
-<br>&nbsp;<sup>**&bigtriangleup; Foreign identifier syntax for the provision of APIs to follow foreign API nomenclature, enabled by pragma or compiler switch**</sup>
+#### Pervasive ####
+![Pervasive Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/Pervasive.png)
 
-#### ForeignIdentTail ####
-![Foreign Identifier Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ForeignIdentTail.png)
+#### Primitive ####
+![Primitive Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/Primitive.png)
 
 #### NumberLiteral ####
 ![Number Literal](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/NumberLiteral.png)
