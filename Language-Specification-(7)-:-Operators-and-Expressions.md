@@ -327,7 +327,7 @@ A designator followed by a possibly empty parameter list denotes a function call
 
 **Required Bindings:**
 
-(1) `@ATSTORE` &nbsp;&nbsp; (2) `@ATVALUE` &nbsp;&nbsp; (3) `@ATINSERT` &nbsp;&nbsp; (4) `@ATREMOVE` &nbsp;&nbsp; (5) `LENGTH`/`COUNT`, `@ATSTORE`, `@ATVALUE` 
+(1) `_ATSTORE` &nbsp;&nbsp; (2) `_ATVALUE` &nbsp;&nbsp; (3) `_ATINSERT` &nbsp;&nbsp; (4) `_ATREMOVE` &nbsp;&nbsp; (5) `LENGTH`/`COUNT`, `_ATSTORE`, `_ATVALUE` 
 
 | |`dict[key]`<br>L-Value |`dict[key]`<br>R-Value |`REMOVE()`<br>&nbsp; |`key` `IN` `dict`<br>&nbsp; |`COPY`<br>&nbsp; |`FOR`<br>&nbsp; |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -335,7 +335,7 @@ A designator followed by a possibly empty parameter list denotes a function call
 
 **Required Bindings:**
 
-(1) `@KVSTORE` &nbsp;&nbsp; (2) `@KVALUE` &nbsp;&nbsp; (3) `@ATREMOVE` &nbsp;&nbsp; (4) `FIRST`, `LAST`, `PREV`, `NEXT`, `@KVSTORE`, `@KVALUE` 
+(1) `_KVSTORE` &nbsp;&nbsp; (2) `_KVALUE` &nbsp;&nbsp; (3) `_ATREMOVE` &nbsp;&nbsp; (4) `FIRST`, `LAST`, `PREV`, `NEXT`, `_KVSTORE`, `_KVALUE` 
 
 
 ### ADT Syntax Bindings ###
@@ -346,7 +346,7 @@ A designator followed by a possibly empty parameter list denotes a function call
 |Array ADTs|&cir;|&cir;|&cir;|&mdash;|&cir;|&cir;|
 |Dictionary ADTs|&cir;|&cir;|&mdash;|&cir;|&cir;|&mdash;|
 
-| |`FIRST()`<br>`LAST()`|`PREV()`<br>`NEXT()` |`@ATVALUE()`<br>`@ATSTORE()` |`@ATINSERT()`<br>`@ATREMOVE()` |`@KVALUE()`<br>`@KVSTORE()` |`TLIMIT()`<br>&nbsp; |
+| |`FIRST()`<br>`LAST()`|`PREV()`<br>`NEXT()` |`_ATVALUE()`<br>`_ATSTORE()` |`_ATINSERT()`<br>`_ATREMOVE()` |`_KVALUE()`<br>`_KVSTORE()` |`TLIMIT()`<br>&nbsp; |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|
 |Array ADTs|&mdash;|&mdash;|&cir;|&cir;|&mdash;|&cir;|
 |Dictionary ADTs|&cir;|&cir;|&mdash;|&mdash;|&cir;|&cir;|
