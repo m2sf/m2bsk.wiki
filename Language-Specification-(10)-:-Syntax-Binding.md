@@ -460,114 +460,114 @@ Such a library is called a collation library. Import of a collation library caus
 
 ## Binding to Primitives ##
 
-### Binding to Primitive @ATVALUE ###
+### Binding to Primitive _ATVALUE ###
 
 An ADT module `Foo` with a binding
 ```Modula-2
-PROCEDURE [@ATVALUE] valueAtIndex ( VAR a : Foo; atIndex : LONGCARD ) : Value;
+PROCEDURE [_ATVALUE] valueAtIndex ( VAR a : Foo; atIndex : LONGCARD ) : Value;
 ```
-binds function `Foo.valueAtIndex()` to primitive `@ATVALUE` in respect of type `Foo`.
+binds function `Foo.valueAtIndex()` to primitive `_ATVALUE` in respect of type `Foo`.
 
-Any (internal) use of primitive `@ATVALUE` with a first argument of type `Foo` is then resolved into a library call to
-function `Foo.valueAtIndex()` during translation of syntax forms that are synthesised using primitive `@ATVALUE`.
+Any (internal) use of primitive `_ATVALUE` with a first argument of type `Foo` is then resolved into a library call to
+function `Foo.valueAtIndex()` during translation of syntax forms that are synthesised using primitive `_ATVALUE`.
 
 
-### Binding to Primitive @KVALUE ###
+### Binding to Primitive _KVALUE ###
 
 An ADT module `Foo` with a binding
 ```Modula-2
-PROCEDURE [@KVALUE] valueForKey ( VAR a : Foo; key : Key ) : Value;
+PROCEDURE [_KVALUE] valueForKey ( VAR a : Foo; key : Key ) : Value;
 ```
-binds function `Foo.valueForKey()` to primitive `@KVALUE` in respect of type `Foo`.
+binds function `Foo.valueForKey()` to primitive `_KVALUE` in respect of type `Foo`.
 
-Any (internal) use of primitive `@KVALUE` with a first argument of type `Foo` is then resolved into a library call to
-function `Foo.valueForKey()` during translation of syntax forms that are synthesised using primitive `@KVALUE`.
+Any (internal) use of primitive `_KVALUE` with a first argument of type `Foo` is then resolved into a library call to
+function `Foo.valueForKey()` during translation of syntax forms that are synthesised using primitive `_KVALUE`.
 
 
-### Binding to Primitive @ATSTORE ###
+### Binding to Primitive _ATSTORE ###
 
 An ADT module `Foo` with a binding
 ```Modula-2
-PROCEDURE [@ATSTORE] StoreAtIndex ( VAR a : Foo; atIndex : LONGCARD; value : Value );
+PROCEDURE [_ATSTORE] StoreAtIndex ( VAR a : Foo; atIndex : LONGCARD; value : Value );
 ```
-binds procedure `Foo.StoreAtIndex` to primitive `@ATSTORE` in respect of type `Foo`.
+binds procedure `Foo.StoreAtIndex` to primitive `_ATSTORE` in respect of type `Foo`.
 
 Any (internal) use of primitive `@ATSTORE` with a first argument of type `Foo` is then resolved into a library call to
-procedure `Foo.StoreAtIndex` during translation of syntax forms that are synthesised using primitive `@ATSTORE`.
+procedure `Foo.StoreAtIndex` during translation of syntax forms that are synthesised using primitive `_ATSTORE`.
 
 
-### Binding to Primitive @KVSTORE ###
-
-An ADT module `Foo` with a binding
-```Modula-2
-PROCEDURE [@KVSTORE] StoreKeyValue ( VAR a : Foo; key : Key; value : Value );
-```
-binds procedure `Foo.StoreKeyValue` to primitive `@KVSTORE` in respect of type `Foo`.
-
-Any (internal) use of primitive `@KVSTORE` with a first argument of type `Foo` is then resolved into a library call to
-procedure `Foo.StoreKeyValue` during translation of syntax forms that are synthesised using primitive `@KVSTORE`.
-
-
-### Binding to Primitive @ATINSERT ###
+### Binding to Primitive _KVSTORE ###
 
 An ADT module `Foo` with a binding
 ```Modula-2
-PROCEDURE [@ATINSERT] AtInsert ( VAR a : Foo; atIndex : LONGCARD; values : ARGLIST OF Value );
+PROCEDURE [_KVSTORE] StoreKeyValue ( VAR a : Foo; key : Key; value : Value );
 ```
-binds procedure `Foo.AtInsert` to primitive `@ATINSERT` in respect of type `Foo`.
+binds procedure `Foo.StoreKeyValue` to primitive `_KVSTORE` in respect of type `Foo`.
 
-Any (internal) use of primitive `@ATINSERT` with a first argument of type `Foo` is then resolved into a library call to
-procedure `Foo.AtInsert` during translation of syntax forms that are synthesised using primitive `@ATINSERT`.
+Any (internal) use of primitive `_KVSTORE` with a first argument of type `Foo` is then resolved into a library call to
+procedure `Foo.StoreKeyValue` during translation of syntax forms that are synthesised using primitive `_KVSTORE`.
 
 
-### Binding to Primitive @ATREMOVE ###
+### Binding to Primitive _ATINSERT ###
 
 An ADT module `Foo` with a binding
 ```Modula-2
-PROCEDURE [@ATREMOVE] AtRemove ( VAR a : Foo; startIndex, endIndex : LONGCARD );
+PROCEDURE [_ATINSERT] AtInsert ( VAR a : Foo; atIndex : LONGCARD; values : ARGLIST OF Value );
 ```
-binds procedure `Foo.AtRemove` to primitive `@ATREMOVE` in respect of type `Foo`.
+binds procedure `Foo.AtInsert` to primitive `_ATINSERT` in respect of type `Foo`.
 
-Any (internal) use of primitive `@ATREMOVE` with a first argument of type `Foo` is then resolved into a library call to
-procedure `Foo.AtRemove` during translation of syntax forms that are synthesised using primitive `@ATREMOVE`.
+Any (internal) use of primitive `_ATINSERT` with a first argument of type `Foo` is then resolved into a library call to
+procedure `Foo.AtInsert` during translation of syntax forms that are synthesised using primitive `_ATINSERT`.
 
 
-### Binding to Primitive @ALLOC ###
+### Binding to Primitive _ATREMOVE ###
+
+An ADT module `Foo` with a binding
+```Modula-2
+PROCEDURE [_ATREMOVE] AtRemove ( VAR a : Foo; startIndex, endIndex : LONGCARD );
+```
+binds procedure `Foo.AtRemove` to primitive `_ATREMOVE` in respect of type `Foo`.
+
+Any (internal) use of primitive `_ATREMOVE` with a first argument of type `Foo` is then resolved into a library call to
+procedure `Foo.AtRemove` during translation of syntax forms that are synthesised using primitive `_ATREMOVE`.
+
+
+### Binding to Primitive _ALLOC ###
 
 A storage library module `MyStorage` with a binding
 ```Modula-2
-PROCEDURE [@ALLOC] Allocate ( VAR p : CAST ADDRESS; size : LONGCARD );
+PROCEDURE [_ALLOC] Allocate ( VAR p : CAST ADDRESS; size : LONGCARD );
 ```
-binds procedure `MyStorage.Allocate` to primitive `@ALLOC`.
+binds procedure `MyStorage.Allocate` to primitive `_ALLOC`.
 
-Any (internal) use of primitive `@ALLOC` is then resolved into a library call to procedure `MyStorage.Allocate` during translation of `NEW` statements for types that do not provide type specific bindings to `NEW`.
+Any (internal) use of primitive `_ALLOC` is then resolved into a library call to procedure `MyStorage.Allocate` during translation of `NEW` statements for types that do not provide type specific bindings to `NEW`.
 
 
-### Binding to Primitive @DEALLOC ###
+### Binding to Primitive _DEALLOC ###
 
 A storage library module `MyStorage` with a binding
 ```Modula-2
-PROCEDURE [@DEALLOC] Deallocate ( VAR p : CAST ADDRESS );
+PROCEDURE [_DEALLOC] Deallocate ( VAR p : CAST ADDRESS );
 ```
-binds procedure `MyStorage.Deallocate` to primitive `@DEALLOC`.
+binds procedure `MyStorage.Deallocate` to primitive `_DEALLOC`.
 
-Any (internal) use of primitive `@DEALLOC` is then resolved into a library call to procedure `MyStorage.Deallocate` during translation of `RELEASE` statements for types that do not provide type specific bindings to `RELEASE`.
+Any (internal) use of primitive `_DEALLOC` is then resolved into a library call to procedure `MyStorage.Deallocate` during translation of `RELEASE` statements for types that do not provide type specific bindings to `RELEASE`.
 
 
-### Binding to Primitive @STDIN ###
+### Binding to Primitive _STDIN ###
 
 An IO module `MyIO` with a binding
 ```Modula-2
-PROCEDURE [@STDIN] stdIn : ArbitraryIOChannelType;
+PROCEDURE [_STDIN] stdIn : ArbitraryIOChannelType;
 ```
-binds `MyIO.stdIn()` to primitive `@STDIN`. (Internal) use of `@STDIN` is then resolved to `MyIO.stdIn()`.
+binds `MyIO.stdIn()` to primitive `_STDIN`. (Internal) use of `_STDIN` is then resolved to `MyIO.stdIn()`.
 
 
-### Binding to Primitive @STDOUT ###
+### Binding to Primitive _STDOUT ###
 
 An IO module `MyIO` with a binding
 ```Modula-2
-PROCEDURE [@STDOUT] stdOut : ArbitraryIOChannelType;
+PROCEDURE [_STDOUT] stdOut : ArbitraryIOChannelType;
 ```
-binds `MyIO.stdOut()` to primitive `@STDOUT`. (Internal) use of `@STDOUT` is then resolved to `MyIO.stdOut()`.
+binds `MyIO.stdOut()` to primitive `_STDOUT`. (Internal) use of `_STDOUT` is then resolved to `MyIO.stdOut()`.
 
