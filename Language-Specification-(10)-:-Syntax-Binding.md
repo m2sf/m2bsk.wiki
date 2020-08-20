@@ -4,13 +4,13 @@ Syntax Binding is the process of mapping library defined procedures to built-in 
 
 ```antlr
 procedureHeader :=
-  PROCEDURE ( '[' bindingSpecifier ']')? procedureSignature
-  ;
+  PROCEDURE ( '[' bindingSpecifier ']')? procedureSignature ;
 
 bindingSpecifier :=
   NEW ( '+' | '#' )? | RETAIN | RELEASE |
-  READ ( '*' )? | WRITE ( '#' )? | ( '@' )? StdIdent ;
-  ;
+  READ ( '*' )? | WRITE ( '#' )? | ( '@' )? bindableIdent ;
+
+bindableIdent := Pervasive | Primitive ;
 ```
 A syntax form to which library defined procedures may be bound is said to be bindable. Procedures bound to it are called its bindings. While bindable syntax forms are type agnostic, their bindings are type specific, that is to say, each binding supports arguments of a specific type. For each type to be supported by a bindable syntax form, a binding specific to arguments of the type is required.
 
