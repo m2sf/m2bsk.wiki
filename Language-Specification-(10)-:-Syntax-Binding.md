@@ -8,7 +8,7 @@ procedureHeader :=
 
 bindingSpecifier :=
   NEW ( '+' | '#' )? | RETAIN | RELEASE |
-  READ ( '*' )? | WRITE ( '#' )? | ( '@' )? bindableIdent ;
+  READ ( '*' )? | WRITE ( '#' )? | bindableIdent ;
 
 bindableIdent := Pervasive | Primitive ;
 ```
