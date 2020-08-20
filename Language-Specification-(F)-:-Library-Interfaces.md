@@ -99,13 +99,13 @@ PROCEDURE [NEW+] NewWithStr ( VAR s : <#StringTypeIdent#>; CONST initStr : ARRAY
 PROCEDURE [NEW#] NewWithCapacity ( VAR s : <#StringTypeIdent#>; capacity : LONGCARD );
 PROCEDURE [RETAIN] Retain ( VAR s : <#StringTypeIdent#> );
 PROCEDURE [RELEASE] Release ( VAR s : <#StringTypeIdent#> );
-PROCEDURE [@ATVALUE] charAtIndex ( CONST s : <#StringTypeIdent#>; atIndex : LONGCARD ) : <#CharTypeIdent#>;
-PROCEDURE [@ATSTORE] storeAtIndex ( VAR s : <#StringTypeIdent#>; atIndex : LONGCARD; ch : <#CharTypeIdent#> );
+PROCEDURE [_ATVALUE] charAtIndex ( CONST s : <#StringTypeIdent#>; atIndex : LONGCARD ) : <#CharTypeIdent#>;
+PROCEDURE [_ATSTORE] storeAtIndex ( VAR s : <#StringTypeIdent#>; atIndex : LONGCARD; ch : <#CharTypeIdent#> );
 PROCEDURE [LENGTH] length ( CONST s : <#StringTypeIdent#> ) : LONGCARD;
 PROCEDURE [APPEND] AppendChars ( VAR s : <#StringTypeIdent#>; CONST chars : ARRAY OF <#CharTypeIdent#> );
-PROCEDURE [@ATINSERT] InsertChars
+PROCEDURE [_ATINSERT] InsertChars
   ( VAR s : <#StringTypeIdent#>; atIndex : LONGCARD; CONST chars : ARRAY OF <#CharTypeIdent#> );
-PROCEDURE [@ATREMOVE] RemoveChars ( VAR s : <#StringTypeIdent#>; startIndex, endIndex : LONGCARD );
+PROCEDURE [_ATREMOVE] RemoveChars ( VAR s : <#StringTypeIdent#>; startIndex, endIndex : LONGCARD );
 END <#StringTypeIdent#>.
 ```
 Replace `<#StringTypeIdent#>` with `String` or `UniString`, and `<#CharTypeIdent#>` with `CHAR` or `UNICHAR` respectively.
@@ -122,8 +122,8 @@ CONST [TLIMIT] CapacityLimit = 0;
 PROCEDURE [NEW] New ( VAR dict : <#TypeIdent#> );
 PROCEDURE [RETAIN] Retain ( VAR dict : <#TypeIdent#> );
 PROCEDURE [RELEASE] Release ( VAR dict : <#TypeIdent#> );
-PROCEDURE [@KVALUE] valueForKey ( CONST dict : <#TypeIdent#>; key : <#KeyTypeIdent#> ) : <#ValueTypeIdent#>;
-PROCEDURE [@KVSTORE] StoreKV ( VAR dict : <#TypeIdent#>; key : <#KeyTypeIdent#>; value : <#ValueTypeIdent#> );
+PROCEDURE [_KVALUE] valueForKey ( CONST dict : <#TypeIdent#>; key : <#KeyTypeIdent#> ) : <#ValueTypeIdent#>;
+PROCEDURE [_KVSTORE] StoreKV ( VAR dict : <#TypeIdent#>; key : <#KeyTypeIdent#>; value : <#ValueTypeIdent#> );
 PROCEDURE [REMOVE] RemoveKeys ( VAR dict : <#TypeIdent#>; keys : ARGLIST OF <#KeyTypeIdent#> );
 PROCEDURE [COUNT] count ( CONST dict : <#TypeIdent#> ) : LONGCARD;
 (* Use of COPY and FOR statements are supported by bindings to FIRST, LAST, PREV and NEXT *)
@@ -206,9 +206,9 @@ The storage library binds allocation and deallocation procedures to primitives `
 ```Modula-2
 DEFINITION MODULE Storage;
 (* Allocates memory block of <size> octets and passes its address back in p. *)
-PROCEDURE [@ALLOC] Allocate ( VAR p : CAST ADDRESS; size : LONGCARD );
+PROCEDURE [_ALLOC] Allocate ( VAR p : CAST ADDRESS; size : LONGCARD );
 (* Deallocates memory block pointed to by p and passes NIL back in p. *)
-PROCEDURE [@DEALLOC] Deallocate ( VAR p : CAST ADDRESS );
+PROCEDURE [_DEALLOC] Deallocate ( VAR p : CAST ADDRESS );
 END Storage.
 ```
 
