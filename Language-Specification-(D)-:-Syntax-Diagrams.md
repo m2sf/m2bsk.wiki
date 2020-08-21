@@ -316,14 +316,24 @@
 #### designatorTail ####
 ![Designator Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/designatorTail.png)
 
+#### subscriptOrSlice ####
+![Subscript Or Slice](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/subscriptOrSlice.png)
+
+#### targetDesignator ####
+![Target Designator](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/targetDesignator.png)
+
+#### targetDesignatorTail ####
+![Target Designator Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/targetDesignatorTail.png)
+
+#### subscriptOrSliceOrInsert ####
+![Subscript Or Slice Or Insert](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/subscriptOrSliceOrInsert.png)
+
 #### deref ####
 ![Dereference](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/deref.png)
 
 #### fieldSelector ####
 ![Field Selector](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/fieldSelector.png)
 
-#### subscriptOrSlice ####
-![Subscript Or Slice](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/subscriptOrSlice.png)
 
 
 ### Expressions ###
