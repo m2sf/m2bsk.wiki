@@ -26,7 +26,7 @@ typeDeclaration := ident ’=’ ( indeterminateType | type ) ;
 
 ## Pointer Types ##
 
-A pointer type is a reference type. Its values are references to instances of another type. The type it references is called its target type. The target type is specified within its institution clause
+A pointer type is a reference type. Its values are references to instances of another type. The type it references is called its target type. The target type is specified within its institution clause.
 
 ```antlr
 pointerTypeInstitution := TYPE ident ’=’ POINTER TO typeIdent ;
@@ -36,13 +36,13 @@ An instance of a pointer type may store any reference to a value of the target t
 
 ## Opaque Types ##
 
-An opaque type is a pointer type whose name is public but whose target type is hidden. Its definition is placed in a definition module and has the following syntax
+An opaque type is a pointer type whose name is public but whose target type is hidden. Its definition is placed in a definition module.
 
 ```antlr
 opaqueTypeDefinition := TYPE ident ’=’ OPAQUE ;
 ```
 
-A matching declaration specifying the target type must be placed in the corresponding implementation module. It has the following syntax
+A matching declaration specifying the target type must be placed in the corresponding implementation module.
 
 ```antlr
 opaqueTypeCompletion := TYPE ident ’=’ POINTER TO ( targetTypeIdent | indeterminateTarget );
@@ -52,7 +52,7 @@ where the type identifier in the definition matches that in the declaration.
 
 ## Alias Types ##
 
-An alias type is a synonym for another type. The type for which it is a synonym is called its base type. The syntax for its institution is
+An alias type is a synonym for another type. The type for which it is a synonym is called its base type.
 
 ```antlr
 aliasTypeInstitution := TYPE ident ’=’ ALIAS OF typeIdent ;
@@ -62,7 +62,7 @@ An alias type and its base type are identical and thus interchangeable.
 
 ## Derived Types ##
 
-A derived type is a derivative of another type. The type from which it is derived is called its base type. The syntax for its institution is
+A derived type is a derivative of another type. The type from which it is derived is called its base type.
 
 ```antlr
 derivedTypeInstitution := TYPE ident ’=’ typeIdent ;
@@ -72,7 +72,7 @@ The type obtains its properties from its base type, except for its identifier. I
 
 ## Subrange Types ##
 
-A subrange type is a subtype of an ordinal type. The type of which it is a subtype is called its base type. A subrange type obtains its properties from its base type, except for its identifier and its value range. It has the same semantics as its base type. The value range of a subrange type is a subset, but not necessarily a strict subset of the value range of its base type. The syntax for its institution is
+A subrange type is a subtype of an ordinal type. The type of which it is a subtype is called its base type. A subrange type obtains its properties from its base type, except for its identifier and its value range. It has the same semantics as its base type. The value range of a subrange type is a subset, but not necessarily a strict subset of the value range of its base type.
 
 ```antlr
 subrangeTypeInstitution := TYPE ident ’=’ ’[’ lowerBound ’..’ upperBound ’]’ OF ordinalType ;
@@ -126,7 +126,7 @@ An enumeration type is always downwards compatible with any of its type extensio
 
 ## Set Types ##
 
-A set type is a collection type that represents a mathematical set of unique finite values and whose value type is an enumeration type. The syntax for its institution is
+A set type is a collection type that represents a mathematical set of unique finite values and whose value type is an enumeration type.
 
 ```antlr
 setTypeInstitution := TYPE ident ’=’ SET OF enumTypeIdent ;
