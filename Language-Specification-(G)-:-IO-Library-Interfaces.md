@@ -133,23 +133,23 @@ IMPORT IOStatus, IOAccessMode, IOSize;
 TYPE IOChannel = POINTER TO Descriptor;
 TYPE Descriptor = RECORD ( NIL )
   (* method slots for status handling *)
-  statusOf : PROCEDURE ( Channel ) : IOStatus;
-  StatusMsg : PROCEDURE ( Channel, IOStatus );
-  SetStatus : PROCEDURE ( Channel, IOStatus, BOOLEAN );
+  statusOf : PROCEDURE ( IOChannel ) : IOStatus;
+  StatusMsg : PROCEDURE ( IOChannel; IOStatus );
+  SetStatus : PROCEDURE ( IOChannel; IOStatus, BOOLEAN );
   (* method slots for access mode query *)
-  isReadable : PROCEDURE ( Channel ) : BOOLEAN;
-  isWritable : PROCEDURE ( Channel ) : BOOLEAN;
+  isReadable : PROCEDURE ( IOChannel ) : BOOLEAN;
+  isWritable : PROCEDURE ( IOChannel ) : BOOLEAN;
   (* method slots for generic input *)
-  dataReady : PROCEDURE ( Channel, IOSize ) : BOOLEAN;
-  ReadOctet : PROCEDURE ( Channel, VAR OCTET );
-  ReadBlock : PROCEDURE ( Channel, VAR ARRAY OF OCTET );
-  insertReady : PROCEDURE ( Channel ) : BOOLEAN;
-  Insert : PROCEDURE ( Channel, OCTET );
+  dataReady : PROCEDURE ( IOChannel; IOSize ) : BOOLEAN;
+  ReadOctet : PROCEDURE ( IOChannel; VAR OCTET );
+  ReadBlock : PROCEDURE ( IOChannel; VAR ARRAY OF OCTET );
+  insertReady : PROCEDURE ( IOChannel ) : BOOLEAN;
+  Insert : PROCEDURE ( IOChannel, OCTET );
   (* method slots for generic output *)
-  WriteOctet : PROCEDURE ( Channel, OCTET );
-  WriteBlock : PROCEDURE ( Channel, ARRAY OF OCTET, VAR IOSize );
-  isFlushable : PROCEDURE ( Channel ) : BOOLEAN;
-  Flush : PROCEDURE ( Channel )
+  WriteOctet : PROCEDURE ( IOChannel; OCTET );
+  WriteBlock : PROCEDURE ( IOChannel; ARRAY OF OCTET; VAR IOSize );
+  isFlushable : PROCEDURE ( IOChannel ) : BOOLEAN;
+  Flush : PROCEDURE ( IOChannel )
 END; (*Descriptor*)
 END IOChannel.
 ```
@@ -200,12 +200,12 @@ TYPE Descriptor = RECORD ( IOChannel )
   (* method slots for access mode and filename query *)
   modeOf : PROCEDURE ( FileChannel ) : FileMode;
   nameLen : PROCEDURE ( FileChannel ) : LONGCARD;
-  GetName : PROCEDURE ( FileChannel, (*filename:*) VAR ARRAY OF CHAR );
+  GetName : PROCEDURE ( FileChannel; (*filename:*) VAR ARRAY OF CHAR );
   (* positioning *)
-  isValidPos : PROCEDURE ( FileChannel, FilePos ) : FilePos;
+  isValidPos : PROCEDURE ( FileChannel; FilePos ) : FilePos;
   lastValidSetPos : PROCEDURE ( FileChannel ) : FilePos;
-  SetPos : PROCEDURE ( FileChannel, (*position:*) FilePos );
-  Advance : PROCEDURE ( FileChannel, (*offset:*) FilePos );
+  SetPos : PROCEDURE ( FileChannel; (*position:*) FilePos );
+  Advance : PROCEDURE ( FileChannel; (*offset:*) FilePos );
   Rewind : PROCEDURE ( FileChannel );
   handle : FileIO.File (* file handle is a FileIO handle *)
 END; (*Descriptor*)
