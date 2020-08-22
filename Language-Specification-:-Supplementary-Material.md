@@ -481,3 +481,22 @@ This language extension should only be deployed on implementations for platforms
 If this language extension is deployed, it should be implemented **exactly** as specified in order to prevent potential conflicts with the Modula-2 core language not only at present but also in the future.
 
 An implementation that provides this language extension should also provide a compiler switch to issue compile time infor- mational messages for each use of a foreign identifier so that these uses can be easily located.
+
+
+## Debugging Aid ##
+
+During debugging it is useful to temporarily disable sections of source code. However, comment delimiters should categorically **never** be used for this purpose. Instead, language processors should provide syntax specifically for this purpose.
+
+### Disabling Source Code ###
+
+```antlr
+DisabledCodeSection :=
+  ’?<’ /* strictly in first column of a line */
+  ( AnyPrintable | BlockComment | EndOfLine )*
+  ’>?’ /∗ strictly in first column of a line ∗/ ;
+AnyPrintable := 0u20 .. 0u7E ; /* greedy */
+```
+
+Where a language processor distinguishes between debug and production builds, the syntax should be automatically enabled when compiling in debug mode and disabled when compiling in production mode.
+
+For every disabled section of source code a compile time warning should be emitted.
