@@ -106,7 +106,8 @@ The maximum number of values in an enumeration type is defined by constant `Impl
 Enumerated values must generally be qualified by their type identifier to avoid name conflicts. However, they may be referenced unqualified in an assignment to a designator whose type matches the enumeration type.
 
 ```modula-2
-VAR colour : Colour; colour := Red; (* unqualified use in assignment *)
+VAR colour : Colour;
+colour := Red; (* unqualified use in assignment *)
 ```
 
 ### Enumeration Type Extension ###
