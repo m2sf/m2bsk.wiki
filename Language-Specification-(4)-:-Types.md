@@ -252,13 +252,17 @@ castingFormalType := CAST ( ADDRESS | OCTETSEQ ) ;
 
 Formal type `CAST` `ADDRESS` imposes an implicit cast to type `UNSAFE.ADDRESS`.
 
-For semantics, see chapter Low-Level Facilities.
+For semantics, see
+[Casting Formal Types](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(11)-:-Low-Level-Facilities#casting-formal-types)
+in chapter Low-Level Facilities.
 
 #### Formal Type CAST OCTETSEQ ####
 
 Formal type `CAST` `OCTETSEQ` imposes an implicit cast to a sequence of octets.
 
-For semantics, see chapter Low-Level Facilities.
+For semantics, see
+[Casting Formal Types](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(11)-:-Low-Level-Facilities#casting-formal-types)
+in chapter Low-Level Facilities.
 
 ### Variadic Formal Types ###
 
