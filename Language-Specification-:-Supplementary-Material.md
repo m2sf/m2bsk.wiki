@@ -96,7 +96,7 @@ TYPE Descriptor = RECORD ( IOChannel )
   (* positioning *)
   isValidPos : PROCEDURE ( FPChannel; FilePos ) : FilePos;
   lastValidSetPos : PROCEDURE ( FPChannel ) : FilePos;
-  SetPos : PROCEDURE ( FPChannel, (*position:*) FilePos );
+  SetPos : PROCEDURE ( FPChannel; (*position:*) FilePos );
   Advance : PROCEDURE ( FPChannel; (*offset:*) FilePos );
   Rewind : PROCEDURE ( FPChannel );
   handle : FilePtrIO.File (* file handle is a file pointer *)
