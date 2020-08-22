@@ -85,19 +85,19 @@ TYPE FilePos = ALIAS OF IOSize;
 TYPE Descriptor = RECORD ( IOChannel )
   (* inherits generic channel method slots *)
   (* FPChannel specific method slots *)
-  Open : PROCEDURE ( FPChannel, (*filename:*) CONST ARRAY OF CHAR, FileMode, VAR IOStatus );
+  Open : PROCEDURE ( FPChannel; (*filename:*) CONST ARRAY OF CHAR; FileMode; VAR IOStatus );
   OpenWithBufferSize :
-    PROCEDURE ( FPChannel, (*filename:*) CONST ARRAY OF CHAR, FileMode, IOSize, VAR IOStatus );
-  ReOpen : PROCEDURE ( FPChannel, FileMode );
+    PROCEDURE ( FPChannel; (*filename:*) CONST ARRAY OF CHAR; FileMode; IOSize; VAR IOStatus );
+  ReOpen : PROCEDURE ( FPChannel; FileMode );
   (* method slots for access mode and filename query *)
   modeOf : PROCEDURE ( FPChannel ) : FileMode;
   nameLen : PROCEDURE ( FPChannel ) : LONGCARD;
-  GetName : PROCEDURE ( FPChannel, (*filename:*) VAR ARRAY OF CHAR );
+  GetName : PROCEDURE ( FPChannel; (*filename:*) VAR ARRAY OF CHAR );
   (* positioning *)
-  isValidPos : PROCEDURE ( FPChannel, FilePos ) : FilePos;
+  isValidPos : PROCEDURE ( FPChannel; FilePos ) : FilePos;
   lastValidSetPos : PROCEDURE ( FPChannel ) : FilePos;
   SetPos : PROCEDURE ( FPChannel, (*position:*) FilePos );
-  Advance : PROCEDURE ( FPChannel, (*offset:*) FilePos );
+  Advance : PROCEDURE ( FPChannel; (*offset:*) FilePos );
   Rewind : PROCEDURE ( FPChannel );
   handle : FilePtrIO.File (* file handle is a file pointer *)
 END (*Descriptor*)
@@ -119,17 +119,17 @@ TYPE FilePos = ALIAS OF IOSize;
 TYPE Descriptor = RECORD ( IOChannel )
   (* inherits generic channel method slots *)
   (* FDChannel specific method slots *)
-  Open : PROCEDURE ( FDChannel, (∗filename:∗) CONST ARRAY OF CHAR, FileMode, VAR IOStatus );
-  ReOpen : PROCEDURE ( FDChannel, FileMode );
+  Open : PROCEDURE ( FDChannel; (*filename:*) CONST ARRAY OF CHAR; FileMode; VAR IOStatus );
+  ReOpen : PROCEDURE ( FDChannel; FileMode );
   (* method slots for access mode and filename query *)
   modeOf : PROCEDURE ( FDChannel ) : FileMode;
   nameLen : PROCEDURE ( FDChannel ) : LONGCARD;
-  GetName : PROCEDURE ( FDChannel, (*filename:*) VAR ARRAY OF CHAR );
+  GetName : PROCEDURE ( FDChannel; (*filename:*) VAR ARRAY OF CHAR );
   (* positioning *)
-  isValidPos : PROCEDURE ( FDChannel, FilePos ) : FilePos;
+  isValidPos : PROCEDURE ( FDChannel; FilePos ) : FilePos;
   lastValidSetPos : PROCEDURE ( FileDescChannel ) : FilePos;
-  SetPos : PROCEDURE ( FDChannel, (*position:*) FilePos );
-  Advance : PROCEDURE ( FDChannel, (*offset:*) FilePos );
+  SetPos : PROCEDURE ( FDChannel; (*position:*) FilePos );
+  Advance : PROCEDURE ( FDChannel; (*offset:*) FilePos );
   Rewind : PROCEDURE ( FDChannel );
   handle : FileDescIO.File (* file handle is a token, falsely called "file descriptor" *)
 END; (*Descriptor*)
