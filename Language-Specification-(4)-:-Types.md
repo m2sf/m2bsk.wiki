@@ -210,7 +210,7 @@ A procedure type is a reference type whose legal values are references to proced
 
 ```antlr
 procedureTypeInstitution :=
-  TYPE ident ’=’ PROCEDURE ( ’(’ formalType ( ’,’ formalType )* ’)’ )? ( ’:’ returnedType )? ;
+  TYPE ident ’=’ PROCEDURE ( ’(’ formalType ( ’;’ formalType )* ’)’ )? ( ’:’ returnedType )? ;
 ```
 
 The instance of a procedure type may store any reference to a procedure or function whose signature matches the procedure signature associated with the procedure type or the invalid pointer `NIL`. The signatures of a procedure and a procedure type match if their respective formal types exactly match, that is, including any formal type attributes and including any return type.
