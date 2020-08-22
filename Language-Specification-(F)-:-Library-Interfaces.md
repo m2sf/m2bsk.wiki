@@ -274,8 +274,8 @@ Replace `<#CharTypeIdent#>` with `CHAR` / `UNICHAR` and `<#StringTypeIdent#>` wi
 DEFINITION MODULE <#TitlecasedCharTypeIdent#>RegexNFA;
 IMPORT RegexStatus, RegexStatusCode, RegexNotification;
 TYPE <#TitlecasedCharTypeIdent#>RegexNFA : OPAQUE;
-  NotificationHandler = PROCEDURE ( VAR (*notifiedEvent:*) RegexNotification,
-    VAR (*char:*) <#CharTypeIdent#>, VAR (*index:*) LONGCARD, VAR (*stateCount:*) CARDINAL );
+  NotificationHandler = PROCEDURE ( VAR (*notifiedEvent:*) RegexNotification;
+    VAR (*char:*) <#CharTypeIdent#>; VAR (*index:*) LONGCARD; VAR (*stateCount:*) CARDINAL );
 PROCEDURE [NEW] New ( VAR nfa : <#TitlecasedCharTypeIdent#>RegexNFA );
 PROCEDURE [RETAIN] Retain ( nfa : <#TitlecasedCharTypeIdent#>RegexNFA );
 PROCEDURE [RELEASE] Release ( VAR nfa : <#TitlecasedCharTypeIdent#>RegexNFA );
@@ -423,7 +423,7 @@ END FilesysStatusCode.
 DEFINITION MODULE RTS;
 TYPE Fault = ( DivByZero, DerefNil, NotRefCounted, InvalidAccessor, TypeOverflow,
   IndexOutOfBounds, CapacityExceeded, StackOverflow, OutOfMemory, LibAbort, UserAbort );
-TYPE NotificationHandler = PROCEDURE ( VAR (*PC*) UNSAFE.ADDRESS, VAR (*SP*) UNSAFE.ADDRESS );
+TYPE NotificationHandler = PROCEDURE ( VAR (*PC*) UNSAFE.ADDRESS; VAR (*SP*) UNSAFE.ADDRESS );
 (* Callback procedure type for runtime fault notification handlers, passing back two addresses:
    PC = program counter at which the fault event occurred.
    SP = stack pointer at which the fault event occurred. *)
