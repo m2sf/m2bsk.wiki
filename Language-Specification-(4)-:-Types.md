@@ -159,7 +159,7 @@ The number of values stored in an array may change at runtime within the capacit
 
 ## Record Types ##
 
-A record type is a compound type whose components are of arbitrary types. It may be extensible or non- extensible. Its components are called fields. The number of fields is arbitrary. Its institution syntax is
+A record type is a compound type whose components are of arbitrary types. It may be extensible or non- extensible. Its components are called fields. The number of fields is arbitrary.
 
 ```antlr
 recordTypeInstitution :=
@@ -185,7 +185,7 @@ The values of such a field are of type `OCTET` and addressable by subscript. Neg
 
 ### Records with an Indeterminate Field ###
 
-An indeterminate field is an open array field whose capacity limit cannot be determined from its declaration. Instead it is determined during allocation at runtime. A pointer type whose target type is a record type whose last field is indeterminate at compile time is called an indeterminate type. The declaration syntax is
+An indeterminate field is an open array field whose capacity limit cannot be determined from its declaration. Instead it is determined during allocation at runtime. A pointer type whose target type is a record type whose last field is indeterminate at compile time is called an indeterminate type.
 
 ```antlr
 indeterminateType := POINTER TO RECORD ( fieldList ’;’ )* indeterminateField END ;
@@ -206,7 +206,7 @@ An instance of an indeterminate type is assignment and copy compatible to anothe
 
 ## Procedure Types ##
 
-A procedure type is a reference type whose legal values are references to procedures or functions that match the signature associated with the type. The signature is specified within its institution clause
+A procedure type is a reference type whose legal values are references to procedures or functions that match the signature associated with the type. The signature is specified within its institution clause.
 
 ```antlr
 procedureTypeInstitution :=
