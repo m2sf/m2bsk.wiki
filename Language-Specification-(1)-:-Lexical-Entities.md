@@ -4,10 +4,10 @@
 
 ### Classical Tokens ###
 
-`ALIAS`, `AND`, `ARGLIST`, `ARRAY`, `BEGIN`, `CAPACITY`, `CASE`, `CONST`, `COPY`, `DEFINITION`, `DIV`,
-`DO`, `ELSE`, `ELSIF`, `END`, `EXIT`, `FOR`, `IF`, `IMPLEMENTATION`, `IMPORT`, `IN`, `LOOP`, `MOD`,
-`MODULE`, `NEW`, `NOP`, `NOT`, `OF`, `OPAQUE`, `OR`, `POINTER`, `PROCEDURE`, `READ`, `RECORD`, `RELEASE`,
-`REPEAT`, `RETAIN`, `RETURN`, `SET`, `THEN`, `TO`, `TYPE`, `UNTIL`, `VAR`, `WHILE`, `WRITE`;
+`ALIAS`, `AND`, `ARGLIST`, `ARRAY`, `BEGIN`, `CASE`, `CONST`, `COPY`, `DEFINITION`, `DIV`, `DO`, `ELSE`,
+`ELSIF`, `END`, `EXIT`, `FOR`, `IF`, `IMPLEMENTATION`, `IMPORT`, `IN`, `LOOP`, `MOD`, `MODULE`, `NEW`,
+`NOP`, `NOT`, `OF`, `OPAQUE`, `OR`, `POINTER`, `PROCEDURE`, `READ`, `RECORD`, `RELEASE`, `REPEAT`,
+`RETAIN`, `RETURN`, `SET`, `THEN`, `TO`, `TYPE`, `UNTIL`, `VAR`, `WHILE`, `WRITE`;
 
 ### Schroedinger's Tokens ###
 
