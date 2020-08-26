@@ -71,8 +71,8 @@ The tracking reference may be omitted in a `TO` `DO` list.
 TYPE DynString = POINTER TO StringDescriptor;
 TO DO
   "bindings to NEW and RETAIN", 2d;
-  "bindings to @ATVALUE, @ATSTORE, @LENGTH", 2d;
-  "bindings to APPEND, @ATINSERT, @ATREMOVE", 3d;
+  "bindings to _ATVALUE, _ATSTORE, _LENGTH", 2d;
+  "bindings to APPEND, _ATINSERT, _ATREMOVE", 3d;
   "bindings to READ and WRITE, using template", 2d;
   "unit testing", 2d
 END; (* TO DO *)
