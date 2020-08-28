@@ -36,11 +36,10 @@ See also [Schrödinger's token](https://www.semanticscholar.org/paper/Schr%C3%B6
 `<*` `*>`
 
 ## Identifiers ##
-Identifiers denote predefined or user defined names for syntactic entities. A standard identifier starts with a letter and may be followed by letters and digits. An identifier of a primitive consists of uppercase letters prefixed by `_`.
+Identifiers denote predefined or user defined names for syntactic entities. A standard identifier starts with a letter and may be followed by letters and digits.
 
 ```antlr
 StdIdent := Letter ( Letter | Digit )* ;
-Primitive := ’_’ ( ’A’ .. ’Z’ )+ ;
 ```
 
 ## Numeric Literals ##
