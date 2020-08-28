@@ -196,9 +196,9 @@ IMPORT Foo, FooIO, IOChannel; VAR foo : Foo; file : IOChannel;
 * a statement of the form `READ @file : NEW foo` is resolved into a library call `FooIO.ReadNew(file, foo)`
 
 
-#### READ with Defaults IO Channel ####
+#### READ with Default IO Channel ####
 
-If the IO channel argument is omitted, default input channel primitive `@STDIN` is automatically inserted. In order to resolve `@STDIN` an appropriate IO library must be imported to bind an input channel to `@STDIN` and make it visible within the current module scope. Import of module `StdIO` binds `StdIO.in()` to `@STDIN`.
+If the IO channel argument is omitted, default input channel primitive `_STDIN` is automatically inserted. In order to resolve `_STDIN` an appropriate IO library must be imported to bind an input channel to `_STDIN` and make it visible within the current module scope. Import of module `StdIO` binds `StdIO.in()` to `_STDIN`.
 
 Given the following imports and declaration within a client module
 ```Modula-2
@@ -264,7 +264,7 @@ IMPORT Foo, FooIO, IOChannel; VAR foo : Foo; file : IOChannel;
 
 #### WRITE with Default IO Channel ####
 
-If the IO channel argument is omitted, default output channel primitive `@STDOUT` is automatically inserted. In order to resolve `@STDOUT` an appropriate IO library must be imported to bind an output channel to `@STDOUT` and make it visible within the current module scope. Import of module `StdIO` binds `StdIO.out()` to `@STDOUT`.
+If the IO channel argument is omitted, default output channel primitive `_STDOUT` is automatically inserted. In order to resolve `_STDOUT` an appropriate IO library must be imported to bind an output channel to `_STDOUT` and make it visible within the current module scope. Import of module `StdIO` binds `StdIO.out()` to `_STDOUT`.
 
 Given the following imports and declaration within a client module
 * a statement of the form `WRITE foo` is resolved into a library call `FooIO.Write(StdIO.out(), foo)`
