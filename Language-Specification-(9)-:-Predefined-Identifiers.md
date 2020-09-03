@@ -657,7 +657,7 @@ PROCEDURE _STDIN : LibraryDefinedChannelType;
 Primitive `_STDOUT` inserts the default value for an omitted output channel in `WRITE` statements.
 
 ```Modula-2
-PROCEDURE @STDOUT : LibraryDefinedChannelType;
+PROCEDURE _STDOUT : LibraryDefinedChannelType;
 ```
 
 
