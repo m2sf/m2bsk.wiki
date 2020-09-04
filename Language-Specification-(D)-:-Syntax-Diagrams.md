@@ -172,8 +172,8 @@
 #### declaration ####
 ![Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/declaration.png)
 
-#### ConstDeclaration ####
-![Constant Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ConstDeclaration.png)
+#### constDeclaration ####
+![Constant Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/constDeclaration.png)
 
 #### typeDeclaration ####
 ![Type Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/typeDeclaration.png)
