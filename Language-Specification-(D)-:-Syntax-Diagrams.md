@@ -30,6 +30,9 @@
 #### constDefinition ####
 ![Constant Definition](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/constDefinition.png)
 
+#### simpleConstDefinition ####
+![Simple Constant Definition](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/simpleConstDefinition.png)
+
 #### ident ####
 ![Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ident.png)
 
@@ -169,23 +172,8 @@
 #### declaration ####
 ![Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/declaration.png)
 
-#### aliasDeclaration ####
-![Alias Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/aliasDeclaration.png)
-
-#### namedAliasDecl ####
-![Named Alias Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/namedAliasDecl.png)
-
-#### aliasName ####
-![Alias Name](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/aliasName.png)
-
-#### qualifiedName ####
-![Qualified Name](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/qualifiedName.png)
-
-#### qualifiedWildcard ####
-![Qualified Wildcard](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/qualifiedWildcard.png)
-
-#### wildcardAliasDecl ####
-![Wildcard Alias Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/wildcardAliasDecl.png)
+#### ConstDeclaration ####
+![Constant Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ConstDeclaration.png)
 
 #### typeDeclaration ####
 ![Type Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/typeDeclaration.png)
@@ -204,6 +192,15 @@
 
 #### varDeclaration ####
 ![Variable Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/varDeclaration.png)
+
+#### aliasDeclaration ####
+![Alias Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/aliasDeclaration.png)
+
+#### nameSelector ####
+![Name Selector](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/nameSelector.png)
+
+#### wildcard ####
+![Wildard](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/wildcard.png)
 
 
 ### Statements ###
