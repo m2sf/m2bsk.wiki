@@ -6,7 +6,7 @@
 A constant is an identifier that represents an immutable value determined at compile time. Its value is specified by a constant expression in its institution clause. A constant may be instituted within definition, implementation and program modules.
 
 ```antlr
-constDefinition := CONST ident ’=’ constExpression ;
+constDefinition := CONST ident ( ':' typeIdent )? ’=’ constExpression ;
 alias constDeclaration = constDefinition ;
 ```
 
