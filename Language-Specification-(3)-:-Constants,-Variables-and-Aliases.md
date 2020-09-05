@@ -64,7 +64,7 @@ An alias declaration of the form
 UNQUALIFIED Flintstone.Fred, Flintstone.Wilma;
 ```
 
-declares two aliases `Fred` and `Wilma` to represent qualified identifiers `Flintstone.Fred` and `Flintstone.Wilma` respectively.
+declares two aliases `Fred` and `Wilma` to represent `Flintstone.Fred` and `Flintstone.Wilma` respectively.
 
 
 ### Wildcard Alias Declaration ###
@@ -99,7 +99,7 @@ PROCEDURE DrawPoint ( point : Point; colour : Colour );
 UNQUALIFIED Colour.*;
 BEGIN
   (* unqualified aliases for Colour values are in scope here *)
-END EmitMsg;
+END DrawPoint;
 (* unqualified aliases for Colour values are no longer in scope here *)
 ```
 declares aliases `Red`, `Green`, and `Blue` within the local scope of procedure `DrawPoint`. The aliases are visible only within the scope of the procedure.
