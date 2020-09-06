@@ -224,7 +224,7 @@
 ![RELEASE Statement](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/releaseStatement.png)
 
 #### updateOrProcCall ####
-![Update Or Procedure Call](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/updateOrProcCall.png)
+![Update Or Procedure Call](https://github.com/m2sf/M2-BSK-Syntax-Diagrams/blob/master/png/updateOrProcCall.png)
 
 #### incOrDecSuffix ####
 ![Increment Or Decrement Suffix](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/incOrDecSuffix.png)
