@@ -313,8 +313,8 @@
 #### derefTail ####
 ![Dereferenced Designator Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/derefTail.png)
 
-#### bracketTail ####
-![Bracketed Designator Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/bracketTail.png)
+#### subscriptTail ####
+![Subscripted Designator Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/subscriptTail.png)
 
 #### targetDesignator ####
 ![Target Designator](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/targetDesignator.png)
@@ -373,8 +373,17 @@
 #### simpleFactor ####
 ![Simple Factor](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/simpleFactor.png)
 
-#### designatorOrFuncCall ####
-![Designator Or Function Call](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/designatorOrFuncCall.png)
+#### sourceDesignator ####
+![Source Designator](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/sourceDesignator.png)
+
+#### derefSourceTail ####
+![Dereferenced Source Designator Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/derefSourceTail.png)
+
+#### bracketSourceTail ####
+![Bracketed Source Designator Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/bracketSourceTail.png)
+
+#### functionCallTail ####
+![Function Call Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/functionCallTail.png)
 
 #### structuredValue ####
 ![Structured Value](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/structuredValue.png)
