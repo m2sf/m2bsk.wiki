@@ -310,27 +310,26 @@
 #### designator ####
 ![Designator](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/designator.png)
 
-#### designatorTail ####
-![Designator Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/designatorTail.png)
+#### derefTail ####
+![Dereferenced Designator Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/derefTail.png)
 
-#### subscriptOrSlice ####
-![Subscript Or Slice](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/subscriptOrSlice.png)
+#### bracketTail ####
+![Bracketed Designator Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/bracketTail.png)
 
 #### targetDesignator ####
 ![Target Designator](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/targetDesignator.png)
 
-#### targetDesignatorTail ####
-![Target Designator Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/targetDesignatorTail.png)
+#### derefTargetTail ####
+![Dereferenced Target Designator Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/derefTargetTail.png)
 
-#### subscriptOrSliceOrInsert ####
-![Subscript Or Slice Or Insert](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/subscriptOrSliceOrInsert.png)
+#### bracketTargetTail ####
+![Bracketed Target Designator Tail](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/bracketTargetTail.png)
 
 #### deref ####
 ![Dereference](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/deref.png)
 
 #### fieldSelector ####
 ![Field Selector](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/fieldSelector.png)
-
 
 
 ### Expressions ###
@@ -419,6 +418,9 @@
 
 #### LetterOrDigit ####
 ![Letter Or Digit](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/LetterOrDigit.png)
+
+#### Qualident ####
+![Qualified Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/Qualident.png)
 
 #### Pervasive ####
 ![Pervasive Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/Pervasive.png)
