@@ -328,9 +328,6 @@
 #### deref ####
 ![Dereference](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/deref.png)
 
-#### fieldSelector ####
-![Field Selector](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/fieldSelector.png)
-
 
 ### Expressions ###
 
