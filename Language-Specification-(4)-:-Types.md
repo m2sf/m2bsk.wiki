@@ -6,49 +6,25 @@ A type is a classification of units of data that determines storage representati
 
 ### Type Definition ###
 
-A type definition may specify any type constructor except the indeterminate type constructor.
+A type definition may specify any type except indeterminate types.
 
 ```antlr
 typeDefClause := TYPE ( typeDefinition ’;’ )+ ;
-typeDefinition := ident ’=’ ( OPAQUE | type ) ;
-type := aliasType | derivedType | subrangeType | enumType |
-  setType | arrayType | recordType | pointerType | procedureType ;
+typeDefinition :=
+  ident ’=’ ( aliasType | derivedType | subrangeType | enumType |
+  setType | arrayType | recordType | pointerType | procedureType ) ;
 ```
 
 ### Type Declaration ###
 
-A type declaration may specify any type constructor except the `OPAQUE` type constructor.
+A type declaration may specify any type except opaque pointer types.
 
 ```antlr
 typeDeclClause := TYPE ( typeDeclaration ’;’ )+ ;
-typeDeclaration := ident ’=’ ( indeterminateType | type ) ;
+typeDeclaration :=
+  ident ’=’ ( aliasType | derivedType | subrangeType | enumType |
+  setType | arrayType | recordType | privatePointerType | procedureType ) ;
 ```
-
-## Pointer Types ##
-
-A pointer type is a reference type. Its values are references to instances of another type. The type it references is called its target type. The target type is specified within its institution clause.
-
-```antlr
-pointerTypeInstitution := TYPE ident ’=’ POINTER TO typeIdent ;
-```
-
-An instance of a pointer type may store any reference to a value of the target type or the invalid pointer `NIL`.
-
-## Opaque Types ##
-
-An opaque type is a pointer type whose name is public but whose target type is hidden. Its definition is placed in a definition module.
-
-```antlr
-opaqueTypeDefinition := TYPE ident ’=’ OPAQUE ;
-```
-
-A matching declaration specifying the target type must be placed in the corresponding implementation module.
-
-```antlr
-opaqueTypeCompletion := TYPE ident ’=’ POINTER TO ( targetTypeIdent | indeterminateTarget );
-```
-
-where the type identifier in the definition matches that in the declaration.
 
 ## Alias Types ##
 
@@ -203,6 +179,38 @@ Storage.Allocate(foo, TSIZE(Foo, 1000)); foo^.capacity := 1000; (* explicit init
 ```
 
 An instance of an indeterminate type is assignment and copy compatible to another if both are of the same type, regardless of their allocated capacity. However, when copying one instance to another, the operation may overflow the target instance’s capacity. When such an overflow is detected, a runtime fault will occur.
+
+
+## Pointer Types ##
+
+A pointer type is a reference type. Its values are references to instances of another type. The type it references is called its target type. There are two kinds: (1) transparent and (2) opaque pointer types.
+
+### Transparent Pointer Types ###
+
+A pointer type whose target type is public is called a transparent pointer type. Its target type is specified in its type definition.
+
+
+```antlr
+transparentPointerTypeDefinition := TYPE ident ’=’ POINTER TO typeIdent ;
+```
+
+An instance of a pointer type may store any reference to a value of the target type or the invalid pointer `NIL`.
+
+## Opaque Pointer Types ##
+
+An opaque type is a pointer type whose name is public but whose target type is hidden. Its definition is placed in a definition module.
+
+```antlr
+opaquePointerTypeDefinition := TYPE ident ’=’ POINTER ;
+```
+
+A matching declaration specifying the target type must be placed in the corresponding implementation module.
+
+```antlr
+opaquePointerTypeCompletion := TYPE ident ’=’ POINTER TO ( determinateTarget | indeterminateTarget );
+```
+
+where the type identifier in the definition matches that in the declaration.
 
 ## Procedure Types ##
 
