@@ -91,9 +91,10 @@ A call to function `CAPACITY()` with the identifier of the parameter within the 
 ```modula-2
 PROCEDURE PadWithZeroes ( VAR array : ARRAY OF OCTET );
 BEGIN
-WHILE COUNT(array) < CAPACITY(array) DO
-  APPEND(array, 0)
-END (* WHILE *) END PadWithZeroes;
+  WHILE COUNT(array) < CAPACITY(array) DO
+    APPEND(array, 0)
+  END (* WHILE *)
+END PadWithZeroes;
 ```
 
 #### Casting Formal Parameters ####
