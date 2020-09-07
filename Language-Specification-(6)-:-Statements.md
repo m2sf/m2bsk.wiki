@@ -26,7 +26,7 @@ The COPY statement is a value-mutator statement. It copies values across type bo
 common or compatible value type.
 
 ```antlr
-copyStatement := COPY designator ’:=’ expression ;
+copyStatement := COPY targetDesignator ’:=’ expression ;
 ```
 
 The designator is called the L-value, the expression is called the R-value. The L-value must be mutable. The R-value must be copy compatible to the L-value. Both must be non-elementary types. If these conditions are not met, a compile time error will occur.
