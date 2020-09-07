@@ -92,7 +92,7 @@ A call to function `CAPACITY()` with the identifier of the parameter within the 
 PROCEDURE PadWithZeroes ( VAR array : ARRAY OF OCTET );
 BEGIN
 WHILE COUNT(array) < CAPACITY(array) DO
-    APPEND(array, 0)
+  APPEND(array, 0)
 END (* WHILE *) END PadWithZeroes;
 ```
 
