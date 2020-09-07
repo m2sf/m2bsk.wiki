@@ -105,7 +105,7 @@ An abstract data type library is a library that provides an abstract data type (
 
 ```modula-2
 DEFINITION MODULE String;
-TYPE String = OPAQUE;
+TYPE String = POINTER;
 ```
 
 The identifier of such an ADT is implicitly aliased when it is imported and may therefore be used unqualified.
