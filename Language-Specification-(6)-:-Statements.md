@@ -234,10 +234,10 @@ The actual order of values is determined by the type of the iterable. The defaul
 
 ### The Iterable Expression ###
 
-The iterable expression — or simply iterable — is denoted by (1) the identifier of an ordinal or subrange type, (2) an anonymous subrange thereof, or (3) the designator of a set, array or array slice, or a key-value dictionary.
+The iterable expression — or simply iterable — is denoted by (1) the identifier of an ordinal or subrange type, (2) an anonymous subrange thereof, or (3) the identifier of a set, array or key-value dictionary, or an array slice.
 
 ```antlr
-iterableExpr := ordinalRange OF ordinalType | designator ;
+iterableExpr := qualident ordinalRange? ;
 ```
 
 ### Iterating over Ordinal Types ###
@@ -275,7 +275,7 @@ The current value is referenced as `colour` within the loop.
 A statement of the form
 
 ```modula-2
-FOR value-- IN [1..99] OF CARDINAL DO
+FOR value-- IN CARDINAL[1..99] DO
   WRITE value, " bottles of beer, take one down and pass it around.\n"
 END (* FOR *)
 ```
