@@ -196,7 +196,7 @@ transparentPointerTypeDefinition := TYPE ident ’=’ POINTER TO typeIdent ;
 
 An instance of a pointer type may store any reference to a value of the target type or the invalid pointer `NIL`.
 
-## Opaque Pointer Types ##
+### Opaque Pointer Types ###
 
 An opaque type is a pointer type whose name is public but whose target type is hidden. Its definition is placed in a definition module.
 
