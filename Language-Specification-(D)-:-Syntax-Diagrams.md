@@ -307,9 +307,6 @@
 #### firstValue, lastValue ####
 ![First Value/Last Value](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/firstValue.png)
 
-#### ordinalType ####
-![Ordinal Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ordinalType.png)
-
 #### designator ####
 ![Designator](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/designator.png)
 
