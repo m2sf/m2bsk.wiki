@@ -57,8 +57,8 @@
 #### subrangeType ####
 ![Subrange Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/subrangeType.png)
 
-#### range ####
-![Range](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/range.png)
+#### constRange ####
+![Constant Range](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/constRange.png)
 
 #### lowerBound ####
 ![Lower Bound](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/lowerBound.png)
