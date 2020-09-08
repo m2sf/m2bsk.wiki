@@ -298,8 +298,11 @@
 #### iterableExpr ####
 ![Iterable Expr](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/iterableExpr.png)
 
-#### ordinalRange ####
-![Ordinal Range](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ordinalRange.png)
+#### collectionOrType ####
+![Collection Or Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/collectionOrType.png)
+
+#### valueRange ####
+![Value Range](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/valueRange.png)
 
 #### firstValue, lastValue ####
 ![First Value/Last Value](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/firstValue.png)
