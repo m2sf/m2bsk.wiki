@@ -60,11 +60,8 @@
 #### constRange ####
 ![Constant Range](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/constRange.png)
 
-#### lowerBound ####
+#### lowerBound, upperBound ####
 ![Lower Bound](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/lowerBound.png)
-
-#### upperBound ####
-![Upper Bound](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/upperBound.png)
 
 #### countableType ####
 ![Ordinal Or Scalar Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/countableType.png)
