@@ -69,14 +69,14 @@
 #### enumType ####
 ![Enumeration Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/enumType.png)
 
-#### identList ####
-![Identifier List](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/identList.png)
-
 #### enumTypeToExtend ####
 ![Enumeration Type To Extend](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/enumTypeToExtend.png)
 
 #### enumTypeIdent ####
 ![Enumeration Type Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/enumTypeIdent.png)
+
+#### identList ####
+![Identifier List](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/identList.png)
 
 #### setType ####
 ![Set Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/setType.png)
