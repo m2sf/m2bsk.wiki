@@ -217,7 +217,7 @@ END FileChannel.
 ```Modula-2
 DEFINITION MODULE FileIO; (* Abstract Low-Level File IO *)
 IMPORT IOSize, IOStatus, FileMode;
-TYPE File = OPAQUE; FilePos = ALIAS OF IOSize;
+TYPE File = OPAQUE POINTER; FilePos = ALIAS OF IOSize;
 PROCEDURE defaultInFile : File;
 PROCEDURE defaultOutFile : File;
 PROCEDURE defaultErrFile : File;
@@ -361,7 +361,7 @@ END NewLine. (* OS dependent default *)
 DEFINITION MODULE FilePtrIO; (* Low-Level File IO *)
 IMPORT IOSize, IOStatus, FileMode;
 CONST DefaultBufferSize = 1024*16; (*16 KOctets*)
-TYPE File = OPAQUE; FilePos = ALIAS OF IOSize;
+TYPE File = OPAQUE POINTER; FilePos = ALIAS OF IOSize;
 PROCEDURE defaultInFile : File;
 PROCEDURE defaultOutFile : File;
 PROCEDURE defaultErrFile : File;
