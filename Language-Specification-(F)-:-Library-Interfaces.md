@@ -322,7 +322,7 @@ END RegexStatusCode.
 ```Modula-2
 DEFINITION MODULE <#LibIdent#>;
 CONST KeyBits = 32;
-TYPE Key = OCTETSEQ [KeyBits DIV 8];
+TYPE Key = OPAQUE [KeyBits DIV 8];
 (* functions for incremental hashing *)
 PROCEDURE initialValue : Key;
 PROCEDURE valueForNextChar ( hash : Key; ch : <#CharTypeIdent#> ) : Key;
