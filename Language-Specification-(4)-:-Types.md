@@ -201,7 +201,7 @@ alias allocSize = constExpression ; /* specified in octets */
 A matching declaration must be placed in the corresponding implementation module.
 
 ```antlr
-staticOpaqueTypeDeclaration := TYPE ident '=' OCTETSEQ '[' valueCount ']' ;
+staticOpaqueTypeCompletion := TYPE ident '=' OCTETSEQ '[' valueCount ']' ;
 ```
 
 where the type identifier and allocation size in the declaration match those in the definition.
