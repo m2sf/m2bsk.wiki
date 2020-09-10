@@ -321,10 +321,8 @@ END RegexStatusCode.
 
 ```Modula-2
 DEFINITION MODULE <#LibIdent#>;
-CONST MaxBits = 32;
-TYPE Key = RECORD
-  data : OCTETSEQ [MaxBits DIV 8]
-END;
+CONST KeyBits = 32;
+TYPE Key = OCTETSEQ [KeyBits DIV 8];
 (* functions for incremental hashing *)
 PROCEDURE initialValue : Key;
 PROCEDURE valueForNextChar ( hash : Key; ch : <#CharTypeIdent#> ) : Key;
@@ -340,8 +338,8 @@ Replace `<#LibIdent#>` with `Hash32` / `UniHash32` and `<#CharTypeIdent#>` with 
 
 ```Modula-2
 DEFINITION MODULE <#LibIdent#>;
-CONST MaxBits = 64;
-TYPE Key = OPAQUE [MaxBits DIV 8];
+CONST KeyBits = 64;
+TYPE Key = OPAQUE [KeyBits DIV 8];
 (* functions for incremental hashing *)
 PROCEDURE initialValue : Key;
 PROCEDURE valueForNextChar ( hash : Key; ch : <#CharTypeIdent#> ) : Key;
