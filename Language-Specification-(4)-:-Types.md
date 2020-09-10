@@ -139,33 +139,22 @@ A record type is a compound type whose components are of arbitrary types. It may
 
 ```antlr
 recordTypeInstitution :=
-  TYPE ident ’=’ RECORD ( ’(’ recTypeToExtend ’)’ )? fieldList ( ’;’ fieldList )* END ;
-fieldList := identList ’:’
-  ( typeIdent | arrayType | subrangeType | procedureType | OCTETSEQ ’[’ valueCount ’]’ ) ;
-alias recTypeToExtend = recordTypeIdent ;
+  TYPE ident ’=’ RECORD ( '(' recTypeToExtend ')' )? fieldList ( ';' fieldList )* END ;
+fieldList := identList ':' ( typeIdent | arrayType | subrangeType | procedureType ) ;
+recTypeToExtend = NIL | recordTypeIdent ;
 ```
 
 An extensible record type is instituted by specifying a base type enclosed in parentheses following reserved word `RECORD` in the institution clause. A record type whose institution lacks a base type specification is non-extensible. An extensible record type that specifies `NIL` instead of a base type is called a root type.
 
 Any extensible record type inherits all the fields from its base type, including any fields the base type may have inherited. A type so defined is also called a type extension of the base type. A type extension is up- wards passing compatible to its base type, but the base type is not downwards compatible with its type extensions. A pointer to a type extension is upwards compatible with a pointer to its base type.
 
-### Records with Octet Sequence Fields ###
-
-Records may contain fields that can store a packed sequence of octets of a given non-zero length.
-
-```modula-2
-TYPE Foo = RECORD bar : OCTETSEQ [10] END; (* bar is a packed field of 10 octets *)
-```
-
-The values of such a field are of type `OCTET` and addressable by subscript. Negative indices are not supported.
-
 ### Records with an Indeterminate Field ###
 
 An indeterminate field is an open array field whose capacity limit cannot be determined from its declaration. Instead it is determined during allocation at runtime. A pointer type whose target type is a record type whose last field is indeterminate at compile time is called an indeterminate type.
 
 ```antlr
-indeterminateType := POINTER TO RECORD ( fieldList ’;’ )* indeterminateField END ;
-indeterminateField := ’+’ ident ’:’ ARRAY capacityField OF typeIdent ;
+indeterminateType := POINTER TO RECORD ( fieldList ';' )* indeterminateField END ;
+indeterminateField := '+' ident ':' ARRAY capacityField OF typeIdent ;
 alias capacityField = ident ;
 ```
 
@@ -183,34 +172,55 @@ An instance of an indeterminate type is assignment and copy compatible to anothe
 
 ## Pointer Types ##
 
-A pointer type is a reference type. Its values are references to instances of another type. The type it references is called its target type. There are two kinds: (1) transparent and (2) opaque pointer types.
-
-### Transparent Pointer Types ###
-
-A pointer type whose target type is public is called a transparent pointer type. Its target type is specified in its type definition.
+A pointer type is a reference type. Its values are references to instances of another type. The type it references is called its target type.
 
 
 ```antlr
-transparentPointerTypeDefinition := TYPE ident ’=’ POINTER TO typeIdent ;
+pointerTypeDefinition := TYPE ident '=' POINTER TO typeIdent ;
 ```
 
 An instance of a pointer type may store any reference to a value of the target type or the invalid pointer `NIL`.
 
+
+## Opaque Types ##
+
+An opaque type is a type whose structure is accessible within the implementation module that contains its declaration, but inaccessible within the corresponding definition module that contains its definition and as a consequence also inaccessible to any client module importing it.
+
+There are two kinds: (1) static opaque types and (2) opaque pointer types.
+
+
+### Static Opaque Types ###
+
+A static opaque type is an opaque type that permits static allocation of instances of the type. It is always defined as an octet sequence of a specified allocation size.
+
+```antlr
+staticOpaqueTypeDefinition := TYPE ident '=' = OPAQUE OCTETSEQ '[' valueCount ']' ;
+```
+
+A matching declaration must be placed in the corresponding implementation module.
+
+```antlr
+alias octetSeqTypeDeclaration = staticOpaqueTypeDefinition ;
+
+where the type identifier and allocation size in the declaration match those in the definition.
+
+ 
 ### Opaque Pointer Types ###
 
 An opaque type is a pointer type whose name is public but whose target type is hidden. Its definition is placed in a definition module.
 
 ```antlr
-opaquePointerTypeDefinition := TYPE ident ’=’ POINTER ;
+opaquePointerTypeDefinition := TYPE ident '=' OPAQUE POINTER ;
 ```
 
 A matching declaration specifying the target type must be placed in the corresponding implementation module.
 
 ```antlr
-opaquePointerTypeCompletion := TYPE ident ’=’ POINTER TO ( determinateTarget | indeterminateTarget );
+opaquePointerTypeCompletion := TYPE ident '=' POINTER TO ( determinateTarget | indeterminateTarget );
 ```
 
 where the type identifier in the definition matches that in the declaration.
+
 
 ## Procedure Types ##
 
