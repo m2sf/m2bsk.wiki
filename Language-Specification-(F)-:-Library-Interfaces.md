@@ -341,7 +341,7 @@ Replace `<#LibIdent#>` with `Hash32` / `UniHash32` and `<#CharTypeIdent#>` with 
 ```Modula-2
 DEFINITION MODULE <#LibIdent#>;
 CONST MaxBits = 64;
-TYPE Key = OPAQUE [MaxBits DIV 8]
+TYPE Key = OPAQUE [MaxBits DIV 8];
 (* functions for incremental hashing *)
 PROCEDURE initialValue : Key;
 PROCEDURE valueForNextChar ( hash : Key; ch : <#CharTypeIdent#> ) : Key;
