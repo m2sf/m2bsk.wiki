@@ -142,7 +142,8 @@ END FDChannel.
 
 ```Modula-2
 DEFINITION MODULE CharSet;
-TYPE CharSet = RECORD segment : OCTETSEQ [16] END;
+Capacity = TMAX(CHAR) DIV 8;
+TYPE CharSet = OPAQUE [Capacity];
 (* element insertion and removal *)
 PROCEDURE Insert ( VAR set : CharSet; chars : ARGLIST OF CHAR );
 PROCEDURE InsertAll ( VAR set : CharSet );
