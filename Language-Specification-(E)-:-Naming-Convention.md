@@ -24,7 +24,7 @@ The identifier of a module that follows the module-as-a-type paradigm should be 
 ```modula-2
 DEFINITION MODULE String;
 
-TYPE String = POINTER;
+TYPE String = OPAQUE POINTER;
 ```
 
 The identifier of a module that follows the module-as-a-manager paradigm should generally also be a singular noun, describing the management service the module provides.
@@ -88,7 +88,7 @@ TYPE RegexStatus = RECORD ( Status ) code : RegexStatusCode END;
 A type identifier that coincides with a widely used acronym may be all-uppercase. However, as a general rule, the institution of all-uppercase identifiers should be avoided.
 
 ```modula-2
-TYPE AST = POINTER; (* Abstract Syntax Tree *)
+TYPE AST = OPAQUE POINTER; (* Abstract Syntax Tree *)
 ```
 
 The identifier of the primary type provided by a module that follows the module-as-a-type paradigm should match the module identifier verbatim.
@@ -96,7 +96,7 @@ The identifier of the primary type provided by a module that follows the module-
 ```modula-2
 DEFINITION MODULE String;
 
-TYPE String = POINTER;
+TYPE String = OPAQUE POINTER;
 ```
 
 The use of single-letter identifiers for public types is **strictly prohibited** except in unit tests.
@@ -135,7 +135,7 @@ PROCEDURE Write ( ch : CHAR );
 Multi-word regular procedure identifiers are in title case.
 
 ```modula-2
-PROCEDURE WriteString ( str : ARRAY OF CHAR );
+PROCEDURE WriteChars ( str : ARRAY OF CHAR );
 ```
 The use of single-letter regular procedure identifiers is **strictly prohibited** except in unit tests.
 
