@@ -90,20 +90,17 @@
 #### recordType ####
 ![Record Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/recordType.png)
 
-#### fieldList ####
-![Field List](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/fieldList.png)
-
 #### recTypeToExtend ####
 ![Record Type To Extend](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/recTypeToExtend.png)
+
+#### fieldList ####
+![Field List](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/fieldList.png)
 
 #### pointerType ####
 ![Pointer Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/pointerType.png)
 
 #### opaqueType ####
 ![Opaque Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/opaqueType.png)
-
-#### octetSeqType ####
-![Octet Sequence Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/octetSeqType.png)
 
 #### procedureType ####
 ![Procedure Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/procedureType.png)
@@ -180,6 +177,9 @@
 
 #### typeDeclaration ####
 ![Type Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/typeDeclaration.png)
+
+#### octetSeqType ####
+![Octet Sequence Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/octetSeqType.png)
 
 #### privatePointerType ####
 ![Private Pointer Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/privatePointerType.png)
