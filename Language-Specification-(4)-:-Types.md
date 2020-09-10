@@ -221,7 +221,7 @@ A matching declaration specifying the target type must be placed in the correspo
 opaquePointerTypeCompletion := TYPE ident '=' POINTER TO ( determinateTarget | indeterminateTarget );
 ```
 
-where the type identifier in the definition matches that in the declaration.
+where the type identifier in the declaration matches that in the definition.
 
 
 ## Procedure Types ##
