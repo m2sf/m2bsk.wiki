@@ -191,17 +191,17 @@ There are two kinds: (1) static opaque types and (2) opaque pointer types.
 
 ### Static Opaque Types ###
 
-A static opaque type is an opaque type that permits static allocation of instances of the type. It is always defined as an octet sequence of a specified allocation size.
+A static opaque type is an opaque type that permits static allocation of instances of the type. To facilitate static allocation, the allocation size must be specified in the type's definition clause.
 
 ```antlr
-staticOpaqueTypeDefinition := TYPE ident '=' OPAQUE octetSeqType ;
-octetSeqType := OCTETSEQ '[' valueCount ']' ;
+staticOpaqueTypeDefinition := TYPE ident '=' OPAQUE '[' allocSize ']' ;
+alias allocSize = constExpression ; /* specified in octets */
 ```
 
 A matching declaration must be placed in the corresponding implementation module.
 
 ```antlr
-staticOpaqueTypeDeclaration := TYPE ident '=' octetSeqType ;
+staticOpaqueTypeDeclaration := TYPE ident '=' OCTETSEQ '[' valueCount ']' ;
 ```
 
 where the type identifier and allocation size in the declaration match those in the definition.
