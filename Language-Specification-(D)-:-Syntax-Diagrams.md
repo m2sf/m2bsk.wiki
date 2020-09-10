@@ -99,6 +99,12 @@
 #### pointerType ####
 ![Pointer Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/pointerType.png)
 
+#### opaqueType ####
+![Opaque Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/opaqueType.png)
+
+#### octetSeqType ####
+![Octet Sequence Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/octetSeqType.png)
+
 #### procedureType ####
 ![Procedure Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/procedureType.png)
 
