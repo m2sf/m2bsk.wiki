@@ -92,7 +92,7 @@ Template for dynamic string libraries `String` and `UniString`.
 
 ```Modula-2
 DEFINITION MODULE <#StringTypeIdent#>;
-TYPE <#StringTypeIdent#> = OPAQUE;
+TYPE <#StringTypeIdent#> = OPAQUE POINTER;
 CONST [TLIMIT] CapacityLimit = 0;
 PROCEDURE [NEW] New ( VAR s : <#StringTypeIdent#> );
 PROCEDURE [NEW+] NewWithStr ( VAR s : <#StringTypeIdent#>; CONST initStr : ARRAY OF <#CharTypeIdent#> );
@@ -117,7 +117,7 @@ Template for arbitrary dynamic key-value storage libraries.
 
 ```Modula-2
 DEFINITION MODULE <#TypeIdent#>;
-TYPE <#TypeIdent#> = OPAQUE;
+TYPE <#TypeIdent#> = OPAQUE POINTER;
 CONST [TLIMIT] CapacityLimit = 0;
 PROCEDURE [NEW] New ( VAR dict : <#TypeIdent#> );
 PROCEDURE [RETAIN] Retain ( VAR dict : <#TypeIdent#> );
