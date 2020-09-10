@@ -102,6 +102,9 @@
 #### opaqueType ####
 ![Opaque Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/opaqueType.png)
 
+#### allocSize ####
+![Allocation Size](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/allocSize.png)
+
 #### procedureType ####
 ![Procedure Type](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/procedureType.png)
 
