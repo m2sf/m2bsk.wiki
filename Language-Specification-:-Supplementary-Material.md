@@ -142,7 +142,7 @@ END FDChannel.
 
 ```Modula-2
 DEFINITION MODULE CharSet;
-CONST [TLIMIT] Capacity = TMAX(CHAR);
+CONST [TLIMIT] Capacity = ORD(TMAX(CHAR));
 TYPE CharSet = OPAQUE [Capacity DIV 8];
 (* element insertion and removal *)
 PROCEDURE Insert ( VAR set : CharSet; chars : ARGLIST OF CHAR );
