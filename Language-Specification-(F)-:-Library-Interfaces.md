@@ -273,7 +273,7 @@ Replace `<#CharTypeIdent#>` with `CHAR` / `UNICHAR` and `<#StringTypeIdent#>` wi
 ```Modula-2
 DEFINITION MODULE <#TitlecasedCharTypeIdent#>RegexNFA;
 IMPORT RegexStatus, RegexStatusCode, RegexNotification;
-TYPE <#TitlecasedCharTypeIdent#>RegexNFA : OPAQUE;
+TYPE <#TitlecasedCharTypeIdent#>RegexNFA : OPAQUE POINTER;
   NotificationHandler = PROCEDURE ( VAR (*notifiedEvent:*) RegexNotification;
     VAR (*char:*) <#CharTypeIdent#>; VAR (*index:*) LONGCARD; VAR (*stateCount:*) CARDINAL );
 PROCEDURE [NEW] New ( VAR nfa : <#TitlecasedCharTypeIdent#>RegexNFA );
