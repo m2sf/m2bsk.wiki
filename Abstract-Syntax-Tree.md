@@ -1,4 +1,4 @@
-## Abstract Syntax Tree &mdash; S-Expression Grammar ##
+## AST S-Expression Grammar ##
 
 ### Compilation Unit ###
 
