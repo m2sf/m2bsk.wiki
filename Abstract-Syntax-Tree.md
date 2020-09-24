@@ -419,3 +419,31 @@ TYPE HashKey = OPAQUE [KeyBits DIV 8];
 (TYPE (ID "String") (OPAQUE))
 (TYPE (ID "HashKey") (OPAQUE (EXPR (DIV (ID "KeyBits") (NUM 8)))))
 ```
+
+### Procedure Type Node ###
+
+```antlr
+procTypeNode :=
+  '(' PROCSIG formalTypeList returnTypeNode ')'
+  ;
+formalTypeList :=
+  formalTypeNode+ | emptyNode
+  ;
+```
+
+#### Samples ####
+
+```Modula-2
+Type BoolFunc = PROCEDURE () : BOOLEAN;
+TYPE FooFunc = PROCEDURE ( Foo ) : INTEGER;
+TYPE BarProc = PROCEDURE ( Bar; VAR Status );
+TYPE WriteProc = PROCEDURE ( CONST ARRAY OF CHAR );
+
+```
+#### compiles to ####
+```
+(TYPE (ID "BoolFunc") (PROCSIG () (ID "BOOLEAN")))
+(TYPE (ID "FooFunc") (PROCSIG (FT (ID "Foo")) (ID "INTEGER")))
+(TYPE (ID "BarProc") (PROCSIG (FT (ID "Bar")) (FT (VARP) (ID "Status"))))
+(TYPE (ID "WriteProc") (PROCSIG (FT (CONSTP) (ARRAYP) (ID "CHAR"))))
+```
