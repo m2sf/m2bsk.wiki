@@ -339,7 +339,7 @@ TYPE Str80 = ARRAY 80 OF CHAR;
 
 ```antlr
 recordTypeNode :=
-  '(' RECORD baseTypeNode fieldListNode* ')'
+  '(' RECORD baseTypeNode fieldListNode+ ')'
   ;
 ```
 
@@ -363,3 +363,20 @@ END; (*RECORD*)
   (RECORD (ID "Point")
     (FIELD (ID "colour") (ID "Colour"))))
 ```
+
+### Field List Node ###
+
+```antlr
+fieldListNode :=
+  '(' FIELD idListNode fieldTypeNode ')'
+  ;
+```
+
+### Field Type Node ###
+
+```antlr
+fieldTypeNode :=
+  typeIdNode | arrayTypeNode | pointerTypeNode | procTypeNode
+  ;
+```
+
