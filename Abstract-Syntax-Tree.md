@@ -315,3 +315,22 @@ TYPE ColourSet = SET OF Colour;
 ```
 (TYPE (ID "ColourSet") (SET (ID "Colour")))
 ```
+
+### Array Type Node ###
+
+```antlr
+arrayTypeNode :=
+  '(' ARRAY capacity baseTypeNode ')'
+  ;
+alias capacity = exprNode ;
+```
+
+#### Sample ####
+
+```Modula-2
+TYPE Str80 = ARRAY 80 OF CHAR;
+```
+#### compiles to ####
+```
+(TYPE (ID "Str80") (ARRAY (EXPR (NUM 80)) (ID "Colour")))
+```
