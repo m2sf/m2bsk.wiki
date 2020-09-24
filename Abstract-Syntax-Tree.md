@@ -289,10 +289,10 @@ alias valueListNode = idListNode ;
 
 ```Modula-2
 TYPE Colour = ( Red, Green, Blue );
-TYPE MoreColour = ( +Colour, Orange, Cyan, Magenta );
+TYPE MoreColour = ( +Colour, Orange, Magenta );
 ```
 #### compiles to ####
 ```
 (TYPE (ID "Colour") (ENUM (ID "Red" "Green" "Blue")))
-(TYPE (ID "MoreColour") (ENUM (ID "Red" "Green" "Blue") (ID "Colour")))
+(TYPE (ID "MoreColour") (ENUM (ID "Orange" "Magenta") (ID "Colour")))
 ```
