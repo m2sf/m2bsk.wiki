@@ -256,3 +256,22 @@ TYPE Foo = Bar;
 ```
 (TYPE (ID "Foo") (ID "Bar))
 ```
+
+### Subrange Type Node ###
+
+```antlr
+subrangeTypeNode :=
+  '(' SUBR baseTypeNode lowerBound upperBound ')'
+  ;
+alias lowerBound, upperBound = exprNode ;
+```
+
+#### Sample ####
+
+```Modula-2
+TYPE Hour = [0..23] OF INTEGER;
+```
+#### compiles to ####
+```
+(TYPE (ID "Hour") (ID "INTEGER") (SUBR (EXPR (NUM 0))(EXPR (NUM 23))))
+```
