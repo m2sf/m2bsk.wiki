@@ -1,6 +1,6 @@
-## S-Expression Grammar ##
+# S-Expression Grammar #
 
-### Compilation Unit ###
+## Compilation Unit ##
 
 ```antlr
 compilationUnit :=
@@ -58,4 +58,33 @@ digestNode :=
 
 ```
 (DIGEST "9E107D9D372BB6826BD81D3542A419D6")
+```
+
+### Module Node ###
+
+```antlr
+moduleNode :=
+  defModNode | impModNode | progNode
+  ;
+```
+
+## Definition Module ###
+
+```antlr
+defModNode :=
+  '(' DEFMOD idNode importNode* reExportNode* declarationNode* ')'
+  ;
+```
+
+#### Sample ####
+
+```
+(DEFMOD (ID "Foobar")
+  (IMPORT ...)
+  (REEXPORT ...)
+  (CONST ...)
+  (VAR ...)
+  (TYPE ...)
+  (PROC ...)
+  (BIND ...))
 ```
