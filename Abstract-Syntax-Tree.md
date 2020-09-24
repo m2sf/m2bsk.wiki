@@ -233,7 +233,7 @@ alias baseTypeNode = typeIdNode ;
 
 #### Sample ####
 
-```Modula2
+```Modula-2
 TYPE Foo = ALIAS OF Bar;
 ```
 #### compiles to ####
