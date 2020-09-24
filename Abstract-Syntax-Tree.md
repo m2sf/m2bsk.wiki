@@ -160,10 +160,10 @@ constDeclNode :=
 
 ```Modula-2
 CONST Foo = 42;
-CONST Bar : INTEGER = 0;
+CONST Bar : INTEGER = -1;
 ```
 #### compiles to ####
 ```
-(CONST (ID "Foo") (EXPR 42))
-(CONST (ID "Bar") (EXPR 0) (ID "INTEGER"))
+(CONST (ID "Foo") (EXPR (NUM 42)))
+(CONST (ID "Bar") (EXPR (NEG (NUM 1))) (ID "INTEGER"))
 ```
