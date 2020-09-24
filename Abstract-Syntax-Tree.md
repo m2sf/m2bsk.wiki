@@ -147,3 +147,23 @@ declarationNode :=
   constDeclNode | varDeclNode | typeDeclNode | procDeclNode
   ;
 ```
+
+### Constant Declaration Node ###
+
+```antlr
+constDeclNode :=
+  '(' CONST idNode exprNode typeIdNode? ')'
+  ;
+```
+
+#### Samples ####
+
+```Modula-2
+CONST Foo = 42;
+CONST Bar : INTEGER = 0;
+```
+#### compiles to ####
+```
+(CONST (ID "Foo") (EXPR 42))
+(CONST (ID "Bar") (EXPR 0) (ID "INTEGER"))
+```
