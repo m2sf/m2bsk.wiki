@@ -398,3 +398,24 @@ TYPE FooPtr = POINTER TO Foo;
 ```
 (TYPE (ID "FooPtr") (POINTER (ID "Foo")))
 ```
+
+### Opaque Type Node ###
+
+```antlr
+opaqueTypeNode :=
+  '(' OPAQUE allocSize? ')'
+  ;
+alias allocSize = exprNode ;
+```
+
+#### Samples ####
+
+```Modula-2
+TYPE String = OPAQUE POINTER;
+TYPE HashKey = OPAQUE [KeyBits DIV 8];
+```
+#### compiles to ####
+```
+(TYPE (ID "String") (OPAQUE))
+(TYPE (ID "HashKey") (OPAQUE (EXPR (DIV (ID "KeyBits") (NUM 8)))))
+```
