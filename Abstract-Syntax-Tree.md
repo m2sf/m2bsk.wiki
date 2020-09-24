@@ -139,3 +139,11 @@ IMPORT Foo+, Bar+;
 (IMPORT "Foo" "Bar")
 (REEXPORT "Foo" "Bar")
 ```
+
+### Declaration Node ###
+
+```antlr
+declarationNode :=
+  constDeclNode | varDeclNode | typeDeclNode | procDeclNode
+  ;
+```
