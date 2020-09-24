@@ -424,7 +424,7 @@ TYPE HashKey = OPAQUE [KeyBits DIV 8];
 
 ```antlr
 procTypeNode :=
-  '(' PROCSIG formalTypeList returnTypeNode ')'
+  '(' PROCTYPE formalTypeList returnTypeNode ')'
   ;
 formalTypeList :=
   formalTypeNode+ | emptyNode
