@@ -88,3 +88,18 @@ defModNode :=
   (PROC ...)
   (BIND ...))
 ```
+
+### Identifier Node ###
+
+```antlr
+idNode :=
+  '(' ID quotedLiteral ')'
+  ;
+```
+
+#### Sample ####
+
+```
+(ID "Foobar")
+```
+
