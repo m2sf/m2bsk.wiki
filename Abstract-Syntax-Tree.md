@@ -154,6 +154,7 @@ declarationNode :=
 constDeclNode :=
   '(' CONST idNode exprNode typeIdNode? ')'
   ;
+alias typeIdNode = idNode ;
 ```
 
 #### Samples ####
@@ -166,4 +167,24 @@ CONST Bar : INTEGER = -1;
 ```
 (CONST (ID "Foo") (EXPR (NUM 42)))
 (CONST (ID "Bar") (EXPR (NEG (NUM 1))) (ID "INTEGER"))
+```
+
+### Variable Declaration Node ###
+
+```antlr
+varDeclNode :=
+  '(' VAR idListNode typeIdNode ')'
+  ;
+```
+
+#### Samples ####
+
+```Modula-2
+VAR foo : Foo;
+VAR i, j : INTEGER;
+```
+#### compiles to ####
+```
+(VAR (ID "foo") (ID "Foo"))
+(CONST (ID "i" "j") (ID "INTEGER"))
 ```
