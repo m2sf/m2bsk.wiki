@@ -186,5 +186,5 @@ VAR i, j : INTEGER;
 #### compiles to ####
 ```
 (VAR (ID "foo") (ID "Foo"))
-(CONST (ID "i" "j") (ID "INTEGER"))
+(VAR (ID "i" "j") (ID "INTEGER"))
 ```
