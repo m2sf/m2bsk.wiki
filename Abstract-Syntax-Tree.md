@@ -380,3 +380,21 @@ fieldTypeNode :=
   ;
 ```
 
+### Pointer Type Node ###
+
+```antlr
+pointerTypeNode :=
+  '(' POINTER targetTypeIdNode ')'
+  ;
+alias targetTypeIdNode = typeIdNode;
+```
+
+#### Sample ####
+
+```Modula-2
+TYPE FooPtr = POINTER TO Foo;
+```
+#### compiles to ####
+```
+(TYPE (ID "FooPtr") (POINTER (ID "Foo")))
+```
