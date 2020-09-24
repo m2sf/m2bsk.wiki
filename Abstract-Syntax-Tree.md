@@ -1,4 +1,4 @@
-## AST S-Expression Grammar ##
+## S-Expression Grammar ##
 
 ### Compilation Unit ###
 
@@ -30,4 +30,18 @@ filenameNode :=
 
 ```
 (FILENAME "Foobar.def")
+```
+
+### Timestamp Node ###
+
+```antlr
+timestampNode :=
+  '(' COMPILED quotedLiteral ')'
+  ;
+```
+
+#### Sample ####
+
+```
+(COMPILED "202009242016000+900")
 ```
