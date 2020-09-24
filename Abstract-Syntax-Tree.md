@@ -296,3 +296,22 @@ TYPE MoreColour = ( +Colour, Orange, Magenta );
 (TYPE (ID "Colour") (ENUM (ID "Red" "Green" "Blue")))
 (TYPE (ID "MoreColour") (ENUM (ID "Orange" "Magenta") (ID "Colour")))
 ```
+
+### Set Type Node ###
+
+```antlr
+setTypeNode :=
+  '(' SET enumTypeIdNode ')'
+  ;
+alias enumTypeIdNode = typeIdNode ;
+```
+
+#### Sample ####
+
+```Modula-2
+TYPE ColourSet = SET OF Colour;
+```
+#### compiles to ####
+```
+(TYPE (ID "ColourSet") (SET (ID "Colour")))
+```
