@@ -29,5 +29,5 @@ filenameNode :=
 #### Sample ####
 
 ```
-(FILENAME (ID "Foobar.def"))
+(FILENAME "Foobar.def")
 ```
