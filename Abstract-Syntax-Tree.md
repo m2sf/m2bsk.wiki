@@ -45,3 +45,17 @@ timestampNode :=
 ```
 (COMPILED "202009242016000+900")
 ```
+
+### Digest Node ###
+
+```antlr
+digestNode :=
+  '(' DIGEST quotedLiteral ')'
+  ;
+```
+
+#### Sample ####
+
+```
+(DIGEST "9E107D9D372BB6826BD81D3542A419D6")
+```
