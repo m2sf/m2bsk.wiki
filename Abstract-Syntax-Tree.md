@@ -17,3 +17,17 @@ compilationUnit :=
   (DIGEST ...)
   (DEFMOD ...))
 ```
+
+### Filename Node ###
+
+```antlr
+filenameNode :=
+  '(' FILENAME quotedLiteral ')'
+  ;
+```
+
+#### Sample ####
+
+```
+(FILENAME (ID "Foobar.def"))
+```
