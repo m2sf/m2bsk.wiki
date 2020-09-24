@@ -280,7 +280,7 @@ TYPE Hour = [0..23] OF INTEGER;
 
 ```antlr
 enumTypeNode :=
-  '(' ENUM baseTypeNode valueListNode ')'
+  '(' ENUM valueListNode baseTypeNode? ')'
   ;
 alias valueListNode = idListNode ;
 ```
@@ -293,6 +293,6 @@ TYPE MoreColour = ( +Colour, Orange, Cyan, Magenta );
 ```
 #### compiles to ####
 ```
-(TYPE (ID "Colour") (ENUM () (ID "Red" "Green" "Blue")))
-(TYPE (ID "MoreColour") (ENUM (ID "Colour") (ID "Red" "Green" "Blue")))
+(TYPE (ID "Colour") (ENUM (ID "Red" "Green" "Blue")))
+(TYPE (ID "MoreColour") (ENUM (ID "Red" "Green" "Blue") (ID "Colour")))
 ```
