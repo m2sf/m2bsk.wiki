@@ -202,3 +202,22 @@ idListNode :=
 ```
 (ID "foo" "bar" "baz")
 ```
+
+### Type Declaration Node ###
+
+```antlr
+typeDeclNode :=
+  '(' TYPE idNode typeConstructorNode ')'
+  ;
+typeConstructorNode :=
+  aliasTypeNode | derivedTypeNode | subrangeTypeNode |enumTypeNode |
+  setTypeNode | arrayTypeNode | recordTypeNode | pointerTypeNode |
+  opaqueTypeNode | procTypeNode
+  ;
+```
+
+#### Generic Sample ####
+
+```
+(TYPE (ID "TypeIdent") ...)
+```
