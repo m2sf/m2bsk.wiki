@@ -120,3 +120,22 @@ IMPORT Foo, Bar, Baz;
 ```
 (IMPORT "Foo" "Bar" "Baz")
 ```
+
+### Re-Export Node ###
+
+```antlr
+reExportNode :=
+  '(' REEXPORT quotedLiteral+ ')'
+  ;
+```
+
+#### Sample ####
+
+```Modula-2
+IMPORT Foo+, Bar+, Baz;
+```
+#### compiles to ####
+```
+(IMPORT "Foo" "Bar" "Baz")
+(REEXPORT "Foo" "Bar")
+```
