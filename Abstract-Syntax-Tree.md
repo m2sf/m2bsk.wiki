@@ -334,3 +334,32 @@ TYPE Str80 = ARRAY 80 OF CHAR;
 ```
 (TYPE (ID "Str80") (ARRAY (EXPR (NUM 80)) (ID "Colour")))
 ```
+
+### Record Type Node ###
+
+```antlr
+recordTypeNode :=
+  '(' RECORD baseTypeNode fieldListNode* ')'
+  ;
+```
+
+#### Sample ####
+
+```Modula-2
+TYPE Point = RECORD ( NIL )
+  x, y : REAL
+END; (*RECORD*)
+
+TYPE ColourPoint = RECORD ( Point )
+  colour : Colour
+END; (*RECORD*)
+```
+#### compiles to ####
+```
+(TYPE (ID "Point")
+  (RECORD (ID "NIL")
+    (FIELD (ID "x" "y") (ID "REAL"))))
+(TYPE (ID "ColourPoint")
+  (RECORD (ID "Point")
+    (FIELD (ID "colour") (ID "Colour"))))
+```
