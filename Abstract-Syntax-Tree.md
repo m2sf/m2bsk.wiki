@@ -240,3 +240,19 @@ TYPE Foo = ALIAS OF Bar;
 ```
 (TYPE (ID "Foo") (ALIAS (ID "Bar)))
 ```
+
+### Derived Type Node ###
+
+```antlr
+alias derivedTypeNode = typeIdNode ;
+```
+
+#### Sample ####
+
+```Modula-2
+TYPE Foo = Bar;
+```
+#### compiles to ####
+```
+(TYPE (ID "Foo") (ID "Bar))
+```
