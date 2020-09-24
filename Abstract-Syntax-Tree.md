@@ -188,3 +188,17 @@ VAR i, j : INTEGER;
 (VAR (ID "foo") (ID "Foo"))
 (VAR (ID "i" "j") (ID "INTEGER"))
 ```
+
+### Identifier List Node ###
+
+```antlr
+idListNode :=
+  '(' ID quotedLiteral+ ')'
+  ;
+```
+
+#### Sample ####
+
+```
+(ID "foo" "bar" "baz")
+```
