@@ -113,8 +113,8 @@ importNode :=
 
 #### Sample ####
 
-```Modula2
-IMPORT Foo, Bar, Baz
+```Modula-2
+IMPORT Foo, Bar, Baz;
 ```
 #### compiles to ####
 ```
