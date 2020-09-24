@@ -221,3 +221,22 @@ typeConstructorNode :=
 ```
 (TYPE (ID "TypeIdent") ...)
 ```
+
+### Alias Type Node ###
+
+```antlr
+aliasTypeNode :=
+  '(' ALIAS baseTypeNode ')'
+  ;
+alias baseTypeNode = typeIdNode ;
+```
+
+#### Sample ####
+
+```Modula2
+TYPE Foo = ALIAS OF Bar;
+```
+#### compiles to ####
+```
+(TYPE (ID "Foo") (ALIAS (ID "Bar)))
+```
