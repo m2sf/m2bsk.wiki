@@ -8,7 +8,7 @@ compilationUnit :=
   ;
 ```
 
-#### Sample ####
+#### Generic Sample ####
 
 ```
 (COMPUNIT
@@ -76,7 +76,7 @@ defModNode :=
   ;
 ```
 
-#### Sample ####
+#### Generic Sample ####
 
 ```
 (DEFMOD (ID "Foobar")
