@@ -442,8 +442,23 @@ TYPE WriteProc = PROCEDURE ( CONST ARRAY OF CHAR );
 ```
 #### compiles to ####
 ```
-(TYPE (ID "BoolFunc") (PROCSIG () (ID "BOOLEAN")))
-(TYPE (ID "FooFunc") (PROCSIG (FT (ID "Foo")) (ID "INTEGER")))
-(TYPE (ID "BarProc") (PROCSIG (FT (ID "Bar")) (FT (VARP) (ID "Status"))))
-(TYPE (ID "WriteProc") (PROCSIG (FT (CONSTP) (ARRAYP) (ID "CHAR"))))
+(TYPE (ID "BoolFunc") (PROCTYPE () (ID "BOOLEAN")))
+(TYPE (ID "FooFunc") (PROCTYPE (FT (ID "Foo")) (ID "INTEGER")))
+(TYPE (ID "BarProc") (PROCTYPE (FT (ID "Bar")) (FT (VARP) (ID "Status"))))
+(TYPE (ID "WriteProc") (PROCTYPE (FT (CONSTP) (ARRAYP) (ID "CHAR"))))
 ```
+
+### Formal Type Node ###
+
+```antlr
+formalTypeNode :=
+  '(' FT attrNode? idListNode+ structNode? typeIdNode ')'
+  ;
+attrNode :=
+  '(' ( CONSTP | VARP ) ')'
+  ;
+structNode :=
+  '(' ( ARRAYP | ARGLIST | CASTSEQ | CASTPTR ) ')'
+  ;
+```
+
