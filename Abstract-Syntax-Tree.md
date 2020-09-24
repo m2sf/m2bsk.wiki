@@ -132,10 +132,10 @@ reExportNode :=
 #### Sample ####
 
 ```Modula-2
-IMPORT Foo+, Bar+, Baz;
+IMPORT Foo+, Bar+;
 ```
 #### compiles to ####
 ```
-(IMPORT "Foo" "Bar" "Baz")
+(IMPORT "Foo" "Bar")
 (REEXPORT "Foo" "Bar")
 ```
