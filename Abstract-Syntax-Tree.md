@@ -343,7 +343,7 @@ recordTypeNode :=
   ;
 ```
 
-#### Sample ####
+#### Samples ####
 
 ```Modula-2
 TYPE Point = RECORD ( NIL )
