@@ -434,7 +434,7 @@ formalTypeList :=
 #### Samples ####
 
 ```Modula-2
-Type BoolFunc = PROCEDURE () : BOOLEAN;
+TYPE BoolFunc = PROCEDURE () : BOOLEAN;
 TYPE FooFunc = PROCEDURE ( Foo ) : INTEGER;
 TYPE BarProc = PROCEDURE ( Bar; VAR Status );
 TYPE WriteProc = PROCEDURE ( CONST ARRAY OF CHAR );
