@@ -275,3 +275,24 @@ TYPE Hour = [0..23] OF INTEGER;
 ```
 (TYPE (ID "Hour") (ID "INTEGER") (SUBR (EXPR (NUM 0))(EXPR (NUM 23))))
 ```
+
+### Enumeration Type Node ###
+
+```antlr
+enumTypeNode :=
+  '(' ENUM baseTypeNode valueListNode ')'
+  ;
+alias valueListNode = idListNode ;
+```
+
+#### Samples ####
+
+```Modula-2
+TYPE Colour = ( Red, Green, Blue );
+TYPE MoreColour = ( +Colour, Orange, Cyan, Magenta );
+```
+#### compiles to ####
+```
+(TYPE (ID "Colour") (ENUM () (ID "Red" "Green" "Blue")))
+(TYPE (ID "MoreColour") (ENUM (ID "Colour") (ID "Red" "Green" "Blue")))
+```
