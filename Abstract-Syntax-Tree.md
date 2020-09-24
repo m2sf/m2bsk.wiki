@@ -103,3 +103,20 @@ idNode :=
 (ID "Foobar")
 ```
 
+### Import Node ###
+
+```antlr
+importNode :=
+  '(' IMPORT quotedLiteral+ ')'
+  ;
+```
+
+#### Sample ####
+
+```Modula2
+IMPORT Foo, Bar, Baz
+```
+#### compiles to ####
+```
+(IMPORT "Foo" "Bar" "Baz")
+```
