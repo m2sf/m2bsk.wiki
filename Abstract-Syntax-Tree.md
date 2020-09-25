@@ -531,8 +531,30 @@ PROCEDURE [LENGTH] length ( str : String ) : LONGCARD;
 ### Program Module Node ###
 
 ```antlr
-defModNode :=
-  '(' IMPMOD idNode importNode* declarationNode* blockNode ')'
+progNode :=
+  '(' PROG idNode importNode* declarationNode* blockNode ')'
+  ;
+```
+
+#### Generic Sample ####
+
+```
+(PROG (ID "Foobar")
+  (IMPORT ...)
+  (CONST ...)
+  (VAR ...)
+  (TYPE ...)
+  (PROC ...)
+  (BIND ...)
+  (UNQ ...)
+  (BLOCK ...))
+```
+
+### Implementation Module Node ###
+
+```antlr
+impModNode :=
+  '(' IMPMOD idNode importNode* declarationNode* blockNode? ')'
   ;
 ```
 
@@ -549,5 +571,3 @@ defModNode :=
   (UNQ ...)
   (BLOCK ...))
 ```
-
-### Implementation Module Node ###
