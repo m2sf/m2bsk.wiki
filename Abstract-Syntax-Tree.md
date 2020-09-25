@@ -498,3 +498,26 @@ formalParamNode :=
   '(' FP attrNode idListNode+ structNode typeIdNode ')'
   ;
 ```
+
+### Binding Declaration Node ###
+
+```antlr
+bindDeclNode :=
+  '( BIND idToBind targetToBindTo ')'
+  ;
+alias idToBind, targetToBindTo = idNode ;
+```
+
+#### Samples ####
+
+```Modula-2
+CONST [TLIMIT] Capacity = 100;
+PROCEDURE [LENGTH] length ( str : String ) : LONGCARD;
+```
+#### compiles to ####
+```
+(CONST (ID "Capacity) (EXPR (NUM 100)))
+(BIND (ID "Capacity) (ID "TLIMIT"))
+(PROC (ID "length") (FP (ID "str") (ID "String")) (ID "LONGCARD"))
+(BIND (ID "length) (ID "LENGTH"))
+```
