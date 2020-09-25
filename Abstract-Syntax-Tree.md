@@ -429,6 +429,7 @@ procTypeNode :=
 formalTypeList :=
   formalTypeNode+ | emptyNode
   ;
+alias returnTypeNode = typeIdNode ;
 ```
 
 #### Samples ####
@@ -462,3 +463,31 @@ structNode :=
   ;
 ```
 
+### Procedure Declaration Node ###
+
+```antlr
+procDeclNode :=
+  '(' PROC formalParamList returnTypeNode ')'
+  ;
+formalParamList :=
+  formalParamNode+ | emptyNode
+  ;
+```
+
+#### Samples ####
+
+```Modula-2
+PROCEDURE isFoo () : BOOLEAN;
+PROCEDURE length ( str : String ) : LONGCARD;
+PROCEDURE Open ( f : File; VAR s : Status );
+PROCEDURE Write ( CONST s : ARRAY OF CHAR );
+
+```
+#### compiles to ####
+```
+(PROC (ID "isFoo") () (ID "BOOLEAN"))
+(PROC (ID "length") (FP (ID "str") (ID "String")) (ID "LONGCARD"))
+(PROC (ID "Open") (FP (ID "f") (ID "File")) (FP (VARP) (ID "s") (ID "Status")))
+(PROC (ID "Write") (FP (CONSTP) (ID "s") (ARRAYP) (ID "CHAR")))
+```
+ 
