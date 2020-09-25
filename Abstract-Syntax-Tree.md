@@ -530,4 +530,24 @@ PROCEDURE [LENGTH] length ( str : String ) : LONGCARD;
 
 ### Program Module Node ###
 
+```antlr
+defModNode :=
+  '(' IMPMOD idNode importNode* declarationNode* blockNode ')'
+  ;
+```
+
+#### Generic Sample ####
+
+```
+(IMPMOD (ID "Foobar")
+  (IMPORT ...)
+  (CONST ...)
+  (VAR ...)
+  (TYPE ...)
+  (PROC ...)
+  (BIND ...)
+  (UNQ ...)
+  (BLOCK ...))
+```
+
 ### Implementation Module Node ###
