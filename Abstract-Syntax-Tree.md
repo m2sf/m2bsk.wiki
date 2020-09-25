@@ -491,3 +491,10 @@ PROCEDURE Write ( CONST s : ARRAY OF CHAR );
 (PROC (ID "Write") (FP (CONSTP) (ID "s") (ARRAYP) (ID "CHAR")))
 ```
  
+### Formal Parameter Node ###
+
+```antlr
+formalParamNode :=
+  '(' FP attrNode idListNode+ structNode typeIdNode ')'
+  ;
+```
