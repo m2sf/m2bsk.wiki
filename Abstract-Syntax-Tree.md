@@ -1,6 +1,8 @@
 # S-Expression Grammar #
 
-## Compilation Unit ##
+## Compilation Units ##
+
+### Compilation Unit Node ###
 
 ```antlr
 compilationUnit :=
