@@ -68,7 +68,9 @@ moduleNode :=
   ;
 ```
 
-## Definition Module ###
+## Definition Modules ###
+
+### Definition Module Node ###
 
 ```antlr
 defModNode :=
@@ -521,3 +523,9 @@ PROCEDURE [LENGTH] length ( str : String ) : LONGCARD;
 (PROC (ID "length") (FP (ID "str") (ID "String")) (ID "LONGCARD"))
 (BIND (ID "length) (ID "LENGTH"))
 ```
+
+## Implementation and Program Modules ###
+
+### Program Module Node ###
+
+### Implementation Module Node ###
