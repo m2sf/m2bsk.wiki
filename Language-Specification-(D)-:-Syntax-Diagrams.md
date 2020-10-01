@@ -28,10 +28,13 @@
 ![Definition](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/definition.png)
 
 #### constDefinition ####
-![Constant Definition](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/constDefinition.png)
+![Constant Definition](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/constantBinding.png)
 
-#### simpleConstDefinition ####
-![Simple Constant Definition](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/simpleConstDefinition.png)
+#### constantBinding ####
+![Constant Binding](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/constDefinition.png)
+
+#### constDeclaration ####
+![Constant Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/constDeclaration.png)
 
 #### ident ####
 ![Identifier](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/ident.png)
@@ -174,9 +177,6 @@
 
 #### declaration ####
 ![Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/declaration.png)
-
-#### constDeclaration ####
-![Constant Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/constDeclaration.png)
 
 #### typeDeclaration ####
 ![Type Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/typeDeclaration.png)
