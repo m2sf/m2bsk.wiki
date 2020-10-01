@@ -28,10 +28,10 @@
 ![Definition](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/definition.png)
 
 #### constDefinition ####
-![Constant Definition](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/constantBinding.png)
+![Constant Definition](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/constDefinition.png)
 
 #### constantBinding ####
-![Constant Binding](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/constDefinition.png)
+![Constant Binding](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/constantBinding.png)
 
 #### constDeclaration ####
 ![Constant Declaration](https://github.com/m2sf/m2-bsk-syntax-diagrams/blob/master/png/constDeclaration.png)
