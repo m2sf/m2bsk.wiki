@@ -60,10 +60,12 @@ These libraries should be part of any PIM Modula-2 compiler's library. For use w
 
 M2BSK will run on any operating system with target support by the host-compiler.
 
-### Collaboration ###
+### Contact ###
 
-If you would like to contribute to the project, please get in touch by email
+If you have questions or would like to contribute to the project, get in touch via
 
-trijezdci (gmail)
+* [Modula2 Telegram group](https://t.me/+hTKSWC2mWoM1OGVl) chat
+
+* [email](mailto:REMOVE+REVERSE.com.gmail@trijezdci) to the project maintainer
 
 +++
