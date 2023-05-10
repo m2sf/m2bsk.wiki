@@ -552,7 +552,18 @@ The argument must be the identifier of a collection type.
 
 Primitives are **internal-use** low-level procedures or macros that implement certain built-in syntax forms. They are **not** **callable** by user code but may be targeted by syntax bindings in ADT library modules. When a syntax form that is implemented by a primitive is found, it is internally replaced with an invocation of the associated primitive. The identifiers of primitives are reserved.
 
+The following primitives are defined:
+
 [`VALUE`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#Primitive-VALUE),
+[`ATVALUE`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#Primitive-ATVALUE),
+[`STORE`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#Primitive-STORE),
+[`ATSTORE`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#Primitive-ATSTORE),
+[`ATINSERT`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#Primitive-ATINSERT),
+[`ATREMOVE`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#Primitive-ATREMOVE),
+[`ALLOC`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#Primitive-ALLOC),
+[`DEALLOC`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#Primitive-DEALLOC),
+[`STDIN`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#Primitive-STDIN),
+[`STDOUT`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#Primitive-STDOUT);
 
 
 ### Primitive VALUE ###
