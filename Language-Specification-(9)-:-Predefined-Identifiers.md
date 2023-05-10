@@ -550,7 +550,7 @@ The argument must be the identifier of a collection type.
 
 ## Primitives ##
 
-Primitives are **internal-use** low-level procedures or macros that implement certain built-in syntax forms. They are **not** **callable** by user code but may be targeted by syntax bindings in ADT library modules. When a syntax form that is implemented by a primitive is found, it is internally replaced with an invocation of the associated primitive. The identifiers of primitives are reserved.
+Primitives are **internal-use** procedures or macros that represent certain built-in syntax forms. They are **not** **callable** by user code but may be targeted by syntax bindings in ADT library modules. When a syntax form that is implemented by a primitive is found, it is internally replaced with an invocation of the associated primitive. The identifiers of primitives are reserved.
 
 The following primitives are defined:
 
