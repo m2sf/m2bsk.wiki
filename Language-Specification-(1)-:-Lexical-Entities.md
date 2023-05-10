@@ -158,4 +158,4 @@ Pragma := '<*' PragmaBody '*>' ;
 
 ## Symbols Reserved for Other Uses ##
 
-Symbol `?` is reserved for preprocessors; `%`, `%%`, `<#`, `#>`, `/*` and `*/` for the Modula-2 template engine; `_` and `$` for foreign identifiers; `` ` `` and `~` for future use.
+Symbols `%`, `%%`, `<#`, `#>`, `/*` and `*/` are reserved for the Modula-2 template engine; `_` and `$` for foreign identifiers; `?` for source code transliterators and preprocessors; `<<`, `>>`, `` ` `` and `~` for future use.
