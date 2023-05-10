@@ -638,7 +638,7 @@ For values `a` of an array type, `s` of a string type, and `c` of any indexed co
 
 ### Primitive ALLOC ###
 
-Primitive `ALLOC` implements memory allocation for `NEW` statements.
+Primitive `ALLOC` implements type independent memory allocation for `NEW` statements.
 
 It allocates a memory block of a given size in octets and passes a pointer to it in its first argument.
 
@@ -648,7 +648,7 @@ PROCEDURE ALLOC ( VAR p : CAST ADDRESS; size : LONGCARD );
 
 ### Primitive DEALLOC ###
 
-Primitive `DEALLOC` implements memory deallocation for `RELEASE` statements.
+Primitive `DEALLOC` implements type independent memory deallocation for `RELEASE` statements.
 
 It deallocates a memory block pointed to by its argument and passes `NIL` back therein.
 
