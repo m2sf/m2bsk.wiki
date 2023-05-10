@@ -550,12 +550,14 @@ The argument must be the identifier of a collection type.
 
 ## Primitives ##
 
-Primitives are low-level procedures or macros **used** **internally** by the language processor. They implement built-in syntax forms. When a statement or designator implemented by a primitive is found, it is replaced internally with an invocation of the associated primitive. Primitives are **not** **callable** by user code. However, primitives may be the target of syntax bindings in ADT library modules.
+Primitives are **internal-use** low-level procedures or macros that implement certain built-in syntax forms. They are **not** **callable** by user code but may be targeted by syntax bindings in ADT library modules. When a syntax form that is implemented by a primitive is found, it is internally replaced with an invocation of the associated primitive. The identifiers of primitives are reserved.
+
+[`VALUE`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#Primitive-VALUE),
 
 
 ### Primitive VALUE ###
 
-Primitive `KVALUE` implements R-value subscript designators for dictionary types.
+Primitive `VALUE` implements R-value subscript designators for dictionary types.
 It returns the value stored for a given key in a key/value collection.
 
 ```Modula-2
@@ -653,7 +655,7 @@ PROCEDURE STDIN : LibraryDefinedChannelType;
 ```
 
 
-### Primitive _STDOUT ###
+### Primitive STDOUT ###
 
 Primitive `STDOUT` inserts the default value for an omitted output channel in `WRITE` statements.
 
