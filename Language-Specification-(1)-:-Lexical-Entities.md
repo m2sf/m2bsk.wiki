@@ -155,3 +155,7 @@ Pragmas are directives to the language processor to control or influence the com
 ```antlr
 Pragma := '<*' PragmaBody '*>' ;
 ```
+
+## Symbols Reserved for Other Uses ##
+
+Symbol `?` is reserved for preprocessors; `%`, `%%`, `<#`, `#>`, `/*` and `*/` for the Modula-2 template engine; `_` and `$` for foreign identifiers; `` ` `` and `~` for future use.
