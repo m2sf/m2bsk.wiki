@@ -1,6 +1,6 @@
 # Implementation Parameters #
 
-Module `Impl` provides implementation specific constants. Its provision is mandatory. Where any of the con- stants are dependent on user selectable compiler options, the module may be implemented as a built-in module.
+Module `Impl` provides implementation specific constants. Its provision is mandatory. Where any of the constants are dependent on user selectable compiler options, the module may be implemented as a built-in module.
 
 ## Identity ##
 
