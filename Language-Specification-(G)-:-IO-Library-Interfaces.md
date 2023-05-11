@@ -115,8 +115,8 @@ END ArrayOf<#TitleCasedTypeIdent#>IO.
 ```Modula-2
 DEFINITION MODULE StdIO;
 IMPORT IOChannel, IOStatus;
-PROCEDURE [_STDIN] in : IOChannel <*INLINE*>;
-PROCEDURE [_STDOUT] out : IOChannel <*INLINE*>;
+PROCEDURE [STDIN] in : IOChannel <*INLINE*>;
+PROCEDURE [STDOUT] out : IOChannel <*INLINE*>;
 PROCEDURE err : IOChannel <*INLINE*>; (* for use by RTS *)
 PROCEDURE SetStdIn ( chan : IOChannel; VAR status : IOStatus );
 PROCEDURE SetStdOut ( chan : IOChannel; VAR status : IOStatus );
