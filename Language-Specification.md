@@ -1,5 +1,7 @@
 # Language Specification #
 
+Below is the online version of the [Language Specification PDF](https://github.com/m2sf/PDFs/blob/master/M2BSK%20Language%20Description.pdf).
+
 ### [Chapter 1 : Lexical Entities](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(1)-:-Lexical-Entities)
 ### [Chapter 2 : Compilation Units and Scopes](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(2)-:-Compilation-Units-and-Scopes)
 ### [Chapter 3 : Constants, Variables and Aliases](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(3)-:-Constants,-Variables-and-Aliases)
