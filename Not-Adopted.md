@@ -27,9 +27,9 @@ str := 'Fred said "' & "I don't know" & '".\n';
 ### Conditional Compilation ###
 
 ```modula-2
-<*IF arch = x86*>
+<*IF arch = arm64*>
 (* code *)
-<*ELIF arch = arm*>
+<*ELIF arch = x86*>
 (* code *)
 ...
 <*ENDIF*>
