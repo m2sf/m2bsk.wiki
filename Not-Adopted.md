@@ -52,20 +52,23 @@ This will be revisited in the future.
 ### Procedure Local Exception Handling ###
 
 ```modula-2
-PROCEDURE Foo;
+PROCEDURE Foo : Status;
+VAR status : Status;
 BEGIN
-  Step1(status);
+  Step1;
   IF status = Status.Failure THEN BAIL(1) END;
-  Step2(status);
+  Step2;
   IF status = Status.Failure THEN BAIL(2) END;
-  Step3(status);
+  Step3;
   IF status = Status.Failure THEN BAIL(3) END;
   (* procedure returns here *)
+  RETURN Status.Success
 BAILOUT
 | 3 : UndoStep3;
 | 2 : UndoStep2;
 | 1 : UndoStep1;
-(* procedure exits here *)
+  (* procedure exits here *)
+  RETURN Status.Failure
 END Foo;
 ```
 
