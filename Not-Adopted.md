@@ -12,7 +12,7 @@ Rejected due to exponentiation being right associative, which makes implementati
 
 Rejected due to lack of clarity. The ampersand symbol `&` was chosen because it is less ambiguous.
 
-### Using // as Quotation Delimiter ###
+### Using // as Quote Alternative ###
 
 ```modula-2
 str := //Fred said "I don't know".\n//;
