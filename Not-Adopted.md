@@ -24,6 +24,19 @@ Rejected because string literals containing both single and double quotes can be
 str := 'Fred said "' & "I don't know" & '".\n';
 ```
 
+### Conditional Compilation ###
+
+```modula-2
+<*IF arch = x86*>
+(* code *)
+<*ELIF arch = arm*>
+(* code *)
+...
+<*ENDIF*>
+```
+
+Rejected because it creates unreadable and unmaintainable source code. Architecture or platform specific variants should ALWAYS be furnished as separate architecture or platform specific library modules. These can easily be generated from a common source template and then be chosen accordingly by the build system.
+
 ### Multiple Function Results ###
 
 ```modula-2
