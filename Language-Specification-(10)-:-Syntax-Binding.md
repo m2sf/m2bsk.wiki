@@ -7,8 +7,8 @@ procedureHeader :=
   PROCEDURE ( '[' bindingSpecifier ']')? procedureSignature ;
 
 bindingSpecifier :=
-  NEW ( '+' | '#' )? | RETAIN | RELEASE |
-  READ ( '*' )? | WRITE ( '#' )? | bindableIdent ;
+  NEW ( ARGLIST | CAPACITY )? | RETAIN | RELEASE |
+  READ NEW? | WRITE ( '#' )? | bindableIdent ;
 
 bindableIdent := Pervasive | Primitive ;
 ```
@@ -65,7 +65,7 @@ Foo.New(foo);
 An ADT module `Foo` with the binding
 
 ```Modula-2
-PROCEDURE [NEW+] NewWithArgs ( VAR p : Foo; initVal : ARGLIST OF Value );
+PROCEDURE [NEW ARGLIST] NewWithArgs ( VAR p : Foo; initVal : ARGLIST OF Value );
 ```
 bind ADT library procedure `Foo.NewWithArgs()` to the `NEW` statement in respect of type `Foo`.
 
@@ -91,7 +91,7 @@ Foo.NewWithArgs(foo, a, b, c);
 An ADT module `Foo` with a binding
 
 ```Modula-2
-PROCEDURE [NEW#] NewWithCapacity ( VAR p : Foo; capacity : LONGCARD );
+PROCEDURE [NEW CAPACITY] NewWithCapacity ( VAR p : Foo; capacity : LONGCARD );
 ```
 binds ADT library procedure `Foo.NewWithCapacity()` to the `NEW` statements in respect of type `Foo`.
 
@@ -166,7 +166,7 @@ Foo.Release(foo);
 
 Statement `READ` has two associated bindings.
 * `[READ]` bindings are used to generate calls for **plain** designators in a `READ` statement
-* `[READ*]` bindings are used to generate calls for `NEW`-prefixed designators in a `READ` statement
+* `[READ NEW]` bindings are used to generate calls for `NEW`-prefixed designators in a `READ` statement
 
 An IO module `FooIO` with a binding
 
@@ -179,7 +179,7 @@ Any plain designator of type `Foo` within a `READ` statement will then generate 
 
 An IO module `FooIO` with a binding
 ```Modula-2
-PROCEDURE [READ*] ReadNew ( chan : IOChannel; VAR ptr : Foo ); (* Foo is a pointer type *)
+PROCEDURE [READ NEW] ReadNew ( chan : IOChannel; VAR ptr : Foo ); (* Foo is a pointer type *)
 ```
 binds IO library procedure `ReadNew()` to the `READ` statement in respect of pointer type `Foo`.
 
@@ -231,7 +231,7 @@ BazIO.Read(StdIO.in(), baz); BamIO.ReadNew(StdIO.in(), bam);
 
 Statement `WRITE` has two associated bindings.
 * `[WRITE]` bindings are used to generate calls for **unformatted** output values in a `WRITE` statement
-* `[WRITE#]` bindings are used to generate calls for **formatted** output values in a `WRITE` statement
+* `[WRITE #]` bindings are used to generate calls for **formatted** output values in a `WRITE` statement
 
 An IO module `FooIO` with a binding
 ```Modula-2
@@ -244,7 +244,7 @@ Any unformatted output value of type `Foo` within a `WRITE` statement will then 
 
 An IO module `FooIO` with a binding
 ```Modula-2
-PROCEDURE [WRITE#] WriteF ( chan : IOChannel; CONST fmtStr : ARRAY OF CHAR; value : Foo );
+PROCEDURE [WRITE #] WriteF ( chan : IOChannel; CONST fmtStr : ARRAY OF CHAR; value : Foo );
 ```
 binds IO library procedure `WriteF()` to the `WRITE` statement in respect of type `Foo`.
 
