@@ -1,23 +1,23 @@
 # Types #
 
-A type is a classification of units of data that determines storage representation, value range and semantics. A type may be instituted within definition, implementation and program modules. The syntax of type definition and declaration clauses differs slightly.
+A type is a classification of units of data that determines storage representation, value range and semantics. Type declarations may be placed in interface modules, type definitions in implementation and program modules.
 
 ## Type Institution ##
 
 ### Type Definition ###
 
-A type definition may specify any type except indeterminate types.
+A type declaration may specify any type except indeterminate types.
 
 ```antlr
-typeDefClause := TYPE ( typeDefinition ’;’ )+ ;
-typeDefinition :=
-  ident ’=’ ( aliasType | derivedType | subrangeType | enumType |
-  setType | arrayType | recordType | pointerType | procedureType ) ;
+typeDeclarationClause := TYPE ( typeDeclaration ’;’ )+ ;
+typeDeclaration :=
+  ident ’=’ ( aliasType | derivedType | subrangeType | enumType | setType |
+    arrayType | recordType | opaqueType | pointerType | procedureType ) ;
 ```
 
-### Type Declaration ###
+### Type Definition ###
 
-A type declaration may specify any type except opaque pointer types.
+A type definition may specify any type except opaque types.
 
 ```antlr
 typeDeclClause := TYPE ( typeDeclaration ’;’ )+ ;
