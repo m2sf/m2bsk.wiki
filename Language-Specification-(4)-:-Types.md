@@ -191,37 +191,39 @@ There are two kinds: (1) static opaque types and (2) opaque pointer types.
 
 ### Static Opaque Types ###
 
-A static opaque type is an opaque type that permits static allocation of instances of the type. To facilitate static allocation, the allocation size must be specified in the type's definition clause.
+A static opaque type is an opaque type that permits static allocation of instances of the type.
+To facilitate static allocation, the allocation size must be specified in the type's declaration clause.
+The declaration is placed in an interface module.
 
 ```antlr
-staticOpaqueTypeDefinition := TYPE ident '=' OPAQUE '[' allocSize ']' ;
+staticOpaqueTypeDeclaration := TYPE ident '=' OPAQUE '[' allocSize ']' ;
 alias allocSize = constExpression ; /* specified in octets */
 ```
 
-A matching declaration must be placed in the corresponding implementation module.
+A matching definition must be placed in the corresponding implementation module.
 
 ```antlr
-staticOpaqueTypeCompletion := TYPE ident '=' OCTETSEQ '[' valueCount ']' ;
+staticOpaqueTypeCompletion := TYPE ident '=' privateType ;
 ```
 
-where the type identifier and allocation size in the declaration match those in the definition.
+where the type identifier and allocation size of the definition match those of the declaration.
 
  
 ### Opaque Pointer Types ###
 
-An opaque type is a pointer type whose name is public but whose target type is hidden. Its definition is placed in a definition module.
+An opaque type is a pointer type whose name is public but whose target type is hidden. Its declaration is placed in an interface module.
 
 ```antlr
-opaquePointerTypeDefinition := TYPE ident '=' OPAQUE POINTER ;
+opaquePointerTypeDefinition := TYPE ident '=' OPAQUE ;
 ```
 
-A matching declaration specifying the target type must be placed in the corresponding implementation module.
+A matching definition specifying the target type must be placed in the corresponding implementation module.
 
 ```antlr
 opaquePointerTypeCompletion := TYPE ident '=' POINTER TO ( determinateTarget | indeterminateTarget );
 ```
 
-where the type identifier in the declaration matches that in the definition.
+where the type identifier in of the definition matches that of the declaration.
 
 
 ## Procedure Types ##
