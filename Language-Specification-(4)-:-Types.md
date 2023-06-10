@@ -22,8 +22,8 @@ A type definition may specify any type except opaque types.
 ```antlr
 typeDefinitionClause := TYPE ( typeDefinition ’;’ )+ ;
 typeDefinition :=
-  ident ’=’ ( aliasType | derivedType | subrangeType | enumType |
-  setType | arrayType | recordType | privatePointerType | procedureType ) ;
+  ident ’=’ ( aliasType | derivedType | subrangeType | enumType | setType |
+    arrayType | recordType | privatePointerType | procedureType ) ;
 ```
 
 ## Alias Types ##
