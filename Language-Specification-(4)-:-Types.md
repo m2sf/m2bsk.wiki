@@ -4,7 +4,7 @@ A type is a classification of units of data that determines storage representati
 
 ## Type Institution ##
 
-### Type Definition ###
+### Type Declaration ###
 
 A type declaration may specify any type except indeterminate types.
 
