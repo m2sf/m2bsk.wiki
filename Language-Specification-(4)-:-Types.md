@@ -108,7 +108,7 @@ A set type is a collection type that represents a mathematical set of unique fin
 setTypeInstitution := TYPE ident ’=’ SET OF enumTypeIdent ;
 ```
 
-The value type determines the finite values of the set type. Each value may be stored in the set at most once. Value constructor `{*}` denotes the universal set. The maximum number of elements in a set type is defined by constant `Impl.MaxSetElements`. Its value is implementation defined but must not be less than 128.
+The value type determines the finite values of the set type. Each value may be stored in the set at most once. Value constructor `{}` denotes the empty set. The maximum number of elements in a set type is defined by constant `Impl.MaxSetElements`. Its value is implementation defined but must not be less than 128.
 
 Enumerated values may be referenced unqualified when passed to procedures `INSERT` and `REMOVE`, in a membership test expression, within an explicitly typed structured value or within an untyped structured value in an assignment to a set, provided that the value type of the target set matches the enumeration type.
 
