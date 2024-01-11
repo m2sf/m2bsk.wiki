@@ -2,11 +2,11 @@
 
 ## Compilation Units ##
 
-Modula-2 programs and libraries consist of one or more compilation units called modules. A program consists of exactly one program `MODULE` and any number of library modules. A library module consists of a definition part, called a `DEFINITION` `MODULE`, and an optional implementation part, called an `IMPLEMENTATION` `MODULE`. The definition part defines the client interface of the library. The implementation part implements the library according to the interface. The implementation part is strictly accessible through its definition part only.
+Modula-2 programs and libraries consist of one or more compilation units called modules. A program consists of exactly one program `MODULE` and any number of library modules. A library module consists of an interface part, called an `INTERFACE` `MODULE`, and an optional implementation part, called an `IMPLEMENTATION` `MODULE`. The interface part specifies the client interface of the library. The implementation part implements the library according to the interface. The implementation part is strictly accessible through its interface part only.
 
 ## Identifier Visibility ##
 
-Identifiers that are predefined by the language are pervasive, that is, they are visible in every scope without import. Identifiers provided by a special built-in module are visible only within a scope into which they are explicitly imported. Identifiers defined within a definition module are visible within the definition module in which they are defined, within the corresponding implementation module and any scope into which they are imported. Identifiers declared within an implementation or program module are visible only within the scope in which they are declared.
+Identifiers that are predefined by the language are pervasive, that is, they are visible in every scope without import. Identifiers not predefined are visible within the scope in which they are declared or defined and any scope into which they are imported. Additionally, identifiers declared or defined within an interface module are also visible within the corresponding implementation module without import.
 
 ### Visibility of Constants and Aliases ###
 
@@ -50,7 +50,7 @@ A `FOR` statement scope does not overlap with its outer scope. It extends from t
 
 ## Import and Export ##
 
-Identifiers defined within a definition module are automatically exported for import and use by client modules. By contrast, program and implementation modules do not export any identifiers. An `IMPORT` directive may be used within any kind of module to explicitly import the identifiers exported by definition modules. A definition module does not implicitly re-export imported identifiers.
+Identifiers declared or defined within a definition module are automatically exported for import and use by client modules. By contrast, program and implementation modules do not export any identifiers. An `IMPORT` directive may be used within any kind of module to explicitly import the identifiers exported by definition modules. A definition module does not implicitly re-export imported identifiers.
 
 ```modula-2
 IMPORT FooLib, BarLib, BazLib;
@@ -122,4 +122,4 @@ The introduction of a name along with an associated specification of an entity i
 * definition
 * declaration
 
-A definition is an institution of interface of an entity, a declaration is an institution of implementation. However, in the case of constants, variables and types other than opaque types, interface and implementation are inseparable. For this reason, by convention, any institution within the definition part of a library module is called a definition and any institution within the implementation part of a library module is called a declaration.
+A definition is an institution of interface of an entity, a declaration is an institution of implementation. However, in the case of constants, variables and types other than opaque types, interface and implementation are inseparable. Any institution of a constant, variable or non-opaque type within an interface module is both a declaration and a definition at once.
