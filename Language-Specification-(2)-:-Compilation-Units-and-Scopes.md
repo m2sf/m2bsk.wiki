@@ -50,7 +50,7 @@ A `FOR` statement scope does not overlap with its outer scope. It extends from t
 
 ## Import and Export ##
 
-Identifiers declared or defined within a definition module are automatically exported for import and use by client modules. By contrast, program and implementation modules do not export any identifiers. An `IMPORT` directive may be used within any kind of module to explicitly import the identifiers exported by definition modules. A definition module does not implicitly re-export imported identifiers.
+Identifiers declared or defined within a interface module are automatically exported for import and use by client modules. By contrast, program and implementation modules do not export any identifiers. An `IMPORT` directive may be used within any kind of module to explicitly import the identifiers exported by interface modules. An interface module does not implicitly re-export imported identifiers.
 
 ```modula-2
 IMPORT FooLib, BarLib, BazLib;
@@ -86,7 +86,7 @@ alias reExport = ’+’ ;
 A library module that imports other modules for the sole purpose of re-export is called an import aggregator. The facility is called import aggregation. It is useful for importing multiple libraries with a single import directive.
 
 ```modula-2
-DEFINITION MODULE CharIO;
+INTERFACE MODULE CharIO;
 IMPORT SoleCharIO+, ArrayOfCharIO+; END CharIO.
 ```
 
@@ -104,7 +104,7 @@ WRITE "string: ", str; (* use of syntax bindings in ArrayOfCharIO *)
 An abstract data type library is a library that provides an abstract data type (ADT) whose identifier matches the identifier of its library module.
 
 ```modula-2
-DEFINITION MODULE String;
+INTERFACE MODULE String;
 TYPE String = OPAQUE POINTER;
 ```
 
