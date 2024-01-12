@@ -1,6 +1,6 @@
 # Types #
 
-A type is a classification of units of data that determines storage representation, value range and semantics. Type declarations may be placed in interface modules, type definitions in implementation and program modules.
+A type is a classification of units of data that determines storage representation, value range and semantics. A type is instituted using a type institution clause, which may be a type declaration or type definition.
 
 ## Type Institution ##
 
@@ -184,7 +184,7 @@ An instance of a pointer type may store any reference to a value of the target t
 
 ## Opaque Types ##
 
-An opaque type is a type whose structure is accessible within the implementation module that contains its declaration, but inaccessible within the corresponding definition module that contains its definition and as a consequence also inaccessible to any client module importing it.
+An opaque type is a type whose structure is accessible within the implementation module that contains its definition, but inaccessible within the corresponding interface module that contains its declaration and as a consequence also inaccessible to any client module importing it.
 
 There are two kinds: (1) static opaque types and (2) opaque pointer types.
 
