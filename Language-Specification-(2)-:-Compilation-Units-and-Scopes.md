@@ -6,7 +6,7 @@ Modula-2 programs and libraries consist of one or more compilation units called 
 
 ## Identifier Visibility ##
 
-Identifiers that are predefined in the language core are pervasive, that is, they are visible in every scope without import. Predefined identifiers that are provided by special modules are only visible within a scope into which they are imported. Identifiers not predefined are visible within the scope in which they are declared or defined and any scope into which they are imported. Additionally, identifiers declared or defined within an interface module are also visible within the corresponding implementation module without import.
+Identifiers that are predefined in the language core are pervasive, that is, they are visible in every scope without import. Predefined identifiers that are provided by special built-in modules are only visible within a scope into which they are imported. Identifiers not predefined are visible within the scope in which they are declared or defined and any scope into which they are imported. Additionally, identifiers declared or defined within an interface module are also visible within the corresponding implementation module without import.
 
 ### Visibility of Constants and Aliases ###
 
