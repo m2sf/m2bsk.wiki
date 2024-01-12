@@ -9,7 +9,7 @@ Libraries expanding placeholders in templates.
 ### StringTE, UniStringTE ###
 
 ```Modula-2
-DEFINITION MODULE <#StringTypeIdent#>TE;
+INTERFACE MODULE <#StringTypeIdent#>TE;
 IMPORT <#StringTypeIdent#>, Status;
 CONST MaxKeyLength = 32;
 TYPE Key = ARRAY MaxKeyLength OF CHAR;
@@ -35,7 +35,7 @@ Libraries for IO through regular expressions.
 ### CharRegexIO, UnicharRegexIO ###
 
 ```Modula-2
-DEFINITION MODULE <#TitlecasedCharTypeIdent#>RegexIO;
+INTERFACE MODULE <#TitlecasedCharTypeIdent#>RegexIO;
 IMPORT IOChannel, <#TitlecasedCharTypeIdent#>RegexNFA, RegexStatus;
 PROCEDURE SkipMatchingStr
   ( chan : IOChannel; nfa : <#TitlecasedCharTypeIdent#>RegexNFA; VAR status : RegexStatus );
@@ -56,7 +56,7 @@ Libraries for converting regular expressions between AWK and Modula-2.
 ### CharRegexConv, UnicharRegexConv ###
 
 ```Modula-2
-DEFINITION MODULE <#TitlecasedCharTypeIdent#>RegexConv;
+INTERFACE MODULE <#TitlecasedCharTypeIdent#>RegexConv;
 IMPORT <#StringTypeIdent#>, RegexStatus;
 PROCEDURE akwToM2 ( CONST awkRe : ARRAY OF <#CharTypeIdent#>; VAR status : RegexStatus ) : <#StringTypeIdent#>;
 PROCEDURE m2ToAwk ( CONST m2Re : ARRAY OF <#CharTypeIdent#>; VAR status : RegexStatus ) : <#StringTypeIdent#>;
@@ -72,7 +72,7 @@ File channels bypassing the `FileIO` abstraction layer.
 ### FPChannel ###
 
 ```Modula-2
-DEFINITION MODULE FPChannel;
+INTERFACE MODULE FPChannel;
 (* FilePtrIO Specific IO Channel Type *)
 IMPORT IOChannel, IOStatus, FileMode, IOSize, FilePtrIO;
 TYPE FPChannel = POINTER TO Descriptor;
@@ -107,7 +107,7 @@ END FPChannel.
 ### FDChannel ###
 
 ```Modula-2
-DEFINITION MODULE FDChannel;
+INTERFACE MODULE FDChannel;
 (* FileDescIO Specific IO Channel Type *)
 IMPORT IOChannel, IOStatus, FileMode, IOSize, FileDescIO;
 TYPE FDChannel = POINTER TO Descriptor;
@@ -141,7 +141,7 @@ END FDChannel.
 ### CharSet ###
 
 ```Modula-2
-DEFINITION MODULE CharSet;
+INTERFACE MODULE CharSet;
 CONST [TLIMIT] Capacity = ORD(TMAX(CHAR));
 TYPE CharSet = OPAQUE [Capacity DIV 8];
 (* element insertion and removal *)
@@ -164,7 +164,7 @@ END CharSet.
 ### CharSetIO ###
 
 ```Modula-2
-DEFINITION MODULE CharSetIO;
+INTERFACE MODULE CharSetIO;
 IMPORT CharSet, IOChannel;
 PROCEDURE [READ] Read ( chan : IOChannel; VAR value : CharSet );
 PROCEDURE [WRITE] Write ( chan : IOChannel; value : CharSet );
@@ -177,7 +177,7 @@ END CharSetIO.
 ### Quartet ###
 
 ```Modula-2
-DEFINITION MODULE QUARTET;
+INTERFACE MODULE QUARTET;
 TYPE QUARTET = [0..15] OF OCTET;
 END QUARTET.
 ```
@@ -185,7 +185,7 @@ END QUARTET.
 ### Septet ###
 
 ```Modula-2
-DEFINITION MODULE SEPTET;
+INTERFACE MODULE SEPTET;
 TYPE SEPTET = [0..127] OF OCTET;
 END SEPTET.
 ```
@@ -193,7 +193,7 @@ END SEPTET.
 ### POSINT ###
 
 ```Modula-2
-DEFINITION MODULE POSINT;
+INTERFACE MODULE POSINT;
 TYPE POSINT = [0..TMAX(INTEGER)] OF INTEGER;
 END POSINT.
 ```
@@ -201,7 +201,7 @@ END POSINT.
 ### LONGPOSINT ###
 
 ```Modula-2
-DEFINITION MODULE LONGPOSINT;
+INTERFACE MODULE LONGPOSINT;
 TYPE LONGPOSINT = [0..TMAX(LONGINT)] OF LONGINT;
 END LONGPOSINT.
 ```
@@ -211,7 +211,7 @@ END LONGPOSINT.
 ### Legacy ###
 
 ```Modula-2
-DEFINITION MODULE Legacy;
+INTERFACE MODULE Legacy;
 (* primarily for documentation, actual use is discouraged *)
 PROCEDURE CAP ( ch : CHAR ) : CHAR; (* better: replace with Char.toUpper() *)
 PROCEDURE FLOAT ( i : INTEGER ) : REAL; (* better: replace with i::REAL *)
@@ -233,7 +233,7 @@ Built-in module `ATOMIC` provides type-safe atomic operations. Its provision is 
 ### ATOMIC ###
 
 ```Modula-2
-DEFINITION MODULE ATOMIC; (* OPTIONAL *)
+INTERFACE MODULE ATOMIC; (* OPTIONAL *)
 (* Atomic Operations *)
 TYPE OPERATION =
   ( SWAP,    (* atomic swap *)
@@ -290,7 +290,7 @@ Built-in module `ASSEMBLER` provides a target dependent inline assembler facilit
 ### ASSEMBLER ###
 
 ```Modula-2
-DEFINITION MODULE ASSEMBLER; (* OPTIONAL *)
+INTERFACE MODULE ASSEMBLER; (* OPTIONAL *)
 (* This module provides access to CPU registers and a raw machine code
  * inline facility. Use of this module is unsafe and non−portable.
  * All facilities are optional, subject to the following constraints:
