@@ -9,7 +9,7 @@ Group IO aggregators are modules that import and re-export the IO library module
 IO aggregator `PervasiveIO` imports and re-exports the IO library modules for the pervasive types.
 
 ```Modula-2
-DEFINITION MODULE PervasiveIO;
+INTERFACE MODULE PervasiveIO;
 IMPORT BooleanIO+, CharIO+, UnicharIO+,
   OctetIO+, CardinalIO+, LongCardIO+, IntegerIO+, LongIntIO+, RealIO+, LongRealIO+;
 END PervasiveIO.
@@ -20,7 +20,7 @@ END PervasiveIO.
 IO aggregator `MachineTypeIO` imports and re-exports the IO library modules for the machine types.
 
 ```Modula-2
-DEFINITION MODULE MachineTypeIO;
+INTERFACE MODULE MachineTypeIO;
 IMPORT ByteIO+, WordIO+, LongWordIO+, AddressIO+;
 END MachineTypeIO.
 ```
@@ -37,7 +37,7 @@ The IO aggregator for a given type `T` may be generated from the template* below
 
 Common template for pervasive types and machine types
 ```Modula-2
-DEFINITION MODULE <#TitleCasedTypeIdent#>IO;
+INTERFACE MODULE <#TitleCasedTypeIdent#>IO;
 IMPORT Sole<#TypeIdent#>IO+, Array<#TypeIdent#>IO+;
 END <#TitleCasedTypeIdent#>IO.
 ```
@@ -57,7 +57,7 @@ The interface of a value IO module for a given type `T` may be generated from on
 
 Template for pervasive types
 ```Modula-2
-DEFINITION MODULE Sole<#TitleCasedTypeIdent#>IO;
+INTERFACE MODULE Sole<#TitleCasedTypeIdent#>IO;
 IMPORT IOChannel;
 PROCEDURE [READ] Read ( chan : IOChannel; VAR value : <#TypeIdent#> );
 PROCEDURE [WRITE] Write ( chan : IOChannel; value : <#TypeIdent#> );
@@ -67,7 +67,7 @@ END Sole<#TitleCasedTypeIdent#>IO.
 
 Template for machine types
 ```Modula-2
-DEFINITION MODULE Sole<#TitleCasedTypeIdent#>IO;
+INTERFACE MODULE Sole<#TitleCasedTypeIdent#>IO;
 IMPORT UNSAFE, IOChannel;
 PROCEDURE [READ] Read ( chan : IOChannel; VAR value : UNSAFE.<#TypeIdent#> );
 PROCEDURE [WRITE] Write ( chan : IOChannel; value : UNSAFE.<#TypeIdent#> );
@@ -88,7 +88,7 @@ The interface of an array IO module for a given type `T` may be generated from o
 
 Template for pervasive types
 ```Modula-2
-DEFINITION MODULE ArrayOf<#TitleCasedTypeIdent#>IO;
+INTERFACE MODULE ArrayOf<#TitleCasedTypeIdent#>IO;
 IMPORT IOChannel;
 PROCEDURE [READ] Read ( chan : IOChannel; VAR array : ARRAY OF <#TypeIdent#> );
 PROCEDURE [WRITE] Write ( chan : IOChannel; CONST array : ARRAY OF <#TypeIdent#> );
@@ -99,7 +99,7 @@ END ArrayOf<#ModuleIdent#>IO.
 
 Template for machine types
 ```Modula-2
-DEFINITION MODULE ArrayOf<#TitleCasedTypeIdent#>IO;
+INTERFACE MODULE ArrayOf<#TitleCasedTypeIdent#>IO;
 IMPORT UNSAFE, IOChannel;
 PROCEDURE [READ] Read ( chan : IOChannel; VAR array : ARRAY OF UNSAFE.<#TypeIdent#> );
 PROCEDURE [WRITE] Write ( chan : IOChannel; CONST array : ARRAY OF UNSAFE.<#TypeIdent#> );
@@ -113,7 +113,7 @@ END ArrayOf<#TitleCasedTypeIdent#>IO.
 ### StdIO ###
 
 ```Modula-2
-DEFINITION MODULE StdIO;
+INTERFACE MODULE StdIO;
 IMPORT IOChannel, IOStatus;
 PROCEDURE [STDIN] in : IOChannel <*INLINE*>;
 PROCEDURE [STDOUT] out : IOChannel <*INLINE*>;
@@ -127,7 +127,7 @@ END StdIO.
 ### IOChannel ###
 
 ```Modula-2
-DEFINITION MODULE IOChannel;
+INTERFACE MODULE IOChannel;
 (* Generic IO Channel Type *)
 IMPORT IOStatus, IOAccessMode, IOSize;
 TYPE IOChannel = POINTER TO Descriptor;
@@ -157,7 +157,7 @@ END IOChannel.
 ### IOSize ###
 
 ```Modula-2
-DEFINITION MODULE IOSize;
+INTERFACE MODULE IOSize;
 TYPE IOSize = ALIAS OF LONGCARD;
 END IOSize.
 ```
@@ -167,7 +167,7 @@ On systems where the maximum file size exceeds `LONGCARD`, type `IOSize` may be 
 ### IOAccessMode ###
 
 ```Modula-2
-DEFINITION MODULE IOAccessMode;
+INTERFACE MODULE IOAccessMode;
 (* IO Access Mode Common to all Channel Drivers *)
 CONST
   RO = { Flags.Read };
@@ -183,7 +183,7 @@ END IOAccessMode.
 ### FileChannel ###
 
 ```Modula-2
-DEFINITION MODULE FileChannel;
+INTERFACE MODULE FileChannel;
 (* FileIO Specific IO Channel Type *)
 IMPORT IOChannel, IOStatus, FileMode, IOSize, FileIO;
 TYPE FileChannel = POINTER TO Descriptor;
@@ -215,7 +215,7 @@ END FileChannel.
 ### FileIO ###
 
 ```Modula-2
-DEFINITION MODULE FileIO; (* Abstract Low-Level File IO *)
+INTERFACE MODULE FileIO; (* Abstract Low-Level File IO *)
 IMPORT IOSize, IOStatus, FileMode;
 TYPE File = OPAQUE POINTER; FilePos = ALIAS OF IOSize;
 PROCEDURE defaultInFile : File;
@@ -255,7 +255,7 @@ END FileIO.
 ### IOStatus ###
 
 ```Modula-2
-DEFINITION MODULE IOStatus;
+INTERFACE MODULE IOStatus;
 IMPORT Status, StatusCode;
 TYPE IOStatus = RECORD ( Status )
   (* inherits failed : BOOLEAN *)
@@ -267,7 +267,7 @@ END IOStatus.
 ### IOStatusCode ###
 
 ``` Modula-2
-DEFINITION MODULE IOStatusCode;
+INTERFACE MODULE IOStatusCode;
 IMPORT StatusCode;
 TYPE IOStatusCode =
   ( +StatusCode,            (* inherits Success and Failure       *)
@@ -299,7 +299,7 @@ END IOStatusCode.
 ### FileMode ###
 
 ```Modula-2
-DEFINITION MODULE FileMode;
+INTERFACE MODULE FileMode;
 IMPORT IOAccessMode;
 CONST
   RO = { Flags.Read };
@@ -324,7 +324,7 @@ END FileMode.
 ### DecimalSep ###
 
 ```Modula-2
-DEFINITION MODULE DecimalSep;
+INTERFACE MODULE DecimalSep;
 (* Used for Formatted Output *)
 TYPE Mode = ( Comma, Point );
 PROCEDURE mode : Mode;
@@ -336,7 +336,7 @@ END DecimalSep.
 ### Tabulator ###
 
 ```Modula-2
-DEFINITION MODULE Tabulator; (* "\t" *)
+INTERFACE MODULE Tabulator; (* "\t" *)
 TYPE Range = [0..80] OF CARDINAL;
 PROCEDURE width : Range;
 PROCEDURE SetWidth ( width : Range );
@@ -346,7 +346,7 @@ END Tabulator. (* default setting is 0 *)
 ### NewLine ###
 
 ```Modula-2
-DEFINITION MODULE NewLine; (* "\n" *)
+INTERFACE MODULE NewLine; (* "\n" *)
 TYPE Mode = ( LF, CR, CRLF );
 PROCEDURE mode : Mode;
 PROCEDURE SetMode ( mode : Mode );
@@ -358,7 +358,7 @@ END NewLine. (* OS dependent default *)
 ### FilePtrIO ###
 
 ```Modula-2
-DEFINITION MODULE FilePtrIO; (* Low-Level File IO *)
+INTERFACE MODULE FilePtrIO; (* Low-Level File IO *)
 IMPORT IOSize, IOStatus, FileMode;
 CONST DefaultBufferSize = 1024*16; (*16 KOctets*)
 TYPE File = OPAQUE POINTER; FilePos = ALIAS OF IOSize;
@@ -402,7 +402,7 @@ END FilePtrIO.
 ### FileDescIO ###
 
 ```Modula-2
-DEFINITION MODULE FileDescIO; (* Low-Level File IO *)
+INTERFACE MODULE FileDescIO; (* Low-Level File IO *)
 IMPORT IOSize, IOStatus, FileMode;
 CONST InvalidFile = -1;
 TYPE File = INTEGER;
