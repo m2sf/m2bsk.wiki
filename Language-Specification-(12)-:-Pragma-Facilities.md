@@ -55,7 +55,7 @@ privateToPragma := ’<*’ PRIVATETO '=' identList ’*>’ ;
 DEFINITION MODULE Filesys0 <*PRIVATETO=Filesys*>;
 ```
 
-#### Pragma FFI ####
+### Pragma FFI ###
 An `FFI` pragma may follow the module identifier in the header of a definition module and establishes the calling
 convention of the specified foreign API, language and its execution environment for the module.
 
@@ -71,7 +71,7 @@ DEFINITION MODULE CStdIO <*FFI="C"*>;
 ```
 
 
-#### Pragma FFIDENT ####
+### Pragma FFIDENT ###
 
 An `FFIDENT` pragma may follow the identifier of a constant, type, variable, procedure or function definition or
 declaration to map the identifier to the foreign API identifier specified in the pragma body.
@@ -89,7 +89,7 @@ PROCEDURE PasteVirtualDisplay <*FFIDENT="SMG$PASTE_VIRTUAL_DISPLAY"*>
 ```
 
 
-### Implementation Defined Pragmas ###
+## Implementation Defined Pragmas ##
 
 Implementation defined pragmas are specific to a language processor and should therefore be ignored by other language processors. An implementation defined pragma may be preceded with an implementation specific prefix in order to distinguish it from other implementation defined pragmas for other processors that may use the same pragma symbol. When a processor does not understand an implementation defined pragma it will emit an informational, warning, error or fatal error message depending on the pragma’s message mode suffix.
 
