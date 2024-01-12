@@ -4,7 +4,7 @@
 
 ### Status ###
 ```Modula-2
-DEFINITION MODULE Status;
+INTERFACE MODULE Status;
 (* Status Root Type *)
 TYPE Status = RECORD ( NIL )
   failed : BOOLEAN
@@ -14,7 +14,7 @@ END Status.
 
 ### StatusCode ###
 ```Modula-2
-DEFINITION MODULE StatusCode;
+INTERFACE MODULE StatusCode;
 (* Status−Code Base Type *)
 TYPE StatusCode = ( Success, Failure );
 END StatusCode.
@@ -24,7 +24,7 @@ END StatusCode.
 
 ### ISO646 ###
 ```Modula-2
-DEFINITION MODULE ISO646;
+INTERFACE MODULE ISO646;
 CONST (* Control Codes *)
   NUL=0u0; SOH=0u1; STX=0u2; ETX=0u3; EOT=0u4; ENQ=0u5; ACK=0u6; BEL=0u7; BS=0u8; TAB=0u9; LF=0u0A;
   VT=0u0B; FF=0u0C; CR=0u0D; SO=0u0E; SI=0u0F; DLE=0u10; DC1=0u11; DC2=0u12; DC3=0u13; DC4=0u14; NAK=0u15;
@@ -43,7 +43,7 @@ END ISO646.
 
 ### Char, Unichar ###
 ```Modula-2
-DEFINITION MODULE <#TitlecasedCharTypeIdent#>;
+INTERFACE MODULE <#TitlecasedCharTypeIdent#>;
 PROCEDURE isDigit ( ch : <#CharTypeIdent#> ) : BOOLEAN; (* any digit *)
 PROCEDURE isLetter ( ch : <#CharTypeIdent#> ) : BOOLEAN; (* any letter *)
 PROCEDURE isLower ( ch : <#CharTypeIdent#> ) : BOOLEAN; (* any lowercase letter *)
@@ -68,7 +68,7 @@ Library collation tables contain the collation indices for characters in range `
 
 ### AsciiCollation ###
 ```Modula-2
-DEFINITION MODULE AsciiCollation;
+INTERFACE MODULE AsciiCollation;
 (* ASCII Collation Order *)
 CONST [COLLATION] Order = { 0..94 }; (* 95 values *)
 END AsciiCollation.
@@ -91,7 +91,7 @@ END EbcdicCollation.
 Template for dynamic string libraries `String` and `UniString`.
 
 ```Modula-2
-DEFINITION MODULE <#StringTypeIdent#>;
+INTERFACE MODULE <#StringTypeIdent#>;
 TYPE <#StringTypeIdent#> = OPAQUE POINTER;
 CONST [TLIMIT] CapacityLimit = 0;
 PROCEDURE [NEW] New ( VAR s : <#StringTypeIdent#> );
@@ -116,7 +116,7 @@ Replace `<#StringTypeIdent#>` with `String` or `UniString`, and `<#CharTypeIdent
 Template for arbitrary dynamic key-value storage libraries.
 
 ```Modula-2
-DEFINITION MODULE <#TypeIdent#>;
+INTERFACE MODULE <#TypeIdent#>;
 TYPE <#TypeIdent#> = OPAQUE POINTER;
 CONST [TLIMIT] CapacityLimit = 0;
 PROCEDURE [NEW] New ( VAR dict : <#TypeIdent#> );
@@ -143,7 +143,7 @@ Replace `<#TypeIdent#>` with desired name, `<#KeyTypeIdent#>` with key type and 
 Template* for `CARDINAL` and `LONGCARD` math libraries `CardinalMath` and `LongCardMath`.
 
 ```Modula-2
-DEFINITION MODULE <#TitlecasedTypeIdent#>Math;
+INTERFACE MODULE <#TitlecasedTypeIdent#>Math;
 PROCEDURE power ( n, exponent : <#TypeIdent#> ) : <#TypeIdent#>; (* n to the power of exponent *)
 PROCEDURE digitCount ( n : <#TypeIdent#> ) : CARDINAL; (* number of digits of n in decimal notation *)
 END <#TitlecasedTypeIdent#>Math.
@@ -154,7 +154,7 @@ END <#TitlecasedTypeIdent#>Math.
 Template* for `INTEGER` and `LONGINT` math libraries `IntegerMath` and `LongIntMath`.
 
 ```Modula-2
-DEFINITION MODULE <#TitlecasedTypeIdent#>Math;
+INTERFACE MODULE <#TitlecasedTypeIdent#>Math;
 PROCEDURE fdiv ( a, n : <#TypeIdent#> ) : <#TypeIdent#>; (* floored integer division *)
 PROCEDURE fmod ( a, n : <#TypeIdent#> ) : <#TypeIdent#>; (* modulus of floored integer division *)
 PROCEDURE tdiv ( a, n : <#TypeIdent#> ) : <#TypeIdent#>; (* truncated integer division *)
@@ -169,7 +169,7 @@ END <#TitlecasedTypeIdent#>Math.
 Template* for `REAL` and `LONGREAL` math libraries `RealMath` and `LongRealMath`.
 
 ```Modula-2
-DEFINITION MODULE <#TitlecasedTypeIdent#>Math;
+INTERFACE MODULE <#TitlecasedTypeIdent#>Math;
 CONST
   e = 2.7182818284590452353602874713526;
   pi = 3.1415926535897932384626433832795;
@@ -204,7 +204,7 @@ The storage library binds allocation and deallocation procedures to primitives `
 ### Storage ###
 
 ```Modula-2
-DEFINITION MODULE Storage;
+INTERFACE MODULE Storage;
 (* Allocates memory block of <size> octets and passes its address back in p. *)
 PROCEDURE [ALLOC] Allocate ( VAR p : CAST ADDRESS; size : LONGCARD );
 (* Deallocates memory block pointed to by p and passes NIL back in p. *)
@@ -244,7 +244,7 @@ Letter := ’a’ .. ’z’ | ’A’ .. ’Z’ ;
 ### Regex ###
 
 ```Modula-2
-DEFINITION MODULE Regex;
+INTERFACE MODULE Regex;
 IMPORT CharRE+, UnicharRE+;
 END Regex.
 ```
@@ -252,7 +252,7 @@ END Regex.
 ### CharRE, UnicharRE ###
 
 ```Modula-2
-DEFINITION MODULE <#TitlecasedCharTypeIdent#>RE;
+INTERFACE MODULE <#TitlecasedCharTypeIdent#>RE;
 PROCEDURE matches ( CONST str, re : ARRAY OF <#CharTypeIdent#> ) : BOOLEAN;
 END <#TitlecasedCharTypeIdent#>RE.
 ```
@@ -261,7 +261,7 @@ Replace `<#CharTypeIdent#>` with `CHAR` / `UNICHAR` and `<#TitlecasedCharTypeIde
 ### StringRE, UniStringRE ###
 
 ```Modula-2
-DEFINITION MODULE <#StringTypeIdent#>RE;
+INTERFACE MODULE <#StringTypeIdent#>RE;
 IMPORT <#StringTypeIdent#>;
 PROCEDURE matches ( CONST str : String; CONST re : ARRAY OF <#CharTypeIdent#> ) : BOOLEAN;
 END <#StringTypeIdent#>RE.
@@ -271,7 +271,7 @@ Replace `<#CharTypeIdent#>` with `CHAR` / `UNICHAR` and `<#StringTypeIdent#>` wi
 ### CharRegexNFA, UnicharRegexNFA ###
 
 ```Modula-2
-DEFINITION MODULE <#TitlecasedCharTypeIdent#>RegexNFA;
+INTERFACE MODULE <#TitlecasedCharTypeIdent#>RegexNFA;
 IMPORT RegexStatus, RegexStatusCode, RegexNotification;
 TYPE <#TitlecasedCharTypeIdent#>RegexNFA : OPAQUE POINTER;
   NotificationHandler = PROCEDURE ( VAR (*notifiedEvent:*) RegexNotification;
@@ -290,7 +290,7 @@ Replace `<#CharTypeIdent#>` with `CHAR` / `UNICHAR`, and `<#TitlecasedCharTypeId
 ### RegexNotification ###
 
 ```Modula-2
-DEFINITION MODULE RegexNotification;
+INTERFACE MODULE RegexNotification;
 TYPE RegexNotification = ( SizeInfo, NoMatchInfo, IllegalChar, UnknownSynonym, AllocFailed );
 END RegexNotification.
 ```
@@ -298,7 +298,7 @@ END RegexNotification.
 ### RegexStatus ###
 
 ```Modula-2
-DEFINITION MODULE RegexStatus;
+INTERFACE MODULE RegexStatus;
 IMPORT Status, RegexStatusCode;
 TYPE RegexStatus = RECORD ( Status )
   code : RegexStatusCode
@@ -308,7 +308,7 @@ END RegexStatus.
 
 ### RegexStatusCode ###
 ```Modula-2
-DEFINITION MODULE RegexStatusCode;
+INTERFACE MODULE RegexStatusCode;
 IMPORT StatusCode;
 TYPE RegexStatusCode =
   ( +StatusCode, InvalidExpr, InvalidStr, InvalidNFA, StackFull, AllocFailed );
@@ -320,7 +320,7 @@ END RegexStatusCode.
 ### Hash32, UniHash32 ###
 
 ```Modula-2
-DEFINITION MODULE <#LibIdent#>;
+INTERFACE MODULE <#LibIdent#>;
 CONST KeyBits = 32;
 TYPE Key = OPAQUE [KeyBits DIV 8];
 (* functions for incremental hashing *)
@@ -337,7 +337,7 @@ Replace `<#LibIdent#>` with `Hash32` / `UniHash32` and `<#CharTypeIdent#>` with 
 ### Hash64, UniHash64 ###
 
 ```Modula-2
-DEFINITION MODULE <#LibIdent#>;
+INTERFACE MODULE <#LibIdent#>;
 CONST KeyBits = 64;
 TYPE Key = OPAQUE [KeyBits DIV 8];
 (* functions for incremental hashing *)
@@ -356,7 +356,7 @@ Replace `<#LibIdent#>` with `Hash64` / `UniHash64` and `<#CharTypeIdent#>` with 
 ### Filesys ###
 
 ```Modula-2
-DEFINITION MODULE Filesys;
+INTERFACE MODULE Filesys;
 IMPORT DateTime, IOSize, FilesysStatus, FilesysStatusCode;
 TYPE Status = ALIAS OF FilesysStatus; TYPE StatusCode = ALIAS OF FilesysStatusCode;
 TYPE Attribute = ( Readable, Writable, Executable, Directory, Other );
@@ -383,7 +383,7 @@ END Filesys.
 ### FilesysStatus ###
 
 ```Modula-2
-DEFINITION MODULE FilesysStatus;
+INTERFACE MODULE FilesysStatus;
 IMPORT Status;
 TYPE FilesysStatus = RECORD ( Status )
   code : FilesysStatusCode
@@ -394,7 +394,7 @@ END FilesysStatus.
 ### FilesysStatusCode ###
 
 ```Modula-2
-DEFINITION MODULE FilesysStatusCode;
+INTERFACE MODULE FilesysStatusCode;
 IMPORT StatusCode;
 TYPE FilesysStatusCode =
   ( +StatusCode, (* inherits Success and Failure *)
@@ -416,7 +416,7 @@ END FilesysStatusCode.
 ### RTS ###
 
 ```Modula-2
-DEFINITION MODULE RTS;
+INTERFACE MODULE RTS;
 TYPE Fault = ( DivByZero, DerefNil, NotRefCounted, InvalidAccessor, TypeOverflow,
   IndexOutOfBounds, CapacityExceeded, StackOverflow, OutOfMemory, LibAbort, UserAbort );
 TYPE NotificationHandler = PROCEDURE ( VAR (*PC*) UNSAFE.ADDRESS; VAR (*SP*) UNSAFE.ADDRESS );
@@ -439,7 +439,7 @@ END RTS.
 ### System ###
 
 ```Modula-2
-DEFINITION MODULE System;
+INTERFACE MODULE System;
 IMPORT Newline, DateTime;
 CONST MaxOSNameLength = 65; (* POSIX.1−2001 *)
   MaxHostnameLength = 255; (* RFC 1123 *)
@@ -460,7 +460,7 @@ END System.
 ### OSUsrEnv ###
 
 ```Modula-2
-DEFINITION MODULE OSUsrEnv;
+INTERFACE MODULE OSUsrEnv;
 IMPORT DateTime;
 PROCEDURE GetCWD ( VAR dirStr : ARRAY OF CHAR ); (* get current working directory *)
 PROCEDURE SetCWD ( CONST dirStr : ARRAY OF CHAR ); (* set current working directory *)
@@ -480,7 +480,7 @@ END OSUsrEnv.
 ### DateTime ###
 
 ```Modula-2
-DEFINITION MODULE DateTime; IMPORT INTEGER32;
+INTERFACE MODULE DateTime; IMPORT INTEGER32;
 CONST
   OneYear = { 1, 0, 0, 0, 0, 0, 0, 0 };
   OneMonth = { 0, 1, 0, 0, 0, 0, 0, 0 };
@@ -519,7 +519,7 @@ END DateTime.
 ### DateTimeIO ###
 
 ```Modula-2
-DEFINITION MODULE DateTimeIO;
+INTERFACE MODULE DateTimeIO;
 IMPORT DateTime, IOChannel;
 PROCEDURE [WRITE] Write ( chan : IOChannel; value : DateTime );
 PROCEDURE [WRITE#] Write ( chan : IOChannel; CONST fmtStr : ARRAY OF CHAR; value : DateTime );
@@ -533,7 +533,7 @@ Implementations targeting multiple architectures may require target-specific ver
 ### CARDINAL32 ###
 
 ```Modula-2
-DEFINITION MODULE CARDINAL32;
+INTERFACE MODULE CARDINAL32;
 TYPE CARDINAL32 = ALIAS OF <#32BitCardinal#>;
 END CARDINAL32.
 ```
@@ -541,7 +541,7 @@ END CARDINAL32.
 ### INTEGER32 ###
 
 ```Modula-2
-DEFINITION MODULE INTEGER32;
+INTERFACE MODULE INTEGER32;
 TYPE INTEGER32 = ALIAS OF <#32BitInteger#>;
 END INTEGER32.
 ```
