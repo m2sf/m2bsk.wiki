@@ -1,6 +1,6 @@
 # Statements #
 
-A statement represents a computation that causes a transformation of the computational state of a program. Statements are used for their effects only, they do not return values and they may not occur within expressions.
+A statement represents a computation that causes a transformation of the computational state of a program. Statements are used for their effects only, they do not return values and they may **not** occur within expressions.
 
 ## The Assignment Statement ##
 
@@ -9,7 +9,7 @@ The assignment statement is a value-mutator statement. It assigns a given value 
 ```antlr
 assignment := targetDesignator ’:=’ expression ;
 ```
-The designator is called the L-value and must be mutable. The expression is called the R-value and must be assignment compatible to the L-value. If these conditions are not met, a compile time error will occur. Assignment of constants `NIL`, `0u0` or `0` and calls to procedures containing such assignments must always be considered intentional and must **never** be subjected to dead store elimination!
+The designator is called the L-value and must be mutable. The expression is called the R-value and must be assignment compatible to the L-value. If these conditions are not met, a compile time error will occur. Assignment of constants `NIL`, `0u0` or `0` and calls to procedures containing such assignments must always be considered intentional and shall **not** be subjected to dead store elimination!
 
 
 ## The INC/DEC Statement ##
