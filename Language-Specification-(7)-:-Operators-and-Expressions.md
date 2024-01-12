@@ -19,7 +19,7 @@ Expressions are evaluated according to the precedence level and associativity of
 | `-`x    |&minus;      |arithmetic negation |none |unary  |prefix | 2|
 | x`-`y   |&minus;      |subtraction |left |binary |infix | 2|
 | `&`     |&#124;&#124; |concatenation |left |binary |infix | 2|
-| `\`     |&#8726;      |set difference |lef |binary |infix | 2|
+| `\`     |&#8726;      |set difference |left |binary |infix | 2|
 | `OR`    |&or;         |logical disjunction |left |binary |infix | 2|
 |         |             |           |                |       |         |            |
 | `*`     |&times; and &cap; |multiplication, set intersection |left |binary |infix | 3|
