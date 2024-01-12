@@ -3,7 +3,7 @@
 
 ## Constants ##
 
-A constant is an identifier that represents an immutable value determined at compile time. Its value is specified by a constant expression in its institution clause. A constant may be instituted within definition, implementation and program modules.
+A constant is an identifier that represents an immutable value determined at compile time. Its value is specified by a constant expression in its institution clause. A constant may be instituted within interface, implementation and program modules.
 
 ```antlr
 constDefinition := CONST ident ( ':' typeIdent )? ’=’ constExpression ;
@@ -14,7 +14,7 @@ The expression must be a constant expression and it may not be a module or type 
 
 ## Variables ##
 
-A variable is a named reference to a mutable value. It is always associated with a type and may only hold values of its type. The type is specified in its institution clause and is immutable. A variable may be instituted within definition, implementation and program modules. The syntax of definition and declaration clauses differs slightly.
+A variable is a named reference to a mutable value. It is always associated with a type and may only hold values of its type. The type is specified in its institution clause and is immutable. A variable may be instituted within interface, implementation and program modules. The syntax of definition and declaration clauses differs slightly.
 
 ### Variable Definition ###
 
@@ -24,7 +24,7 @@ A variable definition may define variables of named types only.
 varDefinition := VAR ( identList ’:’ typeIdent ’;’ )+ ;
 ```
 
-Variables defined in a definition module are always exported immutable. They are mutable within the corresponding implementation module but immutable in any other scope.
+Variables defined in an interface module are always exported immutable. They are mutable within the corresponding implementation module but immutable in any other scope.
 
 ### Variable Declaration ###
 
