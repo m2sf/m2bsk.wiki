@@ -4,7 +4,7 @@ A procedure is a sequence of statements associated with an identifier and it may
 
 ## Procedure Institution ##
 
-### Procedure Definition ###
+### Procedure Declaration ###
 
 A procedure declaration specifies a procedure header only.
 
