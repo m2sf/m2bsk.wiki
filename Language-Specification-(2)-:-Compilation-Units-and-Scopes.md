@@ -50,7 +50,7 @@ A `FOR` statement scope does not overlap with its outer scope. It extends from t
 
 ## Import and Export ##
 
-Identifiers declared or defined within a interface module are automatically exported for import and use by client modules. By contrast, program and implementation modules do not export any identifiers. An `IMPORT` directive may be used within any kind of module to explicitly import the identifiers exported by interface modules. An interface module does not implicitly re-export imported identifiers.
+Identifiers declared or defined within an interface module are automatically exported for import and use by client modules. By contrast, program and implementation modules do not export any identifiers. An `IMPORT` directive may be used within any kind of module to explicitly import the identifiers exported by interface modules. An interface module does not implicitly re-export imported identifiers.
 
 ```modula-2
 IMPORT FooLib, BarLib, BazLib;
