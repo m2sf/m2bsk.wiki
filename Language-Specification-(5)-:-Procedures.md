@@ -6,21 +6,21 @@ A procedure is a sequence of statements associated with an identifier and it may
 
 ### Procedure Definition ###
 
-A procedure definition specifies a procedure header only.
+A procedure declaration specifies a procedure header only.
 
 ```antlr
-alias procedureDefinition = procedureHeader ;
+alias procedureDeclaration = procedureHeader ;
 procedureHeader := PROCEDURE procedureSignature ;
 procedureSignature :=
   ident ( ’(’ formalParams ( ’;’ formalParams )* ’)’ )? ( ’:’ returnedType )? ;
 ```
 
-### Procedure Declaration ###
+### Procedure Definition ###
 
-A procedure declaration specifies a procedure header followed by a procedure body.
+A procedure definition specifies a procedure header followed by a procedure body.
 
 ```antlr
-procedureDeclaration := procedureHeader ’;’ block ident ;
+procedureDefinition := procedureHeader ’;’ block ident ;
 ```
 
 #### The Procedure Header ####
@@ -33,7 +33,7 @@ A procedure body consists of a local block followed by the procedure’s identif
 
 #### Formal Parameters ####
 
-Parameter declarations within the parameter list of a procedure header are called the procedure’s formal parameters. Formal parameters determine the number, order, type and passing convention of arguments that may be passed to a procedure when it is invoked.
+Parameter specified within the parameter list of a procedure header are called the procedure’s formal parameters. Formal parameters determine the number, order, type and passing convention of arguments that may be passed to a procedure when it is invoked.
 
 ```antlr
 formalParams := ( CONST | VAR )? identList ’:’ nonAttrFormalType ;
