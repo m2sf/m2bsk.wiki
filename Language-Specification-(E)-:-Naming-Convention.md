@@ -5,24 +5,24 @@
 Module identifiers always start with a capital letter.
 
 ```modula-2
-DEFINITION MODULE Foobar;
+INTERFACE MODULE Foobar;
 ```
 
 Multi-word module identifiers are in title case.
 
 ```modula-2
-DEFINITION MODULE FileSystem;
+INTERFACE MODULE FileSystem;
 ```
 A module identifier that coincides with a widely used acronym may be all-uppercase. However, as a general rule, the institution of all-uppercase identifiers should be avoided to prevent name conflicts with future reserved words and pervasive identifiers.
 
 ```modula-2
-DEFINITION MODULE ASCII;
+INTERFACE MODULE ASCII;
 ```
 
 The identifier of a module that follows the module-as-a-type paradigm should be a singular noun, describing the type that the module provides.
 
 ```modula-2
-DEFINITION MODULE String;
+INTERFACE MODULE String;
 
 TYPE String = OPAQUE POINTER;
 ```
@@ -30,13 +30,13 @@ TYPE String = OPAQUE POINTER;
 The identifier of a module that follows the module-as-a-manager paradigm should generally also be a singular noun, describing the management service the module provides.
 
 ```modula-2
-DEFINITION MODULE Console;
+INTERFACE MODULE Console;
 ```
 
 However, in some cases it may be preferable for a module that follows the module-as-a-manager paradigm to use an identifier that is a plural noun, if that better describes its service.
 
 ```modula-2
-DEFINITION MODULE CompilerOptions;
+INTERFACE MODULE CompilerOptions;
 ```
 
 The use of single-letter module identifiers is **strictly prohibited** except in unit tests.
@@ -94,7 +94,7 @@ TYPE AST = OPAQUE POINTER; (* Abstract Syntax Tree *)
 The identifier of the primary type provided by a module that follows the module-as-a-type paradigm should match the module identifier verbatim.
 
 ```modula-2
-DEFINITION MODULE String;
+INTERFACE MODULE String;
 
 TYPE String = OPAQUE POINTER;
 ```
