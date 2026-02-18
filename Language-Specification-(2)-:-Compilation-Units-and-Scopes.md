@@ -122,4 +122,4 @@ The introduction of a name along with an associated specification of an entity i
 * definition
 * declaration
 
-A definition is an institution of implementation of an entity, a declaration is an institution of interface. In the case of constants, variables and types other than opaque types, interface and implementation are inseparable. An institution of a constant, variable or non-opaque type within an interface module is both declaration and definition.
+A definition is an institution of implementation of an entity, a declaration is an institution of interface. In the case of constants, variables and types other than opaque types, interface and implementation are inseparable. An institution of a constant, variable or non-opaque type within an interface module is both definition and declaration.
