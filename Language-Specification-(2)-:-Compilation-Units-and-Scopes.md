@@ -117,7 +117,7 @@ VAR s : String; (* alias for String.String *)
 
 ## Institution ##
 
-The introduction of a name along with an associated specification of an entity is called institution. There are two kinds:
+The introduction of a name, possibly along with an associated specification of an entity is called institution. There are two kinds:
 
 * definition
 * declaration
