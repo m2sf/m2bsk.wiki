@@ -494,13 +494,13 @@ A `PRESETS` pragma may be placed anywhere before or after a token in a compilati
 
 
 ```antlr
-PresetsPragma := ’<*’ PRESETS '=' pragmaFileList ’*>’ ;
-pragmaFileList := Identifier ( ',' Identifier )* ;
+PresetsPragma := ’<*’ PRESETS '=' identList ’*>’ ;
 ```
 
 ```Modula-2
 MODULE Main; <*PRESETS=common, fooproj*>
 ```
+
 
 ## Debugging Aid ##
 
