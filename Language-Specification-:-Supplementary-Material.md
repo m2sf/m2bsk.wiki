@@ -490,7 +490,7 @@ A language processor may provide implementation defined pragmas to control compi
 
 ### Pragma PRESETS ###
 
-A `PRESETS` pragma may be placed anywhere before or after a token in a compilation unit. It represents a directive to read and apply compiler settings from a pragma file. A pragma file may only contain block comments and implementation defined pragmas to control compiler settings. The `PRESETS` pragma lists one or more pragma files without their suffixes.
+A `PRESETS` pragma may be placed anywhere before or after a token in a compilation unit. It represents a directive to read and apply compiler settings from a pragma file. A pragma file may only contain block comments and implementation defined pragmas to control compiler settings. The `PRESETS` pragma lists one or more pragma files without their suffixes. A compile time warning shall be emitted if a given pragma file cannot be found.
 
 
 ```antlr
@@ -501,7 +501,7 @@ PresetsPragma := ’<*’ PRESETS '=' identList ’*>’ ;
 MODULE Main; <*PRESETS=common, fooproj*>
 ```
 
-The filename of a pragma file is composed of a period delimited list of its basename, the short identifier of the implementation and suffix `prag`. Each supporting language processor shall automatically select pragma files whose implementation identifier matches that of the processor. 
+The filename of a pragma file is composed of a period delimited list of its basename, the short identifier of the language processor and a suffix identifying the file as a pragma file. Each supporting language processor shall automatically select pragma files whose implementation identifier matches that of the processor.
 
 ```antlr
 pragmaFileName := basename '.' compilerID '.prag'
