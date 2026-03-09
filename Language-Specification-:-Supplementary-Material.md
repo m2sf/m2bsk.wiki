@@ -486,11 +486,11 @@ An implementation that provides this language extension should also provide a co
 
 ## Compiler Presets Pragma Option ##
 
-Language processors that provide pragmas to control compiler settings may implement the optional `PRESETS` pragma. 
+A language processor may provide implementation defined pragmas to control compiler settings. It may then provide the compiler presets pragma to read such pragmas from an external file. Provision of the pragma is **optional**. 
 
 ### Pragma PRESETS ###
 
-A `PRESETS` pragma may be placed anywhere before or after a token in a compilation unit. It represents a directive to read and apply compiler settings from an external pragma file. A pragma file may only contain comments and implementation dependent pragmas to control compiler settings. The `PRESETS` pragma lists one or more pragma files without their file suffix. The file suffix of a pragma file is `.prag`.
+A `PRESETS` pragma may be placed anywhere before or after a token in a compilation unit. It represents a directive to read and apply compiler settings from a pragma file. A pragma file may only contain comments and implementation defined pragmas to control compiler settings. The `PRESETS` pragma lists one or more pragma files without their file suffix. The file suffix of a pragma file is `.prag`.
 
 
 ```antlr
@@ -499,8 +499,7 @@ pragmaFileList := Identifier ( ',' Identifier )* ;
 ```
 
 ```Modula-2
-MODULE Main;
-<*PRESETS=common, fooproj*>
+MODULE Main; <*PRESETS=common, fooproj*>
 ```
 
 ## Debugging Aid ##
