@@ -4,3 +4,4 @@ In order to allow portability of source code libraries between different languag
 
 * `.if` for source files representing interface modules
 * `.mod` for source files representing implementation and program modules
+* `.prag` for pragma files containing pragmas to control compiler settings **(optional)**
