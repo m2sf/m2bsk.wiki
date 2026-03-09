@@ -501,7 +501,7 @@ PresetsPragma := ’<*’ PRESETS '=' identList ’*>’ ;
 MODULE Main; <*PRESETS=common, fooproj*>
 ```
 
-The filename of a pragma file is composed of a period delimited list of its basename, the short identifier of the language processor and a suffix identifying the file as a pragma file. Each supporting language processor shall automatically select pragma files whose implementation identifier matches that of the processor.
+The filename of a pragma file consists of its basename, the short identifier of the language processor and a suffix identifying the file as a pragma file. Each supporting language processor shall automatically select pragma files whose implementation identifier matches that of the processor.
 
 ```antlr
 pragmaFileName := basename '.' compilerID '.prag'
