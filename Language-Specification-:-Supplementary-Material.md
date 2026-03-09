@@ -484,6 +484,25 @@ If this language extension is deployed, it should be implemented **exactly** as 
 An implementation that provides this language extension should also provide a compiler switch to issue compile time infor- mational messages for each use of a foreign identifier so that these uses can be easily located.
 
 
+## Compiler Presets Pragma Option ##
+
+Language processors that provide pragmas to control compiler settings may implement the optional `PRESETS` pragma. 
+
+### Pragma PRESETS ###
+
+A `PRESETS` pragma may be placed anywhere before or after a token in a compilation unit. It represents a directive to read and apply compiler settings from an external pragma file. A pragma file may only contain comments and implementation dependent pragmas to control compiler settings. The `PRESETS` pragma lists one or more pragma files without their file suffix. The file suffix of a pragma file is `.prag`.
+
+
+```antlr
+PresetsPragma := ’<*’ PRESETS '=' pragmaFileList ’*>’ ;
+pragmaFileList := Identifier ( ',' Identifier )* ;
+```
+
+```Modula-2
+MODULE Main;
+<*PRESETS=common, fooproj*>
+```
+
 ## Debugging Aid ##
 
 During debugging it is useful to temporarily disable sections of source code. However, comment delimiters should categorically **never** be used for this purpose. Instead, language processors should provide syntax specifically for this purpose.
