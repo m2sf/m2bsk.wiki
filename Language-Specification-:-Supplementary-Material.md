@@ -490,7 +490,7 @@ A language processor may provide implementation defined pragmas to control compi
 
 ### Pragma PRESETS ###
 
-A `PRESETS` pragma may be placed anywhere before or after a token in a compilation unit. It represents a directive to read and apply compiler settings from a pragma file. A pragma file may only contain block comments and implementation defined pragmas to control compiler settings. The `PRESETS` pragma lists one or more pragma files without their file suffix.
+A `PRESETS` pragma may be placed anywhere before or after a token in a compilation unit. It represents a directive to read and apply compiler settings from a pragma file. A pragma file may only contain block comments and implementation defined pragmas to control compiler settings. The `PRESETS` pragma lists one or more pragma files without their suffixes.
 
 
 ```antlr
