@@ -486,7 +486,7 @@ An implementation that provides this language extension should also provide a co
 
 ## Compiler Presets Pragma Option ##
 
-A language processor may provide implementation defined pragmas to control compiler settings. It may then provide the compiler presets pragma to read such pragmas from an external file. Provision of the pragma is **optional**. 
+A language processor may provide implementation defined pragmas to control compiler settings. It may then provide the compiler presets pragma to read such pragmas from an external file. Provision is **optional**. 
 
 ### Pragma PRESETS ###
 
