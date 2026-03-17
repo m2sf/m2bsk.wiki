@@ -27,4 +27,5 @@ Module `Trgt` provides target specific constants. Its provision is mandatory. Wh
 |:-|:-|
 |`IsBigEndian` |target uses big-endian byte order |
 |`IsLittleEndian` |target uses little-endian byte order |
+|`SupportsAO`  |code generator supports atomic operations for this target |
 |`SupportsTCE` |code generator supports tail call elimination for this target |
