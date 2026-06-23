@@ -61,7 +61,7 @@ A named alias declaration specifies the qualified identifier of its translation 
 An alias declaration of the form
 
 ```modula-2
-UNQUALIFIED Flintstone.Fred, Flintstone.Wilma;
+ALIAS Fred, Wilma = Flintstone.*;
 ```
 
 declares two aliases `Fred` and `Wilma` to represent `Flintstone.Fred` and `Flintstone.Wilma` respectively.
