@@ -41,10 +41,10 @@ Variables of all pointer types are automatically initialised to hold the invalid
 
 ## Aliases ##
 
-The unqualified name of a qualified identifier may be declared as an alias for the qualified identifier using an alias declaration. The declaration consists of reserved word `UNQUALIFIED` followed by a non-empty list of name selectors. A name selector must match a qualified name that is visible in the current scope.
+The unqualified name of a qualified identifier may be declared as an alias for the qualified identifier using an alias declaration. The declaration consists of reserved word `ALIAS` followed by a non-empty list of name selectors. A name selector must match a qualified name that is visible in the current scope.
 
 ```antlr
-aliasDeclaration := UNQUALIFIED nameSelector ( ',' nameSelector )* ;
+aliasDeclaration := ALIAS aliasName ( ',' aliasName )* '=' nameSelector;
 
 nameSelector := qualident wildcard? ;
 
@@ -81,7 +81,7 @@ TYPE Colour = ( Red, Green, Blue );
 an alias declaration of the form
 
 ```modula-2
-UNQUALIFIED Colour.*;
+ALIAS * = Colour.*;
 ```
 
 declares aliases for every value of enumeration type `Colour`. The resulting aliases are `Red`, `Green` and `Blue` representing `Colour.Red` , `Colour.Green` and `Colour.Blue` respectively.
@@ -96,7 +96,7 @@ An alias declaration within a local scope
 
 ```modula-2
 PROCEDURE DrawPoint ( point : Point; colour : Colour );
-UNQUALIFIED Colour.*;
+ALIAS * = Colour.*;
 BEGIN
   (* unqualified aliases for Colour values are in scope here *)
 END DrawPoint;
