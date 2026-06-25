@@ -3,14 +3,13 @@
 
 ## Constants ##
 
-A constant is an identifier that represents an immutable value determined at compile time. Its value is specified by a constant expression in its institution clause. A constant may be instituted within interface, implementation and program modules.
+A constant is an identifier that represents an immutable value determined at compile time. Its value is specified by a constant expression in its definition clause. A constant may be defined within interface, implementation and program modules.
 
 ```antlr
 constDefinition := CONST ident ( ':' typeIdent )? ’=’ constExpression ;
-alias constDeclaration = constDefinition ;
 ```
 
-The expression must be a constant expression and it may not be a module or type identifier.
+The expression must be a constant expression and it may **not** be a module or type identifier.
 
 ## Variables ##
 
@@ -36,19 +35,23 @@ varDeclaration := identList ’:’ ( typeIdent | arrayType | subrangeType | pro
 
 ### Variable Initialisation ###
 
-Variables of all pointer types are automatically initialised to hold the invalid pointer value `NIL`. Variables of other types are not initialised. Their values are undetermined after allocation and must be explicitly initialised by assignment at runtime.
+Variables of all pointer types are automatically initialised to hold the unallocated pointer value `NIL`. Variables of other types are not initialised. Their values are undetermined after allocation and must be explicitly initialised by assignment at runtime.
 
 
 ## Aliases ##
 
-The unqualified name of a qualified identifier may be declared as an alias for the qualified identifier using an alias declaration. The declaration consists of reserved word `ALIAS` followed by a non-empty list of name selectors. A name selector must match a qualified name that is visible in the current scope.
+The unqualified name of a qualified identifier may be declared as an alias for the qualified identifier using an alias declaration. The declaration consists of reserved word `ALIAS` followed by an alias denoter, followed by symbol `=` and a qualified name selector. An alias denoter consists of a non-empty list of alias names or an asterisk `*`. A name selector consists of a qualified name, possibly followed by wildcard symbol `.*`. Every alias name must match a fully qualified name selected by the name selector. The qualified name must visible in the current scope.
 
 ```antlr
-aliasDeclaration := ALIAS aliasName ( ',' aliasName )* '=' nameSelector;
+aliasDeclaration := ALIAS aliasDenoter '=' nameSelector ;
+
+aliasDenoter := aliasName ( ',' aliasName )* | '*' ;
+
+alias aliasName = StdIdent;
 
 nameSelector := qualident wildcard? ;
 
-wildcard := '.*' ;
+alias wildcard = '.*' ;
 ```
 
 The unqualified name is called the alias and the qualified identifier it represents is called its translation.
@@ -61,6 +64,13 @@ A named alias declaration specifies the qualified identifier of its translation 
 An alias declaration of the form
 
 ```modula-2
+ALIAS Fred = Flintstone.Fred;
+```
+declares one alias name `Fred` to represent qualified name `Flintstone.Fred`.
+
+An alias declaration of the form
+
+```modula-2
 ALIAS Fred, Wilma = Flintstone.*;
 ```
 
@@ -69,8 +79,7 @@ declares two aliases `Fred` and `Wilma` to represent `Flintstone.Fred` and `Flin
 
 ### Wildcard Alias Declaration ###
 
-Unqualified aliases for all the enumerated values of an enumeration type may be declared by using a name selector that matches the qualified identifier of the enumeration type followed by wildcard `.*`.
-
+Unqualified aliases for all the enumerated values of an enumeration type may be declared by using a name selector composed of the qualified identifier of the enumeration type followed by wildcard `.*`.
 
 Given a type declaration of the form
 
@@ -102,4 +111,4 @@ BEGIN
 END DrawPoint;
 (* unqualified aliases for Colour values are no longer in scope here *)
 ```
-declares aliases `Red`, `Green`, and `Blue` within the local scope of procedure `DrawPoint`. The aliases are visible only within the scope of the procedure.
+declares aliases `Red`, `Green`, and `Blue` within the local scope of procedure `DrawPoint`. The aliases are visible **only** within the scope of the procedure.
