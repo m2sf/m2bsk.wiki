@@ -13,24 +13,24 @@ The expression must be a constant expression and it may **not** be a module or t
 
 ## Variables ##
 
-A variable is a named reference to a mutable value. It is always associated with a type and may only hold values of its type. The type is specified in its institution clause and is immutable. A variable may be instituted within interface, implementation and program modules. The syntax of definition and declaration clauses differs slightly.
+A variable is a named reference to a mutable value. It is always associated with a type and may only hold values of its type. The type is specified in its definition clause and is immutable. A variable may be defined within interface, implementation and program modules. The syntax of public and private definition clauses differs slightly.
 
-### Variable Definition ###
+### Public Variable Definition ###
 
-A variable definition may define variables of named types only.
+A variable definition within an interface module may define variables of named types only.
 
 ```antlr
-varDefinition := VAR ( identList ’:’ typeIdent ’;’ )+ ;
+publicVarDefinition := VAR ( identList ’:’ typeIdent ’;’ )+ ;
 ```
 
 Variables defined in an interface module are always exported immutable. They are mutable within the corresponding implementation module but immutable in any other scope.
 
-### Variable Declaration ###
+### Private Variable Definition ###
 
-A variable declaration may declare variables of named or anonymous types.
+A variable definition within an implementation or program module may define variables of named or anonymous types.
 
 ```antlr
-varDeclaration := identList ’:’ ( typeIdent | arrayType | subrangeType | procedureType ) ;
+privateVarDefinition := identList ’:’ ( typeIdent | arrayType | subrangeType | procedureType ) ;
 ```
 
 ### Variable Initialisation ###
