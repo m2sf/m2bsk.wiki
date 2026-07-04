@@ -21,7 +21,7 @@ Download: [Language Specification PDF](https://github.com/m2sf/PDFs/blob/master/
 ### [Appendix B : Managing Technical Debt](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(B)-:-Managing-Technical-Debt)
 ### [Appendix C : Implementation Parameters](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(C)-:-Implementation-Parameters)
 ### [Appendix D : Target Parameters](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(D)-:-Target-Parameters)
-### [Appendix D : Syntax Diagrams](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(D)-:-Syntax-Diagrams)
+### [Appendix E : Syntax Diagrams](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(E)-:-Syntax-Diagrams)
 ### [Appendix E : Atomic Operations](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(E)-:-Atomic-Operations)
 ### [Appendix F : Naming Convention](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(F)-:-Naming-Convention)
 ### [Appendix H : Library Interfaces](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(H)-:-Library-Interfaces)
