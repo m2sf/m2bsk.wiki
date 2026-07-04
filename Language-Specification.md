@@ -19,7 +19,7 @@ Download: [Language Specification PDF](https://github.com/m2sf/PDFs/blob/master/
 ### [Terms of Reference](https://github.com/m2sf/m2bsk/wiki/Language-Specification-:-Terms-of-Reference)
 ### [Appendix A : Pragma Facilities](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(A)-:-Pragma-Facilities)
 ### [Appendix B : Managing Technical Debt](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(B)-:-Managing-Technical-Debt)
-### [Appendix B : Implementation Parameters](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(B)-:-Implementation-Parameters)
+### [Appendix C : Implementation Parameters](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(C)-:-Implementation-Parameters)
 ### [Appendix C : Target Parameters](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(C)-:-Target-Parameters)
 ### [Appendix D : Syntax Diagrams](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(D)-:-Syntax-Diagrams)
 ### [Appendix E : Atomic Operations](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(E)-:-Atomic-Operations)
