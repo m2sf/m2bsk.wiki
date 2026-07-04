@@ -23,7 +23,7 @@ Download: [Language Specification PDF](https://github.com/m2sf/PDFs/blob/master/
 ### [Appendix D : Syntax Diagrams](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(D)-:-Syntax-Diagrams)
 ### [Appendix E : Implementation Parameters](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(E)-:-Implementation-Parameters)
 ### [Appendix F : Target Parameters](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(F)-:-Target-Parameters)
-### [Appendix G : Naming Convention](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(F)-:-Naming-Convention)
+### [Appendix G : Naming Convention](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(G)-:-Naming-Convention)
 ### [Appendix H : Library Interfaces](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(H)-:-Library-Interfaces)
 ### [Appendix I : IO Library Interfaces](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(I)-:-IO-Library-Interfaces)
 ### [Appendix J : IO Library Format Specifiers](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(J)-:-IO-Library-Format-Specifiers)
