@@ -21,12 +21,12 @@ Download: [Language Specification PDF](https://github.com/m2sf/PDFs/blob/master/
 ### [Appendix B : Implementation Parameters](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(B)-:-Implementation-Parameters)
 ### [Appendix C : Target Parameters](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(C)-:-Target-Parameters)
 ### [Appendix D : Syntax Diagrams](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(D)-:-Syntax-Diagrams)
-### [Appendix E : Naming Convention](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(E)-:-Naming-Convention)
-### [Appendix F : Atomic Operations](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(F)-:-Atomic-Operations)
-### [Appendix G : Library Interfaces](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(G)-:-Library-Interfaces)
-### [Appendix H : IO Library Interfaces](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(G)-:-IO-Library-Interfaces)
-### [Appendix I : IO Library Format Specifiers](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(H)-:-IO-Library-Format-Specifiers)
-### [Appendix J : File Name Extensions](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(I)-:-File-Name-Extensions)
+### [Appendix E : Atomic Operations](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(F)-:-Atomic-Operations)
+### [Appendix F : Naming Convention](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(E)-:-Naming-Convention)
+### [Appendix G : File Name Extensions](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(I)-:-File-Name-Extensions)
+### [Appendix H : Library Interfaces](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(G)-:-Library-Interfaces)
+### [Appendix I : IO Library Interfaces](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(H)-:-IO-Library-Interfaces)
+### [Appendix J : IO Library Format Specifiers](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(H)-:-IO-Library-Format-Specifiers)
 ### [Supplementary Material](https://github.com/m2sf/m2bsk/wiki/Language-Specification-:-Supplementary-Material)
 
 
