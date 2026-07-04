@@ -16,7 +16,6 @@ Download: [Language Specification PDF](https://github.com/m2sf/PDFs/blob/master/
 ### [Chapter 10 : Syntax Binding](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(10)-:-Syntax-Binding)
 ### [Chapter 11 : Low-Level Facilities](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(11)-:-Low-Level-Facilities)
 ### [Chapter 12 : Managing Technical Debt](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(12)-:-Managing-Technical-Debt)
-### [Chapter 12 : Pragma Facilities](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(12)-:-Pragma-Facilities)
 ### [Terms of Reference](https://github.com/m2sf/m2bsk/wiki/Language-Specification-:-Terms-of-Reference)
 ### [Appendix A : Atomic Operations](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(A)-:-Atomic-Operations)
 ### [Appendix B : Pragma Facilities](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(B)-:-Pragma-Facilities)
