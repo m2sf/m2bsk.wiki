@@ -12,6 +12,7 @@ TYPE OPERATION =
     CAS,     (* atomic compare and swap *)
     INC,     (* atomic increment *)
     DEC,     (* atomic decrement *)
+    BWNOT,   (* atomic bitwise NOT *)
     BWAND,   (* atomic bitwise AND *)
     BWNAND,  (* atomic bitwise NAND *)
     BWOR,    (* atomic bitwise OR *)
@@ -34,6 +35,10 @@ PROCEDURE DEC ( VAR target : T; decrement : T ) : T;
 (* Atomically decrements target by decrement and returns the prior value of target.
    Both arguments must be of the same type, which must be a built−in whole number type.
    The decrement must be larger than zero. The returned type matches the target type. *)
+PROCEDURE BWNOT ( VAR target : T ) : T;
+(* Atomically performs bitwise NOT of target, writes the result to target and returns the
+   prior value of target. The argument may be of a built−in whole number type or a record
+   with an octet sequence field. The returned type matches the target type. *)
 PROCEDURE BWAND ( VAR target : T; mask : T ) : T;
 (* Atomically performs bitwise AND of target and mask, writes the result to target and
    returns the prior value of target. The arguments may be of a built−in whole number type
