@@ -68,4 +68,10 @@ If you have questions or would like to contribute to the project, get in touch v
 
 * [email](mailto:REMOVE+REVERSE.com.gmail@trijezdci) to the project maintainer
 
+### Journal ###
+
+For a discussion of design principles visit the journal at
+
+* [The Knights Of Type](https://knightsoftype.substack.com/)
+
 +++
