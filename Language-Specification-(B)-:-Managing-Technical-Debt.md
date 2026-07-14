@@ -90,3 +90,9 @@ found 14 issues with 39 tasks in 9 modules, thereof
 found further 26 untracked tasks in 21 modules, est. 312 hours.
 Total estimated effort for 65 tasks: 790 hours (avg. 12 hours/task).
 ```
+
+## Sample Developer Onboarding Guide
+
+A sample developer onboarding guide on how to document technical debt can be found on the BSK project wiki.
+
+[Sample Developer Onboarding Guide](https://github.com/m2sf/m2bsk/wiki/Sample-Developer-Onboarding-Guide)
