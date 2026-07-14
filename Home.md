@@ -34,31 +34,35 @@ The compiler supports the Bootstrap Kernel (BSK) _**subset**_ of Modula-2 R10. I
 
 For a list of facilities that have been omitted in the subset, see [Omissions](https://github.com/m2sf/m2bsk/wiki/Omissions)
 
+
 ### Targets ###
 
-The compiler will generate classic Modula-2 sources that can be compiled with any Modula-2 compiler that meets the prerequisites for compiling M2BSK itself. An LLVM backend will be added later to generate [LLVM IR](http://llvm.org/docs/LangRef.html).
+Two separate bootstrap compiler tracks exist.
 
-### License ###
+* [M2C](https://github.com/m2sf/m2c), a C hosted bootstrap compiler, written in C99, generating C99 source code
+* M2BSK, a Modula-2 hosted bootstrap compiler, written in a reduced subset of PIM M2, generating C99 source code
 
-M2BSK is licensed under the GNU Lesser General Public License (LGPL) both v.2.1 and v.3.
+An LLVM backend will be added later (post-bootstrap).
+
+
+Both compilers are licensed under the GNU Lesser General Public License (LGPL), both v.2.1 and v.3.
+
 
 ### Prerequisites ###
 
-The compiler is written in a subset of the third and fourth editions of Niklaus Wirth's "Programming in Modula-2" that represents an intersection with ISO Modula-2 (IS 10514-1). Therefore any Modula-2 compiler that supports PIM3, PIM4 or ISO Modula-2 should be able to compile the sources.
+Both compilers require a C99 supporting C compiler.
 
-The following libraries from Wirth's "Programming in Modula-2" are required.
-
-* Storage
-* Terminal
-* FileSystem
-
-These libraries should be part of any PIM Modula-2 compiler's library. For use with ISO Modula-2 compilers, M2BSK provides shim libraries for adaptation to ISO Modula-2 libraries.
+Additionally, M2BSK requires
+[MOTTO](https://github.com/trijezdci/MOTTO),
+a via-C feature-reduced PIM Modula-2 Compiler that supporst extensible records.
 
 **There are no dependencies on any third party libraries.**
 
+
 ### OS support ###
 
-M2BSK will run on any operating system with target support by the host-compiler.
+Both compilers will run on any operating system with target support for the C99 host-compiler.
+
 
 ### Contact ###
 
@@ -67,6 +71,7 @@ If you have questions or would like to contribute to the project, get in touch v
 * [Modula2 Telegram group](https://t.me/+hTKSWC2mWoM1OGVl) chat
 
 * [email](mailto:REMOVE+REVERSE.com.gmail@trijezdci) to the project maintainer
+
 
 ### Journal ###
 
