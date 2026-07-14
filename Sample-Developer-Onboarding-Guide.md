@@ -102,7 +102,7 @@ Managing debt involves two distinct components working together to eliminate the
 
 To generate a report across the workspace, run:
 ```bash
-\$ m2tdr --summary --proj m2bsk
+$ m2tdr --summary --proj m2bsk
 ```
 
 ---
