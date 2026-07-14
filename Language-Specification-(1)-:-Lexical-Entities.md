@@ -7,8 +7,8 @@
 `ALIAS`, `AND`, `ARGLIST`, `ARRAY`, `BEGIN`, `CASE`, `CONST`, `COPY`, `DIV`, `DO`, `ELSE`, `ELSIF`,
 `END`, `EXIT`, `FOR`, `IF`, `IMPLEMENTATION`, `IMPORT`, `IN`, `INTERFACE`, `LOOP`, `MOD`, `MODULE`,
 `NEW`, `NOP`, `NOT`, `OCTETSEQ`, `OF`, `OPAQUE`, `OR`, `POINTER`, `PROCEDURE`, `READ`, `RECORD`,
-`RELEASE`, `REPEAT`, `RETAIN`, `RETURN`, `SET`, `THEN`, `TO`, `TYPE`, `UNQUALIFIED`, `UNTIL`, `VAR`,
-`WHILE`, `WRITE`;
+`RELEASE`, `REPEAT`, `RETAIN`, `RETURN`, `SET`, `THEN`, `TO`, `TYPE`, `UNTIL`, `VAR`, `WHILE`,
+`WRITE`;
 
 ### Schroedinger's Tokens ###
 
@@ -150,7 +150,7 @@ BlockComment := '(*' ( BlockComment | AnyPrintable | Tabulator | Newline )* '*)'
 
 
 ## Pragmas ##
-Pragmas are directives to the language processor to control or influence the compilation process. They are delimited by delimiters `<*` and `*>`, may span multiple lines but may not be nested.
+Pragmas are non-semantic directives to the language processor to control or influence the compilation process. They are delimited by delimiters `<*` and `*>`, may span multiple lines but may not be nested.
 
 ```antlr
 Pragma := '<*' PragmaBody '*>' ;
