@@ -18,7 +18,7 @@ Download: [Language Specification PDF](https://github.com/m2sf/PDFs/blob/master/
 ### [Chapter 12 : File Name Extensions](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(12)-:-File-Name-Extensions)
 ### [Terms of Reference](https://github.com/m2sf/m2bsk/wiki/Language-Specification-:-Terms-of-Reference)
 ### [Appendix A : Pragma Facilities](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(A)-:-Pragma-Facilities)
-### [Appendix B : Managing Technical Debt](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(B)-:-Managing-Technical-Debt)
+### [Appendix B : The Modula-2 Template Engine](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(B)-:-The-Modula%E2%80%902-Template-Engine)
 ### [Appendix C : Atomic Operations](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(C)-:-Atomic-Operations)
 ### [Appendix D : Syntax Diagrams](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(D)-:-Syntax-Diagrams)
 ### [Appendix E : Implementation Parameters](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(E)-:-Implementation-Parameters)
@@ -27,5 +27,6 @@ Download: [Language Specification PDF](https://github.com/m2sf/PDFs/blob/master/
 ### [Appendix H : Library Interfaces](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(H)-:-Library-Interfaces)
 ### [Appendix I : IO Library Interfaces](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(I)-:-IO-Library-Interfaces)
 ### [Appendix J : IO Library Format Specifiers](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(J)-:-IO-Library-Format-Specifiers)
+### [Appendix K : Managing Technical Debt](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(K)-:-Managing-Technical-Debt)
 ### [Supplementary Material](https://github.com/m2sf/m2bsk/wiki/Language-Specification-:-Supplementary-Material)
 
