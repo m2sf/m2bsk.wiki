@@ -16,7 +16,7 @@ identifier := Letter ( Letter | Digit )*;
 #### Example
 
 ```modula-2
-INTERFACE MODULE <#MTypeIdent#>;
+INTERFACE MODULE <#TypeIdent#>;
 ```
 
 
