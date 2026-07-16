@@ -22,7 +22,7 @@ INTERFACE MODULE <#MTypeIdent#>;
 
 ## Template Comments
 
-Template comments will are not copied into the output file. They are identified by opening and closing delimiters `/*` and `*/`.
+Template comments are not copied into the output file. They are identified by opening and closing delimiters `/*` and `*/`.
 
 ```antlr
 templateComment := '/*' ( printableChar | Space | Tab | Newline )*  `*/';
