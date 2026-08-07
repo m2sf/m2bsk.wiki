@@ -19,8 +19,8 @@ PROCEDURE SWAP = ( VAR target : T; newVal : T ) : T;
 (* Atomically writes newVal to target and returns the prior value of target.
    Both arguments must be of the same type. The return type matches the argument type. *)
 PROCEDURE CAS ( VAR target : T; expectedVal, newVal : T ) : T;
-(* Atomically compares oldVal and target. If they match, newVal is written to
-   target and oldVal is returned. Otherwise, the prior value of target is returned.
+(* Atomically compares expectedVal and target. If they match, newVal is written to
+   target and expectedVal passed in target. Otherwise, the prior value is passed.
    All arguments must be of the same type. The return type matches the argument type. *)
 PROCEDURE INC ( VAR target : T; increment : T ) : T;
 (* Atomically increments target by increment and returns the prior value of target.
