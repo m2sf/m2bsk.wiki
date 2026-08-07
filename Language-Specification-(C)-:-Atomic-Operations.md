@@ -18,7 +18,7 @@ PROCEDURE AVAIL ( op : OPERATION; bitwidth : CARDINAL ) : BOOLEAN;
 PROCEDURE SWAP = ( VAR target : T; newVal : T ) : T;
 (* Atomically writes newVal to target and returns the prior value of target.
    Both arguments must be of the same type. The return type matches the argument type. *)
-PROCEDURE CAS ( VAR target, oldVal : T; newVal : T ) : T;
+PROCEDURE CAS ( VAR target : T; expectedVal, newVal : T ) : T;
 (* Atomically compares oldVal and target. If they match, newVal is written to
    target and oldVal is returned. Otherwise, the prior value of target is returned.
    All arguments must be of the same type. The return type matches the argument type. *)
