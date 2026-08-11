@@ -253,8 +253,8 @@ PROCEDURE CODE( <arglist> ) <*INLINE*>;
  *   arglist := code ( ’,’ code )∗ ;
  *   code := <any constant expression of type [0..255] OF CARDINAL> ;
  * A compile time error occurs if any argument value is out of range. *)
-(* Directive to tell the compiler which registers were clobbered. *)
 PROCEDURE CLOBBERED( <arglist> : ARGLIST OF REGISTER );
+(* Tells the compiler which registers were clobbered. *)
 END ASSEMBLER.
 ```
 Procedures of module `ASSEMBLER` may not be assigned nor passed as arguments to any procedure, function or macro.
