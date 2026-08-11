@@ -235,12 +235,7 @@ Built-in module `ASSEMBLER` provides a target dependent inline assembler facilit
 ```Modula-2
 INTERFACE MODULE ASSEMBLER; (* OPTIONAL *)
 (* This module provides access to CPU registers and a raw machine code
- * inline facility. Use of this module is unsafe and non−portable.
- * All facilities are optional, subject to the following constraints:
- * o  module ASSEMBLER may not be provided void of any facilities
- * o  type REGISTER is required for SETREG and GETREG
- * o  SETREG and GETREG are required if macro CODE is provided
- * o  SETREG and GETREG may only be provided as a pair *)
+ * inline facility. Use of this module is unsafe and non−portable. *)
 CONST ARCH = <string constant with architecture name>;
 TYPE REGISTER = <target architecture dependent enumeration type>;
 (* Type REGISTER is a target architecture dependent enumeration
@@ -258,6 +253,8 @@ PROCEDURE CODE( <arglist> ) <*INLINE*>;
  *   arglist := code ( ’,’ code )∗ ;
  *   code := <any constant expression of type [0..255] OF CARDINAL> ;
  * A compile time error occurs if any argument value is out of range. *)
+(* Directive to tell the compiler which registers were clobbered. *)
+PROCEDURE CLOBBERED( <arglist> : ARGLIST OF REGISTER );
 END ASSEMBLER.
 ```
 Procedures of module `ASSEMBLER` may not be assigned nor passed as arguments to any procedure, function or macro.
