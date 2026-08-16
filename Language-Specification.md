@@ -16,7 +16,7 @@ Download: [Language Specification PDF](https://github.com/m2sf/PDFs/blob/master/
 ### [Chapter 10 : Syntax Binding](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(10)-:-Syntax-Binding)
 ### [Chapter 11 : Coroutines](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(11)-:-Coroutines)
 ### [Chapter 12 : Low-Level Facilities](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(12)-:-Low-Level-Facilities)
-### [Chapter 13 : Mandatory Pragmas](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(13)-:-Mandatory-Pragmas)
+### [Chapter 13 : Pragma Facilities](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(13)-:-Pragma-Facilities)
 ### [Chapter 14 : File Name Extensions](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(14)-:-File-Name-Extensions)
 ### [Terms of Reference](https://github.com/m2sf/m2bsk/wiki/Language-Specification-:-Terms-of-Reference)
 ### [Appendix A : Pragma Facilities](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(A)-:-Pragma-Facilities)
