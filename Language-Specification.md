@@ -21,7 +21,7 @@ Download: [Language Specification PDF](https://github.com/m2sf/PDFs/blob/master/
 ### [Terms of Reference](https://github.com/m2sf/m2bsk/wiki/Language-Specification-:-Terms-of-Reference)
 ### [Appendix A : Atomic Operations](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(A)-:-Atomic-Operations)
 ### [Appendix B : Inline Assembler](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(B)-:-Inline-Assembler)
-### [Appendix C : Atomic Operations](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(C)-:-Atomic-Operations)
+### [Appendix C : Generics](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(C)-:-Generics)
 ### [Appendix D : Syntax Diagrams](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(D)-:-Syntax-Diagrams)
 ### [Appendix E : Implementation Parameters](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(E)-:-Implementation-Parameters)
 ### [Appendix F : Target Parameters](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(F)-:-Target-Parameters)
