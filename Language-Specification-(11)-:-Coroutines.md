@@ -54,6 +54,10 @@ YIELD result;
 ### Terminating a Coroutine
 
 ```modula-2
+RETURN;
+```
+alternatively
+```modula-2
 RETURN result;
 ```
 
