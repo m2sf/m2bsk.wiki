@@ -24,15 +24,29 @@ PROCEDURE [COROUTINE] assocProc ( p1 : T1; p2 : T2; p3 : T3; ... ) : Result;
 VAR proc : Process;
 NEW proc := { assocProc, StackSize, p1, p2, p3 ... };
 ```
+alternatively
+```modula-2
+VAR proc : Process;
+NEW proc := { assocProc, StackSize, p1, p2, p3 ..., PostTermResult };
+```
 
 ### Activating a Coroutine
 
 ```modula-2
 AWAKE(proc);
 ```
+alternatively
+```modula-2
+res := AWAKE(proc);
+```
+
 
 ### Suspending a Coroutine
 
+```modula-2
+YIELD;
+```
+alternatively
 ```modula-2
 YIELD result;
 ```
