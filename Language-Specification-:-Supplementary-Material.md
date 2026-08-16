@@ -104,6 +104,7 @@ END (*Descriptor*)
 END FPChannel.
 ```
 
+
 ### FDChannel ###
 
 ```Modula-2
@@ -135,6 +136,7 @@ TYPE Descriptor = RECORD ( IOChannel )
 END; (*Descriptor*)
 END FDChannel.
 ```
+
 
 ## Character Sets ##
 
@@ -172,6 +174,7 @@ PROCEDURE [WRITE#] WriteF ( chan : IOChannel; CONST fmtStr : ARRAY OF CHAR; valu
 END CharSetIO.
 ```
 
+
 ## Numeric Subrange Types ##
 
 ### Quartet ###
@@ -206,6 +209,7 @@ TYPE LONGPOSINT = [0..TMAX(LONGINT)] OF LONGINT;
 END LONGPOSINT.
 ```
 
+
 ## Legacy Functions ##
 
 ### Legacy ###
@@ -225,6 +229,7 @@ PROCEDURE TRUNC ( r : REAL ) : INTEGER; (* better: replace with RealMath.trunc(r
 (* PROCEDURE INCL/EXCL ( s, e ); replace with INSERT/REMOVE(s, e) *)
 END Legacy.
 ```
+
 
 ## Foreign Identifier Option ##
 
@@ -256,35 +261,6 @@ If this language extension is deployed, it should be implemented **exactly** as 
 
 An implementation that provides this language extension should also provide a compiler switch to issue compile time infor- mational messages for each use of a foreign identifier so that these uses can be easily located.
 
-
-## Compiler Presets Pragma Option ##
-
-A language processor may provide implementation defined pragmas to control compiler settings. It may then provide the compiler presets pragma to read such pragmas from an external file. Provision is **optional**. 
-
-### Pragma PRESETS ###
-
-A `PRESETS` pragma may be placed anywhere before or after a token in a compilation unit. It represents a directive to read and apply compiler settings from a pragma file. The `PRESETS` pragma lists one or more pragma files without their suffixes. A compile time warning shall be emitted if a given pragma file cannot be found.
-
-
-```antlr
-PresetsPragma := ’<*’ PRESETS '=' identList ’*>’ ;
-```
-
-```Modula-2
-MODULE Main; <*PRESETS=common, fooproj*>
-```
-
-A pragma file may contain any number of block comments and any number of implementation defined pragmas for compiler settings, in any order, but not any other syntax.
-
-```antlr
-pragmaFile := ( blockComment* implDefinedPragma* )* ;
-```
-
-The filename of a pragma file consists of its basename, the short identifier of the language processor and a suffix identifying the file as a pragma file. Each supporting language processor shall automatically select pragma files whose implementation identifier matches that of the processor.
-
-```antlr
-pragmaFileName := basename '.' compilerID '.prag'
-```
 
 ## Debugging Aid ##
 
