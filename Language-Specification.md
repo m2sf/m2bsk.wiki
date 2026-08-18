@@ -29,6 +29,7 @@ Download: [Language Specification PDF](https://github.com/m2sf/PDFs/blob/master/
 ### [Appendix H : Library Interfaces](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(H)-:-Library-Interfaces)
 ### [Appendix I : IO Library Interfaces](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(I)-:-IO-Library-Interfaces)
 ### [Appendix J : IO Library Format Specifiers](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(J)-:-IO-Library-Format-Specifiers)
-### [Appendix K : Managing Technical Debt](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(K)-:-Managing-Technical-Debt)
+### [Appendix K : Scalar Exchange Format (SXF)](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(K)-:-Scalar Exchange Format)
+### [Appendix L : Managing Technical Debt](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(L)-:-Managing-Technical-Debt)
 ### [Supplementary Material](https://github.com/m2sf/m2bsk/wiki/Language-Specification-:-Supplementary-Material)
 
