@@ -158,7 +158,7 @@ Mode 11 - Scaled Decimal
 └─────────────────────────┴─────────────────────────────────────────────┘
  └── 2 Bytes / 16 Bits ──┘ └─────────── 60 Bytes / 480 Bits ───────────┘
 
- Maximum Range: 10^16384 to (10^16384 - 1)
+ Maximum Exponent Range: 10^-32768 to 10^32767
  Maximum Decimal Precision (Input): 144 digits
  Maximum Decimal Precision (Output): 145 digits
 ```
