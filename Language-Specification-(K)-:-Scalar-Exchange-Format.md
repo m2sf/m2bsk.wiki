@@ -92,3 +92,47 @@ Extension Header Bit Layout (Byte 0x01):
     00 =  496 Bits  10 = Reserved
     01 = Reserved   11 = Reserved
 ```
+
+### Cardinal Payload
+```text
+0x02                                                                    0x3F
+┌──────────────────────────────────────────────────────────────────────────┐
+│              Contiguous, Unsegmented Raw Unsigned Binary                 │
+└──────────────────────────────────────────────────────────────────────────┘
+└────────────────────────── 62 Bytes / 496 Bits ───────────────────────────┘
+Maximum Capacity: 2^496 - 1
+```
+
+### Integer Payload
+```text
+0x02                                                                    0x3F
+┌──────────────────────────────────────────────────────────────────────────┐
+│             Contiguous, Unsegmented Signed Two's Complement              │
+└──────────────────────────────────────────────────────────────────────────┘
+└────────────────────────── 62 Bytes / 496 Bits ───────────────────────────┘
+Maximum Range: -2^495 to (2^495 - 1)
+```
+
+### Floating-Point Payload
+```text
+Mode 10 - Binary Floating-Point
+ 0x02 0x03 0x04                                                             0x3F
+┌───┬─────────────────┬─────────────────────────────────────────────────────────┐
+│ S │ Exponent (15b)  │               Unsigned Significand Matrix               │
+└───┴─────────────────┴─────────────────────────────────────────────────────────┘
+└─ Shared 16-bit Head ┘ └─────────────── 60 Bytes / 480 Bits ───────────────────┘
+ Maximum Range: 2^16384 to (2^16384 - 1)
+ Maximum Precision: ~144 Significant Decimal Digits
+```
+
+### Binary Coded Decimal Payload
+```text
+Mode 11 - Binary Decimal (Packed BCD)
+ 0x02 0x03 0x04                                                             0x3F
+┌───┬─────────────────┬─────────────────────────────────────────────────────────┐
+│ S │ Scale (15 bits) │              120 Consecutively Packed BCD Digits        │
+└───┴─────────────────┴─────────────────────────────────────────────────────────┘
+└─ Shared 16-bit Head ┘ └───── 60 Bytes / 480 Bits (4 bits per BCD digit) ──────┘
+ Maximum Range: 2^16384 to (2^16384 - 1)
+ Maximum Precision: Exactly 120 Decimal Digits
+```
