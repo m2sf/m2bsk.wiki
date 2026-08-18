@@ -69,7 +69,7 @@ Mode 11 - Binary Decimal (Packed BCD)
 │ S │ Scale (15 bits) │       58 Consecutively Packed BCD Digits        │
 └───┴─────────────────┴─────────────────────────────────────────────────┘
 └─ Shared 16-bit Head ┘ └─ 29 Bytes / 232 Bits (4 bits per BCD digit) ──┘
- Maximum Range: 2^16384 to (2^16384 - 1)
+ Maximum Range: 10^16384 to (10^16384 - 1)
  Maximum Precision: Exactly 58 Decimal Digits
 ```
 
@@ -133,6 +133,6 @@ Mode 11 - Binary Decimal (Packed BCD)
 │ S │ Scale (15 bits) │              120 Consecutively Packed BCD Digits        │
 └───┴─────────────────┴─────────────────────────────────────────────────────────┘
 └─ Shared 16-bit Head ┘ └───── 60 Bytes / 480 Bits (4 bits per BCD digit) ──────┘
- Maximum Range: 2^16384 to (2^16384 - 1)
+ Maximum Range: 10^16384 to (10^16384 - 1)
  Maximum Precision: Exactly 120 Decimal Digits
 ```
