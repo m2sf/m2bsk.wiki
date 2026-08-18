@@ -1,4 +1,4 @@
-# Scalar Exchange Format (SXF)
+# Scalar Exchange Format (SXF) Version 1
 Scalar Exchange Format (SXF) is used to facilitate type conversions between any two numeric types, including library defined types. An SXF record consists of a header and a payload block. Its size may either be 32 bytes (256 bits) or 64 bytes (512 bits).
 
 ## Basic SXF Record
