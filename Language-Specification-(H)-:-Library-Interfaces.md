@@ -197,7 +197,7 @@ END <#TitlecasedTypeIdent#>Math.
 [*] Replace `<#TypeIdent#>` with type identifier and `<#TitlecasedTypeIdent#>` with titlecase transformed type identifier.
 
 
-## Numeric Conversion ##
+## Numeric Conversion Support ##
 
 ### SXFStatus ###
 ```Modula-2
@@ -219,8 +219,8 @@ END SXFStatus.
 ```Modula-2
 INTERFACE MODULE SXF;
 CONST Ver = 1;
-TYPE SXF = OPAQUE;
-TYPE Version = [0..31] OF OCTET;
+TYPE SXF = OCTETSEQ[32];
+TYPE Version = [0..31] OF OCTET; (* 256 bits *)
 TYPE Encoding = ( Cardinal, Integer, ScaledBinary, Decimal );
 PROCEDURE version ( CONST sxf : SXF ) : Version;
 PROCEDURE encoding ( CONST sxf : SXF ) : Encoding;
@@ -234,7 +234,7 @@ END SXF.
 INTERFACE MODULE ExtSXF;
 IMPORT SXF;
 CONST Ver = 1;
-TYPE ExtSXF = OPAQUE;
+TYPE ExtSXF = OCTETSEQ[64]; (* 512 bits *)
 PROCEDURE version ( CONST sxf : ExtSXF ) : SXF.Version;
 PROCEDURE encoding ( CONST sxf : ExtSXF ) : SXF.Encoding;
 PROCEDURE scaleFactor ( CONST sxf : ExtSXF ) : INTEGER;
