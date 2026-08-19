@@ -16,16 +16,16 @@ Basic Header Bit Layout (Byte 0x00):
 │ 7 │ 6 │ 5 │ 4 │ 3 │ 2 │ 1 │ 0 │
 └───┴───┴───┴───┴───┴───┴───┴───┘
   └─── Version ───┘   └───┘   └── Extension Flag (0 = 1B Header, 1 = 2B Header)
-      (Bits 7-3)        Mode (Bits 2-1)
+      (Bits 7-3)        Encoding (Bits 2-1)
                          00 = Binary Cardinal
-        Status           01 = Binary Integer
-    00000 = Failure      10 = Scaled Binary
+                         01 = Binary Integer
+                         10 = Scaled Binary
                          11 = Scaled Decimal
 ```
 
 ### Cardinal Payload
 ```text
-Mode 00 - Binary Cardinal
+Encoding 0b00 - Binary Cardinal
 
  0x01                                                               0x1F
 ┌───────────────────────────────────────────────────────────────────────┐
@@ -40,7 +40,7 @@ Mode 00 - Binary Cardinal
 
 ### Integer Payload
 ```text
-Mode 01 - Binary Integer
+Encoding 0b01 - Binary Integer
 
  0x01                                                               0x1F
 ┌───────────────────────────────────────────────────────────────────────┐
@@ -55,7 +55,7 @@ Mode 01 - Binary Integer
 
 ### Floating-Point Payload
 ```text
-Mode 10 - Scaled Binary
+Encoding 0b10 - Scaled Binary
 
  0x01         0x02         0x03                                     0x1F
 ┌─────────────────────────┬─────────────────────────────────────────────┐
@@ -70,7 +70,7 @@ Mode 10 - Scaled Binary
 
 ### Decimal Payload
 ```text
-Mode 11 - Scaled Decimal
+Encoding 0b11 - Scaled Decimal
 
  0x01         0x02         0x03                                     0x1F
 ┌─────────────────────────┬─────────────────────────────────────────────┐
@@ -105,7 +105,7 @@ Extension Header Bit Layout (Byte 0x01):
 
 ### Cardinal Payload
 ```text
-Mode 00 - Binary Cardinal
+Encoding 0b00 - Binary Cardinal
 
  0x02                                                               0x3F
 ┌───────────────────────────────────────────────────────────────────────┐
@@ -120,7 +120,7 @@ Mode 00 - Binary Cardinal
 
 ### Integer Payload
 ```text
-Mode 01 - Binary Integer
+Encoding 0b01 - Binary Integer
 
  0x02                                                               0x3F
 ┌───────────────────────────────────────────────────────────────────────┐
@@ -135,7 +135,7 @@ Mode 01 - Binary Integer
 
 ### Floating-Point Payload
 ```text
-Mode 10 - Scaled Binary
+Encoding 0b10 - Scaled Binary
 
  0x02         0x03         0x04                                     0x3F
 ┌─────────────────────────┬─────────────────────────────────────────────┐
@@ -150,7 +150,7 @@ Mode 10 - Scaled Binary
 
 ### Decimal Payload
 ```text
-Mode 11 - Scaled Decimal
+Encoding 0b11 - Scaled Decimal
 
  0x02         0x03         0x04                                     0x3F
 ┌─────────────────────────┬─────────────────────────────────────────────┐
