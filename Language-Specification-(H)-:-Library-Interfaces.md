@@ -197,6 +197,50 @@ END <#TitlecasedTypeIdent#>Math.
 [*] Replace `<#TypeIdent#>` with type identifier and `<#TitlecasedTypeIdent#>` with titlecase transformed type identifier.
 
 
+## Numeric Conversion ##
+
+### SXFStatus ###
+```Modula-2
+INTERFACE MODULE SXFStatus;
+TYPE SXFStatus =
+  ( Valid,
+    Overflow,           (* SXF record overflows target *)
+    Underflow,          (* SXF record underflows target *)
+    SXFOverflow,        (* source overflows SXF record *)
+    SXFUnderflow,       (* source underflows SXF record *)
+    SourceIsNaN,        (* source has NaN flag set *)
+    SourceIsInfinite,   (* source has Infinity flag set *)
+    VersionMismatch );  (* SXF version mismatch *)
+END SXFStatus.
+```
+
+### Basic Scalar Exchange ###
+
+```Modula-2
+INTERFACE MODULE SXF;
+CONST Ver = 1;
+TYPE SXF = OPAQUE;
+TYPE Version = [0..31] OF OCTET;
+TYPE Encoding = ( Cardinal, Integer, ScaledBinary, Decimal );
+PROCEDURE version ( CONST sxf : SXF ) : Version;
+PROCEDURE encoding ( CONST sxf : SXF ) : Encoding;
+PROCEDURE scaleFactor ( CONST sxf : SXF ) : INTEGER;
+END SXF.
+```
+
+### Extended Scalar Exchange ###
+
+```Modula-2
+INTERFACE MODULE ExtSXF;
+IMPORT SXF;
+CONST Ver = 1;
+TYPE ExtSXF = OPAQUE;
+PROCEDURE version ( CONST sxf : ExtSXF ) : SXF.Version;
+PROCEDURE encoding ( CONST sxf : ExtSXF ) : SXF.Encoding;
+PROCEDURE scaleFactor ( CONST sxf : ExtSXF ) : INTEGER;
+END ExtSXF.
+```
+
 ## Memory Allocation ##
 
 The storage library binds allocation and deallocation procedures to primitives `@ALLOC` and `@DEALLOC`.
