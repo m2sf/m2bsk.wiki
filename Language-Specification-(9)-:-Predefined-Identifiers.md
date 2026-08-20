@@ -378,7 +378,7 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*cardinal*</sub>
 
 ### INT ###
 
-Function `INT` returns the integer component of its real number argument truncated to zero to satisfy `r = INT(r) + FRAC(r)`.
+Function `INT` returns the integral part of its real number argument truncated to zero to satisfy `r = INT(r) + FRAC(r)`.
 
 ```Modula-2
 PROCEDURE INT ( r : T1 ) : T2;
@@ -387,7 +387,7 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*real*</sub> &and; *T*<sub>*2*</sub> = *T*<
 
 ### FRAC ###
 
-Function `FRAC` returns the fractional component of its real number argument to satisfy `r = INT(r) + FRAC(r)`.
+Function `FRAC` returns the fractional part of its real number argument to satisfy `r = INT(r) + FRAC(r)`.
 
 ```Modula-2
 PROCEDURE FRAC ( r : T1 ) : T2;
