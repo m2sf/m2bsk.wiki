@@ -294,7 +294,7 @@ PROCEDURE TDIV ( value : T ) : T;
 where `T` &in; *T*<sub>*whole*</sub>
 
 
-### TDIV ###
+### TMOD ###
 
 Function `TMOD` returns the truncated division modulus of its whole number argument.
 
