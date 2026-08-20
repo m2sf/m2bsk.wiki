@@ -286,20 +286,20 @@ If the allocation size of the second argument is smaller than the allocation siz
 
 ### TDIV ###
 
-Function `TDIV` returns the truncated division quotient of its whole number argument.
+Function `TDIV` returns the truncated division quotient of its whole number arguments.
 
 ```Modula-2
-PROCEDURE TDIV ( value : T ) : T;
+PROCEDURE TDIV ( dividend, divisor : T ) : T;
 ```
 where `T` &in; *T*<sub>*whole*</sub>
 
 
 ### TMOD ###
 
-Function `TMOD` returns the truncated division modulus of its whole number argument.
+Function `TMOD` returns the truncated division modulus of its whole number arguments.
 
 ```Modula-2
-PROCEDURE TMOD ( value : T ) : T;
+PROCEDURE TMOD ( dividend, divisor : T ) : T;
 ```
 where `T` &in; *T*<sub>*whole*</sub>
 
