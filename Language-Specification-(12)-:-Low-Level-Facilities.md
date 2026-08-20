@@ -20,6 +20,8 @@ Module `UNSAFE` provides the following identifiers:
 [`HALT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#halt),
 [`ADR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#adr),
 [`CAST`](https://github.com/m2sf/m2bsk/wiki/Language-Description#cast),
+[`TDIV`](https://github.com/m2sf/m2bsk/wiki/Language-Description#tdiv),
+[`TMOD`](https://github.com/m2sf/m2bsk/wiki/Language-Description#tmod),
 [`BIT`](https://github.com/m2sf/m2bsk/wiki/Language-Description#bit),
 [`SHL`](https://github.com/m2sf/m2bsk/wiki/Language-Description#shl),
 [`SHR`](https://github.com/m2sf/m2bsk/wiki/Language-Description#shr),
@@ -280,6 +282,27 @@ where `T` &in; *T*<sub>*any*</sub>
 If the second argument is a compile time expression, then it must be any of `NIL`, `TRUE` or `FALSE`, or it must be an explicitly typed expression of the form `expr :: T`.
 
 If the allocation size of the second argument is smaller than the allocation size of the target type, the higher bits will be filled with zeroes up to the bit width of the target type.
+
+
+### TDIV ###
+
+Function `TDIV` returns the truncated division quotient of its whole number argument.
+
+```Modula-2
+PROCEDURE TDIV ( value : T ) : T;
+```
+where `T` &in; *T*<sub>*whole*</sub>
+
+
+### TDIV ###
+
+Function `TMOD` returns the truncated division modulus of its whole number argument.
+
+```Modula-2
+PROCEDURE TMOD ( value : T ) : T;
+```
+where `T` &in; *T*<sub>*whole*</sub>
+
 
 
 ### BIT ###
