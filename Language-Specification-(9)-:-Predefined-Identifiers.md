@@ -29,7 +29,7 @@ The following identifiers are predefined:
 [`SGN`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#sgn),
 [`MIN`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#min),
 [`MAX`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#max),
-[`LOG2`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#log2),
+[`FLOG2`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#flog2),
 [`POW2`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#pow2),
 [`ENTIER`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#entier),
 [`PRED`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#pred),
@@ -351,13 +351,13 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*countable*</sub> &cup; *T*<sub>*scalar*</s
 &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
-### LOG2 ###
+### FLOG2 ###
 
-Function `LOG2` returns the truncated [binary logarithm](https://en.wikipedia.org/wiki/Binary_logarithm)
+Function `FLOG2` returns the floored [binary logarithm](https://en.wikipedia.org/wiki/Binary_logarithm)
 of its cardinal argument.
 
 ```Modula-2
-PROCEDURE LOG2 ( n : T1 ) : T2;
+PROCEDURE FLOG2 ( n : T1 ) : T2;
 ```
 where *n* &ne; 0 &and;
 *T*<sub>*1*</sub> &in; *T*<sub>*cardinal*</sub>
