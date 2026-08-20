@@ -31,7 +31,8 @@ The following identifiers are predefined:
 [`MAX`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#max),
 [`FLOG2`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#flog2),
 [`POW2`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#pow2),
-[`ENTIER`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#entier),
+[`INT`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#int),
+[`FRAC`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#frac),
 [`PRED`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#pred),
 [`SUCC`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#succ),
 [`PTR`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#ptr),
@@ -375,12 +376,21 @@ where *T*<sub>*1*</sub> &in; *T*<sub>*cardinal*</sub>
 &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
 
-### ENTIER ###
+### INT ###
 
-Function `ENTIER` returns the [[largest integer|Language-Description#largest-integer-or-entier]] or **entier** of its real number argument.
+Function `INT` returns the integer component of its real number argument to satisfy `r = INT(r) + FRAC(r)`.
 
 ```Modula-2
-PROCEDURE ENTIER ( r : T1 ) : T2;
+PROCEDURE INT ( r : T1 ) : T2;
+```
+where *T*<sub>*1*</sub> &in; *T*<sub>*real*</sub> &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
+
+### FRAC ###
+
+Function `FRAC` returns the fractional component of its real number argument to satisfy `r = INT(r) + FRAC(r)`.
+
+```Modula-2
+PROCEDURE FRAC ( r : T1 ) : T2;
 ```
 where *T*<sub>*1*</sub> &in; *T*<sub>*real*</sub> &and; *T*<sub>*2*</sub> = *T*<sub>*1*</sub>.
 
