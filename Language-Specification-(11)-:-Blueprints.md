@@ -1,6 +1,6 @@
 # Blueprints #
 
-Blueprints are optional compilation units to assure completeness and consistency of library interfaces expected to follow a common API.
+Blueprints are optional pre-compilation units to assure completeness and consistency of library interfaces expected to follow a common API.
 
 ```antlr
 blueprint :
