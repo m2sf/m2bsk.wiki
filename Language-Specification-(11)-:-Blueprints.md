@@ -1,0 +1,48 @@
+# Blueprints #
+
+Blueprints are optional compilation units to assure completeness and consistency of library interfaces expected to follow a common API.
+
+```antlr
+blueprint :
+  BLUEPRINT blueprintIdent ';'
+  ( bpConstDeclOrDefn | bpTypeDeclOrDefn | bpProcDecl )+ ;
+
+END blueprintIdent '.'
+```
+
+Example:
+```modula-2
+BLUEPRINT ProtoCardinal;
+CONST [TMIN], [TMAX];
+TYPE ProtoCardinal = OPAQUE(CARDINAL);
+PROCEDURE [+] sum ( left, right : ProtoCardinal ) : ProtoCardinal;
+...
+END ProtoCardinal.
+```
+
+
+## Declaration of Blueprint Conformance ##
+
+A library interface may reference a blueprint in its module header to declare conformance. The interface is said to follow the blueprint.
+```antlr
+interfaceModule :
+  INTERFACE MODULE moduleIdent ( '[' blueprintIdent ']' )? ;
+```
+
+Example:
+```modula-2
+INTERFACE MODULE CARD128 [ProtoCardinal];
+TYPE CARD128 = OPAQUE(CARDINAL);
+CONST [TMIN] TMin = { 0x00 REPEAT 16 };
+CONST [TMAX] TMax = { 0x80 REPEAT 16 };
+PROCEDURE [+] sum ( left, right : CARD128 ) : CARD128;
+...
+END CARD128.
+```
+
+An interface module that declares conformance to a blueprint must provide declarations or definitions for all the syntactic entities given in the blueprint. Identifiers of constants and procedures that are not syntax bound **must** match the corresponding identifiers given in the blueprint. Other identifiers do not need to match.
+
+
+## Guarding Blueprint Conformance ##
+
+A language processor must enforce syntactical correctness of the module header, including blueprint references, but it is **not** required to verify blueprints nor is it required to verify blueprint conformance. Instead, blueprint conformance shall be verified **before** any compilation run. For this purpose a separate tool called the _**Modula-2 Blueprint Guardian**_ (m2bpg) is employed.
