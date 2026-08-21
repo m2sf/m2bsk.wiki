@@ -11,6 +11,5 @@ In order to allow portability of source code libraries between different languag
 * `.bp` for source files representing blueprints
 
 ## Template Engine
-* `.gen.bp` for template files to generate blueprints
 * `.gen.if` for template files to generate interface modules
 * `.gen.mod` for template files to generate implementation and program modules
