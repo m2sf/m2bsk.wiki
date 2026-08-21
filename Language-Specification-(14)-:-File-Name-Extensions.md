@@ -1,6 +1,6 @@
 # File Name Extensions #
 
-In order to allow portability of source code libraries between different language processors and toolchains, their file name extensions shall be standardised as follows:
+In order to allow portability of source code libraries between different language processors and their toolchains, file name extensions shall be standardised as follows:
 
 ## Language Processor
 * `.if` for source files representing interface modules
