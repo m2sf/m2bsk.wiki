@@ -30,7 +30,7 @@ interfaceModule :
   INTERFACE MODULE moduleIdent ( '[' blueprintIdent ']' )? ;
 ```
 
-An interface module that declares conformance to a blueprint must provide declarations or definitions for all the syntactic entities given in the blueprint. Further, it must not provide any bindings listed in the blueprint's `INHIBIT` list. Identifiers of constants and procedures that are not syntax bound **must** match the corresponding identifiers given in the blueprint. Other identifiers do not need to match.
+An interface module that declares conformance to a blueprint must provide declarations or definitions for all the syntactic entities given in the blueprint, and it must not provide any bindings listed in the blueprint's `INHIBIT` list. Identifiers of constants and procedures that are not syntax bound **must** match the corresponding identifiers given in the blueprint. Other identifiers do not need to match.
 
 Example:
 ```modula-2
