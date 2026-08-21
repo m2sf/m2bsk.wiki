@@ -29,6 +29,8 @@ interfaceModule :
   INTERFACE MODULE moduleIdent ( '[' blueprintIdent ']' )? ;
 ```
 
+An interface module that declares conformance to a blueprint must provide declarations or definitions for all the syntactic entities given in the blueprint. Identifiers of constants and procedures that are not syntax bound **must** match the corresponding identifiers given in the blueprint. Other identifiers do not need to match.
+
 Example:
 ```modula-2
 INTERFACE MODULE CARD128 [ProtoCardinal];
@@ -39,8 +41,6 @@ PROCEDURE [+] sum ( left, right : CARD128 ) : CARD128;
 ...
 END CARD128.
 ```
-
-An interface module that declares conformance to a blueprint must provide declarations or definitions for all the syntactic entities given in the blueprint. Identifiers of constants and procedures that are not syntax bound **must** match the corresponding identifiers given in the blueprint. Other identifiers do not need to match.
 
 
 ## Guarding Blueprint Conformance ##
