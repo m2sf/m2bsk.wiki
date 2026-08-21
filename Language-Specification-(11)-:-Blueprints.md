@@ -5,9 +5,8 @@ Blueprints are optional pre-compilation units to assure completeness and consist
 ```antlr
 blueprint :
   BLUEPRINT blueprintIdent ';'
-  ( bpConstDeclOrDefn | bpTypeDeclOrDefn | bpProcDecl )+ ;
-
-END blueprintIdent '.'
+  ( bpConstDeclOrDefn | bpTypeDeclOrDefn | bpProcDecl )+
+  END blueprintIdent '.' ;
 ```
 
 Example:
