@@ -5,6 +5,7 @@ Blueprints are optional pre-compilation units to assure completeness and consist
 ```antlr
 blueprint :
   BLUEPRINT blueprintIdent ';'
+  ( INHIBIT bindSpec ( ',' bindSpec )* ';' )?
   ( bpConstDeclOrDefn | bpTypeDeclOrDefn | bpProcDecl )+
   END blueprintIdent '.' ;
 ```
@@ -12,6 +13,7 @@ blueprint :
 Example:
 ```modula-2
 BLUEPRINT ProtoCardinal;
+INHIBIT [ABS], [SGN];
 CONST [TMIN], [TMAX];
 TYPE ProtoCardinal = OPAQUE(CARDINAL);
 PROCEDURE [+] sum ( left, right : ProtoCardinal ) : ProtoCardinal;
