@@ -8,7 +8,7 @@ Module `UNSAFE` provides the following identifiers:
 [`BytesPerWord`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(14)-:-Low-Level-Facilities#bytesperword),
 [`BytesPerLongWord`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(14)-:-Low-Level-Facilities#bytesperlongword),
 [`BitsPerAddress`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(14)-:-Low-Level-Facilities#bitsperaddress),
-[`MachineTypeMaxBits`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(14)-:-Low-Level-Facilities#machinetypesmaxbits),
+[`MachineTypeMaxBits`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(14)-:-Low-Level-Facilities#machinetypemaxbits),
 [`BitOpsMaxBits`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(14)-:-Low-Level-Facilities#bitopsmaxbits),
 [`BYTE`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(14)-:-Low-Level-Facilities#byte),
 [`WORD`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(14)-:-Low-Level-Facilities#word),
