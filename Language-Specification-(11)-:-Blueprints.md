@@ -46,3 +46,5 @@ An interface module that declares conformance to a blueprint must provide declar
 ## Guarding Blueprint Conformance ##
 
 A language processor must enforce syntactical correctness of the module header, including blueprint references, but it is **not** required to verify blueprints nor is it required to verify blueprint conformance. Instead, blueprint conformance shall be verified **before** any compilation run. For this purpose a separate tool called the _**Modula-2 Blueprint Guardian**_ (m2bpg) is employed. The build tool (m2make) shall determine which interfaces declare conformance to a blueprint and invoke m2bpg on each such interface prior to its compilation.
+
+<img width="640"  alt="Image" src="https://github.com/user-attachments/assets/f7274b64-6e8f-4719-8fb8-2260476f9b79"/>
