@@ -136,6 +136,113 @@ END <#TypeIdent#>.
 Replace `<#TypeIdent#>` with desired name, `<#KeyTypeIdent#>` with key type and `<#ValueTypeIdent#>` with value type.
 
 
+## Numeric Type Blueprints ##
+
+### ProtoCardinal ###
+
+Blueprint for cardinal type libraries.
+```Modula-2
+BLUEPRINT ProtoCardinal;
+TYPE ProtoCardinal = OPAQUE(CARDINAL);
+INHIBIT [ABS], [SGN];
+CONST [SXF], [TMIN], [TMAX];
+(* arithmetic operations *)
+PROCEDURE [+] sum ( left, right : ProtoCardinal ) : ProtoCardinal;
+PROCEDURE [-] diff ( left, right : ProtoCardinal ) : ProtoCardinal;
+PROCEDURE [*] prod ( left, right : ProtoCardinal ) : ProtoCardinal;
+PROCEDURE [TDIV] tdiv ( dividend, divisor : ProtoCardinal ) : ProtoCardinal;
+PROCEDURE [TMOD] tmod ( dividend, divisor : ProtoCardinal ) : ProtoCardinal;
+(* relational operations *)
+PROCEDURE [=] isEq ( left, right : ProtoCardinal ) : BOOLEAN;
+PROCEDURE [>] isGt ( left, right : ProtoCardinal ) : BOOLEAN;
+PROCEDURE [>=] isGtEq ( left, right : ProtoCardinal ) : BOOLEAN;
+(* literal assignment *)
+PROCEDURE [:=] Assign
+  ( VAR target : ProtoCardinal; CONST lexeme : ARRAY OF CHAR );
+(* conversion operations *)
+PROCEDURE [>SXF] ToSXF
+  ( source : ProtoCardinal; VAR sxf : SXF; VAR status : SXFStatus );
+PROCEDURE [SXF>] FromSXF
+  ( CONST sxf : SXF; VAR target : ProtoCardinal; VAR status : SXFStatus );
+END ProtoCardinal.
+```
+
+### ProtoInteger ###
+
+Blueprint for integer type libraries.
+```Modula-2
+BLUEPRINT ProtoInteger;
+TYPE ProtoInteger = OPAQUE(INTEGER);
+CONST [SXF], [TMIN], [TMAX];
+(* arithmetic operations *)
+PROCEDURE [ABS] abs ( value : ProtoInteger ) : ProtoInteger
+PROCEDURE [SGN] sgn ( value : ProtoInteger ) : ProtoInteger
+PROCEDURE [+] sum ( left, right : ProtoInteger ) : ProtoInteger;
+PROCEDURE [-] diff ( left, right : ProtoInteger ) : ProtoInteger;
+PROCEDURE [*] prod ( left, right : ProtoInteger ) : ProtoInteger;
+PROCEDURE [TDIV] tdiv ( dividend, divisor : ProtoInteger ) : ProtoInteger;
+PROCEDURE [TMOD] tmod ( dividend, divisor : ProtoInteger ) : ProtoInteger;
+(* relational operations *)
+PROCEDURE [=] isEq ( left, right : ProtoInteger ) : BOOLEAN;
+PROCEDURE [>] isGt ( left, right : ProtoInteger ) : BOOLEAN;
+PROCEDURE [>=] isGtEq ( left, right : ProtoInteger ) : BOOLEAN;
+(* literal assignment *)
+PROCEDURE [:=] Assign
+  ( VAR target : ProtoInteger; isNeg : BOOLEAN; CONST lexeme : ARRAY OF CHAR );
+(* conversion operations *)
+PROCEDURE [>SXF] ToSXF
+  ( source : ProtoInteger; VAR sxf : SXF; VAR status : SXFStatus );
+PROCEDURE [SXF>] FromSXF
+  ( CONST sxf : SXF; VAR target : ProtoInteger; VAR status : SXFStatus );
+END ProtoInteger.
+```
+
+### ProtoReal ###
+
+Blueprint for real number type libraries.
+```Modula-2
+BLUEPRINT ProtoReal;
+TYPE ProtoReal = OPAQUE(REAL);
+CONST [SXF], [TMIN], [TMAX];
+(* arithmetic operations *)
+PROCEDURE [ABS] abs ( value : ProtoReal ) : ProtoReal
+PROCEDURE [SGN] sgn ( value : ProtoReal ) : ProtoReal
+PROCEDURE [+] sum ( left, right : ProtoReal ) : ProtoReal;
+PROCEDURE [-] diff ( left, right : ProtoReal ) : ProtoReal;
+PROCEDURE [*] prod ( left, right : ProtoReal ) : ProtoReal;
+PROCEDURE [/] quot ( dividend, divisor : ProtoReal ) : ProtoReal;
+(* relational operations *)
+PROCEDURE [=] isEq ( left, right : ProtoReal ) : BOOLEAN;
+PROCEDURE [>] isGt ( left, right : ProtoReal ) : BOOLEAN;
+PROCEDURE [>=] isGtEq ( left, right : ProtoReal ) : BOOLEAN;
+(* literal assignment *)
+PROCEDURE [:=] Assign
+  ( VAR target : ProtoReal; isNeg : BOOLEAN; CONST lexeme : ARRAY OF CHAR );
+(* conversion operations *)
+PROCEDURE [>SXF] ToSXF
+  ( source : ProtoReal; VAR sxf : SXF; VAR status : SXFStatus );
+PROCEDURE [SXF>] FromSXF
+  ( CONST sxf : SXF; VAR target : ProtoReal; VAR status : SXFStatus );
+END ProtoReal.
+```
+
+### ProtoComplex ###
+
+Blueprint for real number type libraries.
+```Modula-2
+BLUEPRINT ProtoComplex;
+TYPE ProtoComplex = RECORD(REAL, REAL);
+INHIBIT [SXF], [TMIN], [TMAX], [ABS], [SGN], [>], [>=], [:=];
+(* arithmetic operations *)
+PROCEDURE [+] sum ( left, right : ProtoComplex ) : ProtoComplex;
+PROCEDURE [-] diff ( left, right : ProtoComplex ) : ProtoComplex;
+PROCEDURE [*] prod ( left, right : ProtoComplex ) : ProtoComplex;
+PROCEDURE [/] quot ( dividend, divisor : ProtoComplex ) : ProtoComplex;
+(* relational operations *)
+PROCEDURE [=] isEq ( left, right : ProtoComplex ) : BOOLEAN;
+END ProtoComplex.
+```
+
 ## Math ##
 
 ### CardinalMath, LongCardMath ###
