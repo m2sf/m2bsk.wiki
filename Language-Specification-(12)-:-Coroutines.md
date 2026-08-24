@@ -61,6 +61,14 @@ alternatively
 RETURN result;
 ```
 
+### Checking the Termination State of a Coroutine
+
+```modula-2
+VAR done : BOOLEAN;
+
+done := TERMINATED(proc);
+```
+
 ### Destroying a Coroutine
 
 ```modula-2
