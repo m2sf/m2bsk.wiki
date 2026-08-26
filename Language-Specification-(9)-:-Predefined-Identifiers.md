@@ -43,6 +43,7 @@ The following identifiers are predefined:
 [`LAST`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#last),
 [`PREV`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#prev),
 [`NEXT`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#next),
+[`TERMINATED`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#terminated),
 [`TMIN`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#tmin),
 [`TMAX`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#tmax),
 [`TSIZE`](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(9)-:-Predefined-Identifiers#tsize),
@@ -506,6 +507,18 @@ PROCEDURE NEXT ( dict : T1; key : T2 ) : T2;
 where *T* &in; *T*<sub>*dictionary*</sub> &and; *T*<sub>2</sub> **is-keytype-of** *T*<sub>1</sub>
 
 The dictionary type must be a library ADT that implements key/value storage and provides a binding to `NEXT` otherwise a compile time error will occur. The function returns `NIL` if the second argument is the last key.
+
+
+### TERMINATED ###
+
+Function `TERMINATED` returns `TRUE` if its coroutine argument has terminated, otherwise `FALSE`.
+
+```Modula-2
+PROCEDURE TERMINATED ( coroutine : T ) : BOOLEAN;
+```
+where *T* &in; *T*<sub>*coroutine*</sub>
+
+The argument must not be `NIL`.
 
 
 ## Built-in Macros ##
