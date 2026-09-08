@@ -1,6 +1,3 @@
-# PDF Version #
-
-Download: [Language Specification PDF](https://github.com/m2sf/PDFs/blob/master/M2BSK%20Language%20Description.pdf).
 
 # Online Version #
 
@@ -34,3 +31,7 @@ Download: [Language Specification PDF](https://github.com/m2sf/PDFs/blob/master/
 ### [Appendix L : Managing Technical Debt](https://github.com/m2sf/m2bsk/wiki/Language-Specification-(L)-:-Managing-Technical-Debt)
 ### [Supplementary Material](https://github.com/m2sf/m2bsk/wiki/Language-Specification-:-Supplementary-Material)
 
+
+## PDF Version -- Out of Sync -- Needs Update ##
+
+Download: [Language Specification PDF](https://github.com/m2sf/PDFs/blob/master/M2BSK%20Language%20Description.pdf).
