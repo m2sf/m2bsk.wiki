@@ -171,6 +171,14 @@ The internal representation of type `REAL` is implementation defined where
 
 32-bit scaled decimal floating point format with 7-bit scale factor and 25-bit significand is recommended for type `REAL`
 
+```text
+ 31                25   24                                   0
+┌─────────────────────┬───────────────────────────────────────┐
+│ Signed Scale Factor │ Signed Significand (Two's Complement) │
+└─────────────────────┴───────────────────────────────────────┘
+ └───── 7 Bits ──────┘ └────────────── 25 Bits ──────────────┘
+```
+
 Real number literals are compatible with type `REAL`.
 
 
@@ -186,6 +194,14 @@ The internal representation of type `LONGREAL` is implementation defined where
 * the precision of type `REAL` must not exceed that of type `LONGREAL`
 
 64-bit scaled decimal floating point format with 10-bit scale factor and 54-bit significand is recommended for type `LONGREAL`
+
+```text
+ 63                54   53                                   0
+┌─────────────────────┬───────────────────────────────────────┐
+│ Signed Scale Factor │ Signed Significand (Two's Complement) │
+└─────────────────────┴───────────────────────────────────────┘
+ └───── 10 Bits ─────┘ └────────────── 54 Bits ──────────────┘
+```
 
 Real number literals are compatible with type `LONGREAL`.
 
