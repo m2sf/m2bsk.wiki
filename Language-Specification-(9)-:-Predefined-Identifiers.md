@@ -169,9 +169,7 @@ The internal representation of type `REAL` is implementation defined where
 
 * `TMIN(REAL) <= TMIN(LONGINT)` and `TMAX(REAL) >= TMAX(LONGCARD)`
 
-IEEE 754 [single](https://en.wikipedia.org/wiki/Single-precision_floating-point_format)
-or [double](https://en.wikipedia.org/wiki/Double-precision_floating-point_format)
-precision format is recommended for type `REAL`.
+32-bit scaled decimal floating point format with 7-bit scale factor and 25-bit significand is recommended for type `REAL`
 
 Real number literals are compatible with type `REAL`.
 
@@ -187,9 +185,7 @@ The internal representation of type `LONGREAL` is implementation defined where
 * `TMIN(LONGREAL) <= TMIN(REAL)` and `TMAX(LONGREAL) >= TMAX(REAL)`
 * the precision of type `REAL` must not exceed that of type `LONGREAL`
 
-IEEE 754 [double](https://en.wikipedia.org/wiki/Double-precision_floating-point_format)
-or [quadruple](https://en.wikipedia.org/wiki/Quadruple-precision_floating-point_format)
-precision format is recommended for type `LONGREAL`.
+64-bit scaled decimal floating point format with 10-bit scale factor and 54-bit significand is recommended for type `LONGREAL`
 
 Real number literals are compatible with type `LONGREAL`.
 
