@@ -167,12 +167,11 @@ Its value range is `[TMIN(REAL)..TMAX(REAL)]`.
 
 The internal representation of type `REAL` is implementation defined but subject to the following constraints:
 
+* Exact representations of all terminating decimal fractions are guaranteed
 * `TMIN(REAL)` &le; `TMIN(LONGINT)` &and; `TMAX(REAL)` &ge; `TMAX(LONGCARD)`
-* `TMIN(REAL)` &ge; **min**(binary32) &and; `TMAX(REAL)` &ge; **max**(binary32)
+* Range and precision must match or exceed range and precision of IEEE-754 binary32 format
 
-where *binary32* refers to floating point numbers in IEEE-754 binary32 format.
-
-32-bit scaled decimal floating point format with 7-bit scale factor and 25-bit significand is recommended for type `REAL`
+Recommended representation: 32-bit decimal floating point format with 7-bit scale factor and 25-bit significand
 
 ```text
  31                25   24                                   0
@@ -191,12 +190,15 @@ Type `LONGREAL` is a [[real number type|Language-Description#type-real]]. It rep
 
 Its value range is `[TMIN(LONGREAL)..TMAX(LONGREAL)]`.
 
-The internal representation of type `LONGREAL` is implementation defined where
+The internal representation of type `LONGREAL` is implementation defined but subject to the following constraints:
 
-* `TMIN(LONGREAL) <= TMIN(REAL)` and `TMAX(LONGREAL) >= TMAX(REAL)`
+* Exact representations of all terminating decimal fractions are guaranteed
+* `TMIN(LONGREAL)` &le; `TMIN(REAL)` &and; `TMAX(LONGREAL)` &ge; `TMAX(REAL)`
 * the precision of type `REAL` must not exceed that of type `LONGREAL`
 
-64-bit scaled decimal floating point format with 10-bit scale factor and 54-bit significand is recommended for type `LONGREAL`
+On target architectures with limited resources, type `REAL` and `LONGREAL` may share a common implementation while preserving name equivalence. On other targets, range and precision of type `LONGREAL` should match or exceed range and precision of IEEE-754 binary64 format.
+
+Recommended representation: 64-bit decimal floating point format with 10-bit scale factor and 54-bit significand
 
 ```text
  63                54   53                                   0
