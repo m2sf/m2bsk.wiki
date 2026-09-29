@@ -165,9 +165,12 @@ Type `REAL` is a [[real number type|Language-Description#type-real]]. It represe
 
 Its value range is `[TMIN(REAL)..TMAX(REAL)]`.
 
-The internal representation of type `REAL` is implementation defined where
+The internal representation of type `REAL` is implementation defined but subject to the following constraints:
 
-* `TMIN(REAL) <= TMIN(LONGINT)` and `TMAX(REAL) >= TMAX(LONGCARD)`
+* `TMIN(REAL)` &le; `TMIN(LONGINT)` &and; `TMAX(REAL)` &ge; `TMAX(LONGCARD)`
+* `TMIN(REAL)` &ge; **min**(binary32) &and; `TMAX(REAL)` &ge; **max**(binary32)
+
+where *binary32* refers to floating point numbers in IEEE-754 binary32 format.
 
 32-bit scaled decimal floating point format with 7-bit scale factor and 25-bit significand is recommended for type `REAL`
 
