@@ -315,6 +315,36 @@ PROCEDURE [SXF>] FromSXF
 END LONGFLOAT.
 ```
 
+### COMPLEX
+
+```Modula-2
+INTERFACE MODULE COMPLEX [ProtoComplex];
+TYPE COMPLEX = RECORD re, im : REAL END;
+(* arithmetic operations *)
+PROCEDURE [+] sum ( left, right : COMPLEX ) : COMPLEX;
+PROCEDURE [-] diff ( left, right : COMPLEX ) : COMPLEX;
+PROCEDURE [*] prod ( left, right : COMPLEX ) : COMPLEX;
+PROCEDURE [/] quot ( dividend, divisor : COMPLEX ) : COMPLEX;
+(* relational operations *)
+PROCEDURE [=] isEq ( left, right : COMPLEX ) : BOOLEAN;
+END COMPLEX.
+```
+
+### LONGCOMPLEX
+
+```Modula-2
+INTERFACE MODULE LONGCOMPLEX [ProtoComplex];
+TYPE LONGCOMPLEX = RECORD re, im : LONGREAL END;
+(* arithmetic operations *)
+PROCEDURE [+] sum ( left, right : LONGCOMPLEX ) : LONGCOMPLEX;
+PROCEDURE [-] diff ( left, right : LONGCOMPLEX ) : LONGCOMPLEX;
+PROCEDURE [*] prod ( left, right : LONGCOMPLEX ) : LONGCOMPLEX;
+PROCEDURE [/] quot ( dividend, divisor : LONGCOMPLEX ) : LONGCOMPLEX;
+(* relational operations *)
+PROCEDURE [=] isEq ( left, right : LONGCOMPLEX ) : BOOLEAN;
+END LONGCOMPLEX.
+```
+
 ## Math ##
 
 ### CardinalMath, LongCardMath ###
