@@ -243,6 +243,78 @@ PROCEDURE [=] isEq ( left, right : ProtoComplex ) : BOOLEAN;
 END ProtoComplex.
 ```
 
+## Numeric Types ##
+
+### FLOAT
+
+IEEE-754 Single Precision Floating Point Numbers
+
+```Modula-2
+INTERFACE MODULE FLOAT [ProtoReal];
+IMPORT SXF, SXFStatus;
+TYPE FLOAT = OPAQUE(REAL);
+(* TMIN(FLOAT) = -3.402'823'5E+38 *)
+CONST [TMIN] TMin : FLOAT = 0xFF7FFFFF;
+(* TMAX(FLOAT) =  3.402'823'5E+38 *)
+CONST [TMAX] TMax : FLOAT = 0x7F7FFFFF;
+(* arithmetic operations *)
+PROCEDURE [ABS] abs ( value : FLOAT ) : FLOAT;
+PROCEDURE [SGN] sgn ( value : FLOAT ) : FLOAT;
+PROCEDURE [+] sum ( left, right : FLOAT ) : FLOAT;
+PROCEDURE [-] diff ( left, right : FLOAT ) : FLOAT;
+PROCEDURE [*] prod ( left, right : FLOAT ) : FLOAT;
+PROCEDURE [/] quot ( dividend, divisor : FLOAT ) : FLOAT;
+(* relational operations *)
+PROCEDURE [=] isEq ( left, right : FLOAT ) : BOOLEAN;
+PROCEDURE [>] isGt ( left, right : FLOAT ) : BOOLEAN;
+PROCEDURE [>=] isGtEq ( left, right : FLOAT ) : BOOLEAN;
+(* literal assignment *)
+PROCEDURE [:=] Assign
+  ( VAR target : FLOAT; isNeg : BOOLEAN; CONST lexeme : ARRAY OF CHAR );
+(* conversion operations *)
+CONST [SXF] SXFVer = 1;
+PROCEDURE [>SXF] ToSXF
+  ( source : FLOAT; VAR sxf : SXF; VAR status : SXFStatus );
+PROCEDURE [SXF>] FromSXF
+  ( CONST sxf : SXF; VAR target : FLOAT; VAR status : SXFStatus );
+END FLOAT.
+```
+
+
+### LONGFLOAT
+
+IEEE-754 Double Precision Floating Point Numbers
+```Modula-2
+INTERFACE MODULE LONGFLOAT [ProtoReal];
+IMPORT SXF, SXFStatus;
+TYPE LONGFLOAT = OPAQUE(REAL);
+(* TMIN(LONGFLOAT) = -1.797'693'134'862'315'7E+308 *)
+CONST [TMIN] TMin : LONGFLOAT = 0xFFEFFFFF'FFFFFFFF;
+(* TMAX(LONGFLOAT) =  1.797'693'134'862'315'7E+308 *)
+CONST [TMAX] TMax : LONGFLOAT = 0x7FEFFFFF'FFFFFFFF;
+(* arithmetic operations *)
+PROCEDURE [ABS] abs ( value : LONGFLOAT ) : LONGFLOAT;
+PROCEDURE [SGN] sgn ( value : LONGFLOAT ) : LONGFLOAT;
+PROCEDURE [+] sum ( left, right : LONGFLOAT ) : LONGFLOAT;
+PROCEDURE [-] diff ( left, right : LONGFLOAT ) : LONGFLOAT;
+PROCEDURE [*] prod ( left, right : LONGFLOAT ) : LONGFLOAT;
+PROCEDURE [/] quot ( dividend, divisor : LONGFLOAT ) : LONGFLOAT;
+(* relational operations *)
+PROCEDURE [=] isEq ( left, right : LONGFLOAT ) : BOOLEAN;
+PROCEDURE [>] isGt ( left, right : LONGFLOAT ) : BOOLEAN;
+PROCEDURE [>=] isGtEq ( left, right : LONGFLOAT ) : BOOLEAN;
+(* literal assignment *)
+PROCEDURE [:=] Assign
+  ( VAR target : LONGFLOAT; isNeg : BOOLEAN; CONST lexeme : ARRAY OF CHAR );
+(* conversion operations *)
+CONST [SXF] SXFVer = 1;
+PROCEDURE [>SXF] ToSXF
+  ( source : LONGFLOAT; VAR sxf : SXF; VAR status : SXFStatus );
+PROCEDURE [SXF>] FromSXF
+  ( CONST sxf : SXF; VAR target : LONGFLOAT; VAR status : SXFStatus );
+END LONGFLOAT.
+```
+
 ## Math ##
 
 ### CardinalMath, LongCardMath ###
