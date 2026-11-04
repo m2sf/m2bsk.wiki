@@ -8,7 +8,7 @@
 `ELSE`, `ELSIF`, `END`, `EXIT`, `FOR`, `IF`, `IMPLEMENTATION`, `IMPORT`, `IN`, `INTERFACE`,
 `LOOP`, `MOD`, `MODULE`, `NEW`, `NOP`, `NOT`, `OCTETSEQ`, `OF`, `OPAQUE`, `OR`, `POINTER`,
 `PROCEDURE`, `READ`, `RECORD`, `RELEASE`, `REPEAT`, `RETAIN`, `RETURN`, `SET`, `THEN`, `TO`,
-`TYPE`, `UNTIL`, `VAR`, `WHILE`, `WRITE`, YIELD;
+`TYPE`, `UNTIL`, `VAR`, `WHILE`, `WRITE`, `YIELD`;
 
 ### Schroedinger's Tokens ###
 
